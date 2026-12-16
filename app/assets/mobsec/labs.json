@@ -1,0 +1,261 @@
+{
+ "version": 1,
+ "labs": [
+  {
+   "id": "linux-01",
+   "title": {
+    "en": "Find the hidden file",
+    "fr": "Trouve le fichier caché"
+   },
+   "mode": "guided",
+   "level": 0,
+   "skills": [
+    "linux"
+   ],
+   "tools": [],
+   "minutes": 5,
+   "objective": {
+    "en": "A flag is hidden in a file whose name starts with a dot. Find it and read it.",
+    "fr": "Un drapeau est caché dans un fichier dont le nom commence par un point. Trouve-le et lis-le."
+   },
+   "steps": {
+    "en": [
+     "Go to the lab: cd /root/labs/linux-01/files",
+     "List everything, hidden files included: ls -la",
+     "Search all folders: find . -name '.*'",
+     "Read the file you found with cat"
+    ],
+    "fr": [
+     "Va dans le lab : cd /root/labs/linux-01/files",
+     "Liste tout, fichiers cachés compris : ls -la",
+     "Cherche dans tous les dossiers : find . -name '.*'",
+     "Lis le fichier trouvé avec cat"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Plain ls hides names that start with a dot.",
+     "find can search every folder at once."
+    ],
+    "fr": [
+     "ls tout seul cache les noms qui commencent par un point.",
+     "find peut chercher dans tous les dossiers d'un coup."
+    ]
+   },
+   "flag_sha256": "749a1f9394448c89d5f2960e65d45e3802ea271060464d270e77b4e754709d39"
+  },
+  {
+   "id": "linux-02",
+   "title": {
+    "en": "Locked file",
+    "fr": "Fichier verrouillé"
+   },
+   "mode": "guided",
+   "level": 0,
+   "perms": [
+    [
+     "flag.txt",
+     "000"
+    ]
+   ],
+   "skills": [
+    "linux",
+    "permissions"
+   ],
+   "tools": [],
+   "minutes": 5,
+   "objective": {
+    "en": "Read flag.txt. Its permissions forbid it: fix them first.",
+    "fr": "Lis flag.txt. Ses permissions l'interdisent : corrige-les d'abord."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/linux-02/files",
+     "Look at the permissions: ls -l flag.txt (----------)",
+     "Try to read it: cat flag.txt (Permission denied)",
+     "Give yourself read permission: chmod u+r flag.txt",
+     "Read it again"
+    ],
+    "fr": [
+     "cd /root/labs/linux-02/files",
+     "Regarde les permissions : ls -l flag.txt (----------)",
+     "Essaie de le lire : cat flag.txt (Permission denied)",
+     "Donne-toi le droit de lecture : chmod u+r flag.txt",
+     "Relis-le"
+    ]
+   },
+   "hints": {
+    "en": [
+     "The owner can always change a file's permissions.",
+     "u+r adds read permission for the owner."
+    ],
+    "fr": [
+     "Le propriétaire peut toujours changer les permissions d'un fichier.",
+     "u+r ajoute la lecture pour le propriétaire."
+    ]
+   },
+   "flag_sha256": "fc3b3b5c93d3681b79998937e2b440fa424591e677c3ec938a68c8da515ce2b8"
+  },
+  {
+   "id": "crypto-01",
+   "title": {
+    "en": "Decode the message",
+    "fr": "Décode le message"
+   },
+   "mode": "guided",
+   "level": 1,
+   "skills": [
+    "crypto"
+   ],
+   "tools": [],
+   "minutes": 10,
+   "objective": {
+    "en": "Undo the three encodings of message.txt to read the flag.",
+    "fr": "Défais les trois encodages de message.txt pour lire le drapeau."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/crypto-01/files",
+     "Undo base64: base64 -d message.txt",
+     "Undo hexadecimal: base64 -d message.txt | xxd -r -p (or use python3)",
+     "Undo ROT13: ... | tr 'A-Za-z' 'N-ZA-Mn-za-m'"
+    ],
+    "fr": [
+     "cd /root/labs/crypto-01/files",
+     "Défais le base64 : base64 -d message.txt",
+     "Défais l'hexadécimal : base64 -d message.txt | xxd -r -p (ou avec python3)",
+     "Défais le ROT13 : ... | tr 'A-Za-z' 'N-ZA-Mn-za-m'"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Each step's output is the next step's input: chain them with |.",
+     "ROT13 is undone by ROT13 itself."
+    ],
+    "fr": [
+     "La sortie de chaque étape est l'entrée de la suivante : enchaîne-les avec |.",
+     "Le ROT13 se défait avec le ROT13 lui-même."
+    ]
+   },
+   "flag_sha256": "38a42548ab9415ce3c3f292d9260237c3c0921b7cf7e70464f5b0e10bd59cf86"
+  },
+  {
+   "id": "logs-01",
+   "title": {
+    "en": "Who logged in at night?",
+    "fr": "Qui s'est connecté la nuit ?"
+   },
+   "mode": "semi-guided",
+   "level": 2,
+   "skills": [
+    "logs",
+    "linux"
+   ],
+   "tools": [],
+   "minutes": 15,
+   "objective": {
+    "en": "Read auth.log, find the night-time break-in and which account it used. Answer MOBSEC{account_ip}.",
+    "fr": "Lis auth.log, trouve l'intrusion de la nuit et le compte utilisé. Réponds MOBSEC{compte_ip}."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Failed passwords followed by a success from the same address is the classic pattern.",
+     "grep Accepted auth.log"
+    ],
+    "fr": [
+     "Des échecs de mot de passe suivis d'un succès depuis la même adresse : c'est le schéma classique.",
+     "grep Accepted auth.log"
+    ]
+   },
+   "flag_sha256": "13d5641c968b6cbacfafdc5e07cf77a8a61b1b6841aabe820a5fda23c9850ead"
+  },
+  {
+   "id": "web-01",
+   "title": {
+    "en": "Hidden admin page",
+    "fr": "Page admin cachée"
+   },
+   "mode": "semi-guided",
+   "level": 3,
+   "skills": [
+    "web",
+    "http"
+   ],
+   "tools": [
+    "python3",
+    "curl"
+   ],
+   "minutes": 10,
+   "port": 8080,
+   "objective": {
+    "en": "A shop runs on http://127.0.0.1:8080. Its admin page is not linked anywhere. Find it.",
+    "fr": "Une boutique tourne sur http://127.0.0.1:8080. Sa page admin n'est liée nulle part. Trouve-la."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Sites tell search engines what not to index.",
+     "curl http://127.0.0.1:8080/robots.txt"
+    ],
+    "fr": [
+     "Les sites disent aux moteurs de recherche quoi ne pas indexer.",
+     "curl http://127.0.0.1:8080/robots.txt"
+    ]
+   },
+   "flag_sha256": "01f6f0ab011482aa89ab8668cd55fe0b465202d377be050f9e1c9cb83536664c"
+  },
+  {
+   "id": "net-01",
+   "title": {
+    "en": "Talk to the service",
+    "fr": "Parle au service"
+   },
+   "mode": "unguided",
+   "level": 4,
+   "skills": [
+    "networking"
+   ],
+   "tools": [
+    "python3",
+    "nc"
+   ],
+   "minutes": 10,
+   "port": 9001,
+   "objective": {
+    "en": "Something listens on 127.0.0.1. Find the port, talk to it, get the flag.",
+    "fr": "Quelque chose écoute sur 127.0.0.1. Trouve le port, parle-lui, obtiens le drapeau."
+   },
+   "steps": {},
+   "hints": {
+    "en": [],
+    "fr": []
+   },
+   "flag_sha256": "732b1bad2b87b2a82243e4367d1bde0e82830adc7e8c43d7562343f1dc312e07"
+  },
+  {
+   "id": "forensics-01",
+   "title": {
+    "en": "What's in the picture?",
+    "fr": "Que cache l'image ?"
+   },
+   "mode": "unguided",
+   "level": 6,
+   "skills": [
+    "forensics"
+   ],
+   "tools": [],
+   "minutes": 10,
+   "objective": {
+    "en": "Find the flag hidden in holiday.png.",
+    "fr": "Trouve le drapeau caché dans holiday.png."
+   },
+   "steps": {},
+   "hints": {
+    "en": [],
+    "fr": []
+   },
+   "flag_sha256": "b86b732b8d6865fee3a2643e04e004de6209c0647e4c98cfbf89185764725f63"
+  }
+ ]
+}

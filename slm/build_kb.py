@@ -108,6 +108,15 @@ def main():
                 tmpl = d["meta"].get("msg", "") if d["kind"] == "error" else ""
                 cells = [d["id"], d["title"], d["text"][lang], tmpl]
                 f.write("\t".join(c.replace("\t", " ").replace("\n", "\\n") for c in cells) + "\n")
+    # The toolbox catalogue the app uses to answer check_tool_compatibility (one tool per line).
+    with open(os.path.join(HERE, "kb", "tools.tsv"), "w", encoding="utf-8") as f:
+        f.write("tool\tpackage\tavailable\tversion\tsize_mb\tcategory\toffensive\texample\n")
+        for d in docs:
+            if d["kind"] != "tool":
+                continue
+            m = d["meta"]
+            f.write("\t".join([m["tool"], m["pkg"], "yes" if m["available"] else "no", m.get("version", ""),
+                               m.get("size_mb", ""), m["category"], "yes" if m["offensive"] else "no", m["example"]]) + "\n")
     out = os.path.join(HERE, "kb", "kb.json")
     json.dump({"alpine": ALPINE, "arch": ARCH, "docs": docs}, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     kinds = {}

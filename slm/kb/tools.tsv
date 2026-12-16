@@ -1,0 +1,44 @@
+tool	package	available	version	size_mb	category	offensive	example
+nmap	nmap	yes	7.99-r0	13.8	network	yes	nmap -sV 127.0.0.1
+nc	netcat-openbsd	yes	1.234.1-r0	0.1	network	no	nc -v 127.0.0.1 8080
+tcpdump	tcpdump	yes	4.99.6-r1	0.9	network	no	tcpdump -r capture.pcap -n
+dig	bind-tools	yes	9.20.30-r0	1.1	network	no	dig example.com A
+whois	whois	yes	5.6.6-r0	0.1	network	no	whois example.com
+socat	socat	yes	1.8.1.3-r0	0.7	network	no	socat - TCP:127.0.0.1:8080
+curl	curl	yes	8.23.0-r0	0.3	web	no	curl -i http://127.0.0.1:8080/
+wget	wget	yes	1.25.0-r3	0.5	web	no	wget http://127.0.0.1:8080/file.txt
+traceroute	traceroute	yes	2.1.6-r0	0.1	network	no	traceroute 1.1.1.1
+ip	iproute2	yes	7.0.0-r0	0.8	network	no	ip addr
+ping	iputils-ping	yes	20250605-r2	0.1	network	no	ping -c 3 127.0.0.1
+tshark	tshark	yes	4.6.9-r0	0.4	network	no	tshark -r capture.pcap -Y http
+mtr	mtr	yes	0.96-r2	0.2	network	no	mtr -r 1.1.1.1
+masscan	masscan	yes	1.3.2-r2	0.4	network	yes	masscan 127.0.0.1 -p1-1000
+ffuf	ffuf	yes	2.1.0-r24	10.2	web	yes	ffuf -u http://127.0.0.1:8080/FUZZ -w words.txt
+nikto	nikto	yes	2.6.0-r0	2.1	web	yes	nikto -h http://127.0.0.1:8080
+sqlmap	sqlmap	no			web	yes	sqlmap -u 'http://127.0.0.1:8080/item?id=1'
+file	file	yes	5.47-r2	0.1	forensics	no	file mystery.bin
+strings	binutils	yes	2.45.1-r1	14.9	forensics	no	strings -n 6 program
+xxd	xxd	yes	9.2.1352-r0	0.1	forensics	no	xxd image.png | head
+exiftool	exiftool	yes	13.55-r0	0.4	forensics	no	exiftool photo.jpg
+hexyl	hexyl	yes	0.17.0-r0	0.7	forensics	no	hexyl file.bin
+yara	yara	yes	4.5.7-r0	1.1	forensics	no	yara rules.yar samples/
+binwalk	binwalk	no			forensics	no	binwalk firmware.bin
+fls	sleuthkit	yes	4.15.0-r0	2.4	forensics	no	fls -r disk.img
+openssl	openssl	yes	3.5.10-r0	0.8	crypto	no	openssl dgst -sha256 file.txt
+gpg	gnupg	yes	2.4.9-r1	0.0	crypto	no	gpg --verify file.sig file
+john	john	yes	1.9.0-r8	53.7	crypto	yes	john --wordlist=words.txt hashes.txt
+hashcat	hashcat	no			crypto	yes	hashcat -m 0 hashes.txt words.txt
+hydra	hydra	yes	9.6-r1	1.5	crypto	yes	hydra -l admin -P words.txt 127.0.0.1 http-get /
+gdb	gdb	yes	16.3-r4	15.0	reverse	no	gdb ./program
+r2	radare2	yes	6.1.6-r0	14.3	reverse	no	r2 -A ./program
+strace	strace	yes	6.19-r1	1.2	reverse	no	strace -f ./program
+ltrace	ltrace	yes	0.7.3-r6	0.3	reverse	no	ltrace ./program
+lsof	lsof	yes	4.99.6-r0	0.3	system	no	lsof -i
+jq	jq	yes	1.8.2-r0	0.4	essentials	no	jq '.users[0].name' data.json
+git	git	yes	2.54.1-r0	7.3	essentials	no	git log --oneline
+python3	python3	yes	3.14.11-r0	26.6	essentials	no	python3 -m http.server 8000
+gcc	build-base	yes	0.5-r4	0.0	essentials	no	gcc -o hello hello.c
+ssh	openssh-client-default	yes	10.3_p1-r2	0.7	essentials	no	ssh user@192.168.1.10
+7z	7zip	yes	26.01-r0	1.9	essentials	no	7z x archive.7z
+scapy	scapy	yes	2.7.0-r1	9.3	network	no	scapy
+foremost	foremost	no			forensics	no	foremost -i disk.img

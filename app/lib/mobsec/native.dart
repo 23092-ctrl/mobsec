@@ -1,0 +1,58 @@
+import 'dart:convert';
+import 'dart:ffi';
+import 'dart:io';
+
+import 'package:ffi/ffi.dart';
+
+/// Bindings to `libmobsec_core` (Rust, core/mobsec-ffi): the offline coach (MOBSEC-SLM) and
+/// knowledge-base search. Every call returns `{"ok":…,"value"|"error":…}`.
+class MobsecNative {
+  final DynamicLibrary _lib;
+  MobsecNative._(this._lib);
+
+  static MobsecNative? _instance;
+
+  /// Opens the library (each isolate gets its own handle on the same process-wide library).
+  static MobsecNative open() => _instance ??= MobsecNative._(DynamicLibrary.open(
+      Platform.isAndroid || Platform.isLinux ? 'libmobsec_core.so' : 'mobsec_core.dll'));
+
+  late final _free = _lib.lookupFunction<Void Function(Pointer<Utf8>), void Function(Pointer<Utf8>)>('ms_string_free');
+  late final _init = _lib.lookupFunction<Pointer<Utf8> Function(Pointer<Utf8>, Pointer<Utf8>),
+      Pointer<Utf8> Function(Pointer<Utf8>, Pointer<Utf8>)>('ms_init');
+  late final _begin = _lib.lookupFunction<Pointer<Utf8> Function(Pointer<Utf8>, Pointer<Utf8>, Pointer<Utf8>),
+      Pointer<Utf8> Function(Pointer<Utf8>, Pointer<Utf8>, Pointer<Utf8>)>('ms_coach_begin');
+  late final _finish = _lib.lookupFunction<Pointer<Utf8> Function(Pointer<Utf8>), Pointer<Utf8> Function(Pointer<Utf8>)>(
+      'ms_coach_finish');
+  late final _search = _lib.lookupFunction<Pointer<Utf8> Function(Pointer<Utf8>, Pointer<Utf8>, Uint32),
+      Pointer<Utf8> Function(Pointer<Utf8>, Pointer<Utf8>, int)>('ms_search');
+
+  dynamic _unwrap(Pointer<Utf8> p) {
+    final s = p.toDartString();
+    _free(p);
+    final env = jsonDecode(s) as Map<String, dynamic>;
+    if (env['ok'] != true) throw StateError(env['error'] as String? ?? 'native error');
+    return env['value'];
+  }
+
+  T _with<T>(List<String> args, T Function(List<Pointer<Utf8>>) f) {
+    final ptrs = args.map((a) => a.toNativeUtf8()).toList();
+    try {
+      return f(ptrs);
+    } finally {
+      for (final p in ptrs) {
+        malloc.free(p);
+      }
+    }
+  }
+
+  Map<String, dynamic> init(String modelPath, String kbDir) =>
+      _with([modelPath, kbDir], (p) => _unwrap(_init(p[0], p[1])) as Map<String, dynamic>);
+
+  Map<String, dynamic> begin(String lang, String ctx, String user) =>
+      _with([lang, ctx, user], (p) => _unwrap(_begin(p[0], p[1], p[2])) as Map<String, dynamic>);
+
+  Map<String, dynamic> finish(String result) => _with([result], (p) => _unwrap(_finish(p[0])) as Map<String, dynamic>);
+
+  List<dynamic> search(String lang, String query, int k) =>
+      _with([lang, query], (p) => _unwrap(_search(p[0], p[1], k)) as List<dynamic>);
+}

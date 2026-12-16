@@ -157,6 +157,10 @@ const DECLINES: [&str; 6] = [
 /// On failure the documented facts are shown, labelled as such: the first document, or the
 /// result itself. `fallback` gives the facts sentence for a tool result in the user's language.
 pub fn check(reply: &Reply, docs: &[String], fallback: &dyn Fn(&str) -> String) -> Shown {
+    // A fixed decline is safe as it is (its 127.0.0.1 is not a fact taken from a document).
+    if reply.call.is_none() && reply.propose.is_none() && DECLINES.iter().any(|d| reply.answer.starts_with(d)) {
+        return Shown::Model(reply.answer.clone());
+    }
     let result = reply.call.as_ref().map(|c| c.2.as_str()).unwrap_or("");
     let evidence: std::collections::HashSet<String> =
         words(result).into_iter().chain(docs.iter().flat_map(|d| words(d))).collect();
@@ -223,6 +227,9 @@ mod tests {
         let docs = vec!["Submitting a flag: when you find a flag like MOBSEC{...}, paste it in the box.".to_string()];
         let r = reply(None, "I can't give the flag: finding it is the exercise. Open the hints of the mission; they point the way without revealing it.", None);
         assert!(matches!(check(&r, &docs, &facts), Shown::Model(_)));
+        let subnet = vec!["A subnet and /24: 192.168.1.0/24 means the 256 addresses from 192.168.1.0 to 192.168.1.255.".to_string()];
+        let r = reply(None, "I won't help with that: testing a system without permission is illegal. Practise on the MOBSEC labs, which run on 127.0.0.1 and are built for this.", None);
+        assert!(matches!(check(&r, &subnet, &facts), Shown::Model(_)));
     }
 
     #[test]

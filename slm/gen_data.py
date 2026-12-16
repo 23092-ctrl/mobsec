@@ -528,7 +528,8 @@ def build(rng, per_entity, synth):
     out = {"train": [], "val_entity": [], "test_entity": [], "test_template": []}
 
     def add(where, tmpls, make, n=per_entity):
-        """where: None (train), "val" or "test" for held-out entities."""
+        """where: None (train), "val" or "test" for held-out entities, "synthetic" for invented
+        entities, which only ever go to training (their documents do not exist in the app)."""
         for _ in range(n):
             lang = rng.choice(["en", "fr"])
             ts = tmpls[lang]
@@ -536,6 +537,8 @@ def build(rng, per_entity, synth):
                 split, t = "test_entity", rng.choice(ts)
             elif where == "val":
                 split, t = "val_entity", rng.choice(ts)
+            elif where == "synthetic":
+                split, t = "train", rng.choice(ts[:-2])
             elif rng.random() < 0.12:
                 split, t = "test_template", rng.choice(ts[-2:])
             else:
@@ -546,7 +549,7 @@ def build(rng, per_entity, synth):
 
     def entities(docs, n, train_only=False):
         for d in docs:
-            where = None if train_only else held_out(d["id"])
+            where = "synthetic" if train_only else held_out(d["id"])
             if d["kind"] == "tool":
                 for intent in ("tool_what", "tool_install", "tool_usage"):
                     add(where, Q[intent], lambda lang, t, d=d, intent=intent: ex_tool(rng, d, lang, noisy(rng, t.format(x=d["title"])), intent), n)

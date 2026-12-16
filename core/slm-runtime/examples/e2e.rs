@@ -79,6 +79,10 @@ fn main() {
             Shown::Documented(t) => (t.clone(), 1.0),
         };
         let reference_plain = reference.split("<propose>").next().unwrap().trim().to_string();
+        if std::env::var("E2E_DUMP").is_ok() && f1(&text, &reference_plain) < 0.5 {
+            println!("--- {split} | Q: {user}\n  docs: {}\n  call: {:?} (ref {call})\n  model: {}\n  shown[{}]: {}\n  ref: {}",
+                     docs.len(), r.call.as_ref().map(|c| format!("{} {}", c.0, c.1)), r.answer, if documented > 0.0 { "doc" } else { "model" }, text, reference_plain);
+        }
         let s = stats.entry(split.to_string()).or_default();
         s[0] += 1.0;
         s[1] += ((asked.as_deref().unwrap_or("") == call.trim()) as u8) as f64;

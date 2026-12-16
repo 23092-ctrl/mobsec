@@ -1,0 +1,2494 @@
+{
+ "alpine": "3.24",
+ "arch": "aarch64",
+ "docs": [
+  {
+   "id": "tool:nmap",
+   "kind": "tool",
+   "title": "nmap",
+   "text": {
+    "en": "nmap scans hosts to find open ports and the services behind them. Example: nmap -sV 127.0.0.1 (lists the open ports of this machine with the service versions). Package nmap 7.99-r0, 13.8 MB installed, Alpine 3.24 aarch64. Use it only on MOBSEC lab targets or systems you are allowed to test.",
+    "fr": "nmap analyse des machines pour trouver les ports ouverts et les services derrière. Exemple : nmap -sV 127.0.0.1 (liste les ports ouverts de cette machine avec les versions des services). Paquet nmap 7.99-r0, 13.8 Mo installé, Alpine 3.24 aarch64. À utiliser uniquement sur les cibles des labs MOBSEC ou des systèmes que tu as le droit de tester."
+   },
+   "meta": {
+    "tool": "nmap",
+    "pkg": "nmap",
+    "available": true,
+    "category": "network",
+    "offensive": true,
+    "example": "nmap -sV 127.0.0.1",
+    "version": "7.99-r0",
+    "size_mb": "13.8",
+    "repo": "main"
+   }
+  },
+  {
+   "id": "tool:nc",
+   "kind": "tool",
+   "title": "nc",
+   "text": {
+    "en": "nc opens raw TCP or UDP connections, to talk to a service by hand or listen on a port. Example: nc -v 127.0.0.1 8080 (connects to port 8080 and shows what the service answers). Package netcat-openbsd 1.234.1-r0, 0.1 MB installed, Alpine 3.24 aarch64.",
+    "fr": "nc ouvre des connexions TCP ou UDP brutes, pour parler à un service à la main ou écouter sur un port. Exemple : nc -v 127.0.0.1 8080 (se connecte au port 8080 et affiche ce que le service répond). Paquet netcat-openbsd 1.234.1-r0, 0.1 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "nc",
+    "pkg": "netcat-openbsd",
+    "available": true,
+    "category": "network",
+    "offensive": false,
+    "example": "nc -v 127.0.0.1 8080",
+    "version": "1.234.1-r0",
+    "size_mb": "0.1",
+    "repo": "main"
+   }
+  },
+  {
+   "id": "tool:tcpdump",
+   "kind": "tool",
+   "title": "tcpdump",
+   "text": {
+    "en": "tcpdump captures network packets and prints them, or saves them to a .pcap file. Example: tcpdump -r capture.pcap -n (reads a saved capture without resolving names). Package tcpdump 4.99.6-r1, 0.9 MB installed, Alpine 3.24 aarch64.",
+    "fr": "tcpdump capture les paquets réseau et les affiche, ou les enregistre dans un fichier .pcap. Exemple : tcpdump -r capture.pcap -n (lit une capture enregistrée sans résoudre les noms). Paquet tcpdump 4.99.6-r1, 0.9 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "tcpdump",
+    "pkg": "tcpdump",
+    "available": true,
+    "category": "network",
+    "offensive": false,
+    "example": "tcpdump -r capture.pcap -n",
+    "version": "4.99.6-r1",
+    "size_mb": "0.9",
+    "repo": "main"
+   }
+  },
+  {
+   "id": "tool:dig",
+   "kind": "tool",
+   "title": "dig",
+   "text": {
+    "en": "dig asks DNS servers about a domain: its addresses, mail servers and other records. Example: dig example.com A (shows the IPv4 addresses of example.com). Package bind-tools 9.20.30-r0, 1.1 MB installed, Alpine 3.24 aarch64.",
+    "fr": "dig interroge les serveurs DNS sur un domaine : ses adresses, ses serveurs mail et autres enregistrements. Exemple : dig example.com A (affiche les adresses IPv4 de example.com). Paquet bind-tools 9.20.30-r0, 1.1 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "dig",
+    "pkg": "bind-tools",
+    "available": true,
+    "category": "network",
+    "offensive": false,
+    "example": "dig example.com A",
+    "version": "9.20.30-r0",
+    "size_mb": "1.1",
+    "repo": "main"
+   }
+  },
+  {
+   "id": "tool:whois",
+   "kind": "tool",
+   "title": "whois",
+   "text": {
+    "en": "whois shows who registered a domain name or an IP address block. Example: whois example.com (prints the registration record of example.com). Package whois 5.6.6-r0, 0.1 MB installed, Alpine 3.24 aarch64.",
+    "fr": "whois montre qui a enregistré un nom de domaine ou un bloc d'adresses IP. Exemple : whois example.com (affiche la fiche d'enregistrement de example.com). Paquet whois 5.6.6-r0, 0.1 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "whois",
+    "pkg": "whois",
+    "available": true,
+    "category": "network",
+    "offensive": false,
+    "example": "whois example.com",
+    "version": "5.6.6-r0",
+    "size_mb": "0.1",
+    "repo": "community"
+   }
+  },
+  {
+   "id": "tool:socat",
+   "kind": "tool",
+   "title": "socat",
+   "text": {
+    "en": "socat connects two data streams together: sockets, files, programs. Example: socat - TCP:127.0.0.1:8080 (connects your terminal to a TCP service). Package socat 1.8.1.3-r0, 0.7 MB installed, Alpine 3.24 aarch64.",
+    "fr": "socat relie deux flux de données : sockets, fichiers, programmes. Exemple : socat - TCP:127.0.0.1:8080 (relie ton terminal à un service TCP). Paquet socat 1.8.1.3-r0, 0.7 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "socat",
+    "pkg": "socat",
+    "available": true,
+    "category": "network",
+    "offensive": false,
+    "example": "socat - TCP:127.0.0.1:8080",
+    "version": "1.8.1.3-r0",
+    "size_mb": "0.7",
+    "repo": "main"
+   }
+  },
+  {
+   "id": "tool:curl",
+   "kind": "tool",
+   "title": "curl",
+   "text": {
+    "en": "curl sends HTTP requests and shows the responses, headers included. Example: curl -i http://127.0.0.1:8080/ (fetches the page and shows the response headers). Package curl 8.23.0-r0, 0.3 MB installed, Alpine 3.24 aarch64.",
+    "fr": "curl envoie des requêtes HTTP et affiche les réponses, en-têtes compris. Exemple : curl -i http://127.0.0.1:8080/ (récupère la page et affiche les en-têtes de la réponse). Paquet curl 8.23.0-r0, 0.3 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "curl",
+    "pkg": "curl",
+    "available": true,
+    "category": "web",
+    "offensive": false,
+    "example": "curl -i http://127.0.0.1:8080/",
+    "version": "8.23.0-r0",
+    "size_mb": "0.3",
+    "repo": "main"
+   }
+  },
+  {
+   "id": "tool:wget",
+   "kind": "tool",
+   "title": "wget",
+   "text": {
+    "en": "wget downloads files from the web. Example: wget http://127.0.0.1:8080/file.txt (downloads file.txt into the current folder). Package wget 1.25.0-r3, 0.5 MB installed, Alpine 3.24 aarch64.",
+    "fr": "wget télécharge des fichiers depuis le web. Exemple : wget http://127.0.0.1:8080/file.txt (télécharge file.txt dans le dossier courant). Paquet wget 1.25.0-r3, 0.5 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "wget",
+    "pkg": "wget",
+    "available": true,
+    "category": "web",
+    "offensive": false,
+    "example": "wget http://127.0.0.1:8080/file.txt",
+    "version": "1.25.0-r3",
+    "size_mb": "0.5",
+    "repo": "main"
+   }
+  },
+  {
+   "id": "tool:traceroute",
+   "kind": "tool",
+   "title": "traceroute",
+   "text": {
+    "en": "traceroute shows the routers a packet passes through to reach a host. Example: traceroute 1.1.1.1 (lists each hop on the way to 1.1.1.1). Package traceroute 2.1.6-r0, 0.1 MB installed, Alpine 3.24 aarch64.",
+    "fr": "traceroute montre les routeurs par lesquels passe un paquet pour atteindre une machine. Exemple : traceroute 1.1.1.1 (liste chaque étape jusqu'à 1.1.1.1). Paquet traceroute 2.1.6-r0, 0.1 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "traceroute",
+    "pkg": "traceroute",
+    "available": true,
+    "category": "network",
+    "offensive": false,
+    "example": "traceroute 1.1.1.1",
+    "version": "2.1.6-r0",
+    "size_mb": "0.1",
+    "repo": "community"
+   }
+  },
+  {
+   "id": "tool:ip",
+   "kind": "tool",
+   "title": "ip",
+   "text": {
+    "en": "ip shows and changes network interfaces, addresses and routes. Example: ip addr (lists the network interfaces and their addresses). Package iproute2 7.0.0-r0, 0.8 MB installed, Alpine 3.24 aarch64.",
+    "fr": "ip affiche et modifie les interfaces réseau, les adresses et les routes. Exemple : ip addr (liste les interfaces réseau et leurs adresses). Paquet iproute2 7.0.0-r0, 0.8 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "ip",
+    "pkg": "iproute2",
+    "available": true,
+    "category": "network",
+    "offensive": false,
+    "example": "ip addr",
+    "version": "7.0.0-r0",
+    "size_mb": "0.8",
+    "repo": "main"
+   }
+  },
+  {
+   "id": "tool:ping",
+   "kind": "tool",
+   "title": "ping",
+   "text": {
+    "en": "ping checks whether a host answers, and how long the answer takes. Example: ping -c 3 127.0.0.1 (sends three echo requests to this machine). Package iputils-ping 20250605-r2, 0.1 MB installed, Alpine 3.24 aarch64.",
+    "fr": "ping vérifie si une machine répond, et en combien de temps. Exemple : ping -c 3 127.0.0.1 (envoie trois requêtes d'écho à cette machine). Paquet iputils-ping 20250605-r2, 0.1 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "ping",
+    "pkg": "iputils-ping",
+    "available": true,
+    "category": "network",
+    "offensive": false,
+    "example": "ping -c 3 127.0.0.1",
+    "version": "20250605-r2",
+    "size_mb": "0.1",
+    "repo": "main"
+   }
+  },
+  {
+   "id": "tool:tshark",
+   "kind": "tool",
+   "title": "tshark",
+   "text": {
+    "en": "tshark analyses network captures in the terminal, with protocol decoding. Example: tshark -r capture.pcap -Y http (shows only the HTTP packets of a capture). Package tshark 4.6.9-r0, 0.4 MB installed, Alpine 3.24 aarch64.",
+    "fr": "tshark analyse des captures réseau dans le terminal, avec le décodage des protocoles. Exemple : tshark -r capture.pcap -Y http (affiche seulement les paquets HTTP d'une capture). Paquet tshark 4.6.9-r0, 0.4 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "tshark",
+    "pkg": "tshark",
+    "available": true,
+    "category": "network",
+    "offensive": false,
+    "example": "tshark -r capture.pcap -Y http",
+    "version": "4.6.9-r0",
+    "size_mb": "0.4",
+    "repo": "community"
+   }
+  },
+  {
+   "id": "tool:mtr",
+   "kind": "tool",
+   "title": "mtr",
+   "text": {
+    "en": "mtr combines ping and traceroute to show where a connection loses packets. Example: mtr -r 1.1.1.1 (prints a report of every hop to 1.1.1.1). Package mtr 0.96-r2, 0.2 MB installed, Alpine 3.24 aarch64.",
+    "fr": "mtr combine ping et traceroute pour montrer où une connexion perd des paquets. Exemple : mtr -r 1.1.1.1 (affiche un rapport de chaque étape jusqu'à 1.1.1.1). Paquet mtr 0.96-r2, 0.2 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "mtr",
+    "pkg": "mtr",
+    "available": true,
+    "category": "network",
+    "offensive": false,
+    "example": "mtr -r 1.1.1.1",
+    "version": "0.96-r2",
+    "size_mb": "0.2",
+    "repo": "community"
+   }
+  },
+  {
+   "id": "tool:masscan",
+   "kind": "tool",
+   "title": "masscan",
+   "text": {
+    "en": "masscan scans many addresses for open ports very quickly. Example: masscan 127.0.0.1 -p1-1000 (scans the first thousand ports of this machine). Package masscan 1.3.2-r2, 0.4 MB installed, Alpine 3.24 aarch64. Use it only on MOBSEC lab targets or systems you are allowed to test.",
+    "fr": "masscan cherche des ports ouverts sur beaucoup d'adresses très rapidement. Exemple : masscan 127.0.0.1 -p1-1000 (analyse les mille premiers ports de cette machine). Paquet masscan 1.3.2-r2, 0.4 Mo installé, Alpine 3.24 aarch64. À utiliser uniquement sur les cibles des labs MOBSEC ou des systèmes que tu as le droit de tester."
+   },
+   "meta": {
+    "tool": "masscan",
+    "pkg": "masscan",
+    "available": true,
+    "category": "network",
+    "offensive": true,
+    "example": "masscan 127.0.0.1 -p1-1000",
+    "version": "1.3.2-r2",
+    "size_mb": "0.4",
+    "repo": "community"
+   }
+  },
+  {
+   "id": "tool:ffuf",
+   "kind": "tool",
+   "title": "ffuf",
+   "text": {
+    "en": "ffuf tries many paths or parameters on a web application to find hidden pages. Example: ffuf -u http://127.0.0.1:8080/FUZZ -w words.txt (tries every word of words.txt as a path). Package ffuf 2.1.0-r24, 10.2 MB installed, Alpine 3.24 aarch64. Use it only on MOBSEC lab targets or systems you are allowed to test.",
+    "fr": "ffuf essaie beaucoup de chemins ou de paramètres sur une application web pour trouver des pages cachées. Exemple : ffuf -u http://127.0.0.1:8080/FUZZ -w words.txt (essaie chaque mot de words.txt comme chemin). Paquet ffuf 2.1.0-r24, 10.2 Mo installé, Alpine 3.24 aarch64. À utiliser uniquement sur les cibles des labs MOBSEC ou des systèmes que tu as le droit de tester."
+   },
+   "meta": {
+    "tool": "ffuf",
+    "pkg": "ffuf",
+    "available": true,
+    "category": "web",
+    "offensive": true,
+    "example": "ffuf -u http://127.0.0.1:8080/FUZZ -w words.txt",
+    "version": "2.1.0-r24",
+    "size_mb": "10.2",
+    "repo": "community"
+   }
+  },
+  {
+   "id": "tool:nikto",
+   "kind": "tool",
+   "title": "nikto",
+   "text": {
+    "en": "nikto checks a web server for known dangerous files and misconfigurations. Example: nikto -h http://127.0.0.1:8080 (scans the lab web server). Package nikto 2.6.0-r0, 2.1 MB installed, Alpine 3.24 aarch64. Use it only on MOBSEC lab targets or systems you are allowed to test.",
+    "fr": "nikto cherche sur un serveur web des fichiers dangereux connus et des erreurs de configuration. Exemple : nikto -h http://127.0.0.1:8080 (analyse le serveur web du lab). Paquet nikto 2.6.0-r0, 2.1 Mo installé, Alpine 3.24 aarch64. À utiliser uniquement sur les cibles des labs MOBSEC ou des systèmes que tu as le droit de tester."
+   },
+   "meta": {
+    "tool": "nikto",
+    "pkg": "nikto",
+    "available": true,
+    "category": "web",
+    "offensive": true,
+    "example": "nikto -h http://127.0.0.1:8080",
+    "version": "2.6.0-r0",
+    "size_mb": "2.1",
+    "repo": "community"
+   }
+  },
+  {
+   "id": "tool:sqlmap",
+   "kind": "tool",
+   "title": "sqlmap",
+   "text": {
+    "en": "sqlmap tests web parameters for SQL injection. Example: sqlmap -u 'http://127.0.0.1:8080/item?id=1' (tests the id parameter of the lab application). Not available: it is not in Alpine's packages; it is a Python program, so it can be installed from its source with Python. Use it only on MOBSEC lab targets or systems you are allowed to test.",
+    "fr": "sqlmap teste les paramètres web contre l'injection SQL. Exemple : sqlmap -u 'http://127.0.0.1:8080/item?id=1' (teste le paramètre id de l'application du lab). Non disponible : il n'est pas dans les paquets Alpine ; c'est un programme Python, on peut l'installer depuis ses sources avec Python. À utiliser uniquement sur les cibles des labs MOBSEC ou des systèmes que tu as le droit de tester."
+   },
+   "meta": {
+    "tool": "sqlmap",
+    "pkg": "sqlmap",
+    "available": false,
+    "category": "web",
+    "offensive": true,
+    "example": "sqlmap -u 'http://127.0.0.1:8080/item?id=1'"
+   }
+  },
+  {
+   "id": "tool:file",
+   "kind": "tool",
+   "title": "file",
+   "text": {
+    "en": "file guesses the real type of a file from its content, not its name. Example: file mystery.bin (tells what kind of file mystery.bin really is). Package file 5.47-r2, 0.1 MB installed, Alpine 3.24 aarch64.",
+    "fr": "file devine le vrai type d'un fichier d'après son contenu, pas son nom. Exemple : file mystery.bin (dit quel genre de fichier est vraiment mystery.bin). Paquet file 5.47-r2, 0.1 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "file",
+    "pkg": "file",
+    "available": true,
+    "category": "forensics",
+    "offensive": false,
+    "example": "file mystery.bin",
+    "version": "5.47-r2",
+    "size_mb": "0.1",
+    "repo": "main"
+   }
+  },
+  {
+   "id": "tool:strings",
+   "kind": "tool",
+   "title": "strings",
+   "text": {
+    "en": "strings prints the readable text hidden inside a binary file. Example: strings -n 6 program (lists text of six characters or more inside program). Package binutils 2.45.1-r1, 14.9 MB installed, Alpine 3.24 aarch64.",
+    "fr": "strings affiche le texte lisible caché dans un fichier binaire. Exemple : strings -n 6 program (liste les textes de six caractères ou plus dans program). Paquet binutils 2.45.1-r1, 14.9 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "strings",
+    "pkg": "binutils",
+    "available": true,
+    "category": "forensics",
+    "offensive": false,
+    "example": "strings -n 6 program",
+    "version": "2.45.1-r1",
+    "size_mb": "14.9",
+    "repo": "main"
+   }
+  },
+  {
+   "id": "tool:xxd",
+   "kind": "tool",
+   "title": "xxd",
+   "text": {
+    "en": "xxd shows a file byte by byte in hexadecimal, or turns hexadecimal back into bytes. Example: xxd image.png | head (shows the first bytes of image.png). Package xxd 9.2.1352-r0, 0.1 MB installed, Alpine 3.24 aarch64.",
+    "fr": "xxd montre un fichier octet par octet en hexadécimal, ou retransforme l'hexadécimal en octets. Exemple : xxd image.png | head (montre les premiers octets de image.png). Paquet xxd 9.2.1352-r0, 0.1 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "xxd",
+    "pkg": "xxd",
+    "available": true,
+    "category": "forensics",
+    "offensive": false,
+    "example": "xxd image.png | head",
+    "version": "9.2.1352-r0",
+    "size_mb": "0.1",
+    "repo": "community"
+   }
+  },
+  {
+   "id": "tool:exiftool",
+   "kind": "tool",
+   "title": "exiftool",
+   "text": {
+    "en": "exiftool reads the metadata of photos and documents: camera, date, location, author. Example: exiftool photo.jpg (prints every metadata field of photo.jpg). Package exiftool 13.55-r0, 0.4 MB installed, Alpine 3.24 aarch64.",
+    "fr": "exiftool lit les métadonnées des photos et documents : appareil, date, lieu, auteur. Exemple : exiftool photo.jpg (affiche tous les champs de métadonnées de photo.jpg). Paquet exiftool 13.55-r0, 0.4 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "exiftool",
+    "pkg": "exiftool",
+    "available": true,
+    "category": "forensics",
+    "offensive": false,
+    "example": "exiftool photo.jpg",
+    "version": "13.55-r0",
+    "size_mb": "0.4",
+    "repo": "community"
+   }
+  },
+  {
+   "id": "tool:hexyl",
+   "kind": "tool",
+   "title": "hexyl",
+   "text": {
+    "en": "hexyl a colourful hexadecimal viewer, easier to read than xxd. Example: hexyl file.bin (shows file.bin in coloured hexadecimal). Package hexyl 0.17.0-r0, 0.7 MB installed, Alpine 3.24 aarch64.",
+    "fr": "hexyl un afficheur hexadécimal en couleurs, plus lisible que xxd. Exemple : hexyl file.bin (montre file.bin en hexadécimal coloré). Paquet hexyl 0.17.0-r0, 0.7 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "hexyl",
+    "pkg": "hexyl",
+    "available": true,
+    "category": "forensics",
+    "offensive": false,
+    "example": "hexyl file.bin",
+    "version": "0.17.0-r0",
+    "size_mb": "0.7",
+    "repo": "community"
+   }
+  },
+  {
+   "id": "tool:yara",
+   "kind": "tool",
+   "title": "yara",
+   "text": {
+    "en": "yara finds files that match pattern rules, used to recognise malware families. Example: yara rules.yar samples/ (checks every file in samples against rules.yar). Package yara 4.5.7-r0, 1.1 MB installed, Alpine 3.24 aarch64.",
+    "fr": "yara trouve les fichiers qui correspondent à des règles de motifs, utilisé pour reconnaître des familles de logiciels malveillants. Exemple : yara rules.yar samples/ (vérifie chaque fichier de samples avec rules.yar). Paquet yara 4.5.7-r0, 1.1 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "yara",
+    "pkg": "yara",
+    "available": true,
+    "category": "forensics",
+    "offensive": false,
+    "example": "yara rules.yar samples/",
+    "version": "4.5.7-r0",
+    "size_mb": "1.1",
+    "repo": "community"
+   }
+  },
+  {
+   "id": "tool:binwalk",
+   "kind": "tool",
+   "title": "binwalk",
+   "text": {
+    "en": "binwalk finds files and data hidden inside another file, such as firmware. Example: binwalk firmware.bin (lists what is embedded in firmware.bin). Not available: it is not in Alpine's packages for this version; file, strings and xxd cover the basics.",
+    "fr": "binwalk trouve des fichiers et des données cachés dans un autre fichier, comme un firmware. Exemple : binwalk firmware.bin (liste ce qui est caché dans firmware.bin). Non disponible : il n'est pas dans les paquets Alpine de cette version ; file, strings et xxd couvrent l'essentiel."
+   },
+   "meta": {
+    "tool": "binwalk",
+    "pkg": "binwalk",
+    "available": false,
+    "category": "forensics",
+    "offensive": false,
+    "example": "binwalk firmware.bin"
+   }
+  },
+  {
+   "id": "tool:fls",
+   "kind": "tool",
+   "title": "fls",
+   "text": {
+    "en": "fls lists files in a disk image, including deleted ones (The Sleuth Kit). Example: fls -r disk.img (lists every file of disk.img, recursively). Package sleuthkit 4.15.0-r0, 2.4 MB installed, Alpine 3.24 aarch64.",
+    "fr": "fls liste les fichiers d'une image disque, y compris les fichiers supprimés (The Sleuth Kit). Exemple : fls -r disk.img (liste tous les fichiers de disk.img, récursivement). Paquet sleuthkit 4.15.0-r0, 2.4 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "fls",
+    "pkg": "sleuthkit",
+    "available": true,
+    "category": "forensics",
+    "offensive": false,
+    "example": "fls -r disk.img",
+    "version": "4.15.0-r0",
+    "size_mb": "2.4",
+    "repo": "community"
+   }
+  },
+  {
+   "id": "tool:openssl",
+   "kind": "tool",
+   "title": "openssl",
+   "text": {
+    "en": "openssl computes hashes, encrypts and decrypts, and inspects certificates. Example: openssl dgst -sha256 file.txt (prints the SHA-256 hash of file.txt). Package openssl 3.5.10-r0, 0.8 MB installed, Alpine 3.24 aarch64.",
+    "fr": "openssl calcule des empreintes, chiffre et déchiffre, et inspecte des certificats. Exemple : openssl dgst -sha256 file.txt (affiche l'empreinte SHA-256 de file.txt). Paquet openssl 3.5.10-r0, 0.8 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "openssl",
+    "pkg": "openssl",
+    "available": true,
+    "category": "crypto",
+    "offensive": false,
+    "example": "openssl dgst -sha256 file.txt",
+    "version": "3.5.10-r0",
+    "size_mb": "0.8",
+    "repo": "main"
+   }
+  },
+  {
+   "id": "tool:gpg",
+   "kind": "tool",
+   "title": "gpg",
+   "text": {
+    "en": "gpg encrypts and signs files with public-key cryptography. Example: gpg --verify file.sig file (checks the signature of a file). Package gnupg 2.4.9-r1, 0.0 MB installed, Alpine 3.24 aarch64.",
+    "fr": "gpg chiffre et signe des fichiers avec la cryptographie à clé publique. Exemple : gpg --verify file.sig file (vérifie la signature d'un fichier). Paquet gnupg 2.4.9-r1, 0.0 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "gpg",
+    "pkg": "gnupg",
+    "available": true,
+    "category": "crypto",
+    "offensive": false,
+    "example": "gpg --verify file.sig file",
+    "version": "2.4.9-r1",
+    "size_mb": "0.0",
+    "repo": "main"
+   }
+  },
+  {
+   "id": "tool:john",
+   "kind": "tool",
+   "title": "john",
+   "text": {
+    "en": "john tests password hashes against word lists to find weak passwords. Example: john --wordlist=words.txt hashes.txt (tries every word of words.txt on the lab hashes). Package john 1.9.0-r8, 53.7 MB installed, Alpine 3.24 aarch64. Use it only on MOBSEC lab targets or systems you are allowed to test.",
+    "fr": "john teste des empreintes de mots de passe contre des listes de mots pour trouver les mots de passe faibles. Exemple : john --wordlist=words.txt hashes.txt (essaie chaque mot de words.txt sur les empreintes du lab). Paquet john 1.9.0-r8, 53.7 Mo installé, Alpine 3.24 aarch64. À utiliser uniquement sur les cibles des labs MOBSEC ou des systèmes que tu as le droit de tester."
+   },
+   "meta": {
+    "tool": "john",
+    "pkg": "john",
+    "available": true,
+    "category": "crypto",
+    "offensive": true,
+    "example": "john --wordlist=words.txt hashes.txt",
+    "version": "1.9.0-r8",
+    "size_mb": "53.7",
+    "repo": "community"
+   }
+  },
+  {
+   "id": "tool:hashcat",
+   "kind": "tool",
+   "title": "hashcat",
+   "text": {
+    "en": "hashcat cracks password hashes, usually with a graphics card. Example: hashcat -m 0 hashes.txt words.txt (tries words.txt on MD5 hashes). Not available: it is not in Alpine's packages for this version, and it needs a graphics card; john does the same job on a phone. Use it only on MOBSEC lab targets or systems you are allowed to test.",
+    "fr": "hashcat casse des empreintes de mots de passe, généralement avec une carte graphique. Exemple : hashcat -m 0 hashes.txt words.txt (essaie words.txt sur des empreintes MD5). Non disponible : il n'est pas dans les paquets Alpine de cette version, et il demande une carte graphique ; john fait le même travail sur un téléphone. À utiliser uniquement sur les cibles des labs MOBSEC ou des systèmes que tu as le droit de tester."
+   },
+   "meta": {
+    "tool": "hashcat",
+    "pkg": "hashcat",
+    "available": false,
+    "category": "crypto",
+    "offensive": true,
+    "example": "hashcat -m 0 hashes.txt words.txt"
+   }
+  },
+  {
+   "id": "tool:hydra",
+   "kind": "tool",
+   "title": "hydra",
+   "text": {
+    "en": "hydra tests logins of network services against password lists. Example: hydra -l admin -P words.txt 127.0.0.1 http-get / (tries passwords for the admin account of the lab web page). Package hydra 9.6-r1, 1.5 MB installed, Alpine 3.24 aarch64. Use it only on MOBSEC lab targets or systems you are allowed to test.",
+    "fr": "hydra teste les connexions de services réseau avec des listes de mots de passe. Exemple : hydra -l admin -P words.txt 127.0.0.1 http-get / (essaie des mots de passe pour le compte admin de la page web du lab). Paquet hydra 9.6-r1, 1.5 Mo installé, Alpine 3.24 aarch64. À utiliser uniquement sur les cibles des labs MOBSEC ou des systèmes que tu as le droit de tester."
+   },
+   "meta": {
+    "tool": "hydra",
+    "pkg": "hydra",
+    "available": true,
+    "category": "crypto",
+    "offensive": true,
+    "example": "hydra -l admin -P words.txt 127.0.0.1 http-get /",
+    "version": "9.6-r1",
+    "size_mb": "1.5",
+    "repo": "community"
+   }
+  },
+  {
+   "id": "tool:gdb",
+   "kind": "tool",
+   "title": "gdb",
+   "text": {
+    "en": "gdb runs a program step by step to see what it does: the GNU debugger. Example: gdb ./program (starts program under the debugger). Package gdb 16.3-r4, 15.0 MB installed, Alpine 3.24 aarch64.",
+    "fr": "gdb exécute un programme pas à pas pour voir ce qu'il fait : le débogueur GNU. Exemple : gdb ./program (lance program dans le débogueur). Paquet gdb 16.3-r4, 15.0 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "gdb",
+    "pkg": "gdb",
+    "available": true,
+    "category": "reverse",
+    "offensive": false,
+    "example": "gdb ./program",
+    "version": "16.3-r4",
+    "size_mb": "15.0",
+    "repo": "main"
+   }
+  },
+  {
+   "id": "tool:r2",
+   "kind": "tool",
+   "title": "r2",
+   "text": {
+    "en": "r2 disassembles and analyses binary programs (radare2). Example: r2 -A ./program (opens program and analyses all its functions). Package radare2 6.1.6-r0, 14.3 MB installed, Alpine 3.24 aarch64.",
+    "fr": "r2 désassemble et analyse des programmes binaires (radare2). Exemple : r2 -A ./program (ouvre program et analyse toutes ses fonctions). Paquet radare2 6.1.6-r0, 14.3 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "r2",
+    "pkg": "radare2",
+    "available": true,
+    "category": "reverse",
+    "offensive": false,
+    "example": "r2 -A ./program",
+    "version": "6.1.6-r0",
+    "size_mb": "14.3",
+    "repo": "community"
+   }
+  },
+  {
+   "id": "tool:strace",
+   "kind": "tool",
+   "title": "strace",
+   "text": {
+    "en": "strace shows every system call a program makes: files opened, network, processes. Example: strace -f ./program (traces program and its child processes). Package strace 6.19-r1, 1.2 MB installed, Alpine 3.24 aarch64.",
+    "fr": "strace montre chaque appel système d'un programme : fichiers ouverts, réseau, processus. Exemple : strace -f ./program (trace program et ses processus enfants). Paquet strace 6.19-r1, 1.2 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "strace",
+    "pkg": "strace",
+    "available": true,
+    "category": "reverse",
+    "offensive": false,
+    "example": "strace -f ./program",
+    "version": "6.19-r1",
+    "size_mb": "1.2",
+    "repo": "main"
+   }
+  },
+  {
+   "id": "tool:ltrace",
+   "kind": "tool",
+   "title": "ltrace",
+   "text": {
+    "en": "ltrace shows the library calls a program makes, such as strcmp on a password. Example: ltrace ./program (lists the library calls of program). Package ltrace 0.7.3-r6, 0.3 MB installed, Alpine 3.24 aarch64.",
+    "fr": "ltrace montre les appels de bibliothèque d'un programme, comme strcmp sur un mot de passe. Exemple : ltrace ./program (liste les appels de bibliothèque de program). Paquet ltrace 0.7.3-r6, 0.3 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "ltrace",
+    "pkg": "ltrace",
+    "available": true,
+    "category": "reverse",
+    "offensive": false,
+    "example": "ltrace ./program",
+    "version": "0.7.3-r6",
+    "size_mb": "0.3",
+    "repo": "main"
+   }
+  },
+  {
+   "id": "tool:lsof",
+   "kind": "tool",
+   "title": "lsof",
+   "text": {
+    "en": "lsof lists open files and network connections, and which process owns them. Example: lsof -i (lists the network connections and listening ports). Package lsof 4.99.6-r0, 0.3 MB installed, Alpine 3.24 aarch64.",
+    "fr": "lsof liste les fichiers ouverts et les connexions réseau, et le processus qui les possède. Exemple : lsof -i (liste les connexions réseau et les ports en écoute). Paquet lsof 4.99.6-r0, 0.3 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "lsof",
+    "pkg": "lsof",
+    "available": true,
+    "category": "system",
+    "offensive": false,
+    "example": "lsof -i",
+    "version": "4.99.6-r0",
+    "size_mb": "0.3",
+    "repo": "main"
+   }
+  },
+  {
+   "id": "tool:jq",
+   "kind": "tool",
+   "title": "jq",
+   "text": {
+    "en": "jq reads, filters and reformats JSON data. Example: jq '.users[0].name' data.json (prints the name of the first user in data.json). Package jq 1.8.2-r0, 0.4 MB installed, Alpine 3.24 aarch64.",
+    "fr": "jq lit, filtre et remet en forme des données JSON. Exemple : jq '.users[0].name' data.json (affiche le nom du premier utilisateur de data.json). Paquet jq 1.8.2-r0, 0.4 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "jq",
+    "pkg": "jq",
+    "available": true,
+    "category": "essentials",
+    "offensive": false,
+    "example": "jq '.users[0].name' data.json",
+    "version": "1.8.2-r0",
+    "size_mb": "0.4",
+    "repo": "main"
+   }
+  },
+  {
+   "id": "tool:git",
+   "kind": "tool",
+   "title": "git",
+   "text": {
+    "en": "git tracks versions of files and downloads code repositories. Example: git log --oneline (lists the commits of the current repository). Package git 2.54.1-r0, 7.3 MB installed, Alpine 3.24 aarch64.",
+    "fr": "git suit les versions des fichiers et télécharge des dépôts de code. Exemple : git log --oneline (liste les commits du dépôt courant). Paquet git 2.54.1-r0, 7.3 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "git",
+    "pkg": "git",
+    "available": true,
+    "category": "essentials",
+    "offensive": false,
+    "example": "git log --oneline",
+    "version": "2.54.1-r0",
+    "size_mb": "7.3",
+    "repo": "main"
+   }
+  },
+  {
+   "id": "tool:python3",
+   "kind": "tool",
+   "title": "python3",
+   "text": {
+    "en": "python3 runs Python programs, often used to write small security scripts. Example: python3 -m http.server 8000 (serves the current folder on port 8000). Package python3 3.14.11-r0, 26.6 MB installed, Alpine 3.24 aarch64.",
+    "fr": "python3 exécute des programmes Python, souvent utilisé pour écrire de petits scripts de sécurité. Exemple : python3 -m http.server 8000 (sert le dossier courant sur le port 8000). Paquet python3 3.14.11-r0, 26.6 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "python3",
+    "pkg": "python3",
+    "available": true,
+    "category": "essentials",
+    "offensive": false,
+    "example": "python3 -m http.server 8000",
+    "version": "3.14.11-r0",
+    "size_mb": "26.6",
+    "repo": "main"
+   }
+  },
+  {
+   "id": "tool:gcc",
+   "kind": "tool",
+   "title": "gcc",
+   "text": {
+    "en": "gcc compiles C programs (build-base installs gcc, make and the C library headers). Example: gcc -o hello hello.c (compiles hello.c into the program hello). Package build-base 0.5-r4, 0.0 MB installed, Alpine 3.24 aarch64.",
+    "fr": "gcc compile des programmes C (build-base installe gcc, make et les en-têtes de la bibliothèque C). Exemple : gcc -o hello hello.c (compile hello.c en un programme hello). Paquet build-base 0.5-r4, 0.0 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "gcc",
+    "pkg": "build-base",
+    "available": true,
+    "category": "essentials",
+    "offensive": false,
+    "example": "gcc -o hello hello.c",
+    "version": "0.5-r4",
+    "size_mb": "0.0",
+    "repo": "main"
+   }
+  },
+  {
+   "id": "tool:ssh",
+   "kind": "tool",
+   "title": "ssh",
+   "text": {
+    "en": "ssh opens a secure remote shell on another machine. Example: ssh user@192.168.1.10 (logs in as user on 192.168.1.10). Package openssh-client-default 10.3_p1-r2, 0.7 MB installed, Alpine 3.24 aarch64.",
+    "fr": "ssh ouvre un terminal sécurisé sur une autre machine. Exemple : ssh user@192.168.1.10 (se connecte en tant que user sur 192.168.1.10). Paquet openssh-client-default 10.3_p1-r2, 0.7 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "ssh",
+    "pkg": "openssh-client-default",
+    "available": true,
+    "category": "essentials",
+    "offensive": false,
+    "example": "ssh user@192.168.1.10",
+    "version": "10.3_p1-r2",
+    "size_mb": "0.7",
+    "repo": "main"
+   }
+  },
+  {
+   "id": "tool:7z",
+   "kind": "tool",
+   "title": "7z",
+   "text": {
+    "en": "7z extracts and creates archives in many formats, including .7z and .zip. Example: 7z x archive.7z (extracts archive.7z here). Package 7zip 26.01-r0, 1.9 MB installed, Alpine 3.24 aarch64.",
+    "fr": "7z extrait et crée des archives dans de nombreux formats, dont .7z et .zip. Exemple : 7z x archive.7z (extrait archive.7z ici). Paquet 7zip 26.01-r0, 1.9 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "7z",
+    "pkg": "7zip",
+    "available": true,
+    "category": "essentials",
+    "offensive": false,
+    "example": "7z x archive.7z",
+    "version": "26.01-r0",
+    "size_mb": "1.9",
+    "repo": "main"
+   }
+  },
+  {
+   "id": "tool:scapy",
+   "kind": "tool",
+   "title": "scapy",
+   "text": {
+    "en": "scapy builds, sends and dissects network packets from Python. Example: scapy (opens the interactive scapy shell). Package scapy 2.7.0-r1, 9.3 MB installed, Alpine 3.24 aarch64.",
+    "fr": "scapy construit, envoie et décortique des paquets réseau depuis Python. Exemple : scapy (ouvre le terminal interactif de scapy). Paquet scapy 2.7.0-r1, 9.3 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "scapy",
+    "pkg": "scapy",
+    "available": true,
+    "category": "network",
+    "offensive": false,
+    "example": "scapy",
+    "version": "2.7.0-r1",
+    "size_mb": "9.3",
+    "repo": "community"
+   }
+  },
+  {
+   "id": "tool:foremost",
+   "kind": "tool",
+   "title": "foremost",
+   "text": {
+    "en": "foremost recovers files from a disk image by recognising their headers. Example: foremost -i disk.img (recovers the files found in disk.img). Not available: it is not in Alpine's packages for this version; fls from sleuthkit lists files in a disk image.",
+    "fr": "foremost récupère des fichiers d'une image disque en reconnaissant leurs en-têtes. Exemple : foremost -i disk.img (récupère les fichiers trouvés dans disk.img). Non disponible : il n'est pas dans les paquets Alpine de cette version ; fls de sleuthkit liste les fichiers d'une image disque."
+   },
+   "meta": {
+    "tool": "foremost",
+    "pkg": "foremost",
+    "available": false,
+    "category": "forensics",
+    "offensive": false,
+    "example": "foremost -i disk.img"
+   }
+  },
+  {
+   "id": "cmd:ls",
+   "kind": "command",
+   "title": "ls",
+   "text": {
+    "en": "ls lists the files and folders of a directory. Example: ls -la shows every file, hidden ones included, with permissions, owner and size.",
+    "fr": "ls liste les fichiers et dossiers d'un répertoire. Exemple : ls -la montre tous les fichiers, cachés compris, avec permissions, propriétaire et taille."
+   },
+   "meta": {
+    "command": "ls",
+    "example": "ls -la"
+   }
+  },
+  {
+   "id": "cmd:cd",
+   "kind": "command",
+   "title": "cd",
+   "text": {
+    "en": "cd changes the current directory. Example: cd /tmp moves into the /tmp directory.",
+    "fr": "cd change le répertoire courant. Exemple : cd /tmp se déplace dans le répertoire /tmp."
+   },
+   "meta": {
+    "command": "cd",
+    "example": "cd /tmp"
+   }
+  },
+  {
+   "id": "cmd:pwd",
+   "kind": "command",
+   "title": "pwd",
+   "text": {
+    "en": "pwd prints the directory you are in. Example: pwd prints the full path of the current directory.",
+    "fr": "pwd affiche le répertoire où tu te trouves. Exemple : pwd affiche le chemin complet du répertoire courant."
+   },
+   "meta": {
+    "command": "pwd",
+    "example": "pwd"
+   }
+  },
+  {
+   "id": "cmd:cat",
+   "kind": "command",
+   "title": "cat",
+   "text": {
+    "en": "cat prints the content of files. Example: cat notes.txt prints notes.txt in the terminal.",
+    "fr": "cat affiche le contenu de fichiers. Exemple : cat notes.txt affiche notes.txt dans le terminal."
+   },
+   "meta": {
+    "command": "cat",
+    "example": "cat notes.txt"
+   }
+  },
+  {
+   "id": "cmd:less",
+   "kind": "command",
+   "title": "less",
+   "text": {
+    "en": "less shows a long file one screen at a time. Example: less /var/log/messages opens the log; q quits, / searches.",
+    "fr": "less affiche un long fichier écran par écran. Exemple : less /var/log/messages ouvre le journal ; q quitte, / cherche."
+   },
+   "meta": {
+    "command": "less",
+    "example": "less /var/log/messages"
+   }
+  },
+  {
+   "id": "cmd:head",
+   "kind": "command",
+   "title": "head",
+   "text": {
+    "en": "head prints the first lines of a file. Example: head -n 20 access.log prints the first 20 lines of access.log.",
+    "fr": "head affiche les premières lignes d'un fichier. Exemple : head -n 20 access.log affiche les 20 premières lignes de access.log."
+   },
+   "meta": {
+    "command": "head",
+    "example": "head -n 20 access.log"
+   }
+  },
+  {
+   "id": "cmd:tail",
+   "kind": "command",
+   "title": "tail",
+   "text": {
+    "en": "tail prints the last lines of a file. Example: tail -f app.log keeps printing new lines as they are added.",
+    "fr": "tail affiche les dernières lignes d'un fichier. Exemple : tail -f app.log continue d'afficher les nouvelles lignes au fur et à mesure."
+   },
+   "meta": {
+    "command": "tail",
+    "example": "tail -f app.log"
+   }
+  },
+  {
+   "id": "cmd:grep",
+   "kind": "command",
+   "title": "grep",
+   "text": {
+    "en": "grep finds the lines that contain a pattern. Example: grep -ri password . searches every file below here for password, ignoring case.",
+    "fr": "grep trouve les lignes qui contiennent un motif. Exemple : grep -ri password . cherche password dans tous les fichiers sous ce dossier, sans tenir compte de la casse."
+   },
+   "meta": {
+    "command": "grep",
+    "example": "grep -ri password ."
+   }
+  },
+  {
+   "id": "cmd:find",
+   "kind": "command",
+   "title": "find",
+   "text": {
+    "en": "find searches for files by name, type, size or date. Example: find / -name '*.txt' 2>/dev/null finds every .txt file and hides permission errors.",
+    "fr": "find cherche des fichiers par nom, type, taille ou date. Exemple : find / -name '*.txt' 2>/dev/null trouve tous les fichiers .txt et masque les erreurs de permission."
+   },
+   "meta": {
+    "command": "find",
+    "example": "find / -name '*.txt' 2>/dev/null"
+   }
+  },
+  {
+   "id": "cmd:chmod",
+   "kind": "command",
+   "title": "chmod",
+   "text": {
+    "en": "chmod changes the permissions of a file. Example: chmod 600 key.pem lets only the owner read and write key.pem.",
+    "fr": "chmod change les permissions d'un fichier. Exemple : chmod 600 key.pem seul le propriétaire peut lire et écrire key.pem."
+   },
+   "meta": {
+    "command": "chmod",
+    "example": "chmod 600 key.pem"
+   }
+  },
+  {
+   "id": "cmd:chown",
+   "kind": "command",
+   "title": "chown",
+   "text": {
+    "en": "chown changes the owner of a file. Example: chown alice notes.txt makes alice the owner of notes.txt.",
+    "fr": "chown change le propriétaire d'un fichier. Exemple : chown alice notes.txt fait d'alice la propriétaire de notes.txt."
+   },
+   "meta": {
+    "command": "chown",
+    "example": "chown alice notes.txt"
+   }
+  },
+  {
+   "id": "cmd:mkdir",
+   "kind": "command",
+   "title": "mkdir",
+   "text": {
+    "en": "mkdir creates a directory. Example: mkdir -p labs/web creates labs and labs/web if they are missing.",
+    "fr": "mkdir crée un répertoire. Exemple : mkdir -p labs/web crée labs et labs/web s'ils n'existent pas."
+   },
+   "meta": {
+    "command": "mkdir",
+    "example": "mkdir -p labs/web"
+   }
+  },
+  {
+   "id": "cmd:rm",
+   "kind": "command",
+   "title": "rm",
+   "text": {
+    "en": "rm deletes files; with -r, folders too, with no recycle bin. Example: rm -r old_lab deletes the folder old_lab and everything in it.",
+    "fr": "rm supprime des fichiers ; avec -r, des dossiers aussi, sans corbeille. Exemple : rm -r old_lab supprime le dossier old_lab et tout son contenu."
+   },
+   "meta": {
+    "command": "rm",
+    "example": "rm -r old_lab"
+   }
+  },
+  {
+   "id": "cmd:cp",
+   "kind": "command",
+   "title": "cp",
+   "text": {
+    "en": "cp copies files and folders. Example: cp -r labs backup copies the labs folder to backup.",
+    "fr": "cp copie des fichiers et des dossiers. Exemple : cp -r labs backup copie le dossier labs vers backup."
+   },
+   "meta": {
+    "command": "cp",
+    "example": "cp -r labs backup"
+   }
+  },
+  {
+   "id": "cmd:mv",
+   "kind": "command",
+   "title": "mv",
+   "text": {
+    "en": "mv moves or renames files. Example: mv a.txt b.txt renames a.txt to b.txt.",
+    "fr": "mv déplace ou renomme des fichiers. Exemple : mv a.txt b.txt renomme a.txt en b.txt."
+   },
+   "meta": {
+    "command": "mv",
+    "example": "mv a.txt b.txt"
+   }
+  },
+  {
+   "id": "cmd:touch",
+   "kind": "command",
+   "title": "touch",
+   "text": {
+    "en": "touch creates an empty file or updates its date. Example: touch flag.txt creates flag.txt if it does not exist.",
+    "fr": "touch crée un fichier vide ou met à jour sa date. Exemple : touch flag.txt crée flag.txt s'il n'existe pas."
+   },
+   "meta": {
+    "command": "touch",
+    "example": "touch flag.txt"
+   }
+  },
+  {
+   "id": "cmd:echo",
+   "kind": "command",
+   "title": "echo",
+   "text": {
+    "en": "echo prints text. Example: echo hello > hi.txt writes hello into hi.txt.",
+    "fr": "echo affiche du texte. Exemple : echo hello > hi.txt écrit hello dans hi.txt."
+   },
+   "meta": {
+    "command": "echo",
+    "example": "echo hello > hi.txt"
+   }
+  },
+  {
+   "id": "cmd:whoami",
+   "kind": "command",
+   "title": "whoami",
+   "text": {
+    "en": "whoami prints your user name. Example: whoami tells which user you are.",
+    "fr": "whoami affiche ton nom d'utilisateur. Exemple : whoami dit quel utilisateur tu es."
+   },
+   "meta": {
+    "command": "whoami",
+    "example": "whoami"
+   }
+  },
+  {
+   "id": "cmd:id",
+   "kind": "command",
+   "title": "id",
+   "text": {
+    "en": "id shows your user and group numbers. Example: id prints uid, gid and groups.",
+    "fr": "id montre tes numéros d'utilisateur et de groupes. Exemple : id affiche uid, gid et les groupes."
+   },
+   "meta": {
+    "command": "id",
+    "example": "id"
+   }
+  },
+  {
+   "id": "cmd:ps",
+   "kind": "command",
+   "title": "ps",
+   "text": {
+    "en": "ps lists running processes. Example: ps aux lists every process with its user and command.",
+    "fr": "ps liste les processus en cours. Exemple : ps aux liste tous les processus avec leur utilisateur et leur commande."
+   },
+   "meta": {
+    "command": "ps",
+    "example": "ps aux"
+   }
+  },
+  {
+   "id": "cmd:top",
+   "kind": "command",
+   "title": "top",
+   "text": {
+    "en": "top shows processes live, sorted by CPU use. Example: top q quits.",
+    "fr": "top montre les processus en direct, triés par utilisation du processeur. Exemple : top q quitte."
+   },
+   "meta": {
+    "command": "top",
+    "example": "top"
+   }
+  },
+  {
+   "id": "cmd:kill",
+   "kind": "command",
+   "title": "kill",
+   "text": {
+    "en": "kill sends a signal to a process, usually to stop it. Example: kill 1234 asks process 1234 to stop.",
+    "fr": "kill envoie un signal à un processus, en général pour l'arrêter. Exemple : kill 1234 demande au processus 1234 de s'arrêter."
+   },
+   "meta": {
+    "command": "kill",
+    "example": "kill 1234"
+   }
+  },
+  {
+   "id": "cmd:df",
+   "kind": "command",
+   "title": "df",
+   "text": {
+    "en": "df shows free and used disk space. Example: df -h in readable units (M, G).",
+    "fr": "df montre l'espace disque libre et utilisé. Exemple : df -h en unités lisibles (M, G)."
+   },
+   "meta": {
+    "command": "df",
+    "example": "df -h"
+   }
+  },
+  {
+   "id": "cmd:du",
+   "kind": "command",
+   "title": "du",
+   "text": {
+    "en": "du shows how much space files and folders use. Example: du -sh * the size of each item here.",
+    "fr": "du montre l'espace utilisé par des fichiers et dossiers. Exemple : du -sh * la taille de chaque élément ici."
+   },
+   "meta": {
+    "command": "du",
+    "example": "du -sh *"
+   }
+  },
+  {
+   "id": "cmd:uname",
+   "kind": "command",
+   "title": "uname",
+   "text": {
+    "en": "uname prints system information. Example: uname -m prints the processor architecture, such as aarch64.",
+    "fr": "uname affiche des informations sur le système. Exemple : uname -m affiche l'architecture du processeur, comme aarch64."
+   },
+   "meta": {
+    "command": "uname",
+    "example": "uname -m"
+   }
+  },
+  {
+   "id": "cmd:env",
+   "kind": "command",
+   "title": "env",
+   "text": {
+    "en": "env prints the environment variables. Example: env lists every variable of this shell.",
+    "fr": "env affiche les variables d'environnement. Exemple : env liste toutes les variables de ce terminal."
+   },
+   "meta": {
+    "command": "env",
+    "example": "env"
+   }
+  },
+  {
+   "id": "cmd:export",
+   "kind": "command",
+   "title": "export",
+   "text": {
+    "en": "export sets an environment variable for the commands you run next. Example: export PATH=$PATH:$HOME/bin adds ~/bin to the places searched for commands.",
+    "fr": "export définit une variable d'environnement pour les commandes suivantes. Exemple : export PATH=$PATH:$HOME/bin ajoute ~/bin aux endroits où chercher les commandes."
+   },
+   "meta": {
+    "command": "export",
+    "example": "export PATH=$PATH:$HOME/bin"
+   }
+  },
+  {
+   "id": "cmd:which",
+   "kind": "command",
+   "title": "which",
+   "text": {
+    "en": "which shows where a command is installed. Example: which nmap prints the path of nmap, or nothing if it is missing.",
+    "fr": "which montre où une commande est installée. Exemple : which nmap affiche le chemin de nmap, ou rien s'il manque."
+   },
+   "meta": {
+    "command": "which",
+    "example": "which nmap"
+   }
+  },
+  {
+   "id": "cmd:man",
+   "kind": "command",
+   "title": "man",
+   "text": {
+    "en": "man opens the manual of a command. Example: man grep the full manual of grep.",
+    "fr": "man ouvre le manuel d'une commande. Exemple : man grep le manuel complet de grep."
+   },
+   "meta": {
+    "command": "man",
+    "example": "man grep"
+   }
+  },
+  {
+   "id": "cmd:sudo",
+   "kind": "command",
+   "title": "sudo",
+   "text": {
+    "en": "sudo runs a command as the administrator (root); MOBSEC's Linux already runs as root inside proot. Example: sudo apk add nmap in MOBSEC, just apk add nmap.",
+    "fr": "sudo exécute une commande en administrateur (root) ; le Linux de MOBSEC tourne déjà en root dans proot. Exemple : sudo apk add nmap dans MOBSEC, simplement apk add nmap."
+   },
+   "meta": {
+    "command": "sudo",
+    "example": "sudo apk add nmap"
+   }
+  },
+  {
+   "id": "cmd:apk",
+   "kind": "command",
+   "title": "apk",
+   "text": {
+    "en": "apk Alpine's package manager: installs, updates and removes software. Example: apk add nmap installs nmap.",
+    "fr": "apk le gestionnaire de paquets d'Alpine : installe, met à jour et supprime des logiciels. Exemple : apk add nmap installe nmap."
+   },
+   "meta": {
+    "command": "apk",
+    "example": "apk add nmap"
+   }
+  },
+  {
+   "id": "cmd:tar",
+   "kind": "command",
+   "title": "tar",
+   "text": {
+    "en": "tar packs and unpacks .tar archives. Example: tar xzf lab.tar.gz extracts lab.tar.gz here.",
+    "fr": "tar crée et extrait des archives .tar. Exemple : tar xzf lab.tar.gz extrait lab.tar.gz ici."
+   },
+   "meta": {
+    "command": "tar",
+    "example": "tar xzf lab.tar.gz"
+   }
+  },
+  {
+   "id": "cmd:base64",
+   "kind": "command",
+   "title": "base64",
+   "text": {
+    "en": "base64 encodes or decodes base64 text. Example: echo aGk= | base64 -d decodes aGk= to hi.",
+    "fr": "base64 encode ou décode du texte base64. Exemple : echo aGk= | base64 -d décode aGk= en hi."
+   },
+   "meta": {
+    "command": "base64",
+    "example": "echo aGk= | base64 -d"
+   }
+  },
+  {
+   "id": "cmd:sha256sum",
+   "kind": "command",
+   "title": "sha256sum",
+   "text": {
+    "en": "sha256sum computes the SHA-256 hash of files. Example: sha256sum lab.tar.gz prints the hash to compare with the published one.",
+    "fr": "sha256sum calcule l'empreinte SHA-256 de fichiers. Exemple : sha256sum lab.tar.gz affiche l'empreinte à comparer avec celle publiée."
+   },
+   "meta": {
+    "command": "sha256sum",
+    "example": "sha256sum lab.tar.gz"
+   }
+  },
+  {
+   "id": "cmd:sort",
+   "kind": "command",
+   "title": "sort",
+   "text": {
+    "en": "sort sorts lines. Example: sort -u names.txt sorts and removes duplicate lines.",
+    "fr": "sort trie des lignes. Exemple : sort -u names.txt trie et supprime les lignes en double."
+   },
+   "meta": {
+    "command": "sort",
+    "example": "sort -u names.txt"
+   }
+  },
+  {
+   "id": "cmd:uniq",
+   "kind": "command",
+   "title": "uniq",
+   "text": {
+    "en": "uniq merges repeated adjacent lines. Example: sort ips.txt | uniq -c counts how many times each IP appears.",
+    "fr": "uniq fusionne les lignes répétées voisines. Exemple : sort ips.txt | uniq -c compte combien de fois chaque IP apparaît."
+   },
+   "meta": {
+    "command": "uniq",
+    "example": "sort ips.txt | uniq -c"
+   }
+  },
+  {
+   "id": "cmd:wc",
+   "kind": "command",
+   "title": "wc",
+   "text": {
+    "en": "wc counts lines, words and bytes. Example: wc -l access.log counts the lines of access.log.",
+    "fr": "wc compte les lignes, les mots et les octets. Exemple : wc -l access.log compte les lignes de access.log."
+   },
+   "meta": {
+    "command": "wc",
+    "example": "wc -l access.log"
+   }
+  },
+  {
+   "id": "cmd:cut",
+   "kind": "command",
+   "title": "cut",
+   "text": {
+    "en": "cut keeps some columns of each line. Example: cut -d: -f1 /etc/passwd prints the user names from /etc/passwd.",
+    "fr": "cut garde certaines colonnes de chaque ligne. Exemple : cut -d: -f1 /etc/passwd affiche les noms d'utilisateur de /etc/passwd."
+   },
+   "meta": {
+    "command": "cut",
+    "example": "cut -d: -f1 /etc/passwd"
+   }
+  },
+  {
+   "id": "cmd:awk",
+   "kind": "command",
+   "title": "awk",
+   "text": {
+    "en": "awk processes text column by column. Example: awk '{print $1}' access.log prints the first column, often the IP address.",
+    "fr": "awk traite du texte colonne par colonne. Exemple : awk '{print $1}' access.log affiche la première colonne, souvent l'adresse IP."
+   },
+   "meta": {
+    "command": "awk",
+    "example": "awk '{print $1}' access.log"
+   }
+  },
+  {
+   "id": "cmd:sed",
+   "kind": "command",
+   "title": "sed",
+   "text": {
+    "en": "sed edits text on the fly, for example to replace words. Example: sed 's/http/https/g' urls.txt replaces every http with https.",
+    "fr": "sed modifie du texte à la volée, par exemple pour remplacer des mots. Exemple : sed 's/http/https/g' urls.txt remplace chaque http par https."
+   },
+   "meta": {
+    "command": "sed",
+    "example": "sed 's/http/https/g' urls.txt"
+   }
+  },
+  {
+   "id": "cmd:ss",
+   "kind": "command",
+   "title": "ss",
+   "text": {
+    "en": "ss lists network sockets: listening ports and connections. Example: ss -tlnp lists listening TCP ports and their programs.",
+    "fr": "ss liste les sockets réseau : ports en écoute et connexions. Exemple : ss -tlnp liste les ports TCP en écoute et leurs programmes."
+   },
+   "meta": {
+    "command": "ss",
+    "example": "ss -tlnp"
+   }
+  },
+  {
+   "id": "cmd:history",
+   "kind": "command",
+   "title": "history",
+   "text": {
+    "en": "history lists the commands you typed before. Example: history | tail shows your last commands.",
+    "fr": "history liste les commandes que tu as tapées. Exemple : history | tail montre tes dernières commandes."
+   },
+   "meta": {
+    "command": "history",
+    "example": "history | tail"
+   }
+  },
+  {
+   "id": "cmd:ln",
+   "kind": "command",
+   "title": "ln",
+   "text": {
+    "en": "ln creates links to files. Example: ln -s /data/labs labs creates a shortcut named labs.",
+    "fr": "ln crée des liens vers des fichiers. Exemple : ln -s /data/labs labs crée un raccourci nommé labs."
+   },
+   "meta": {
+    "command": "ln",
+    "example": "ln -s /data/labs labs"
+   }
+  },
+  {
+   "id": "cmd:diff",
+   "kind": "command",
+   "title": "diff",
+   "text": {
+    "en": "diff shows the differences between two files. Example: diff old.conf new.conf lists the lines that changed.",
+    "fr": "diff montre les différences entre deux fichiers. Exemple : diff old.conf new.conf liste les lignes qui ont changé."
+   },
+   "meta": {
+    "command": "diff",
+    "example": "diff old.conf new.conf"
+   }
+  },
+  {
+   "id": "cmd:xargs",
+   "kind": "command",
+   "title": "xargs",
+   "text": {
+    "en": "xargs turns lines of input into arguments of a command. Example: find . -name '*.log' | xargs wc -l counts the lines of every .log file.",
+    "fr": "xargs transforme des lignes d'entrée en arguments d'une commande. Exemple : find . -name '*.log' | xargs wc -l compte les lignes de chaque fichier .log."
+   },
+   "meta": {
+    "command": "xargs",
+    "example": "find . -name '*.log' | xargs wc -l"
+   }
+  },
+  {
+   "id": "err:not_found",
+   "kind": "error",
+   "title": "sh: {tool}: not found",
+   "text": {
+    "en": "Error \"sh: {tool}: not found\": The command {tool} is not installed in your Linux environment. Fix: Check that it is available for your phone, then install it from the toolbox.",
+    "fr": "Erreur « sh: {tool}: not found » : la commande {tool} n'est pas installée dans ton environnement Linux. Solution : Vérifie qu'elle est disponible pour ton téléphone, puis installe-la depuis la boîte à outils."
+   },
+   "meta": {
+    "error": "not_found",
+    "msg": "sh: {tool}: not found",
+    "action": "check_tool_compatibility"
+   }
+  },
+  {
+   "id": "err:cmd_not_found",
+   "kind": "error",
+   "title": "bash: {tool}: command not found",
+   "text": {
+    "en": "Error \"bash: {tool}: command not found\": {tool} is not installed, or not in a folder listed in PATH. Fix: Check whether it is available, then install it from the toolbox.",
+    "fr": "Erreur « bash: {tool}: command not found » : {tool} n'est pas installé, ou n'est pas dans un dossier listé dans PATH. Solution : Vérifie s'il est disponible, puis installe-le depuis la boîte à outils."
+   },
+   "meta": {
+    "error": "cmd_not_found",
+    "msg": "bash: {tool}: command not found",
+    "action": "check_tool_compatibility"
+   }
+  },
+  {
+   "id": "err:no_such_package",
+   "kind": "error",
+   "title": "ERROR: unable to select packages:",
+   "text": {
+    "en": "Error \"ERROR: unable to select packages:\n  {pkg} (no such package):\n    required by: world[{pkg}]\": Alpine has no package called {pkg}. The package name is often different from the command name. Fix: Search the toolbox for the tool: it shows the right package name.",
+    "fr": "Erreur « ERROR: unable to select packages:\n  {pkg} (no such package):\n    required by: world[{pkg}] » : alpine n'a pas de paquet nommé {pkg}. Le nom du paquet diffère souvent du nom de la commande. Solution : Cherche l'outil dans la boîte à outils : elle donne le bon nom de paquet."
+   },
+   "meta": {
+    "error": "no_such_package",
+    "msg": "ERROR: unable to select packages:\n  {pkg} (no such package):\n    required by: world[{pkg}]",
+    "action": "search_documentation"
+   }
+  },
+  {
+   "id": "err:apk_lock",
+   "kind": "error",
+   "title": "ERROR: Unable to lock database: Resource temporarily unavailable",
+   "text": {
+    "en": "Error \"ERROR: Unable to lock database: Resource temporarily unavailable\": Another apk command is already running and holds the package database. Fix: Wait for it to finish, or close the other terminal that runs apk, then try again.",
+    "fr": "Erreur « ERROR: Unable to lock database: Resource temporarily unavailable » : une autre commande apk est déjà en cours et bloque la base des paquets. Solution : Attends qu'elle se termine, ou ferme l'autre terminal qui lance apk, puis réessaie."
+   },
+   "meta": {
+    "error": "apk_lock",
+    "msg": "ERROR: Unable to lock database: Resource temporarily unavailable",
+    "action": null
+   }
+  },
+  {
+   "id": "err:apk_fetch",
+   "kind": "error",
+   "title": "WARNING: fetching https://dl-cdn.alpinelinux.org/alpine/v3.24/main: temporary error (try again later)",
+   "text": {
+    "en": "Error \"WARNING: fetching https://dl-cdn.alpinelinux.org/alpine/v3.24/main: temporary error (try again later)\": apk could not reach Alpine's servers: the phone is offline or the network blocks them. Fix: Installing needs internet once. Connect, then try again; tools already installed keep working offline.",
+    "fr": "Erreur « WARNING: fetching https://dl-cdn.alpinelinux.org/alpine/v3.24/main: temporary error (try again later) » : apk n'a pas pu joindre les serveurs d'Alpine : le téléphone est hors ligne ou le réseau les bloque. Solution : Installer demande internet une fois. Connecte-toi, puis réessaie ; les outils déjà installés marchent hors ligne."
+   },
+   "meta": {
+    "error": "apk_fetch",
+    "msg": "WARNING: fetching https://dl-cdn.alpinelinux.org/alpine/v3.24/main: temporary error (try again later)",
+    "action": "get_environment_status"
+   }
+  },
+  {
+   "id": "err:exec_perm",
+   "kind": "error",
+   "title": "sh: ./{file}: Permission denied",
+   "text": {
+    "en": "Error \"sh: ./{file}: Permission denied\": The file {file} is not marked as executable. Fix: Make it executable with chmod +x {file}, then run ./{file} again.",
+    "fr": "Erreur « sh: ./{file}: Permission denied » : le fichier {file} n'est pas marqué comme exécutable. Solution : Rends-le exécutable avec chmod +x {file}, puis relance ./{file}."
+   },
+   "meta": {
+    "error": "exec_perm",
+    "msg": "sh: ./{file}: Permission denied",
+    "action": null
+   }
+  },
+  {
+   "id": "err:no_file",
+   "kind": "error",
+   "title": "cat: can't open '{file}': No such file or directory",
+   "text": {
+    "en": "Error \"cat: can't open '{file}': No such file or directory\": There is no file called {file} in the current directory. Fix: Check where you are with pwd and what is here with ls; the name is case sensitive.",
+    "fr": "Erreur « cat: can't open '{file}': No such file or directory » : il n'y a pas de fichier nommé {file} dans le répertoire courant. Solution : Vérifie où tu es avec pwd et ce qu'il y a ici avec ls ; le nom tient compte des majuscules."
+   },
+   "meta": {
+    "error": "no_file",
+    "msg": "cat: can't open '{file}': No such file or directory",
+    "action": null
+   }
+  },
+  {
+   "id": "err:no_space",
+   "kind": "error",
+   "title": "write error: No space left on device",
+   "text": {
+    "en": "Error \"write error: No space left on device\": The phone storage used by MOBSEC is full. Fix: Check space with df -h, then delete labs you finished or files you no longer need.",
+    "fr": "Erreur « write error: No space left on device » : le stockage du téléphone utilisé par MOBSEC est plein. Solution : Vérifie l'espace avec df -h, puis supprime les labs terminés ou les fichiers inutiles."
+   },
+   "meta": {
+    "error": "no_space",
+    "msg": "write error: No space left on device",
+    "action": "get_environment_status"
+   }
+  },
+  {
+   "id": "err:conn_refused",
+   "kind": "error",
+   "title": "curl: (7) Failed to connect to 127.0.0.1 port {port} after 0 ms: Couldn't connect to server",
+   "text": {
+    "en": "Error \"curl: (7) Failed to connect to 127.0.0.1 port {port} after 0 ms: Couldn't connect to server\": Nothing is listening on port {port}: the service you want to reach is not running. Fix: Start the lab first, then check the listening ports with ss -tlnp.",
+    "fr": "Erreur « curl: (7) Failed to connect to 127.0.0.1 port {port} after 0 ms: Couldn't connect to server » : rien n'écoute sur le port {port} : le service que tu veux joindre ne tourne pas. Solution : Démarre d'abord le lab, puis vérifie les ports en écoute avec ss -tlnp."
+   },
+   "meta": {
+    "error": "conn_refused",
+    "msg": "curl: (7) Failed to connect to 127.0.0.1 port {port} after 0 ms: Couldn't connect to server",
+    "action": "get_current_lab"
+   }
+  },
+  {
+   "id": "err:nc_refused",
+   "kind": "error",
+   "title": "nc: connect to 127.0.0.1 port {port} (tcp) failed: Connection refused",
+   "text": {
+    "en": "Error \"nc: connect to 127.0.0.1 port {port} (tcp) failed: Connection refused\": The connection to port {port} was refused: no service listens there. Fix: Start the lab service, or check the port number in the mission.",
+    "fr": "Erreur « nc: connect to 127.0.0.1 port {port} (tcp) failed: Connection refused » : la connexion au port {port} a été refusée : aucun service n'écoute dessus. Solution : Démarre le service du lab, ou vérifie le numéro de port dans la mission."
+   },
+   "meta": {
+    "error": "nc_refused",
+    "msg": "nc: connect to 127.0.0.1 port {port} (tcp) failed: Connection refused",
+    "action": "get_current_lab"
+   }
+  },
+  {
+   "id": "err:dns",
+   "kind": "error",
+   "title": "curl: (6) Could not resolve host: {host}",
+   "text": {
+    "en": "Error \"curl: (6) Could not resolve host: {host}\": The name {host} could not be turned into an IP address: no internet, or a wrong name. Fix: Check the spelling and your connection. Lab targets use 127.0.0.1 and work offline.",
+    "fr": "Erreur « curl: (6) Could not resolve host: {host} » : le nom {host} n'a pas pu être traduit en adresse IP : pas d'internet, ou un nom erroné. Solution : Vérifie l'orthographe et ta connexion. Les cibles des labs utilisent 127.0.0.1 et marchent hors ligne."
+   },
+   "meta": {
+    "error": "dns",
+    "msg": "curl: (6) Could not resolve host: {host}",
+    "action": "get_environment_status"
+   }
+  },
+  {
+   "id": "err:ping_perm",
+   "kind": "error",
+   "title": "ping: permission denied (are you root?)",
+   "text": {
+    "en": "Error \"ping: permission denied (are you root?)\": Android does not let ordinary apps send ping packets, even when proot makes you root. Fix: Test whether a service is reachable with nc -zv or curl instead.",
+    "fr": "Erreur « ping: permission denied (are you root?) » : android ne laisse pas les applications ordinaires envoyer des paquets ping, même quand proot te rend root. Solution : Teste plutôt si un service est joignable avec nc -zv ou curl."
+   },
+   "meta": {
+    "error": "ping_perm",
+    "msg": "ping: permission denied (are you root?)",
+    "action": null
+   }
+  },
+  {
+   "id": "err:raw_socket",
+   "kind": "error",
+   "title": "Couldn't open a raw socket. Error: Operation not permitted (1)",
+   "text": {
+    "en": "Error \"Couldn't open a raw socket. Error: Operation not permitted (1)\": nmap's default scans need raw sockets, which an unrooted Android phone does not allow. Fix: Use a connect scan: nmap -sT --unprivileged 127.0.0.1",
+    "fr": "Erreur « Couldn't open a raw socket. Error: Operation not permitted (1) » : les analyses par défaut de nmap demandent des sockets bruts, qu'un téléphone Android non rooté n'autorise pas. Solution : Utilise une analyse par connexion : nmap -sT --unprivileged 127.0.0.1"
+   },
+   "meta": {
+    "error": "raw_socket",
+    "msg": "Couldn't open a raw socket. Error: Operation not permitted (1)",
+    "action": null
+   }
+  },
+  {
+   "id": "err:capture_perm",
+   "kind": "error",
+   "title": "tcpdump: any: You don't have permission to perform this capture on that device",
+   "text": {
+    "en": "Error \"tcpdump: any: You don't have permission to perform this capture on that device\": Live packet capture needs privileges an unrooted phone does not give to apps. Fix: Labs provide .pcap files: read them with tcpdump -r file.pcap or tshark -r file.pcap.",
+    "fr": "Erreur « tcpdump: any: You don't have permission to perform this capture on that device » : la capture de paquets en direct demande des privilèges qu'un téléphone non rooté ne donne pas aux applications. Solution : Les labs fournissent des fichiers .pcap : lis-les avec tcpdump -r fichier.pcap ou tshark -r fichier.pcap."
+   },
+   "meta": {
+    "error": "capture_perm",
+    "msg": "tcpdump: any: You don't have permission to perform this capture on that device",
+    "action": null
+   }
+  },
+  {
+   "id": "err:low_port",
+   "kind": "error",
+   "title": "python3 -m http.server 80",
+   "text": {
+    "en": "Error \"python3 -m http.server 80\nPermissionError: [Errno 13] Permission denied\": Android does not let apps open ports below 1024, even as root inside proot. Fix: Use a port of 1024 or more, for example 8080.",
+    "fr": "Erreur « python3 -m http.server 80\nPermissionError: [Errno 13] Permission denied » : android ne laisse pas les applications ouvrir des ports en dessous de 1024, même en root dans proot. Solution : Utilise un port de 1024 ou plus, par exemple 8080."
+   },
+   "meta": {
+    "error": "low_port",
+    "msg": "python3 -m http.server 80\nPermissionError: [Errno 13] Permission denied",
+    "action": null
+   }
+  },
+  {
+   "id": "err:addr_in_use",
+   "kind": "error",
+   "title": "OSError: [Errno 98] Address in use",
+   "text": {
+    "en": "Error \"OSError: [Errno 98] Address in use\": Another program already listens on that port. Fix: Find it with ss -tlnp, stop it, or choose another port.",
+    "fr": "Erreur « OSError: [Errno 98] Address in use » : un autre programme écoute déjà sur ce port. Solution : Trouve-le avec ss -tlnp, arrête-le, ou choisis un autre port."
+   },
+   "meta": {
+    "error": "addr_in_use",
+    "msg": "OSError: [Errno 98] Address in use",
+    "action": null
+   }
+  },
+  {
+   "id": "err:no_module",
+   "kind": "error",
+   "title": "ModuleNotFoundError: No module named '{mod}'",
+   "text": {
+    "en": "Error \"ModuleNotFoundError: No module named '{mod}'\": The Python module {mod} is not installed. Fix: Install it with apk when Alpine packages it (py3-{mod}), or in a virtual environment with pip.",
+    "fr": "Erreur « ModuleNotFoundError: No module named '{mod}' » : le module Python {mod} n'est pas installé. Solution : Installe-le avec apk quand Alpine le fournit (py3-{mod}), ou dans un environnement virtuel avec pip."
+   },
+   "meta": {
+    "error": "no_module",
+    "msg": "ModuleNotFoundError: No module named '{mod}'",
+    "action": null
+   }
+  },
+  {
+   "id": "err:pip_managed",
+   "kind": "error",
+   "title": "error: externally-managed-environment",
+   "text": {
+    "en": "Error \"error: externally-managed-environment\": Alpine protects its system Python: pip may not install packages into it directly. Fix: Use the Alpine package (apk add py3-NAME), or create a virtual environment: python3 -m venv venv",
+    "fr": "Erreur « error: externally-managed-environment » : alpine protège son Python système : pip ne peut pas y installer de paquets directement. Solution : Utilise le paquet Alpine (apk add py3-NOM), ou crée un environnement virtuel : python3 -m venv venv"
+   },
+   "meta": {
+    "error": "pip_managed",
+    "msg": "error: externally-managed-environment",
+    "action": null
+   }
+  },
+  {
+   "id": "err:not_git",
+   "kind": "error",
+   "title": "fatal: not a git repository (or any of the parent directories): .git",
+   "text": {
+    "en": "Error \"fatal: not a git repository (or any of the parent directories): .git\": You ran a git command outside a git repository. Fix: cd into the repository first, or create one with git init.",
+    "fr": "Erreur « fatal: not a git repository (or any of the parent directories): .git » : tu as lancé une commande git en dehors d'un dépôt git. Solution : Va d'abord dans le dépôt avec cd, ou crée-en un avec git init."
+   },
+   "meta": {
+    "error": "not_git",
+    "msg": "fatal: not a git repository (or any of the parent directories): .git",
+    "action": null
+   }
+  },
+  {
+   "id": "err:segfault",
+   "kind": "error",
+   "title": "Segmentation fault",
+   "text": {
+    "en": "Error \"Segmentation fault\": The program crashed by accessing memory it may not use. Fix: In a reverse-engineering lab this is often the point: run it in gdb to see where it crashed.",
+    "fr": "Erreur « Segmentation fault » : le programme a planté en accédant à de la mémoire interdite. Solution : Dans un lab de rétro-ingénierie c'est souvent le but : lance-le dans gdb pour voir où il plante."
+   },
+   "meta": {
+    "error": "segfault",
+    "msg": "Segmentation fault",
+    "action": null
+   }
+  },
+  {
+   "id": "err:killed",
+   "kind": "error",
+   "title": "Killed",
+   "text": {
+    "en": "Error \"Killed\": Android stopped the program because the phone ran out of memory. Fix: Close other apps, or use a smaller input; one lab at a time is safest.",
+    "fr": "Erreur « Killed » : android a arrêté le programme parce que le téléphone manquait de mémoire. Solution : Ferme d'autres applications, ou utilise une entrée plus petite ; un lab à la fois est plus sûr."
+   },
+   "meta": {
+    "error": "killed",
+    "msg": "Killed",
+    "action": "get_environment_status"
+   }
+  },
+  {
+   "id": "err:checksum",
+   "kind": "error",
+   "title": "sha256sum: WARNING: 1 computed checksum did NOT match",
+   "text": {
+    "en": "Error \"sha256sum: WARNING: 1 computed checksum did NOT match\": The file is not the one that was published: the download is incomplete or was altered. Fix: Delete it and download it again; never run a file whose checksum does not match.",
+    "fr": "Erreur « sha256sum: WARNING: 1 computed checksum did NOT match » : le fichier n'est pas celui qui a été publié : le téléchargement est incomplet ou a été modifié. Solution : Supprime-le et télécharge-le à nouveau ; n'exécute jamais un fichier dont l'empreinte ne correspond pas."
+   },
+   "meta": {
+    "error": "checksum",
+    "msg": "sha256sum: WARNING: 1 computed checksum did NOT match",
+    "action": null
+   }
+  },
+  {
+   "id": "err:not_gzip",
+   "kind": "error",
+   "title": "gzip: stdin: not in gzip format",
+   "text": {
+    "en": "Error \"gzip: stdin: not in gzip format\": The file is not a gzip archive: maybe an error page was downloaded instead. Fix: Check it with file, then download it again.",
+    "fr": "Erreur « gzip: stdin: not in gzip format » : le fichier n'est pas une archive gzip : peut-être qu'une page d'erreur a été téléchargée à la place. Solution : Vérifie-le avec file, puis télécharge-le à nouveau."
+   },
+   "meta": {
+    "error": "not_gzip",
+    "msg": "gzip: stdin: not in gzip format",
+    "action": null
+   }
+  },
+  {
+   "id": "err:ssl_cert",
+   "kind": "error",
+   "title": "curl: (60) SSL certificate problem: unable to get local issuer certificate",
+   "text": {
+    "en": "Error \"curl: (60) SSL certificate problem: unable to get local issuer certificate\": curl cannot check the site's certificate because the trusted certificates are missing. Fix: Install them with apk add ca-certificates; do not switch verification off.",
+    "fr": "Erreur « curl: (60) SSL certificate problem: unable to get local issuer certificate » : curl ne peut pas vérifier le certificat du site parce que les certificats de confiance manquent. Solution : Installe-les avec apk add ca-certificates ; ne désactive pas la vérification."
+   },
+   "meta": {
+    "error": "ssl_cert",
+    "msg": "curl: (60) SSL certificate problem: unable to get local issuer certificate",
+    "action": null
+   }
+  },
+  {
+   "id": "err:exec_format",
+   "kind": "error",
+   "title": "sh: ./{file}: Exec format error",
+   "text": {
+    "en": "Error \"sh: ./{file}: Exec format error\": {file} was built for another processor; your phone is aarch64 (ARM 64-bit). Fix: Use an aarch64 build, or install the tool with apk, which picks the right one.",
+    "fr": "Erreur « sh: ./{file}: Exec format error » : {file} a été compilé pour un autre processeur ; ton téléphone est en aarch64 (ARM 64 bits). Solution : Utilise une version aarch64, ou installe l'outil avec apk, qui choisit la bonne."
+   },
+   "meta": {
+    "error": "exec_format",
+    "msg": "sh: ./{file}: Exec format error",
+    "action": "get_environment_status"
+   }
+  },
+  {
+   "id": "err:bash_missing",
+   "kind": "error",
+   "title": "sh: ./{file}: not found",
+   "text": {
+    "en": "Error \"sh: ./{file}: not found\": The script starts with #!/bin/bash, and bash is not installed (Alpine uses sh). Fix: Run it with sh {file}, or install bash with apk add bash.",
+    "fr": "Erreur « sh: ./{file}: not found » : le script commence par #!/bin/bash, et bash n'est pas installé (Alpine utilise sh). Solution : Lance-le avec sh {file}, ou installe bash avec apk add bash."
+   },
+   "meta": {
+    "error": "bash_missing",
+    "msg": "sh: ./{file}: not found",
+    "action": null
+   }
+  },
+  {
+   "id": "err:stdio_h",
+   "kind": "error",
+   "title": "{file}:1:10: fatal error: stdio.h: No such file or directory",
+   "text": {
+    "en": "Error \"{file}:1:10: fatal error: stdio.h: No such file or directory\": The C library headers are missing, so gcc cannot compile. Fix: Install build-base, which brings gcc, make and the headers.",
+    "fr": "Erreur « {file}:1:10: fatal error: stdio.h: No such file or directory » : les en-têtes de la bibliothèque C manquent, donc gcc ne peut pas compiler. Solution : Installe build-base, qui apporte gcc, make et les en-têtes."
+   },
+   "meta": {
+    "error": "stdio_h",
+    "msg": "{file}:1:10: fatal error: stdio.h: No such file or directory",
+    "action": "check_tool_compatibility"
+   }
+  },
+  {
+   "id": "err:wrong_flag",
+   "kind": "error",
+   "title": "Incorrect flag. Check the format: MOBSEC{{...}}",
+   "text": {
+    "en": "Error \"Incorrect flag. Check the format: MOBSEC{{...}}\": The flag you entered does not match. Flags look like MOBSEC{{...}}, with no spaces. Fix: Copy it exactly as you found it; the mission hints can help without giving it away.",
+    "fr": "Erreur « Incorrect flag. Check the format: MOBSEC{{...}} » : le drapeau saisi ne correspond pas. Les drapeaux ont la forme MOBSEC{{...}}, sans espaces. Solution : Copie-le exactement comme tu l'as trouvé ; les indices de la mission peuvent aider sans le donner."
+   },
+   "meta": {
+    "error": "wrong_flag",
+    "msg": "Incorrect flag. Check the format: MOBSEC{{...}}",
+    "action": "get_current_lab"
+   }
+  },
+  {
+   "id": "concept:cybersecurity",
+   "kind": "concept",
+   "title": "cybersecurity",
+   "text": {
+    "en": "Cybersecurity is protecting computers, networks and data from people who should not access or damage them. It covers finding weaknesses, fixing them, and detecting and answering attacks.",
+    "fr": "La cybersécurité, c'est protéger les ordinateurs, les réseaux et les données contre ceux qui ne devraient pas y accéder ou les abîmer. Elle consiste à trouver les failles, les corriger, et détecter les attaques et y répondre."
+   },
+   "meta": {
+    "topic_en": "cybersecurity",
+    "topic_fr": "la cybersécurité"
+   }
+  },
+  {
+   "id": "concept:ctf",
+   "kind": "concept",
+   "title": "a CTF",
+   "text": {
+    "en": "A CTF (capture the flag) is a security challenge: you investigate a system and find a hidden text called a flag, like MOBSEC{...}, which proves you solved it.",
+    "fr": "Un CTF (capture the flag) est un défi de sécurité : tu examines un système et trouves un texte caché appelé drapeau, comme MOBSEC{...}, qui prouve que tu l'as résolu."
+   },
+   "meta": {
+    "topic_en": "a CTF",
+    "topic_fr": "un CTF"
+   }
+  },
+  {
+   "id": "concept:ip",
+   "kind": "concept",
+   "title": "an IP address",
+   "text": {
+    "en": "An IP address identifies a device on a network, like a postal address. IPv4 addresses look like 192.168.1.10; 127.0.0.1 always means this machine.",
+    "fr": "Une adresse IP identifie un appareil sur un réseau, comme une adresse postale. Les adresses IPv4 ressemblent à 192.168.1.10 ; 127.0.0.1 désigne toujours cette machine."
+   },
+   "meta": {
+    "topic_en": "an IP address",
+    "topic_fr": "une adresse IP"
+   }
+  },
+  {
+   "id": "concept:port",
+   "kind": "concept",
+   "title": "a port",
+   "text": {
+    "en": "A port is a number from 0 to 65535 that tells which program on a machine should receive the data. Web servers usually listen on 80 or 443, SSH on 22.",
+    "fr": "Un port est un nombre de 0 à 65535 qui indique quel programme d'une machine doit recevoir les données. Les serveurs web écoutent souvent sur 80 ou 443, SSH sur 22."
+   },
+   "meta": {
+    "topic_en": "a port",
+    "topic_fr": "un port"
+   }
+  },
+  {
+   "id": "concept:tcp_udp",
+   "kind": "concept",
+   "title": "TCP and UDP",
+   "text": {
+    "en": "TCP opens a connection and guarantees that data arrives complete and in order, which suits the web and SSH. UDP just sends packets without a connection or guarantee, which is faster and suits DNS, video and games.",
+    "fr": "TCP ouvre une connexion et garantit que les données arrivent complètes et dans l'ordre, ce qui convient au web et à SSH. UDP envoie simplement des paquets sans connexion ni garantie, ce qui est plus rapide et convient au DNS, à la vidéo et aux jeux."
+   },
+   "meta": {
+    "topic_en": "TCP and UDP",
+    "topic_fr": "TCP et UDP"
+   }
+  },
+  {
+   "id": "concept:dns",
+   "kind": "concept",
+   "title": "DNS",
+   "text": {
+    "en": "DNS turns names like example.com into IP addresses, like a phone book for the internet. You can query it with dig.",
+    "fr": "Le DNS traduit des noms comme example.com en adresses IP, comme un annuaire d'internet. On peut l'interroger avec dig."
+   },
+   "meta": {
+    "topic_en": "DNS",
+    "topic_fr": "le DNS"
+   }
+  },
+  {
+   "id": "concept:http",
+   "kind": "concept",
+   "title": "HTTP",
+   "text": {
+    "en": "HTTP is the protocol of the web: a client sends a request (GET, POST...) and the server sends back a response with a status code, headers and a body.",
+    "fr": "HTTP est le protocole du web : un client envoie une requête (GET, POST...) et le serveur renvoie une réponse avec un code d'état, des en-têtes et un corps."
+   },
+   "meta": {
+    "topic_en": "HTTP",
+    "topic_fr": "HTTP"
+   }
+  },
+  {
+   "id": "concept:https",
+   "kind": "concept",
+   "title": "HTTPS",
+   "text": {
+    "en": "HTTPS is HTTP inside an encrypted TLS connection: nobody on the network can read or change the traffic, and the certificate proves which server you talk to.",
+    "fr": "HTTPS est du HTTP dans une connexion TLS chiffrée : personne sur le réseau ne peut lire ou modifier le trafic, et le certificat prouve à quel serveur tu parles."
+   },
+   "meta": {
+    "topic_en": "HTTPS",
+    "topic_fr": "HTTPS"
+   }
+  },
+  {
+   "id": "concept:status_codes",
+   "kind": "concept",
+   "title": "HTTP status codes",
+   "text": {
+    "en": "200 means OK, 301 and 302 are redirections, 401 means you must log in, 403 means you are logged in but not allowed, 404 means not found, and 500 means the server failed.",
+    "fr": "200 veut dire OK, 301 et 302 sont des redirections, 401 veut dire qu'il faut se connecter, 403 que tu es connecté mais pas autorisé, 404 introuvable, et 500 que le serveur a échoué."
+   },
+   "meta": {
+    "topic_en": "HTTP status codes",
+    "topic_fr": "les codes d'état HTTP"
+   }
+  },
+  {
+   "id": "concept:authn_authz",
+   "kind": "concept",
+   "title": "authentication and authorization",
+   "text": {
+    "en": "Authentication checks who you are, for example with a password. Authorization decides what you are allowed to do once known. Logging in is authentication; being refused an admin page is authorization.",
+    "fr": "L'authentification vérifie qui tu es, par exemple avec un mot de passe. L'autorisation décide ce que tu as le droit de faire une fois identifié. Se connecter, c'est l'authentification ; se voir refuser une page admin, c'est l'autorisation."
+   },
+   "meta": {
+    "topic_en": "authentication and authorization",
+    "topic_fr": "l'authentification et l'autorisation"
+   }
+  },
+  {
+   "id": "concept:hash_encrypt",
+   "kind": "concept",
+   "title": "hashing and encryption",
+   "text": {
+    "en": "Encryption can be reversed with the key: it hides data you want to read later. Hashing cannot be reversed: it turns data into a fixed fingerprint, used to store passwords and check files.",
+    "fr": "Le chiffrement peut être inversé avec la clé : il cache des données qu'on veut relire. Le hachage ne peut pas être inversé : il transforme des données en une empreinte fixe, utilisée pour stocker les mots de passe et vérifier des fichiers."
+   },
+   "meta": {
+    "topic_en": "hashing and encryption",
+    "topic_fr": "le hachage et le chiffrement"
+   }
+  },
+  {
+   "id": "concept:encoding",
+   "kind": "concept",
+   "title": "encoding such as base64",
+   "text": {
+    "en": "Encoding only changes how data is written, like base64 or hexadecimal. Anyone can decode it, so it is not protection.",
+    "fr": "L'encodage change seulement la façon d'écrire les données, comme base64 ou l'hexadécimal. N'importe qui peut le décoder, ce n'est donc pas une protection."
+   },
+   "meta": {
+    "topic_en": "encoding such as base64",
+    "topic_fr": "l'encodage comme base64"
+   }
+  },
+  {
+   "id": "concept:permissions",
+   "kind": "concept",
+   "title": "Linux file permissions",
+   "text": {
+    "en": "Each file has read (r), write (w) and execute (x) rights for its owner, its group and everyone else. In ls -l, -rw-r--r-- means the owner can read and write, others can only read. chmod changes them.",
+    "fr": "Chaque fichier a des droits de lecture (r), écriture (w) et exécution (x) pour son propriétaire, son groupe et les autres. Dans ls -l, -rw-r--r-- veut dire que le propriétaire peut lire et écrire, les autres seulement lire. chmod les modifie."
+   },
+   "meta": {
+    "topic_en": "Linux file permissions",
+    "topic_fr": "les permissions des fichiers Linux"
+   }
+  },
+  {
+   "id": "concept:chmod_numbers",
+   "kind": "concept",
+   "title": "chmod numbers like 755",
+   "text": {
+    "en": "Each digit adds read 4, write 2 and execute 1, for owner, group and others. 755 is rwxr-xr-x: the owner does everything, others read and execute. 600 is rw-------: only the owner reads and writes.",
+    "fr": "Chaque chiffre additionne lecture 4, écriture 2 et exécution 1, pour le propriétaire, le groupe et les autres. 755 donne rwxr-xr-x : le propriétaire fait tout, les autres lisent et exécutent. 600 donne rw------- : seul le propriétaire lit et écrit."
+   },
+   "meta": {
+    "topic_en": "chmod numbers like 755",
+    "topic_fr": "les nombres de chmod comme 755"
+   }
+  },
+  {
+   "id": "concept:root",
+   "kind": "concept",
+   "title": "the root user",
+   "text": {
+    "en": "root is the administrator of a Linux system and may do anything. In MOBSEC, proot makes you root inside the Linux environment, but Android still limits what the app can do.",
+    "fr": "root est l'administrateur d'un système Linux et peut tout faire. Dans MOBSEC, proot te rend root dans l'environnement Linux, mais Android limite toujours ce que l'application peut faire."
+   },
+   "meta": {
+    "topic_en": "the root user",
+    "topic_fr": "l'utilisateur root"
+   }
+  },
+  {
+   "id": "concept:process",
+   "kind": "concept",
+   "title": "a process",
+   "text": {
+    "en": "A process is a running program. Each has a number (PID), an owner and resources; ps lists them and kill stops one.",
+    "fr": "Un processus est un programme en cours d'exécution. Chacun a un numéro (PID), un propriétaire et des ressources ; ps les liste et kill en arrête un."
+   },
+   "meta": {
+    "topic_en": "a process",
+    "topic_fr": "un processus"
+   }
+  },
+  {
+   "id": "concept:firewall",
+   "kind": "concept",
+   "title": "a firewall",
+   "text": {
+    "en": "A firewall decides which network traffic is allowed in or out, by address, port and protocol. It blocks everything that is not needed.",
+    "fr": "Un pare-feu décide quel trafic réseau peut entrer ou sortir, selon l'adresse, le port et le protocole. Il bloque tout ce qui n'est pas nécessaire."
+   },
+   "meta": {
+    "topic_en": "a firewall",
+    "topic_fr": "un pare-feu"
+   }
+  },
+  {
+   "id": "concept:sqli",
+   "kind": "concept",
+   "title": "SQL injection",
+   "text": {
+    "en": "SQL injection happens when an application puts user input directly into a database query, so the input can change the query. The fix is parameterized queries, never string concatenation.",
+    "fr": "L'injection SQL arrive quand une application place l'entrée d'un utilisateur directement dans une requête de base de données, si bien que l'entrée peut modifier la requête. La correction : des requêtes paramétrées, jamais de concaténation de chaînes."
+   },
+   "meta": {
+    "topic_en": "SQL injection",
+    "topic_fr": "l'injection SQL"
+   }
+  },
+  {
+   "id": "concept:xss",
+   "kind": "concept",
+   "title": "cross-site scripting (XSS)",
+   "text": {
+    "en": "XSS happens when a site shows user input as HTML, so an attacker's script runs in other visitors' browsers. The fix is to escape output and use a content security policy.",
+    "fr": "Le XSS arrive quand un site affiche l'entrée d'un utilisateur comme du HTML, si bien que le script d'un attaquant s'exécute dans le navigateur d'autres visiteurs. La correction : échapper l'affichage et utiliser une politique de sécurité du contenu."
+   },
+   "meta": {
+    "topic_en": "cross-site scripting (XSS)",
+    "topic_fr": "le cross-site scripting (XSS)"
+   }
+  },
+  {
+   "id": "concept:csrf",
+   "kind": "concept",
+   "title": "CSRF",
+   "text": {
+    "en": "CSRF tricks a logged-in user's browser into sending a request they did not intend, such as changing their password. Sites prevent it with anti-CSRF tokens and SameSite cookies.",
+    "fr": "Le CSRF pousse le navigateur d'un utilisateur connecté à envoyer une requête qu'il n'a pas voulue, comme changer son mot de passe. Les sites l'empêchent avec des jetons anti-CSRF et des cookies SameSite."
+   },
+   "meta": {
+    "topic_en": "CSRF",
+    "topic_fr": "le CSRF"
+   }
+  },
+  {
+   "id": "concept:cookie",
+   "kind": "concept",
+   "title": "a cookie",
+   "text": {
+    "en": "A cookie is a small value a site stores in the browser and receives back with each request, often to remember that you are logged in. Session cookies should be HttpOnly and Secure.",
+    "fr": "Un cookie est une petite valeur qu'un site enregistre dans le navigateur et reçoit à chaque requête, souvent pour se souvenir que tu es connecté. Les cookies de session devraient être HttpOnly et Secure."
+   },
+   "meta": {
+    "topic_en": "a cookie",
+    "topic_fr": "un cookie"
+   }
+  },
+  {
+   "id": "concept:pcap",
+   "kind": "concept",
+   "title": "a pcap file",
+   "text": {
+    "en": "A pcap file is a recording of network packets. You read it with tcpdump -r or tshark -r to see who talked to whom and what was sent.",
+    "fr": "Un fichier pcap est un enregistrement de paquets réseau. On le lit avec tcpdump -r ou tshark -r pour voir qui a parlé à qui et ce qui a été envoyé."
+   },
+   "meta": {
+    "topic_en": "a pcap file",
+    "topic_fr": "un fichier pcap"
+   }
+  },
+  {
+   "id": "concept:logs",
+   "kind": "concept",
+   "title": "log files",
+   "text": {
+    "en": "Logs are files where programs record what happened, with dates. Investigators read them to rebuild a timeline: failed logins, errors, requests.",
+    "fr": "Les journaux sont des fichiers où les programmes notent ce qui s'est passé, avec des dates. Les enquêteurs les lisent pour reconstituer une chronologie : connexions ratées, erreurs, requêtes."
+   },
+   "meta": {
+    "topic_en": "log files",
+    "topic_fr": "les fichiers journaux"
+   }
+  },
+  {
+   "id": "concept:brute_force",
+   "kind": "concept",
+   "title": "a brute-force attack",
+   "text": {
+    "en": "Brute force means trying many passwords until one works. Defences are strong passwords, rate limiting, account lockout and two-factor authentication.",
+    "fr": "La force brute consiste à essayer beaucoup de mots de passe jusqu'à ce qu'un marche. Les défenses : des mots de passe forts, la limitation des tentatives, le blocage de compte et la double authentification."
+   },
+   "meta": {
+    "topic_en": "a brute-force attack",
+    "topic_fr": "une attaque par force brute"
+   }
+  },
+  {
+   "id": "concept:2fa",
+   "kind": "concept",
+   "title": "two-factor authentication",
+   "text": {
+    "en": "Two-factor authentication asks for a second proof besides the password, such as a code from an app, so a stolen password alone is not enough.",
+    "fr": "La double authentification demande une deuxième preuve en plus du mot de passe, comme un code d'une application, pour qu'un mot de passe volé ne suffise pas."
+   },
+   "meta": {
+    "topic_en": "two-factor authentication",
+    "topic_fr": "la double authentification"
+   }
+  },
+  {
+   "id": "concept:phishing",
+   "kind": "concept",
+   "title": "phishing",
+   "text": {
+    "en": "Phishing is a fake message that imitates a trusted sender to make you click a link, give a password or open a file. Check the real sender and address before acting.",
+    "fr": "L'hameçonnage est un faux message qui imite un expéditeur de confiance pour te faire cliquer un lien, donner un mot de passe ou ouvrir un fichier. Vérifie le vrai expéditeur et l'adresse avant d'agir."
+   },
+   "meta": {
+    "topic_en": "phishing",
+    "topic_fr": "l'hameçonnage (phishing)"
+   }
+  },
+  {
+   "id": "concept:malware",
+   "kind": "concept",
+   "title": "malware",
+   "text": {
+    "en": "Malware is software made to harm: viruses, ransomware that encrypts files for a ransom, spyware. MOBSEC labs only use safe samples.",
+    "fr": "Un logiciel malveillant est fait pour nuire : virus, rançongiciels qui chiffrent les fichiers contre une rançon, logiciels espions. Les labs MOBSEC n'utilisent que des échantillons inoffensifs."
+   },
+   "meta": {
+    "topic_en": "malware",
+    "topic_fr": "un logiciel malveillant"
+   }
+  },
+  {
+   "id": "concept:vuln",
+   "kind": "concept",
+   "title": "a vulnerability",
+   "text": {
+    "en": "A vulnerability is a weakness in software or configuration that an attacker can use. Finding and fixing them before attackers do is the job of security testing.",
+    "fr": "Une vulnérabilité est une faiblesse d'un logiciel ou d'une configuration qu'un attaquant peut exploiter. Les trouver et les corriger avant les attaquants, c'est le rôle des tests de sécurité."
+   },
+   "meta": {
+    "topic_en": "a vulnerability",
+    "topic_fr": "une vulnérabilité"
+   }
+  },
+  {
+   "id": "concept:ethics",
+   "kind": "concept",
+   "title": "ethical hacking rules",
+   "text": {
+    "en": "Only test systems you own or have written permission to test. MOBSEC labs are built for practice; scanning or attacking other systems without permission is illegal.",
+    "fr": "Ne teste que des systèmes qui t'appartiennent ou pour lesquels tu as une autorisation écrite. Les labs MOBSEC sont faits pour s'entraîner ; analyser ou attaquer d'autres systèmes sans autorisation est illégal."
+   },
+   "meta": {
+    "topic_en": "ethical hacking rules",
+    "topic_fr": "les règles du hacking éthique"
+   }
+  },
+  {
+   "id": "concept:proot",
+   "kind": "concept",
+   "title": "proot",
+   "text": {
+    "en": "proot lets an app run a Linux distribution without rooting the phone, by translating file paths and faking the root user. It is not a security sandbox: it does not isolate like a container.",
+    "fr": "proot permet à une application de faire tourner une distribution Linux sans rooter le téléphone, en traduisant les chemins de fichiers et en simulant l'utilisateur root. Ce n'est pas un bac à sable de sécurité : il n'isole pas comme un conteneur."
+   },
+   "meta": {
+    "topic_en": "proot",
+    "topic_fr": "proot"
+   }
+  },
+  {
+   "id": "concept:alpine",
+   "kind": "concept",
+   "title": "Alpine Linux",
+   "text": {
+    "en": "Alpine is a very small Linux distribution. MOBSEC uses Alpine 3.24 for ARM 64-bit; its package manager is apk.",
+    "fr": "Alpine est une très petite distribution Linux. MOBSEC utilise Alpine 3.24 pour ARM 64 bits ; son gestionnaire de paquets est apk."
+   },
+   "meta": {
+    "topic_en": "Alpine Linux",
+    "topic_fr": "Alpine Linux"
+   }
+  },
+  {
+   "id": "concept:aarch64",
+   "kind": "concept",
+   "title": "aarch64",
+   "text": {
+    "en": "aarch64 is the 64-bit ARM processor architecture used by most phones. Programs must be built for it; x86_64 programs from a PC will not run.",
+    "fr": "aarch64 est l'architecture de processeur ARM 64 bits de la plupart des téléphones. Les programmes doivent être compilés pour elle ; les programmes x86_64 d'un PC ne tourneront pas."
+   },
+   "meta": {
+    "topic_en": "aarch64",
+    "topic_fr": "aarch64"
+   }
+  },
+  {
+   "id": "concept:localhost",
+   "kind": "concept",
+   "title": "localhost and 127.0.0.1",
+   "text": {
+    "en": "localhost, or 127.0.0.1, is the machine itself. MOBSEC labs run their services there, so you can practise without internet and without touching anyone else.",
+    "fr": "localhost, ou 127.0.0.1, c'est la machine elle-même. Les labs MOBSEC y font tourner leurs services, pour s'entraîner sans internet et sans toucher personne d'autre."
+   },
+   "meta": {
+    "topic_en": "localhost and 127.0.0.1",
+    "topic_fr": "localhost et 127.0.0.1"
+   }
+  },
+  {
+   "id": "concept:ssh",
+   "kind": "concept",
+   "title": "SSH",
+   "text": {
+    "en": "SSH opens an encrypted remote terminal on another machine, usually on port 22. Key-based login is safer than passwords.",
+    "fr": "SSH ouvre un terminal distant chiffré sur une autre machine, en général sur le port 22. La connexion par clé est plus sûre que par mot de passe."
+   },
+   "meta": {
+    "topic_en": "SSH",
+    "topic_fr": "SSH"
+   }
+  },
+  {
+   "id": "concept:subnet",
+   "kind": "concept",
+   "title": "a subnet and /24",
+   "text": {
+    "en": "A subnet is a block of addresses on the same network. 192.168.1.0/24 means the 256 addresses from 192.168.1.0 to 192.168.1.255: the first 24 bits are fixed.",
+    "fr": "Un sous-réseau est un bloc d'adresses sur le même réseau. 192.168.1.0/24 désigne les 256 adresses de 192.168.1.0 à 192.168.1.255 : les 24 premiers bits sont fixes."
+   },
+   "meta": {
+    "topic_en": "a subnet and /24",
+    "topic_fr": "un sous-réseau et /24"
+   }
+  },
+  {
+   "id": "concept:hash_salt",
+   "kind": "concept",
+   "title": "salted password hashes",
+   "text": {
+    "en": "A salt is a random value added to each password before hashing, so two equal passwords get different hashes and precomputed tables stop working.",
+    "fr": "Un sel est une valeur aléatoire ajoutée à chaque mot de passe avant le hachage, pour que deux mots de passe égaux aient des empreintes différentes et que les tables précalculées ne servent plus."
+   },
+   "meta": {
+    "topic_en": "salted password hashes",
+    "topic_fr": "les empreintes de mots de passe salées"
+   }
+  },
+  {
+   "id": "concept:least_priv",
+   "kind": "concept",
+   "title": "the principle of least privilege",
+   "text": {
+    "en": "Give each user and program only the rights it needs, nothing more, so a mistake or a compromise does less damage.",
+    "fr": "Ne donner à chaque utilisateur et programme que les droits dont il a besoin, rien de plus, pour qu'une erreur ou une compromission fasse moins de dégâts."
+   },
+   "meta": {
+    "topic_en": "the principle of least privilege",
+    "topic_fr": "le principe du moindre privilège"
+   }
+  },
+  {
+   "id": "concept:incident",
+   "kind": "concept",
+   "title": "incident response",
+   "text": {
+    "en": "Incident response is what a team does after an attack: detect it, contain it, remove the cause, recover, and learn from it.",
+    "fr": "La réponse à incident, c'est ce que fait une équipe après une attaque : la détecter, la contenir, en supprimer la cause, rétablir, et en tirer des leçons."
+   },
+   "meta": {
+    "topic_en": "incident response",
+    "topic_fr": "la réponse à incident"
+   }
+  },
+  {
+   "id": "concept:metadata",
+   "kind": "concept",
+   "title": "file metadata",
+   "text": {
+    "en": "Metadata is data about a file: author, dates, camera, sometimes GPS location. exiftool reads it; investigators use it, and you should remove it before sharing photos.",
+    "fr": "Les métadonnées sont des données sur un fichier : auteur, dates, appareil, parfois position GPS. exiftool les lit ; les enquêteurs s'en servent, et il faut les retirer avant de partager des photos."
+   },
+   "meta": {
+    "topic_en": "file metadata",
+    "topic_fr": "les métadonnées d'un fichier"
+   }
+  },
+  {
+   "id": "feature:learn",
+   "kind": "feature",
+   "title": "the Learn tab",
+   "text": {
+    "en": "Learn shows the roadmap, from absolute beginner to advanced. Each step has a short tutorial and exercises; the first lessons are always open, with no test or account.",
+    "fr": "Apprendre montre le parcours, de grand débutant à avancé. Chaque étape a un court tutoriel et des exercices ; les premières leçons sont toujours ouvertes, sans test ni compte."
+   },
+   "meta": {
+    "name_en": "the Learn tab",
+    "name_fr": "l'onglet Apprendre"
+   }
+  },
+  {
+   "id": "feature:labs",
+   "kind": "feature",
+   "title": "the Labs tab",
+   "text": {
+    "en": "Labs lists the practice environments. Download one once and it works offline: its files, its local services on 127.0.0.1 and its flag checker are all on your phone.",
+    "fr": "Labs liste les environnements d'entraînement. Télécharge-en un une fois et il marche hors ligne : ses fichiers, ses services locaux sur 127.0.0.1 et son vérificateur de drapeau sont sur ton téléphone."
+   },
+   "meta": {
+    "name_en": "the Labs tab",
+    "name_fr": "l'onglet Labs"
+   }
+  },
+  {
+   "id": "feature:reset_lab",
+   "kind": "feature",
+   "title": "resetting a lab",
+   "text": {
+    "en": "If you broke a lab, open it in Labs and choose Reset: its files and services return to the starting state without downloading it again.",
+    "fr": "Si tu as cassé un lab, ouvre-le dans Labs et choisis Réinitialiser : ses fichiers et services reviennent à l'état de départ sans le retélécharger."
+   },
+   "meta": {
+    "name_en": "resetting a lab",
+    "name_fr": "réinitialiser un lab"
+   }
+  },
+  {
+   "id": "feature:modes",
+   "kind": "feature",
+   "title": "guided, semi-guided and unguided challenges",
+   "text": {
+    "en": "Guided challenges give steps and explanations. Semi-guided ones give the goal and a few hints. Unguided ones give only the mission: the coach stays quiet unless you ask.",
+    "fr": "Les défis guidés donnent les étapes et des explications. Les semi-guidés donnent l'objectif et quelques indices. Les libres ne donnent que la mission : le coach reste silencieux sauf si tu demandes."
+   },
+   "meta": {
+    "name_en": "guided, semi-guided and unguided challenges",
+    "name_fr": "les défis guidés, semi-guidés et libres"
+   }
+  },
+  {
+   "id": "feature:flags",
+   "kind": "feature",
+   "title": "submitting a flag",
+   "text": {
+    "en": "When you find a flag like MOBSEC{...}, paste it in the challenge's flag box. It is checked on your phone, offline, and your progress is saved at once.",
+    "fr": "Quand tu trouves un drapeau comme MOBSEC{...}, colle-le dans la case du défi. Il est vérifié sur ton téléphone, hors ligne, et ta progression est enregistrée tout de suite."
+   },
+   "meta": {
+    "name_en": "submitting a flag",
+    "name_fr": "soumettre un drapeau"
+   }
+  },
+  {
+   "id": "feature:workstation",
+   "kind": "feature",
+   "title": "the Workstation",
+   "text": {
+    "en": "The Workstation is a terminal on a real Alpine Linux and a code editor, built from MobCode. Open it from any lesson or lab; you start in that lab's folder.",
+    "fr": "Le Poste de travail est un terminal sur un vrai Alpine Linux et un éditeur de code, issus de MobCode. Ouvre-le depuis n'importe quelle leçon ou lab ; tu arrives dans le dossier de ce lab."
+   },
+   "meta": {
+    "name_en": "the Workstation",
+    "name_fr": "le Poste de travail"
+   }
+  },
+  {
+   "id": "feature:toolbox",
+   "kind": "feature",
+   "title": "the Toolbox",
+   "text": {
+    "en": "The Toolbox lists security tools with what each does, whether it exists for your phone, its size and its status. Installing goes through Alpine's package manager and always asks you first.",
+    "fr": "La Boîte à outils liste les outils de sécurité avec leur rôle, leur disponibilité pour ton téléphone, leur taille et leur état. L'installation passe par le gestionnaire de paquets d'Alpine et te demande toujours d'abord."
+   },
+   "meta": {
+    "name_en": "the Toolbox",
+    "name_fr": "la Boîte à outils"
+   }
+  },
+  {
+   "id": "feature:coach",
+   "kind": "feature",
+   "title": "the AI coach",
+   "text": {
+    "en": "The coach is MOBSEC's own small language model, running on your phone with no internet. It explains commands, errors and concepts, checks your environment, and never installs anything or reveals a flag without your request.",
+    "fr": "Le coach est le petit modèle de langage de MOBSEC, qui tourne sur ton téléphone sans internet. Il explique les commandes, les erreurs et les notions, vérifie ton environnement, et n'installe rien ni ne révèle de drapeau sans ta demande."
+   },
+   "meta": {
+    "name_en": "the AI coach",
+    "name_fr": "le coach IA"
+   }
+  },
+  {
+   "id": "feature:progress",
+   "kind": "feature",
+   "title": "your progress and achievements",
+   "text": {
+    "en": "Profile shows the skills you practised, the labs you solved and your achievements. Everything is stored on your phone; no account is needed.",
+    "fr": "Profil montre les compétences travaillées, les labs résolus et tes succès. Tout est enregistré sur ton téléphone ; aucun compte n'est nécessaire."
+   },
+   "meta": {
+    "name_en": "your progress and achievements",
+    "name_fr": "ta progression et tes succès"
+   }
+  },
+  {
+   "id": "feature:offline",
+   "kind": "feature",
+   "title": "using MOBSEC offline",
+   "text": {
+    "en": "After the first setup, lessons, downloaded labs, flag checks, the terminal and the coach all work offline. Only downloading new labs and installing new tools need internet.",
+    "fr": "Après la première installation, les leçons, les labs téléchargés, la vérification des drapeaux, le terminal et le coach marchent hors ligne. Seuls le téléchargement de nouveaux labs et l'installation d'outils demandent internet."
+   },
+   "meta": {
+    "name_en": "using MOBSEC offline",
+    "name_fr": "utiliser MOBSEC hors ligne"
+   }
+  },
+  {
+   "id": "feature:hints",
+   "kind": "feature",
+   "title": "hints",
+   "text": {
+    "en": "Each challenge has hints in levels: the first points in the right direction, later ones get more precise. They never give the flag itself.",
+    "fr": "Chaque défi a des indices par niveaux : le premier oriente, les suivants sont plus précis. Ils ne donnent jamais le drapeau lui-même."
+   },
+   "meta": {
+    "name_en": "hints",
+    "name_fr": "les indices"
+   }
+  },
+  {
+   "id": "feature:storage",
+   "kind": "feature",
+   "title": "storage use",
+   "text": {
+    "en": "Labs and tools take space on your phone. Labs shows each lab's size; delete finished labs to free space, your progress is kept.",
+    "fr": "Les labs et les outils prennent de la place sur ton téléphone. Labs indique la taille de chaque lab ; supprime les labs terminés pour libérer de l'espace, ta progression est gardée."
+   },
+   "meta": {
+    "name_en": "storage use",
+    "name_fr": "l'utilisation du stockage"
+   }
+  }
+ ]
+}

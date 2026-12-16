@@ -1,0 +1,8 @@
+[package]
+name = "slm-runtime"
+version = "0.1.0"
+edition = "2024"
+description = "MOBSEC-SLM inference: int8 transformer, no dependencies (engine from MajorBacAI)."
+license = "MIT"
+
+[dependencies]

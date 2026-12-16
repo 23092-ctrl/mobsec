@@ -6,6 +6,7 @@
 //! allocates nothing.
 
 pub mod coach;
+pub mod retrieve;
 
 use std::fmt;
 

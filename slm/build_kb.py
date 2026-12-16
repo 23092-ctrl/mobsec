@@ -101,6 +101,13 @@ def main():
     docs += [error_doc(e) for e in ERRORS]
     docs += [concept_doc(c) for c in CONCEPTS]
     docs += [concept_doc(f, "feature") for f in FEATURES]
+    # Flat files for the app (Rust reads them without a JSON parser): one document per line.
+    for lang in ("en", "fr"):
+        with open(os.path.join(HERE, "kb", f"kb_{lang}.tsv"), "w", encoding="utf-8") as f:
+            for d in docs:
+                tmpl = d["meta"].get("msg", "") if d["kind"] == "error" else ""
+                cells = [d["id"], d["title"], d["text"][lang], tmpl]
+                f.write("\t".join(c.replace("\t", " ").replace("\n", "\\n") for c in cells) + "\n")
     out = os.path.join(HERE, "kb", "kb.json")
     json.dump({"alpine": ALPINE, "arch": ARCH, "docs": docs}, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     kinds = {}

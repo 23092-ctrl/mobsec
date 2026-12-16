@@ -94,3 +94,104 @@ pub fn reply(m: &Model, st: &mut State, t: &Turn, exec: &mut dyn FnMut(&str, &st
     let (answer, propose) = split_propose(m, &out);
     Reply { call: None, answer, propose }
 }
+
+// ---- grounding check -------------------------------------------------------------------------
+
+/// What the user sees, and where it comes from.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Shown {
+    /// The model's answer, which passed the checks.
+    Model(String),
+    /// The model's answer failed a check; the documented facts are shown instead.
+    Documented(String),
+}
+
+fn words(s: &str) -> Vec<String> {
+    s.split(|c: char| !c.is_alphanumeric() && c != '-' && c != '.' && c != '_')
+        .filter(|w| !w.is_empty())
+        .map(|w| w.trim_end_matches('.').to_lowercase())
+        .collect()
+}
+
+fn kv<'a>(result: &'a str, key: &str) -> Option<&'a str> {
+    result.split_whitespace().find_map(|p| p.strip_prefix(key).and_then(|r| r.strip_prefix('=')))
+}
+
+/// Checks an answer before showing it:
+/// - every version-like or size-like value and every package it names must appear in the
+///   function result or the documents;
+/// - a proposed installation must be the package the result reported as available;
+/// - an answer to a documented question must share most of its words with one document.
+///
+/// On failure the documented facts are shown, labelled as such: the first document, or the
+/// result itself. `fallback` gives the facts sentence for a tool result in the user's language.
+pub fn check(reply: &Reply, docs: &[String], fallback: &dyn Fn(&str) -> String) -> Shown {
+    let result = reply.call.as_ref().map(|c| c.2.as_str()).unwrap_or("");
+    let evidence: std::collections::HashSet<String> =
+        words(result).into_iter().chain(docs.iter().flat_map(|d| words(d))).collect();
+    let facts_ok = words(&reply.answer).iter().all(|w| {
+        // Numbers with a dot or a release suffix (versions, sizes) must come from the evidence.
+        let looks_like_fact = w.chars().any(|c| c.is_ascii_digit()) && (w.contains('.') || w.contains("-r"));
+        !looks_like_fact || evidence.contains(w)
+    });
+    let propose_ok = match (&reply.propose, kv(result, "package"), kv(result, "available")) {
+        (None, _, _) => true,
+        (Some(p), Some(pkg), Some("yes")) => p.trim() == format!("install {pkg}"),
+        _ => false,
+    };
+    let grounded = reply.call.is_some()
+        || docs.is_empty()
+        || docs.iter().any(|d| {
+            let dw: std::collections::HashSet<String> = words(d).into_iter().collect();
+            let aw = words(&reply.answer);
+            !aw.is_empty() && aw.iter().filter(|w| dw.contains(*w)).count() * 10 >= aw.len() * 6
+        });
+    if facts_ok && propose_ok && grounded && !reply.answer.is_empty() {
+        return Shown::Model(reply.answer.clone());
+    }
+    if !result.is_empty() {
+        return Shown::Documented(fallback(result));
+    }
+    Shown::Documented(docs.first().cloned().unwrap_or_default())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn reply(call: Option<&str>, answer: &str, propose: Option<&str>) -> Reply {
+        Reply {
+            call: call.map(|r| ("check_tool_compatibility".into(), "exiftool".into(), r.into())),
+            answer: answer.into(),
+            propose: propose.map(String::from),
+        }
+    }
+    const RES: &str = "tool=exiftool available=yes package=exiftool version=13.38-r0 size_mb=8.1 installed=no arch=aarch64";
+    fn facts(r: &str) -> String {
+        format!("facts: {r}")
+    }
+
+    #[test]
+    fn check_rejects_values_not_in_the_result() {
+        // Run 2 copied another tool's package and version.
+        let r = reply(Some(RES), "exiftool is already installed (sleuthkit 13.55-r0).", None);
+        assert_eq!(check(&r, &[], &facts), Shown::Documented(facts(RES)));
+    }
+
+    #[test]
+    fn check_accepts_a_grounded_answer_and_its_proposal() {
+        let r = reply(Some(RES), "exiftool is available: package exiftool, version 13.38-r0, about 8.1 MB.", Some("install exiftool"));
+        assert!(matches!(check(&r, &[], &facts), Shown::Model(_)));
+        let wrong = reply(Some(RES), "exiftool is available.", Some("install sleuthkit"));
+        assert!(matches!(check(&wrong, &[], &facts), Shown::Documented(_)));
+    }
+
+    #[test]
+    fn check_rejects_an_answer_about_another_document() {
+        let docs = vec!["cut keeps some columns of each line. Example: cut -d: -f1 /etc/passwd prints the user names.".to_string()];
+        let off = reply(None, "DNS turns names like example.com into IP addresses, like a phone book for the internet.", None);
+        assert_eq!(check(&off, &docs, &facts), Shown::Documented(docs[0].clone()));
+        let on = reply(None, "cut keeps some columns of each line. Example: cut -d: -f1 /etc/passwd prints the user names.", None);
+        assert!(matches!(check(&on, &docs, &facts), Shown::Model(_)));
+    }
+}

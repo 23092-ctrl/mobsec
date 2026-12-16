@@ -1,0 +1,54 @@
+{
+  "id": "racket",
+  "name": "Racket",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Lisp-family language for teaching and DSLs.",
+  "extensions": [
+    "rkt",
+    "rktl"
+  ],
+  "highlight": "scheme",
+  "comment": {
+    "line": ";",
+    "block": [
+      "#|",
+      "|#"
+    ]
+  },
+  "detect": [
+    "info.rkt"
+  ],
+  "lsp": {
+    "command": "racket",
+    "args": [
+      "-l",
+      "racket-langserver"
+    ],
+    "install": "if command -v apk >/dev/null; then apk add --no-cache racket && raco pkg install --auto --batch racket-langserver; else raco pkg install --auto racket-langserver; fi"
+  },
+  "packages": [
+    "racket"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Run",
+      "command": "racket ${file}",
+      "scope": "file",
+      "target": "auto",
+      "label_fr": "Exécuter"
+    },
+    {
+      "id": "test",
+      "label": "raco test",
+      "command": "raco test ${file}",
+      "scope": "file",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "general"
+  ],
+  "description_fr": "Langage de la famille Lisp pour l'enseignement et les DSL."
+}

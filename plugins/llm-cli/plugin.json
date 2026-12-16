@@ -1,0 +1,51 @@
+{
+  "id": "llm-cli",
+  "name": "llm (multi-model CLI)",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Ask any model (Claude, GPT, Gemini, Ollama) from the terminal, pipes included.",
+  "extends": [],
+  "detect": [],
+  "packages": [
+    "python3",
+    "pipx"
+  ],
+  "tasks": [
+    {
+      "id": "ask",
+      "label": "Ask a question about the file",
+      "command": "llm -s 'Explique ce code et signale les bugs.' < ${file}",
+      "scope": "file",
+      "target": "auto",
+      "label_fr": "Poser une question sur le fichier"
+    },
+    {
+      "id": "chat",
+      "label": "Chat session",
+      "command": "llm chat",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Session de chat"
+    },
+    {
+      "id": "keys",
+      "label": "Set an API key",
+      "command": "llm keys set ${LLM_PROVIDER:-openai}",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Configurer une clé API"
+    }
+  ],
+  "categories": [
+    "ai"
+  ],
+  "prepare": [
+    {
+      "label": "Install llm",
+      "check": "command -v llm",
+      "run": "pipx install llm && pipx ensurepath",
+      "label_fr": "Installer llm"
+    }
+  ],
+  "description_fr": "Interroger n'importe quel modèle (Claude, GPT, Gemini, Ollama) depuis le terminal, pipe compris."
+}

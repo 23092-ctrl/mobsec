@@ -1,0 +1,37 @@
+{
+  "id": "taskfile",
+  "name": "Task (Taskfile)",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "YAML task runner.",
+  "extends": [],
+  "detect": [
+    "Taskfile.yml",
+    "Taskfile.yaml"
+  ],
+  "packages": [
+    "go-task-task"
+  ],
+  "tasks": [
+    {
+      "id": "list",
+      "label": "List tasks",
+      "command": "go-task --list || task --list",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Lister les tâches"
+    },
+    {
+      "id": "default",
+      "label": "Default task",
+      "command": "go-task || task",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Tâche par défaut"
+    }
+  ],
+  "categories": [
+    "tooling"
+  ],
+  "description_fr": "Lanceur de tâches YAML."
+}

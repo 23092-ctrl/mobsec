@@ -1,0 +1,37 @@
+{
+  "id": "typst",
+  "name": "Typst",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Modern typesetting, a fast alternative to LaTeX.",
+  "extends": [],
+  "detect": [
+    "*.typ"
+  ],
+  "packages": [
+    "typst"
+  ],
+  "tasks": [
+    {
+      "id": "pdf",
+      "label": "Build to PDF",
+      "command": "typst compile ${file} && echo \"→ ${fileDir}/${fileStem}.pdf\"",
+      "scope": "file",
+      "target": "auto",
+      "label_fr": "Compiler en PDF"
+    },
+    {
+      "id": "watch",
+      "label": "Continuous build",
+      "command": "typst watch ${file}",
+      "scope": "file",
+      "target": "auto",
+      "background": true,
+      "label_fr": "Compilation continue"
+    }
+  ],
+  "categories": [
+    "docs"
+  ],
+  "description_fr": "Composition de documents moderne, alternative rapide à LaTeX."
+}

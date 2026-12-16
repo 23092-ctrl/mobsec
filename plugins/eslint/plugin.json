@@ -1,0 +1,53 @@
+{
+  "id": "eslint",
+  "name": "ESLint",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "JavaScript/TypeScript static analysis.",
+  "extends": [
+    "javascript",
+    "typescript"
+  ],
+  "detect": [
+    "eslint.config.js",
+    "eslint.config.mjs",
+    "eslint.config.ts",
+    ".eslintrc.json",
+    ".eslintrc.js",
+    ".eslintrc.cjs"
+  ],
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [
+    {
+      "id": "lint",
+      "label": "Lint",
+      "command": "npx eslint .",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "fix",
+      "label": "Fix",
+      "command": "npx eslint . --fix",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Corriger"
+    },
+    {
+      "id": "file",
+      "label": "Lint file",
+      "command": "npx eslint ${file}",
+      "scope": "file",
+      "target": "auto",
+      "label_fr": "Lint du fichier"
+    }
+  ],
+  "categories": [
+    "tooling",
+    "web"
+  ],
+  "description_fr": "Analyse statique JavaScript/TypeScript."
+}

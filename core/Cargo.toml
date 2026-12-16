@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["slm-runtime"]
+members = ["slm-runtime", "mobcode-core"]
 
 [profile.release]
 opt-level = 3

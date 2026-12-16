@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1"]
+
+[sub_resource type="RectangleShape2D" id="shape"]
+size = Vector2(64, 64)
+
+[node name="Main" type="Node2D"]
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(360, 640)
+script = ExtResource("1")
+
+[node name="Body" type="ColorRect" parent="Player"]
+offset_left = -32.0
+offset_top = -32.0
+offset_right = 32.0
+offset_bottom = 32.0
+color = Color(0.21, 0.45, 0.94, 1)
+
+[node name="Collision" type="CollisionShape2D" parent="Player"]
+shape = SubResource("shape")

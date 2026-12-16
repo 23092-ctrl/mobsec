@@ -1,0 +1,42 @@
+{
+  "id": "hugo",
+  "name": "Hugo",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Ultra-fast static site generator.",
+  "extends": [
+    "markdown"
+  ],
+  "detect": [
+    "hugo.toml",
+    "hugo.yaml",
+    "hugo.json"
+  ],
+  "packages": [
+    "hugo"
+  ],
+  "tasks": [
+    {
+      "id": "serve",
+      "label": "Dev server (preview)",
+      "command": "hugo server --bind 0.0.0.0 -D",
+      "scope": "project",
+      "target": "auto",
+      "background": true,
+      "label_fr": "Serveur de dev (aperçu)"
+    },
+    {
+      "id": "build",
+      "label": "Build (minified)",
+      "command": "hugo --minify",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Construire (minifié)"
+    }
+  ],
+  "categories": [
+    "docs",
+    "web"
+  ],
+  "description_fr": "Générateur de sites statiques ultra-rapide."
+}

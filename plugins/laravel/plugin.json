@@ -1,0 +1,89 @@
+{
+  "id": "laravel",
+  "name": "Laravel",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Elegant PHP framework.",
+  "extends": [
+    "php"
+  ],
+  "detect": [
+    "artisan"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "serve",
+      "label": "artisan serve",
+      "command": "php artisan serve --host 0.0.0.0 --port ${PORT:-8000}",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    },
+    {
+      "id": "migrate",
+      "label": "artisan migrate",
+      "command": "php artisan migrate --force",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "fresh",
+      "label": "migrate:fresh --seed",
+      "command": "php artisan migrate:fresh --seed --force",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "test",
+      "label": "Tests (artisan test)",
+      "command": "php artisan test",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Tests (artisan test)"
+    },
+    {
+      "id": "routes",
+      "label": "Routes",
+      "command": "php artisan route:list",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "tinker",
+      "label": "Tinker (REPL)",
+      "command": "php artisan tinker",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "make",
+      "label": "Generate (artisan make:…)",
+      "command": "php artisan make:${MAKE:-controller} ${NAME:?Définissez NAME, ex. NAME=PostController}",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Générer (artisan make:…)"
+    },
+    {
+      "id": "vite",
+      "label": "Assets (npm run dev)",
+      "command": "npm run dev -- --host",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    }
+  ],
+  "categories": [
+    "backend",
+    "web"
+  ],
+  "prepare": [
+    {
+      "label": "Set up .env, key and SQLite database",
+      "check": "[ -f .env ] && grep -q '^APP_KEY=base64' .env",
+      "run": "{ [ -f .env ] || cp .env.example .env; } && php artisan key:generate --force && { ! grep -q '^DB_CONNECTION=sqlite' .env || { mkdir -p database && touch database/database.sqlite; }; }",
+      "label_fr": "Configurer .env, clé et base SQLite"
+    }
+  ],
+  "description_fr": "Framework PHP élégant."
+}

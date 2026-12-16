@@ -1,0 +1,47 @@
+{
+  "id": "mdbook",
+  "name": "mdBook",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Books and guides in Markdown (Rust Book style).",
+  "extends": [
+    "markdown"
+  ],
+  "detect": [
+    "book.toml"
+  ],
+  "packages": [
+    "mdbook"
+  ],
+  "tasks": [
+    {
+      "id": "build",
+      "label": "Build the book",
+      "command": "mdbook build",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Construire le livre"
+    },
+    {
+      "id": "serve",
+      "label": "Live preview (port 3000)",
+      "command": "mdbook serve -n 0.0.0.0 -p 3000",
+      "scope": "project",
+      "target": "auto",
+      "background": true,
+      "label_fr": "Aperçu en direct (port 3000)"
+    },
+    {
+      "id": "test",
+      "label": "Test the Rust examples",
+      "command": "mdbook test",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Tester les exemples Rust"
+    }
+  ],
+  "categories": [
+    "docs"
+  ],
+  "description_fr": "Livres et guides en Markdown (style Rust Book)."
+}

@@ -1,0 +1,40 @@
+{
+  "id": "ansible",
+  "name": "Ansible",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Configuration automation.",
+  "extends": [
+    "yaml"
+  ],
+  "detect": [
+    "ansible.cfg",
+    "playbook.yml",
+    "site.yml"
+  ],
+  "packages": [
+    "ansible"
+  ],
+  "tasks": [
+    {
+      "id": "check",
+      "label": "Dry run (--check)",
+      "command": "ansible-playbook site.yml --check",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Simulation (--check)"
+    },
+    {
+      "id": "apply",
+      "label": "Apply",
+      "command": "ansible-playbook site.yml",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Appliquer"
+    }
+  ],
+  "categories": [
+    "devops"
+  ],
+  "description_fr": "Automatisation de configuration."
+}

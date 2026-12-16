@@ -1,0 +1,27 @@
+{
+  "id": "makefile",
+  "name": "Makefile",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Build automation.",
+  "extensions": [
+    "mk",
+    "mak"
+  ],
+  "highlight": "makefile",
+  "comment": {
+    "line": "#"
+  },
+  "filenames": [
+    "Makefile",
+    "makefile",
+    "GNUmakefile"
+  ],
+  "packages": [],
+  "tasks": [],
+  "categories": [
+    "systems",
+    "scripting"
+  ],
+  "description_fr": "Automatisation de builds."
+}

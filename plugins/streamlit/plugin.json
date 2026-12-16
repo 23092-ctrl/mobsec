@@ -1,0 +1,31 @@
+{
+  "id": "streamlit",
+  "name": "Streamlit",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Data apps in pure Python.",
+  "extends": [
+    "python"
+  ],
+  "detect": [
+    "requirements.txt",
+    "pyproject.toml"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "streamlit run",
+      "command": "python3 -m streamlit run ${file} --server.address 0.0.0.0",
+      "scope": "file",
+      "target": "auto",
+      "background": true
+    }
+  ],
+  "detect_contains": "streamlit",
+  "categories": [
+    "data",
+    "web"
+  ],
+  "description_fr": "Apps data en Python pur."
+}

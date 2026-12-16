@@ -1,0 +1,61 @@
+{
+  "id": "go-quality",
+  "name": "Go : vet, race, golangci-lint",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Go quality and tests across all packages.",
+  "extends": [
+    "go"
+  ],
+  "detect": [
+    "go.mod"
+  ],
+  "packages": [
+    "go",
+    "golangci-lint"
+  ],
+  "tasks": [
+    {
+      "id": "vet",
+      "label": "go vet",
+      "command": "go vet ./...",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "race",
+      "label": "Tests with the race detector",
+      "command": "go test -race ./...",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Tests avec détecteur de courses"
+    },
+    {
+      "id": "lint",
+      "label": "golangci-lint",
+      "command": "golangci-lint run ./...",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "cover",
+      "label": "Coverage",
+      "command": "go test -cover ./...",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Couverture"
+    },
+    {
+      "id": "tidy",
+      "label": "go mod tidy",
+      "command": "go mod tidy",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "categories": [
+    "tooling",
+    "backend"
+  ],
+  "description_fr": "Qualité et tests Go sur tous les paquets."
+}

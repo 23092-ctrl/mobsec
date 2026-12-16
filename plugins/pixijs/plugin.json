@@ -1,0 +1,51 @@
+{
+  "id": "pixijs",
+  "name": "PixiJS (2D web)",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Fast WebGL 2D rendering for games and animations.",
+  "extends": [
+    "javascript",
+    "typescript"
+  ],
+  "detect": [
+    "package.json"
+  ],
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [
+    {
+      "id": "dev",
+      "label": "Run the game (preview)",
+      "command": "npm run dev -- --host",
+      "scope": "project",
+      "target": "auto",
+      "background": true,
+      "label_fr": "Lancer le jeu (aperçu)"
+    },
+    {
+      "id": "build",
+      "label": "Production build",
+      "command": "npm run build",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Build de production"
+    }
+  ],
+  "detect_contains": "pixi.js",
+  "categories": [
+    "game",
+    "web"
+  ],
+  "prepare": [
+    {
+      "label": "Install dependencies (node_modules)",
+      "check": "[ ! -f package.json ] || { [ -d node_modules ] && [ ! package.json -nt node_modules ]; }",
+      "run": "if [ -f pnpm-lock.yaml ]; then npx --yes pnpm install; elif [ -f yarn.lock ]; then npx --yes yarn install; elif [ -f bun.lockb ] || [ -f bun.lock ]; then npx --yes bun install; else npm install; fi && touch node_modules",
+      "label_fr": "Installer les dépendances (node_modules)"
+    }
+  ],
+  "description_fr": "Rendu 2D WebGL rapide pour jeux et animations."
+}

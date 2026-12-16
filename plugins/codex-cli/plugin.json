@@ -1,0 +1,49 @@
+{
+  "id": "codex-cli",
+  "name": "OpenAI Codex CLI",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "OpenAI's coding agent in the terminal (ChatGPT account or OPENAI_API_KEY).",
+  "extends": [],
+  "detect": [
+    "AGENTS.md"
+  ],
+  "packages": [
+    "nodejs",
+    "npm",
+    "libgcc",
+    "libstdc++",
+    "ripgrep",
+    "git"
+  ],
+  "tasks": [
+    {
+      "id": "start",
+      "label": "Start Codex (agent)",
+      "command": "codex",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Lancer Codex (agent)"
+    },
+    {
+      "id": "exec",
+      "label": "Non-interactive task",
+      "command": "codex exec \"${MOBCODE_MESSAGE:-Explique la structure de ce projet}\"",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Tâche non interactive"
+    }
+  ],
+  "categories": [
+    "ai"
+  ],
+  "prepare": [
+    {
+      "label": "Install Codex CLI",
+      "check": "command -v codex",
+      "run": "npm i -g @openai/codex",
+      "label_fr": "Installer Codex CLI"
+    }
+  ],
+  "description_fr": "Agent de code d'OpenAI dans le terminal (compte ChatGPT ou OPENAI_API_KEY)."
+}

@@ -1,0 +1,32 @@
+{
+  "id": "typedoc",
+  "name": "TypeDoc",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "TypeScript API documentation.",
+  "extends": [
+    "typescript"
+  ],
+  "detect": [
+    "typedoc.json"
+  ],
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [
+    {
+      "id": "gen",
+      "label": "Generate the API docs",
+      "command": "npx --yes typedoc",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Générer la doc d'API"
+    }
+  ],
+  "categories": [
+    "docs",
+    "web"
+  ],
+  "description_fr": "Documentation d'API TypeScript."
+}

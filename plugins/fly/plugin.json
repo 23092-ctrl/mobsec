@@ -1,0 +1,24 @@
+{
+  "id": "fly",
+  "name": "Fly.io",
+  "kind": "deploy",
+  "version": "1.0.0",
+  "description": "Remote build at Fly.io: nothing to compile on the phone.",
+  "packages": [],
+  "tasks": [
+    {
+      "id": "deploy",
+      "label": "fly deploy",
+      "command": "flyctl deploy --remote-only",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "detect": [
+    "fly.toml"
+  ],
+  "categories": [
+    "devops"
+  ],
+  "description_fr": "Build distant chez Fly.io : rien à compiler sur le téléphone."
+}

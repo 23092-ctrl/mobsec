@@ -1,0 +1,52 @@
+{
+  "id": "eas",
+  "name": "Expo EAS (build cloud)",
+  "kind": "deploy",
+  "version": "1.0.0",
+  "description": "Builds the Android/iOS app on Expo's servers: ideal from a phone.",
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [
+    {
+      "id": "android",
+      "label": "Android build (cloud)",
+      "command": "npx --yes eas-cli build -p android --non-interactive",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Build Android (cloud)"
+    },
+    {
+      "id": "ios",
+      "label": "iOS build (cloud)",
+      "command": "npx --yes eas-cli build -p ios --non-interactive",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Build iOS (cloud)"
+    },
+    {
+      "id": "submit",
+      "label": "Publish to the stores",
+      "command": "npx --yes eas-cli submit",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Publier sur les stores"
+    },
+    {
+      "id": "update",
+      "label": "OTA update",
+      "command": "npx --yes eas-cli update --auto",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Mise à jour OTA"
+    }
+  ],
+  "detect": [
+    "eas.json"
+  ],
+  "categories": [
+    "devops"
+  ],
+  "description_fr": "Compile l'app Android/iOS sur les serveurs d'Expo : idéal depuis un téléphone."
+}

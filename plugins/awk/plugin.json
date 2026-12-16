@@ -1,0 +1,32 @@
+{
+  "id": "awk",
+  "name": "AWK",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Text and column processing.",
+  "extensions": [
+    "awk"
+  ],
+  "highlight": "awk",
+  "comment": {
+    "line": "#"
+  },
+  "packages": [
+    "gawk"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Run on ${AWK_INPUT:-/dev/stdin}",
+      "command": "gawk -f ${file} ${AWK_INPUT:-}",
+      "scope": "file",
+      "target": "auto",
+      "label_fr": "Exécuter sur ${AWK_INPUT:-/dev/stdin}"
+    }
+  ],
+  "categories": [
+    "scripting",
+    "data"
+  ],
+  "description_fr": "Traitement de texte et de colonnes."
+}

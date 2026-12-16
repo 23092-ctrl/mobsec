@@ -1,0 +1,38 @@
+{
+  "id": "react",
+  "name": "React (Vite)",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Web interfaces with React and Vite.",
+  "extends": [
+    "javascript",
+    "typescript"
+  ],
+  "detect": [
+    "package.json"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "dev",
+      "label": "Dev server",
+      "command": "npm run dev -- --host 0.0.0.0 --port 5173",
+      "scope": "project",
+      "target": "auto",
+      "background": true,
+      "label_fr": "Serveur de dev"
+    },
+    {
+      "id": "build",
+      "label": "npm run build",
+      "command": "npm run build",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "detect_contains": "\"react\"",
+  "categories": [
+    "web"
+  ],
+  "description_fr": "Interfaces web avec React et Vite."
+}

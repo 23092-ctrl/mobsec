@@ -1,0 +1,54 @@
+{
+  "id": "symfony",
+  "name": "Symfony",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Professional PHP framework.",
+  "extends": [
+    "php"
+  ],
+  "detect": [
+    "composer.json"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "serve",
+      "label": "PHP server",
+      "command": "php -S 0.0.0.0:${PORT:-8000} -t public",
+      "scope": "project",
+      "target": "auto",
+      "background": true,
+      "label_fr": "Serveur PHP"
+    },
+    {
+      "id": "console",
+      "label": "bin/console (list)",
+      "command": "php bin/console list",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "bin/console (liste)"
+    },
+    {
+      "id": "cache",
+      "label": "Clear the cache",
+      "command": "php bin/console cache:clear",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Vider le cache"
+    },
+    {
+      "id": "test",
+      "label": "Tests",
+      "command": "php bin/phpunit",
+      "scope": "project",
+      "target": "auto"
+    }
+  ],
+  "detect_contains": "symfony",
+  "categories": [
+    "backend",
+    "web"
+  ],
+  "description_fr": "Framework PHP professionnel."
+}

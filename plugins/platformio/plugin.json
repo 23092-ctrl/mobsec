@@ -1,0 +1,40 @@
+{
+  "id": "platformio",
+  "name": "PlatformIO (embedded)",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Firmware for microcontrollers.",
+  "extends": [
+    "cpp",
+    "c",
+    "arduino"
+  ],
+  "detect": [
+    "platformio.ini"
+  ],
+  "packages": [
+    "py3-pip"
+  ],
+  "tasks": [
+    {
+      "id": "build",
+      "label": "pio run",
+      "command": "pio run",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "upload",
+      "label": "Upload (remote)",
+      "command": "pio run -t upload",
+      "scope": "project",
+      "target": "remote",
+      "label_fr": "Téléverser (distant)"
+    }
+  ],
+  "categories": [
+    "embedded",
+    "systems"
+  ],
+  "description_fr": "Firmware pour microcontrôleurs."
+}

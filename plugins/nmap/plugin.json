@@ -1,0 +1,35 @@
+{
+  "id": "nmap",
+  "name": "Nmap (network audit)",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Service discovery and auditing. Only on systems you are authorized to test.",
+  "extends": [],
+  "detect": [],
+  "packages": [
+    "nmap"
+  ],
+  "tasks": [
+    {
+      "id": "scan",
+      "label": "Scan a target's ports",
+      "command": "nmap -sT -Pn -T4 --top-ports 1000 -sV ${TARGET:?Définissez TARGET dans .mobcode/env}",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Scanner les ports d'une cible"
+    },
+    {
+      "id": "local",
+      "label": "Scan the local network (discovery)",
+      "command": "nmap -sn ${NETWORK:-192.168.1.0/24}",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Scanner le réseau local (découverte)"
+    }
+  ],
+  "categories": [
+    "security",
+    "devops"
+  ],
+  "description_fr": "Découverte et audit de services. Uniquement sur des systèmes que vous êtes autorisé à tester."
+}

@@ -1,0 +1,38 @@
+{
+  "id": "ada",
+  "name": "Ada",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Safety-critical and embedded software (GNAT).",
+  "extensions": [
+    "adb",
+    "ads",
+    "ada"
+  ],
+  "highlight": "ada",
+  "comment": {
+    "line": "--"
+  },
+  "detect": [
+    "*.gpr"
+  ],
+  "packages": [
+    "gcc-gnat",
+    "musl-dev"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Build and run (GNAT)",
+      "command": "mkdir -p /tmp/gnat && gnatmake -q -D /tmp/gnat -o /tmp/${fileStem} ${file} && /tmp/${fileStem}",
+      "scope": "file",
+      "target": "auto",
+      "label_fr": "Compiler et exécuter (GNAT)"
+    }
+  ],
+  "categories": [
+    "systems",
+    "embedded"
+  ],
+  "description_fr": "Logiciels critiques et embarqués (GNAT)."
+}

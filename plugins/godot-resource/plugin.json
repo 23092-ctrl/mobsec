@@ -1,0 +1,28 @@
+{
+  "id": "godot-resource",
+  "name": "Godot Scenes & Resources",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Godot Scenes & Resources language support",
+  "extensions": [
+    "tscn",
+    "tres",
+    "godot",
+    "import",
+    "gdextension"
+  ],
+  "highlight": "ini",
+  "comment": {
+    "line": ";"
+  },
+  "filenames": [
+    "project.godot",
+    "export_presets.cfg"
+  ],
+  "packages": [],
+  "tasks": [],
+  "categories": [
+    "general"
+  ],
+  "description_fr": "Support du langage Godot Scenes & Resources"
+}

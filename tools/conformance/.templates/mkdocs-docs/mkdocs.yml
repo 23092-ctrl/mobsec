@@ -1,0 +1,12 @@
+site_name: demo
+theme:
+  name: material
+  language: fr
+  palette:
+    - scheme: slate
+      primary: indigo
+  features: [navigation.instant, search.suggest, content.code.copy]
+markdown_extensions: [admonition, tables, toc, pymdownx.superfences, pymdownx.tasklist]
+nav:
+  - Accueil: index.md
+  - Guide: guide.md

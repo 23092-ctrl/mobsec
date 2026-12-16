@@ -1,0 +1,25 @@
+{
+  "id": "gdshader",
+  "name": "Godot Shader",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Godot Shader language support",
+  "extensions": [
+    "gdshader",
+    "gdshaderinc"
+  ],
+  "highlight": "glsl",
+  "comment": {
+    "line": "//",
+    "block": [
+      "/*",
+      "*/"
+    ]
+  },
+  "packages": [],
+  "tasks": [],
+  "categories": [
+    "general"
+  ],
+  "description_fr": "Support du langage Godot Shader"
+}

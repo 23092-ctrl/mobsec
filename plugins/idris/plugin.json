@@ -1,0 +1,47 @@
+{
+  "id": "idris",
+  "name": "Idris 2",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "Programming with dependent types.",
+  "extensions": [
+    "idr",
+    "lidr"
+  ],
+  "highlight": "haskell",
+  "comment": {
+    "line": "--",
+    "block": [
+      "{-",
+      "-}"
+    ]
+  },
+  "detect": [
+    "*.ipkg"
+  ],
+  "packages": [
+    "idris2"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Run main",
+      "command": "idris2 ${file} -x main",
+      "scope": "file",
+      "target": "auto",
+      "label_fr": "Exécuter main"
+    },
+    {
+      "id": "check",
+      "label": "Type check",
+      "command": "idris2 --check ${file}",
+      "scope": "file",
+      "target": "auto",
+      "label_fr": "Vérifier les types"
+    }
+  ],
+  "categories": [
+    "general"
+  ],
+  "description_fr": "Programmation avec types dépendants."
+}

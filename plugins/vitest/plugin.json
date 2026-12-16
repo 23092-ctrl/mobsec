@@ -1,0 +1,51 @@
+{
+  "id": "vitest",
+  "name": "Vitest",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Fast tests for Vite.",
+  "extends": [
+    "javascript",
+    "typescript"
+  ],
+  "detect": [
+    "vitest.config.ts",
+    "vitest.config.js",
+    "vitest.config.mts"
+  ],
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [
+    {
+      "id": "test",
+      "label": "Tests",
+      "command": "npx vitest run",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "watch",
+      "label": "Tests in watch mode",
+      "command": "npx vitest",
+      "scope": "project",
+      "target": "auto",
+      "background": true,
+      "label_fr": "Tests en continu"
+    },
+    {
+      "id": "cov",
+      "label": "Coverage",
+      "command": "npx vitest run --coverage",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Couverture"
+    }
+  ],
+  "categories": [
+    "tooling",
+    "web"
+  ],
+  "description_fr": "Tests rapides pour Vite."
+}

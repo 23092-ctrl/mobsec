@@ -1,0 +1,40 @@
+{
+  "id": "tsc-projects",
+  "name": "TypeScript (project references)",
+  "kind": "tool",
+  "version": "1.0.0",
+  "description": "Incremental builds of large TypeScript projects (project references).",
+  "extends": [
+    "typescript"
+  ],
+  "detect": [
+    "tsconfig.json"
+  ],
+  "packages": [
+    "nodejs",
+    "npm"
+  ],
+  "tasks": [
+    {
+      "id": "build",
+      "label": "tsc --build",
+      "command": "npx tsc --build",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "watch",
+      "label": "tsc --build --watch",
+      "command": "npx tsc --build --watch",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    }
+  ],
+  "categories": [
+    "tooling",
+    "web"
+  ],
+  "detect_contains": "references",
+  "description_fr": "Build incrémental des grands projets TypeScript (project references)."
+}

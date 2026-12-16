@@ -1,0 +1,30 @@
+{
+  "id": "fastapi",
+  "name": "FastAPI",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Fast, typed Python APIs.",
+  "extends": [
+    "python"
+  ],
+  "detect": [
+    "requirements.txt",
+    "pyproject.toml"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "dev",
+      "label": "uvicorn --reload",
+      "command": "python3 -m uvicorn main:app --host 0.0.0.0 --reload",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    }
+  ],
+  "detect_contains": "fastapi",
+  "categories": [
+    "backend"
+  ],
+  "description_fr": "API Python rapides et typées."
+}

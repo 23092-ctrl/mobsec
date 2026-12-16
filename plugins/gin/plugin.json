@@ -1,0 +1,29 @@
+{
+  "id": "gin",
+  "name": "Go · Gin",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Go web framework.",
+  "extends": [
+    "go"
+  ],
+  "detect": [
+    "go.mod"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "go run .",
+      "command": "go run .",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    }
+  ],
+  "detect_contains": "gin-gonic",
+  "categories": [
+    "backend"
+  ],
+  "description_fr": "Framework web Go."
+}

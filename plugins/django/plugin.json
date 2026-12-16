@@ -1,0 +1,51 @@
+{
+  "id": "django",
+  "name": "Django",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "“Batteries included” Python web framework.",
+  "extends": [
+    "python"
+  ],
+  "detect": [
+    "manage.py"
+  ],
+  "packages": [],
+  "tasks": [
+    {
+      "id": "runserver",
+      "label": "runserver",
+      "command": "python3 manage.py runserver 0.0.0.0:8000",
+      "scope": "project",
+      "target": "auto",
+      "background": true
+    },
+    {
+      "id": "migrate",
+      "label": "migrate",
+      "command": "python3 manage.py migrate",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "makemigrations",
+      "label": "makemigrations",
+      "command": "python3 manage.py makemigrations",
+      "scope": "project",
+      "target": "auto"
+    },
+    {
+      "id": "test",
+      "label": "Django tests",
+      "command": "python3 manage.py test",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Tests Django"
+    }
+  ],
+  "categories": [
+    "backend",
+    "web"
+  ],
+  "description_fr": "Framework web Python « batteries included »."
+}

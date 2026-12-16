@@ -1,0 +1,44 @@
+{
+  "id": "octave",
+  "name": "Octave / MATLAB",
+  "kind": "language",
+  "version": "1.0.0",
+  "description": "MATLAB-compatible numerical computing (GNU Octave).",
+  "extensions": [
+    "m",
+    "mat"
+  ],
+  "highlight": "matlab",
+  "comment": {
+    "line": "%",
+    "block": [
+      "%{",
+      "%}"
+    ]
+  },
+  "packages": [
+    "octave"
+  ],
+  "tasks": [
+    {
+      "id": "run",
+      "label": "Run (GNU Octave)",
+      "command": "XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/tmp} octave --no-gui --quiet ${file}",
+      "scope": "file",
+      "target": "auto",
+      "label_fr": "Exécuter (GNU Octave)"
+    },
+    {
+      "id": "repl",
+      "label": "Octave console",
+      "command": "XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/tmp} octave --no-gui --quiet",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Console Octave"
+    }
+  ],
+  "categories": [
+    "data"
+  ],
+  "description_fr": "Calcul numérique compatible MATLAB (GNU Octave)."
+}

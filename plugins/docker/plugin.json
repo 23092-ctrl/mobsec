@@ -1,0 +1,36 @@
+{
+  "id": "docker",
+  "name": "Docker (remote host)",
+  "kind": "deploy",
+  "version": "1.0.0",
+  "description": "Builds the image on the remote host (Docker isn't available on Android).",
+  "packages": [
+    "docker-cli",
+    "cmd:ssh"
+  ],
+  "tasks": [
+    {
+      "id": "build-push",
+      "label": "Build + push image",
+      "command": "docker build -t \"$IMAGE\" . && docker push \"$IMAGE\"",
+      "scope": "project",
+      "target": "remote",
+      "label_fr": "Build + push image"
+    },
+    {
+      "id": "run",
+      "label": "Deploy the container",
+      "command": "ssh \"$DEPLOY_HOST\" \"docker pull $IMAGE && docker rm -f app; docker run -d --name app -p 80:${PORT:-8080} $IMAGE\"",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Déployer le conteneur"
+    }
+  ],
+  "detect": [
+    "Dockerfile"
+  ],
+  "categories": [
+    "devops"
+  ],
+  "description_fr": "Construit l'image sur l'hôte distant (Docker n'est pas disponible sur Android)."
+}

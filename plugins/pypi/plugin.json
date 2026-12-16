@@ -1,0 +1,33 @@
+{
+  "id": "pypi",
+  "name": "PyPI (publish a package)",
+  "kind": "deploy",
+  "version": "1.0.0",
+  "description": "",
+  "packages": [
+    "python3",
+    "py3-build",
+    "twine"
+  ],
+  "tasks": [
+    {
+      "id": "build",
+      "label": "Build",
+      "command": "python3 -m build",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Construire"
+    },
+    {
+      "id": "upload",
+      "label": "Publish",
+      "command": "twine upload dist/*",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Publier"
+    }
+  ],
+  "categories": [
+    "devops"
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "ssh-rsync",
+  "name": "SSH / rsync",
+  "kind": "deploy",
+  "version": "1.0.0",
+  "description": "Copies the project to a server. Variables DEPLOY_HOST, DEPLOY_PATH, DEPLOY_RESTART in .mobcode/env.",
+  "packages": [
+    "rsync",
+    "cmd:ssh"
+  ],
+  "tasks": [
+    {
+      "id": "sync",
+      "label": "Sync to the server",
+      "command": "rsync -az --delete --exclude .git ./ \"$DEPLOY_HOST:$DEPLOY_PATH\"",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Synchroniser vers le serveur"
+    },
+    {
+      "id": "restart",
+      "label": "Restart the service",
+      "command": "ssh \"$DEPLOY_HOST\" \"$DEPLOY_RESTART\"",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Redémarrer le service"
+    }
+  ],
+  "categories": [
+    "devops"
+  ],
+  "description_fr": "Copie le projet sur un serveur. Variables DEPLOY_HOST, DEPLOY_PATH, DEPLOY_RESTART dans .mobcode/env."
+}

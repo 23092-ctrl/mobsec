@@ -1,0 +1,49 @@
+{
+  "id": "sphinx",
+  "name": "Sphinx",
+  "kind": "framework",
+  "version": "1.0.0",
+  "description": "Python documentation (reStructuredText / MyST).",
+  "extends": [
+    "python"
+  ],
+  "detect": [
+    "docs/conf.py",
+    "conf.py"
+  ],
+  "packages": [
+    "py3-sphinx",
+    "python3"
+  ],
+  "tasks": [
+    {
+      "id": "html",
+      "label": "Generate the HTML",
+      "command": "d=$( [ -f docs/conf.py ] && echo docs || echo . ); sphinx-build -b html \"$d\" _build/html",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Générer le HTML"
+    },
+    {
+      "id": "serve",
+      "label": "Preview (port 8000)",
+      "command": "python3 -m http.server -d _build/html 8000",
+      "scope": "project",
+      "target": "auto",
+      "background": true,
+      "label_fr": "Aperçu (port 8000)"
+    },
+    {
+      "id": "check",
+      "label": "Check links",
+      "command": "d=$( [ -f docs/conf.py ] && echo docs || echo . ); sphinx-build -b linkcheck \"$d\" _build/linkcheck",
+      "scope": "project",
+      "target": "auto",
+      "label_fr": "Vérifier les liens"
+    }
+  ],
+  "categories": [
+    "docs"
+  ],
+  "description_fr": "Documentation Python (reStructuredText / MyST)."
+}

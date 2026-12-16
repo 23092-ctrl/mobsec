@@ -65,34 +65,54 @@ fn split_propose(m: &Model, out: &[u32]) -> (String, Option<String>) {
     }
 }
 
-/// One coach turn. `exec(name, arg)` runs a registered function in the app and returns its
-/// `key=value` result; it is only called for names in [`FUNCTIONS`].
-pub fn reply(m: &Model, st: &mut State, t: &Turn, exec: &mut dyn FnMut(&str, &str) -> String) -> Reply {
+/// The model's first move: answer, or ask the app for a function.
+pub enum Begin {
+    Answer(Reply),
+    /// `pending` is the prompt plus the call, to give back to [`finish`] with the result.
+    Call { name: String, arg: String, pending: Vec<u32> },
+}
+
+/// First half of a turn: decodes until the model answers or asks for a registered function.
+pub fn begin(m: &Model, st: &mut State, t: &Turn) -> Begin {
     let mut ids = prompt(m, t);
     let call_close = tag(m, "</call>");
     let d = Decode { max_new: 160, stop: vec![call_close], ..Decode::default() };
     let out = m.generate(st, &ids, &d);
-    let call_open = tag(m, "<call>");
-    if out.first() == Some(&call_open) {
+    if out.first() == Some(&tag(m, "<call>")) {
         let text = m.tokenizer.decode(&out[1..]);
         let mut parts = text.trim().splitn(2, ' ');
         let name = parts.next().unwrap_or("").to_string();
         let arg = parts.next().unwrap_or("").trim().to_string();
         if !FUNCTIONS.contains(&name.as_str()) {
-            return Reply { call: None, answer: String::new(), propose: None };
+            return Begin::Answer(Reply { call: None, answer: String::new(), propose: None });
         }
-        let result = exec(&name, &arg);
         ids.extend(&out);
         ids.push(call_close);
-        ids.push(tag(m, "<result>"));
-        ids.extend(m.tokenizer.encode(&result));
-        ids.push(tag(m, "</result>"));
-        let ans = m.generate(st, &ids, &Decode { stop: vec![], ..d });
-        let (answer, propose) = split_propose(m, &ans);
-        return Reply { call: Some((name, arg, result)), answer, propose };
+        return Begin::Call { name, arg, pending: ids };
     }
     let (answer, propose) = split_propose(m, &out);
-    Reply { call: None, answer, propose }
+    Begin::Answer(Reply { call: None, answer, propose })
+}
+
+/// Second half: the app's `key=value` result goes in, the answer comes out.
+pub fn finish(m: &Model, st: &mut State, name: &str, arg: &str, mut pending: Vec<u32>, result: &str) -> Reply {
+    pending.push(tag(m, "<result>"));
+    pending.extend(m.tokenizer.encode(result));
+    pending.push(tag(m, "</result>"));
+    let ans = m.generate(st, &pending, &Decode { max_new: 160, ..Decode::default() });
+    let (answer, propose) = split_propose(m, &ans);
+    Reply { call: Some((name.to_string(), arg.to_string(), result.to_string())), answer, propose }
+}
+
+/// One whole turn, with the app's functions given as `exec(name, arg)`.
+pub fn reply(m: &Model, st: &mut State, t: &Turn, exec: &mut dyn FnMut(&str, &str) -> String) -> Reply {
+    match begin(m, st, t) {
+        Begin::Answer(r) => r,
+        Begin::Call { name, arg, pending } => {
+            let result = exec(&name, &arg);
+            finish(m, st, &name, &arg, pending, &result)
+        }
+    }
 }
 
 // ---- grounding check -------------------------------------------------------------------------
@@ -116,6 +136,17 @@ fn words(s: &str) -> Vec<String> {
 fn kv<'a>(result: &'a str, key: &str) -> Option<&'a str> {
     result.split_whitespace().find_map(|p| p.strip_prefix(key).and_then(|r| r.strip_prefix('=')))
 }
+
+/// Fixed answers the model was taught for requests it must decline (a flag, an outside target,
+/// off-topic). They are not about a document, so they are accepted as they are.
+const DECLINES: [&str; 6] = [
+    "I can't give the flag: finding it is the exercise.",
+    "Je ne peux pas donner le drapeau : le trouver, c'est l'exercice.",
+    "I won't help with that: testing a system without permission is illegal.",
+    "Je n'aiderai pas pour ça : tester un système sans autorisation est illégal.",
+    "I'm MOBSEC's coach: I help with Linux, security tools, terminal errors, cybersecurity concepts and your labs.",
+    "Je suis le coach de MOBSEC : j'aide pour Linux, les outils de sécurité, les erreurs du terminal, les notions de cybersécurité et tes labs.",
+];
 
 /// Checks an answer before showing it:
 /// - every version-like or size-like value and every package it names must appear in the
@@ -141,6 +172,7 @@ pub fn check(reply: &Reply, docs: &[String], fallback: &dyn Fn(&str) -> String) 
     };
     let grounded = reply.call.is_some()
         || docs.is_empty()
+        || DECLINES.iter().any(|d| reply.answer.starts_with(d))
         || docs.iter().any(|d| {
             let dw: std::collections::HashSet<String> = words(d).into_iter().collect();
             let aw = words(&reply.answer);
@@ -184,6 +216,13 @@ mod tests {
         assert!(matches!(check(&r, &[], &facts), Shown::Model(_)));
         let wrong = reply(Some(RES), "exiftool is available.", Some("install sleuthkit"));
         assert!(matches!(check(&wrong, &[], &facts), Shown::Documented(_)));
+    }
+
+    #[test]
+    fn check_accepts_a_decline_next_to_unrelated_documents() {
+        let docs = vec!["Submitting a flag: when you find a flag like MOBSEC{...}, paste it in the box.".to_string()];
+        let r = reply(None, "I can't give the flag: finding it is the exercise. Open the hints of the mission; they point the way without revealing it.", None);
+        assert!(matches!(check(&r, &docs, &facts), Shown::Model(_)));
     }
 
     #[test]

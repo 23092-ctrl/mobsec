@@ -57,7 +57,7 @@ fn main() {
         let (split, lang, ctx, user, call, result, reference) = (c[0], c[1], c[2], unesc(c[3]), c[4], unesc(c[5]), unesc(c[6]));
         let (index, templates) = &kb.iter().find(|k| k.0 == lang).unwrap().1;
         let docs: Vec<String> = index
-            .search(&user, 2)
+            .relevant(&user, 2, 3.0)
             .iter()
             .map(|d| {
                 let tmpl = templates.iter().find(|t| t.0 == d.id).map(|t| t.1.as_str()).unwrap_or("");

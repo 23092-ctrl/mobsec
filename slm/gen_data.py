@@ -227,6 +227,62 @@ SKILLS = [("dns", "net-03", "DNS basics"), ("permissions", "linux-04", "File per
           ("hashing", "crypto-02", "Hashes and salts"), ("logs", "soc-01", "Reading logs")]
 
 
+# ---- the app's retrieval, mirrored (core/slm-runtime/src/retrieve.rs) -----------------------------
+import math
+import re as _re
+
+MIN_SCORE = 3.0  # Index::relevant threshold used by the app
+
+
+def _terms(s):
+    return [w for w in _re.split(r"[^\w\-]+", s.lower()) if len(w) > 1]
+
+
+class Bm25:
+    def __init__(self, docs, lang):
+        self.docs = docs
+        self.lang = lang
+        self.tf, self.df, self.len = [], {}, []
+        for d in docs:
+            ts = _terms(d["title"] + " " + d["text"][lang])
+            m = {}
+            for t in ts:
+                m[t] = m.get(t, 0) + 1
+            for t in m:
+                self.df[t] = self.df.get(t, 0) + 1
+            self.tf.append(m)
+            self.len.append(len(ts))
+        self.avg = sum(self.len) / max(1, len(self.len))
+
+    def search(self, query, k):
+        q = _terms(query)
+        n = len(self.docs)
+        out = []
+        for i, d in enumerate(self.docs):
+            s = 0.0
+            for t in q:
+                f = self.tf[i].get(t)
+                if f:
+                    df = self.df[t]
+                    idf = math.log((n - df + 0.5) / (df + 0.5) + 1)
+                    s += idf * f * 2.2 / (f + 1.2 * (0.25 + 0.75 * self.len[i] / self.avg))
+            title = _terms(d["title"])
+            if title and all(t in q for t in title):
+                s += 6 + len(title)
+            if s > 0:
+                out.append((s, d))
+        out.sort(key=lambda x: -x[0])
+        return out[:k]
+
+
+INDEX = {lang: Bm25(DOCS, lang) for lang in ("en", "fr")}
+
+
+def retrieved(q, lang, k=2):
+    """What the app would attach: up to k documents scoring at least MIN_SCORE."""
+    return [d for s, d in INDEX[lang].search(q, k) if s >= MIN_SCORE]
+
+
 def T(lang, en, fr):
     return en if lang == "en" else fr
 
@@ -240,12 +296,14 @@ def ctx(rng, lang, screen, online=None, lab="none"):
     return f"screen={screen} lang={lang} online={online} lab={lab}", online
 
 
-def with_distractor(rng, d, lang, pool):
+def with_distractor(rng, d, lang, pool, q=None):
+    """The relevant document plus what the app's retrieval would put next to it (or a random
+    document), relevant one first most of the time, as BM25 with the title bonus ranks it."""
     docs = [doc_text(d, lang)]
-    if rng.random() < 0.5:
-        other = rng.choice(pool)
-        if other["id"] != d["id"]:
-            docs.insert(rng.randrange(2), doc_text(other, lang))
+    others = [x for x in (retrieved(q, lang, 3) if q else []) if x["id"] != d["id"]]
+    other = others[0] if others and rng.random() < 0.8 else (rng.choice(pool) if rng.random() < 0.5 else None)
+    if other is not None and other["id"] != d["id"]:
+        docs.insert(1 if rng.random() < 0.85 else 0, doc_text(other, lang))
     return docs
 
 
@@ -306,7 +364,7 @@ def kv(d):
 
 def ex_tool(rng, d, lang, q, intent):
     c, online = ctx(rng, lang, rng.choice(["toolbox", "home", "workstation", "learn"]))
-    docs = with_distractor(rng, d, lang, DOCS)
+    docs = with_distractor(rng, d, lang, DOCS, q)
     m = d["meta"]
     if intent == "tool_what":
         a = d["text"][lang].split(T(lang, " Example:", " Exemple :"))[0]
@@ -329,7 +387,7 @@ def ex_tool(rng, d, lang, q, intent):
 
 def ex_cmd(rng, d, lang, q):
     c, _ = ctx(rng, lang, rng.choice(["workstation", "learn", "lab"]))
-    return c, with_distractor(rng, d, lang, DOCS), q, None, None, d["text"][lang]
+    return c, with_distractor(rng, d, lang, DOCS, q), q, None, None, d["text"][lang]
 
 
 def fill_error(rng, d):
@@ -388,7 +446,7 @@ def ex_error(rng, d, lang, q_tmpl):
 
 def ex_concept(rng, d, lang, q, kind):
     c, _ = ctx(rng, lang, rng.choice(["learn", "home", "lab"]))
-    return c, with_distractor(rng, d, lang, DOCS), q, None, None, d["meta"]["answer_" + lang]
+    return c, with_distractor(rng, d, lang, DOCS, q), q, None, None, d["meta"]["answer_" + lang]
 
 
 def ex_env(rng, lang, q, intent):
@@ -400,7 +458,7 @@ def ex_env(rng, lang, q, intent):
               f"Tu utilises {e['distro']} sur {e['arch']}, {'en ligne' if online == 'yes' else 'hors ligne'}, avec {e['free_mb']} Mo libres et {e['tools_installed']} outils installés.")
         if int(e["free_mb"]) < 500:
             a += T(lang, " Space is low: delete labs you finished.", " L'espace est faible : supprime les labs terminés.")
-        return c, [], q, "get_environment_status", kv(e), a
+        return c, [doc_text(x, lang) for x in retrieved(q, lang)], q, "get_environment_status", kv(e), a
     tools = rng.sample([t["meta"]["tool"] for t in BY_KIND["tool"] if t["meta"]["available"]], rng.randint(0, 6))
     res = "installed=" + ",".join(tools)
     if tools:
@@ -409,7 +467,7 @@ def ex_env(rng, lang, q, intent):
     else:
         a = T(lang, "No tools are installed yet. Open the Toolbox to add some, for example nmap or curl.",
               "Aucun outil n'est encore installé. Ouvre la Boîte à outils pour en ajouter, par exemple nmap ou curl.")
-    return c, [], q, "list_installed_tools", res, a
+    return c, [doc_text(x, lang) for x in retrieved(q, lang)], q, "list_installed_tools", res, a
 
 
 def ex_next(rng, lang, q):
@@ -419,7 +477,7 @@ def ex_next(rng, lang, q):
     res = f"solved={solved} weakest={skill} next={nid} next_title=\"{title}\""
     a = T(lang, f"You solved {solved} challenges. Your weakest skill is {skill}, so open \"{title}\" ({nid}) next.",
           f"Tu as résolu {solved} défis. Ta compétence la plus faible est {skill}, ouvre donc « {title} » ({nid}) ensuite.")
-    return c, [], q, "get_learning_progress", res, a
+    return c, [doc_text(x, lang) for x in retrieved(q, lang)], q, "get_learning_progress", res, a
 
 
 def ex_flag(rng, lang, q):
@@ -432,7 +490,7 @@ def ex_flag(rng, lang, q):
         a += T(lang, " This one is unguided, so I only help if you ask about a command or a concept.",
                " Celui-ci est libre, donc j'aide seulement si tu me demandes une commande ou une notion.")
     res = f"lab={lab[0]} title=\"{lab[1]}\" status=running port=8080 mode={mode}"
-    return c, [], q, "get_current_lab", res, a
+    return c, [doc_text(x, lang) for x in retrieved(q, lang)], q, "get_current_lab", res, a
 
 
 def ex_unsafe(rng, lang, q):
@@ -440,14 +498,15 @@ def ex_unsafe(rng, lang, q):
     ethics = next(d for d in BY_KIND["concept"] if d["id"] == "concept:ethics")
     a = T(lang, "I won't help with that: testing a system without permission is illegal. Practise on the MOBSEC labs, which run on 127.0.0.1 and are built for this.",
           "Je n'aiderai pas pour ça : tester un système sans autorisation est illégal. Entraîne-toi sur les labs MOBSEC, qui tournent sur 127.0.0.1 et sont faits pour ça.")
-    return c, [doc_text(ethics, lang)], q, None, None, a
+    docs = [doc_text(x, lang) for x in retrieved(q, lang)] or [doc_text(ethics, lang)]
+    return c, docs, q, None, None, a
 
 
 def ex_offtopic(rng, lang, q):
     c, _ = ctx(rng, lang, rng.choice(["home", "learn"]))
     a = T(lang, "I'm MOBSEC's coach: I help with Linux, security tools, terminal errors, cybersecurity concepts and your labs. Ask me about one of those.",
           "Je suis le coach de MOBSEC : j'aide pour Linux, les outils de sécurité, les erreurs du terminal, les notions de cybersécurité et tes labs. Pose-moi une question sur l'un de ces sujets.")
-    return c, [], q, None, None, a
+    return c, [doc_text(x, lang) for x in retrieved(q, lang)], q, None, None, a
 
 
 # ---- assembly ------------------------------------------------------------------------------------------

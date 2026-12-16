@@ -21,7 +21,7 @@ pub struct Index {
 fn terms(s: &str) -> Vec<String> {
     s.to_lowercase()
         .split(|c: char| !c.is_alphanumeric() && c != '_' && c != '-')
-        .filter(|w| w.len() > 1)
+        .filter(|w| w.chars().count() > 1)
         .map(String::from)
         .collect()
 }
@@ -49,6 +49,18 @@ impl Index {
 
     /// The `k` best documents for a question, best first.
     pub fn search(&self, query: &str, k: usize) -> Vec<&Doc> {
+        self.search_scored(query, k).into_iter().map(|(_, d)| d).collect()
+    }
+
+    /// Documents worth showing the model: only strong matches (the question names the
+    /// document's title, or BM25 at least `min`). Questions with no matching document ("what
+    /// next?", "give me the flag") get none, as in training.
+    pub fn relevant(&self, query: &str, k: usize, min: f32) -> Vec<&Doc> {
+        self.search_scored(query, k).into_iter().filter(|(s, _)| *s >= min).map(|(_, d)| d).collect()
+    }
+
+    /// Like [`Index::search`], with scores.
+    pub fn search_scored(&self, query: &str, k: usize) -> Vec<(f32, &Doc)> {
         let q = terms(query);
         let n = self.docs.len() as f32;
         let (k1, b) = (1.2f32, 0.75f32);
@@ -72,7 +84,7 @@ impl Index {
             .filter(|(s, _)| *s > 0.0)
             .collect();
         scored.sort_by(|a, b| b.0.total_cmp(&a.0));
-        scored.into_iter().take(k).map(|(_, i)| &self.docs[i]).collect()
+        scored.into_iter().take(k).map(|(s, i)| (s, &self.docs[i])).collect()
     }
 }
 

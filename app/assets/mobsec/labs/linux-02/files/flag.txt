@@ -1,1 +1,0 @@
-MOBSEC{chmod_gives_you_the_key}

@@ -7,3 +7,4 @@ slm/train_log.jsonl
 __pycache__/
 slm/runs/**/*.pt
 slm/runs/**/*.mbai
+labs/build/

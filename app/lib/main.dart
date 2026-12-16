@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 
 import 'app_services.dart';
 import 'l10n.dart';
-import 'ui/home_screen.dart';
+import 'mobsec/ui.dart';
 import 'ui/theme/ide_theme.dart';
 
 Future<void> main() async {
@@ -27,10 +27,10 @@ class MobCodeApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'MobCode',
+      title: 'MOBSEC',
       debugShowCheckedModeBanner: false,
       theme: Ide.theme(),
-      home: const HomeScreen(),
+      home: const MobsecShell(),
     );
   }
 }

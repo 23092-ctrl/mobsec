@@ -19,10 +19,12 @@ import json
 import os
 import shutil
 import struct
+import tarfile
 import zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-OUT = os.path.join(HERE, "..", "app", "assets", "mobsec", "labs")
+OUT = os.path.join(HERE, "build")  # expanded labs, for review
+ASSETS = os.path.join(HERE, "..", "app", "assets", "mobsec", "labs")  # one .tar.gz per lab
 
 
 def sha(s):
@@ -188,7 +190,23 @@ def main():
         objective={"en": "Find the flag hidden in holiday.png.", "fr": "Trouve le drapeau caché dans holiday.png."},
         steps={}, hints={"en": [], "fr": []})
 
-    with open(os.path.join(OUT, "..", "labs.json"), "w", encoding="utf-8") as fh:
+    # One archive per lab (keeps hidden files and modes), with its SHA-256 in the catalogue.
+    if os.path.exists(ASSETS):
+        shutil.rmtree(ASSETS)
+    os.makedirs(ASSETS)
+    for m in LABS:
+        path = os.path.join(ASSETS, f"{m['id']}.tar.gz")
+        with tarfile.open(path, "w:gz", format=tarfile.GNU_FORMAT) as t:
+            def clean(info):
+                info.uid = info.gid = 0
+                info.uname = info.gname = "root"
+                info.mtime = 0
+                return info
+            t.add(os.path.join(OUT, m["id"]), arcname=m["id"], filter=clean)
+        m["archive"] = f"labs/{m['id']}.tar.gz"
+        m["archive_sha256"] = hashlib.sha256(open(path, "rb").read()).hexdigest()
+        m["size_kb"] = round(os.path.getsize(path) / 1024, 1)
+    with open(os.path.join(ASSETS, "..", "labs.json"), "w", encoding="utf-8") as fh:
         json.dump({"version": 1, "labs": LABS}, fh, ensure_ascii=False, indent=1)
     print(f"{len(LABS)} labs → {OUT}")
 

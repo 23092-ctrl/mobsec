@@ -42,7 +42,10 @@
      "find peut chercher dans tous les dossiers d'un coup."
     ]
    },
-   "flag_sha256": "749a1f9394448c89d5f2960e65d45e3802ea271060464d270e77b4e754709d39"
+   "flag_sha256": "749a1f9394448c89d5f2960e65d45e3802ea271060464d270e77b4e754709d39",
+   "archive": "labs/linux-01.tar.gz",
+   "archive_sha256": "e71a30e7aaafc6898bac1f80ecad9edff34642db96c3749dbf03243f4fcf17a2",
+   "size_kb": 0.4
   },
   {
    "id": "linux-02",
@@ -94,7 +97,10 @@
      "u+r ajoute la lecture pour le propriétaire."
     ]
    },
-   "flag_sha256": "fc3b3b5c93d3681b79998937e2b440fa424591e677c3ec938a68c8da515ce2b8"
+   "flag_sha256": "fc3b3b5c93d3681b79998937e2b440fa424591e677c3ec938a68c8da515ce2b8",
+   "archive": "labs/linux-02.tar.gz",
+   "archive_sha256": "2853938d23876408448812531d8eb049c683470690395f639c0f5d5f31c41714",
+   "size_kb": 0.3
   },
   {
    "id": "crypto-01",
@@ -137,7 +143,10 @@
      "Le ROT13 se défait avec le ROT13 lui-même."
     ]
    },
-   "flag_sha256": "38a42548ab9415ce3c3f292d9260237c3c0921b7cf7e70464f5b0e10bd59cf86"
+   "flag_sha256": "38a42548ab9415ce3c3f292d9260237c3c0921b7cf7e70464f5b0e10bd59cf86",
+   "archive": "labs/crypto-01.tar.gz",
+   "archive_sha256": "0243ebdc8bc5a348b5988f90d811ceb99a891d28cab400175f8cc322dab2f6cc",
+   "size_kb": 0.3
   },
   {
    "id": "logs-01",
@@ -168,7 +177,10 @@
      "grep Accepted auth.log"
     ]
    },
-   "flag_sha256": "13d5641c968b6cbacfafdc5e07cf77a8a61b1b6841aabe820a5fda23c9850ead"
+   "flag_sha256": "13d5641c968b6cbacfafdc5e07cf77a8a61b1b6841aabe820a5fda23c9850ead",
+   "archive": "labs/logs-01.tar.gz",
+   "archive_sha256": "94112487b1c49eb39bf6f65241d99fae59526f89d735261868a3ddd663ef19a5",
+   "size_kb": 1.3
   },
   {
    "id": "web-01",
@@ -203,7 +215,10 @@
      "curl http://127.0.0.1:8080/robots.txt"
     ]
    },
-   "flag_sha256": "01f6f0ab011482aa89ab8668cd55fe0b465202d377be050f9e1c9cb83536664c"
+   "flag_sha256": "01f6f0ab011482aa89ab8668cd55fe0b465202d377be050f9e1c9cb83536664c",
+   "archive": "labs/web-01.tar.gz",
+   "archive_sha256": "41a18a427335dfa1abcf9125511ea2cd109129cbc22bf54a5edd1610cb024da7",
+   "size_kb": 0.5
   },
   {
    "id": "net-01",
@@ -231,7 +246,10 @@
     "en": [],
     "fr": []
    },
-   "flag_sha256": "732b1bad2b87b2a82243e4367d1bde0e82830adc7e8c43d7562343f1dc312e07"
+   "flag_sha256": "732b1bad2b87b2a82243e4367d1bde0e82830adc7e8c43d7562343f1dc312e07",
+   "archive": "labs/net-01.tar.gz",
+   "archive_sha256": "640537e18e9fbfafbe7896371d07669126dcc206fa925d0752dfda8dbbe4a5f2",
+   "size_kb": 0.5
   },
   {
    "id": "forensics-01",
@@ -255,7 +273,10 @@
     "en": [],
     "fr": []
    },
-   "flag_sha256": "b86b732b8d6865fee3a2643e04e004de6209c0647e4c98cfbf89185764725f63"
+   "flag_sha256": "b86b732b8d6865fee3a2643e04e004de6209c0647e4c98cfbf89185764725f63",
+   "archive": "labs/forensics-01.tar.gz",
+   "archive_sha256": "30b02567aed991575688e48e52657b7330f8f03f0160de8c3ba4ae34c07035ca",
+   "size_kb": 0.4
   }
  ]
 }

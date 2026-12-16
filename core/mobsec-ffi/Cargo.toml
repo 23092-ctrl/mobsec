@@ -1,0 +1,13 @@
+[package]
+name = "mobsec-ffi"
+version = "0.1.0"
+edition = "2024"
+description = "MOBSEC's native library for the Flutter app: the offline coach (MOBSEC-SLM) and document search."
+license = "MIT"
+
+[lib]
+name = "mobsec_core"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+slm-runtime = { path = "../slm-runtime" }

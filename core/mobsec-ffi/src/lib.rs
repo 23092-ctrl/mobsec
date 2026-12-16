@@ -1,0 +1,234 @@
+//! C ABI for the Flutter app (dart:ffi), same style as MobCode's core: strings in, a JSON
+//! envelope out (`{"ok":true,"value":…}` or `{"ok":false,"error":"…"}`), freed with
+//! `ms_string_free`.
+//!
+//! A coach turn has two calls, so that the app (not the model) runs any function:
+//! `ms_coach_begin` returns either the answer or the function to run; the app runs it and
+//! passes its `key=value` result to `ms_coach_finish`.
+
+use slm_runtime::coach::{self, Begin, Reply, Shown, Turn};
+use slm_runtime::retrieve::{Doc, Index, fill_error};
+use slm_runtime::{Model, State};
+use std::ffi::{CStr, CString, c_char};
+use std::sync::Mutex;
+
+struct Coach {
+    model: Model,
+    state: State,
+    kb: Vec<(String, Index, Vec<(String, String)>)>, // lang, index, (id, error template)
+    pending: Option<(String, String, Vec<u32>, Vec<String>, String)>, // name, arg, ids, docs, lang
+}
+
+static COACH: Mutex<Option<Coach>> = Mutex::new(None);
+
+/// Documents shown to the model must score at least this (Index::relevant), as in training.
+const MIN_SCORE: f32 = 3.0;
+
+pub fn esc(s: &str) -> String {
+    let mut o = String::from("\"");
+    for c in s.chars() {
+        match c {
+            '"' => o.push_str("\\\""),
+            '\\' => o.push_str("\\\\"),
+            '\n' => o.push_str("\\n"),
+            '\t' => o.push_str("\\t"),
+            c if (c as u32) < 0x20 => o.push_str(&format!("\\u{:04x}", c as u32)),
+            c => o.push(c),
+        }
+    }
+    o.push('"');
+    o
+}
+
+fn out(r: Result<String, String>) -> *mut c_char {
+    let s = match r {
+        Ok(v) => format!("{{\"ok\":true,\"value\":{v}}}"),
+        Err(e) => format!("{{\"ok\":false,\"error\":{}}}", esc(&e)),
+    };
+    CString::new(s).unwrap_or_default().into_raw()
+}
+
+unsafe fn arg(p: *const c_char) -> String {
+    if p.is_null() { String::new() } else { unsafe { CStr::from_ptr(p) }.to_string_lossy().into_owned() }
+}
+
+fn load_kb(dir: &str, lang: &str) -> Result<(Index, Vec<(String, String)>), String> {
+    let text = std::fs::read_to_string(format!("{dir}/kb_{lang}.tsv")).map_err(|e| e.to_string())?;
+    let mut docs = vec![];
+    let mut tmpl = vec![];
+    for line in text.lines() {
+        let c: Vec<&str> = line.split('\t').collect();
+        if c.len() < 3 {
+            continue;
+        }
+        docs.push(Doc { id: c[0].into(), title: c[1].into(), text: c[2].replace("\\n", "\n") });
+        tmpl.push((c[0].to_string(), c.get(3).map(|t| t.replace("\\n", "\n")).unwrap_or_default()));
+    }
+    Ok((Index::new(docs), tmpl))
+}
+
+/// The facts of a function result, written for the user, shown when the model's answer fails
+/// the grounding check.
+pub fn facts(result: &str, lang: &str) -> String {
+    let kv = |k: &str| result.split_whitespace().find_map(|p| p.strip_prefix(k).and_then(|r| r.strip_prefix('='))).unwrap_or("");
+    let fr = lang == "fr";
+    if !kv("tool").is_empty() {
+        let t = kv("tool");
+        if kv("available") != "yes" {
+            return if fr { format!("{t} n'est pas disponible dans Alpine 3.24 pour ton téléphone.") } else { format!("{t} is not available in Alpine 3.24 for your phone.") };
+        }
+        let inst = kv("installed") == "yes";
+        return if fr {
+            format!("{t} : paquet {}, version {}, {} Mo, {}.", kv("package"), kv("version"), kv("size_mb"), if inst { "déjà installé" } else { "pas encore installé" })
+        } else {
+            format!("{t}: package {}, version {}, {} MB, {}.", kv("package"), kv("version"), kv("size_mb"), if inst { "already installed" } else { "not installed yet" })
+        };
+    }
+    result.to_string()
+}
+
+fn reply_json(r: &Reply, docs: &[String], lang: &str) -> String {
+    let shown = coach::check(r, docs, &|res: &str| facts(res, lang));
+    let (text, source) = match shown {
+        Shown::Model(t) => (t, "model"),
+        Shown::Documented(t) => (t, "documented"),
+    };
+    let call = match &r.call {
+        Some((n, a, res)) => format!("{{\"name\":{},\"arg\":{},\"result\":{}}}", esc(n), esc(a), esc(res)),
+        None => "null".into(),
+    };
+    let propose = match (&r.propose, source) {
+        (Some(p), "model") => esc(p),
+        _ => "null".into(),
+    };
+    format!(
+        "{{\"done\":true,\"text\":{},\"source\":\"{source}\",\"call\":{call},\"propose\":{propose},\"docs\":[{}]}}",
+        esc(&text),
+        docs.iter().map(|d| esc(d)).collect::<Vec<_>>().join(",")
+    )
+}
+
+/// Loads the model and the knowledge base (`kb_en.tsv`, `kb_fr.tsv` in `kb_dir`).
+///
+/// # Safety
+/// Both arguments are NUL-terminated UTF-8 strings.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ms_init(model_path: *const c_char, kb_dir: *const c_char) -> *mut c_char {
+    let (mp, dir) = unsafe { (arg(model_path), arg(kb_dir)) };
+    out((|| {
+        let bytes = std::fs::read(&mp).map_err(|e| format!("model: {e}"))?;
+        let model = Model::load(&bytes).map_err(|e| format!("model: {e}"))?;
+        let mut kb = vec![];
+        for lang in ["en", "fr"] {
+            let (idx, t) = load_kb(&dir, lang)?;
+            kb.push((lang.to_string(), idx, t));
+        }
+        let state = State::new(&model);
+        let info = format!("{{\"layers\":{},\"d\":{},\"ctx\":{},\"vocab\":{}}}", model.cfg.layers, model.cfg.d, model.cfg.ctx, model.cfg.vocab);
+        *COACH.lock().unwrap() = Some(Coach { model, state, kb, pending: None });
+        Ok(info)
+    })())
+}
+
+/// First half of a turn. Returns `{"done":true,…answer…}` or `{"done":false,"call":{"name","arg"}}`.
+///
+/// # Safety
+/// All arguments are NUL-terminated UTF-8 strings.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ms_coach_begin(lang: *const c_char, ctx: *const c_char, user: *const c_char) -> *mut c_char {
+    let (lang, ctx, user) = unsafe { (arg(lang), arg(ctx), arg(user)) };
+    let mut g = COACH.lock().unwrap();
+    out((|| {
+        let c = g.as_mut().ok_or("coach not initialised")?;
+        let (_, idx, tmpl) = c.kb.iter().find(|k| k.0 == lang).or(c.kb.first()).ok_or("no knowledge base")?;
+        let docs: Vec<String> = idx
+            .relevant(&user, 2, MIN_SCORE)
+            .iter()
+            .map(|d| {
+                let t = tmpl.iter().find(|t| t.0 == d.id).map(|t| t.1.as_str()).unwrap_or("");
+                if t.is_empty() { d.text.clone() } else { fill_error(t, &d.text, &user) }
+            })
+            .collect();
+        let turn = Turn { ctx: &ctx, docs: &docs, user: &user };
+        match coach::begin(&c.model, &mut c.state, &turn) {
+            Begin::Answer(r) => Ok(reply_json(&r, &docs, &lang)),
+            Begin::Call { name, arg, pending } => {
+                let j = format!("{{\"done\":false,\"call\":{{\"name\":{},\"arg\":{}}}}}", esc(&name), esc(&arg));
+                c.pending = Some((name, arg, pending, docs, lang.clone()));
+                Ok(j)
+            }
+        }
+    })())
+}
+
+/// Second half: the app's `key=value` result of the function `ms_coach_begin` asked for.
+///
+/// # Safety
+/// `result` is a NUL-terminated UTF-8 string.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ms_coach_finish(result: *const c_char) -> *mut c_char {
+    let result = unsafe { arg(result) };
+    let mut g = COACH.lock().unwrap();
+    out((|| {
+        let c = g.as_mut().ok_or("coach not initialised")?;
+        let (name, a, ids, docs, lang) = c.pending.take().ok_or("no pending call")?;
+        let r = coach::finish(&c.model, &mut c.state, &name, &a, ids, &result);
+        Ok(reply_json(&r, &docs, &lang))
+    })())
+}
+
+/// Search the knowledge base: `[{"id","title","text"}]`, best first.
+///
+/// # Safety
+/// All arguments are NUL-terminated UTF-8 strings.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ms_search(lang: *const c_char, query: *const c_char, k: u32) -> *mut c_char {
+    let (lang, query) = unsafe { (arg(lang), arg(query)) };
+    let g = COACH.lock().unwrap();
+    out((|| {
+        let c = g.as_ref().ok_or("coach not initialised")?;
+        let (_, idx, _) = c.kb.iter().find(|x| x.0 == lang).or(c.kb.first()).ok_or("no knowledge base")?;
+        let items: Vec<String> = idx
+            .search(&query, k as usize)
+            .iter()
+            .map(|d| format!("{{\"id\":{},\"title\":{},\"text\":{}}}", esc(&d.id), esc(&d.title), esc(&d.text)))
+            .collect();
+        Ok(format!("[{}]", items.join(",")))
+    })())
+}
+
+/// # Safety
+/// `p` was returned by one of the functions above.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ms_string_free(p: *mut c_char) {
+    if !p.is_null() {
+        drop(unsafe { CString::from_raw(p) });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn ffi_facts_sentence() {
+        let r = "tool=exiftool available=yes package=exiftool version=13.38-r0 size_mb=8.1 installed=no arch=aarch64";
+        assert_eq!(facts(r, "en"), "exiftool: package exiftool, version 13.38-r0, 8.1 MB, not installed yet.");
+        assert!(facts("tool=binwalk available=no", "fr").contains("n'est pas disponible"));
+    }
+
+    #[test]
+    fn ffi_roundtrip_with_a_model() {
+        // Uses the small model fixture of slm-runtime and the real knowledge base.
+        let model = concat!(env!("CARGO_MANIFEST_DIR"), "/../slm-runtime/tests/fixtures/tiny.mbai\0");
+        let kb = concat!(env!("CARGO_MANIFEST_DIR"), "/../../slm/kb\0");
+        let s = unsafe { CStr::from_ptr(ms_init(model.as_ptr().cast(), kb.as_ptr().cast())) }.to_string_lossy().into_owned();
+        assert!(s.starts_with("{\"ok\":true"), "{s}");
+        let r = unsafe { CStr::from_ptr(ms_coach_begin(c"en".as_ptr(), c"screen=home lang=en online=yes lab=none".as_ptr(), c"what is nmap?".as_ptr())) }
+            .to_string_lossy()
+            .into_owned();
+        assert!(r.starts_with("{\"ok\":true"), "{r}");
+        let found = unsafe { CStr::from_ptr(ms_search(c"en".as_ptr(), c"nmap".as_ptr(), 1)) }.to_string_lossy().into_owned();
+        assert!(found.contains("tool:nmap"), "{found}");
+    }
+}

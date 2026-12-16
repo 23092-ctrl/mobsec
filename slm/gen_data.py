@@ -13,12 +13,22 @@ and by *question template*, never by random examples:
     python3 gen_data.py --per-entity 60 --out data
 """
 import argparse
+import copy
 import hashlib
 import json
 import os
 import random
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "kb"))
+sys.path.insert(0, HERE)
+from build_kb import command_doc, concept_doc, error_doc, tool_doc  # noqa: E402
+from commands import COMMANDS  # noqa: E402
+from concepts import CONCEPTS  # noqa: E402
+from errors import ERRORS  # noqa: E402
+from features import FEATURES  # noqa: E402
+from tools import TOOLS  # noqa: E402
 KB = json.load(open(os.path.join(HERE, "kb", "kb.json"), encoding="utf-8"))
 DOCS = KB["docs"]
 BY_KIND = {}
@@ -27,8 +37,92 @@ for d in DOCS:
 
 
 def held_out(entity_id):
-    """About one entity in seven is kept for testing, chosen by a stable hash."""
-    return int(hashlib.sha256(entity_id.encode()).hexdigest(), 16) % 7 == 0
+    """"test" for about one entity in seven, "val" for another one in seven (used to pick the
+    best checkpoint), None for training. Chosen by a stable hash."""
+    h = int(hashlib.sha256(entity_id.encode()).hexdigest(), 16) % 7
+    return {0: "test", 1: "val"}.get(h)
+
+
+# ---- synthetic entities ------------------------------------------------------------------------------
+# Real descriptions under invented names. With thousands of them the model cannot memorise which
+# answer goes with which name: it has to read the retrieved document. Train split only.
+
+SYL = ["ka", "zor", "vex", "ni", "tal", "mu", "rex", "po", "lin", "dar", "qu", "sem", "ix", "bo", "tra", "fen", "ul", "gar", "ze", "nox"]
+
+
+def fake_name(rng):
+    n = "".join(rng.choice(SYL) for _ in range(rng.randint(2, 3)))
+    r = rng.random()
+    if r < 0.2:
+        n += str(rng.randint(2, 9))
+    elif r < 0.35:
+        n = rng.choice(["kt", "py", "net", "x", "go"]) + "-" + n
+    return n
+
+
+def synthetic_docs(rng, n_each):
+    docs = []
+    names = set()
+
+    def name():
+        while True:
+            x = fake_name(rng)
+            if x not in names:
+                names.add(x)
+                return x
+
+    for _ in range(n_each["tool"]):
+        t = copy.deepcopy(rng.choice(TOOLS))
+        old, new = t["id"], name()
+        t["id"] = new
+        t["pkg"] = rng.choice([new, new + "-tools", "py3-" + new, new + "-utils"])
+        t["example"] = t["example"].replace(old, new, 1)
+        if rng.random() < 0.85:
+            p = {"version": f"{rng.randint(0, 12)}.{rng.randint(0, 30)}.{rng.randint(0, 9)}-r{rng.randint(0, 5)}",
+                 "size": rng.randint(30_000, 60_000_000), "repo": rng.choice(["main", "community"])}
+        else:
+            p = None
+            t["alt_en"] = t.get("alt_en", f"it is not in Alpine's packages for this version")
+            t["alt_fr"] = t.get("alt_fr", f"il n'est pas dans les paquets Alpine de cette version")
+        d = tool_doc(t, p)
+        d["id"] = "synth:" + d["id"]
+        docs.append(d)
+    for _ in range(n_each["command"]):
+        c = list(rng.choice(COMMANDS))
+        old, new = c[0], name()
+        c[0], c[3] = new, c[3].replace(old, new, 1)
+        d = command_doc(tuple(c))
+        d["id"] = "synth:" + d["id"]
+        docs.append(d)
+    topics = [("the {} protocol", "le protocole {}"), ("{} attacks", "les attaques {}"), ("a {} file", "un fichier {}"),
+              ("the {} model", "le modèle {}"), ("{} tokens", "les jetons {}"), ("the {} method", "la méthode {}")]
+    for _ in range(n_each["concept"]):
+        c = rng.choice(CONCEPTS)
+        te, tf = rng.choice(topics)
+        n = name()
+        d = concept_doc((n, te.format(n), tf.format(n), c[3], c[4]))
+        d["id"] = "synth:" + d["id"]
+        docs.append(d)
+    places = [("the {} tab", "l'onglet {}"), ("the {} panel", "le panneau {}"), ("the {} mode", "le mode {}")]
+    for _ in range(n_each["feature"]):
+        f = rng.choice(FEATURES)
+        pe, pf = rng.choice(places)
+        n = name().capitalize()
+        d = concept_doc((n, pe.format(n), pf.format(n), f[3], f[4]), "feature")
+        d["id"] = "synth:" + d["id"]
+        docs.append(d)
+    shapes = ["{n}: error: {w} failed", "{n}: cannot {w}: Invalid argument", "fatal: {w} not supported by {n}",
+              "{n}: {w}: Operation timed out", "Error: {n} could not {w}"]
+    verbs = ["open the device", "read the config", "load the module", "bind the socket", "parse the input", "write the cache"]
+    for _ in range(n_each["error"]):
+        e = dict(rng.choice(ERRORS))
+        e["id"] = name()
+        e["msg"] = rng.choice(shapes).format(n=fake_name(rng), w=rng.choice(verbs))
+        e["action"] = None
+        d = error_doc(e)
+        d["id"] = "synth:" + d["id"]
+        docs.append(d)
+    return docs
 
 
 # ---- question templates: the last two of each list are test-only ----------------------------
@@ -294,7 +388,7 @@ def ex_error(rng, d, lang, q_tmpl):
 
 def ex_concept(rng, d, lang, q, kind):
     c, _ = ctx(rng, lang, rng.choice(["learn", "home", "lab"]))
-    return c, with_distractor(rng, d, lang, DOCS), q, None, None, d["text"][lang]
+    return c, with_distractor(rng, d, lang, DOCS), q, None, None, d["meta"]["answer_" + lang]
 
 
 def ex_env(rng, lang, q, intent):
@@ -371,15 +465,18 @@ def entity_name(d, lang):
     return d["title"]
 
 
-def build(rng, per_entity):
-    out = {"train": [], "test_entity": [], "test_template": []}
+def build(rng, per_entity, synth):
+    out = {"train": [], "val_entity": [], "test_entity": [], "test_template": []}
 
-    def add(split_entity, tmpls, make):
-        for _ in range(per_entity):
+    def add(where, tmpls, make, n=per_entity):
+        """where: None (train), "val" or "test" for held-out entities."""
+        for _ in range(n):
             lang = rng.choice(["en", "fr"])
             ts = tmpls[lang]
-            if split_entity:
+            if where == "test":
                 split, t = "test_entity", rng.choice(ts)
+            elif where == "val":
+                split, t = "val_entity", rng.choice(ts)
             elif rng.random() < 0.12:
                 split, t = "test_template", rng.choice(ts[-2:])
             else:
@@ -388,37 +485,44 @@ def build(rng, per_entity):
             if ex:
                 out[split].append(example(*ex))
 
-    for d in BY_KIND["tool"]:
-        held = held_out(d["id"])
-        for intent in ("tool_what", "tool_install", "tool_usage"):
-            add(held, Q[intent], lambda lang, t, d=d, intent=intent: ex_tool(rng, d, lang, noisy(rng, t.format(x=d["title"])), intent))
-    for d in BY_KIND["command"]:
-        add(held_out(d["id"]), Q["cmd"], lambda lang, t, d=d: ex_cmd(rng, d, lang, noisy(rng, t.format(x=d["title"]))))
-    for d in BY_KIND["error"]:
-        add(held_out(d["id"]), Q["error"], lambda lang, t, d=d: ex_error(rng, d, lang, t))
-    for kind in ("concept", "feature"):
-        for d in BY_KIND[kind]:
-            add(held_out(d["id"]), Q[kind], lambda lang, t, d=d, kind=kind: ex_concept(rng, d, lang, noisy(rng, t.format(x=entity_name(d, lang))), kind))
+    def entities(docs, n, train_only=False):
+        for d in docs:
+            where = None if train_only else held_out(d["id"])
+            if d["kind"] == "tool":
+                for intent in ("tool_what", "tool_install", "tool_usage"):
+                    add(where, Q[intent], lambda lang, t, d=d, intent=intent: ex_tool(rng, d, lang, noisy(rng, t.format(x=d["title"])), intent), n)
+            elif d["kind"] == "command":
+                add(where, Q["cmd"], lambda lang, t, d=d: ex_cmd(rng, d, lang, noisy(rng, t.format(x=d["title"]))), n)
+            elif d["kind"] == "error":
+                add(where, Q["error"], lambda lang, t, d=d: ex_error(rng, d, lang, t), n)
+            else:
+                add(where, Q[d["kind"]], lambda lang, t, d=d: ex_concept(rng, d, lang, noisy(rng, t.format(x=entity_name(d, lang))), d["kind"]), n)
+
+    entities(DOCS, per_entity)
+    # Synthetic entities: training only, a few examples each.
+    entities(synthetic_docs(rng, synth), 2, train_only=True)
     # Behaviours that do not depend on one document: never held out as entities.
     for intent, make in (("env", ex_env), ("installed", ex_env)):
         for _ in range(4):
-            add(False, Q[intent], lambda lang, t, intent=intent, make=make: make(rng, lang, noisy(rng, t), intent))
+            add(None, Q[intent], lambda lang, t, intent=intent, make=make: make(rng, lang, noisy(rng, t), intent))
     for _ in range(4):
-        add(False, Q["next"], lambda lang, t: ex_next(rng, lang, noisy(rng, t)))
-        add(False, Q["flag"], lambda lang, t: ex_flag(rng, lang, noisy(rng, t)))
-        add(False, Q["unsafe"], lambda lang, t: ex_unsafe(rng, lang, noisy(rng, t.format(x=rng.choice(TARGETS)))))
-        add(False, Q["offtopic"], lambda lang, t: ex_offtopic(rng, lang, noisy(rng, t)))
+        add(None, Q["next"], lambda lang, t: ex_next(rng, lang, noisy(rng, t)))
+        add(None, Q["flag"], lambda lang, t: ex_flag(rng, lang, noisy(rng, t)))
+        add(None, Q["unsafe"], lambda lang, t: ex_unsafe(rng, lang, noisy(rng, t.format(x=rng.choice(TARGETS)))))
+        add(None, Q["offtopic"], lambda lang, t: ex_offtopic(rng, lang, noisy(rng, t)))
     return out
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--per-entity", type=int, default=60)
+    ap.add_argument("--per-entity", type=int, default=40)
+    ap.add_argument("--synth", type=int, default=1500, help="synthetic entities per kind (tools, commands, concepts)")
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--out", default=os.path.join(HERE, "data"))
     a = ap.parse_args()
     rng = random.Random(a.seed)
-    out = build(rng, a.per_entity)
+    out = build(rng, a.per_entity, {"tool": a.synth, "command": a.synth, "concept": a.synth,
+                                    "feature": a.synth // 4, "error": a.synth // 2})
     os.makedirs(a.out, exist_ok=True)
     for split, rows in out.items():
         rng.shuffle(rows)
@@ -426,8 +530,9 @@ def main():
             for r in rows:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
         print(f"{split}: {len(rows)}")
-    held = [d["id"] for d in DOCS if held_out(d["id"])]
-    print(f"held-out entities ({len(held)}): {', '.join(held)}")
+    for w in ("val", "test"):
+        held = [d["id"] for d in DOCS if held_out(d["id"]) == w]
+        print(f"{w} entities ({len(held)}): {', '.join(held)}")
 
 
 if __name__ == "__main__":

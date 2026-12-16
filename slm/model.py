@@ -19,6 +19,8 @@ class Config:
     d: int = 256
     layers: int = 6
     heads: int = 8
+    # Training only (residual and attention dropout); inference ignores it.
+    dropout: float = 0.0
 
 
 class Block(nn.Module):
@@ -31,15 +33,17 @@ class Block(nn.Module):
         self.fc = nn.Linear(c.d, 4 * c.d)
         self.out = nn.Linear(4 * c.d, c.d)
         self.heads = c.heads
+        self.p = c.dropout
 
     def forward(self, x):
         b, t, d = x.shape
         q, k, v = self.qkv(self.ln1(x)).split(d, dim=2)
         h = self.heads
         q, k, v = (z.view(b, t, h, d // h).transpose(1, 2) for z in (q, k, v))
-        y = F.scaled_dot_product_attention(q, k, v, is_causal=True)
-        x = x + self.proj(y.transpose(1, 2).reshape(b, t, d))
-        return x + self.out(F.gelu(self.fc(self.ln2(x)), approximate="tanh"))
+        p = self.p if self.training else 0.0
+        y = F.scaled_dot_product_attention(q, k, v, is_causal=True, dropout_p=p)
+        x = x + F.dropout(self.proj(y.transpose(1, 2).reshape(b, t, d)), p, self.training)
+        return x + F.dropout(self.out(F.gelu(self.fc(self.ln2(x)), approximate="tanh")), p, self.training)
 
 
 class Tutor(nn.Module):

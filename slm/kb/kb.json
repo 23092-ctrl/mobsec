@@ -1832,12 +1832,14 @@
    "kind": "concept",
    "title": "cybersecurity",
    "text": {
-    "en": "Cybersecurity is protecting computers, networks and data from people who should not access or damage them. It covers finding weaknesses, fixing them, and detecting and answering attacks.",
-    "fr": "La cybersécurité, c'est protéger les ordinateurs, les réseaux et les données contre ceux qui ne devraient pas y accéder ou les abîmer. Elle consiste à trouver les failles, les corriger, et détecter les attaques et y répondre."
+    "en": "Cybersecurity: Cybersecurity is protecting computers, networks and data from people who should not access or damage them. It covers finding weaknesses, fixing them, and detecting and answering attacks.",
+    "fr": "La cybersécurité : La cybersécurité, c'est protéger les ordinateurs, les réseaux et les données contre ceux qui ne devraient pas y accéder ou les abîmer. Elle consiste à trouver les failles, les corriger, et détecter les attaques et y répondre."
    },
    "meta": {
     "topic_en": "cybersecurity",
-    "topic_fr": "la cybersécurité"
+    "topic_fr": "la cybersécurité",
+    "answer_en": "Cybersecurity is protecting computers, networks and data from people who should not access or damage them. It covers finding weaknesses, fixing them, and detecting and answering attacks.",
+    "answer_fr": "La cybersécurité, c'est protéger les ordinateurs, les réseaux et les données contre ceux qui ne devraient pas y accéder ou les abîmer. Elle consiste à trouver les failles, les corriger, et détecter les attaques et y répondre."
    }
   },
   {
@@ -1845,12 +1847,14 @@
    "kind": "concept",
    "title": "a CTF",
    "text": {
-    "en": "A CTF (capture the flag) is a security challenge: you investigate a system and find a hidden text called a flag, like MOBSEC{...}, which proves you solved it.",
-    "fr": "Un CTF (capture the flag) est un défi de sécurité : tu examines un système et trouves un texte caché appelé drapeau, comme MOBSEC{...}, qui prouve que tu l'as résolu."
+    "en": "A CTF: A CTF (capture the flag) is a security challenge: you investigate a system and find a hidden text called a flag, like MOBSEC{...}, which proves you solved it.",
+    "fr": "Un CTF : Un CTF (capture the flag) est un défi de sécurité : tu examines un système et trouves un texte caché appelé drapeau, comme MOBSEC{...}, qui prouve que tu l'as résolu."
    },
    "meta": {
     "topic_en": "a CTF",
-    "topic_fr": "un CTF"
+    "topic_fr": "un CTF",
+    "answer_en": "A CTF (capture the flag) is a security challenge: you investigate a system and find a hidden text called a flag, like MOBSEC{...}, which proves you solved it.",
+    "answer_fr": "Un CTF (capture the flag) est un défi de sécurité : tu examines un système et trouves un texte caché appelé drapeau, comme MOBSEC{...}, qui prouve que tu l'as résolu."
    }
   },
   {
@@ -1858,12 +1862,14 @@
    "kind": "concept",
    "title": "an IP address",
    "text": {
-    "en": "An IP address identifies a device on a network, like a postal address. IPv4 addresses look like 192.168.1.10; 127.0.0.1 always means this machine.",
-    "fr": "Une adresse IP identifie un appareil sur un réseau, comme une adresse postale. Les adresses IPv4 ressemblent à 192.168.1.10 ; 127.0.0.1 désigne toujours cette machine."
+    "en": "An IP address: An IP address identifies a device on a network, like a postal address. IPv4 addresses look like 192.168.1.10; 127.0.0.1 always means this machine.",
+    "fr": "Une adresse IP : Une adresse IP identifie un appareil sur un réseau, comme une adresse postale. Les adresses IPv4 ressemblent à 192.168.1.10 ; 127.0.0.1 désigne toujours cette machine."
    },
    "meta": {
     "topic_en": "an IP address",
-    "topic_fr": "une adresse IP"
+    "topic_fr": "une adresse IP",
+    "answer_en": "An IP address identifies a device on a network, like a postal address. IPv4 addresses look like 192.168.1.10; 127.0.0.1 always means this machine.",
+    "answer_fr": "Une adresse IP identifie un appareil sur un réseau, comme une adresse postale. Les adresses IPv4 ressemblent à 192.168.1.10 ; 127.0.0.1 désigne toujours cette machine."
    }
   },
   {
@@ -1871,12 +1877,14 @@
    "kind": "concept",
    "title": "a port",
    "text": {
-    "en": "A port is a number from 0 to 65535 that tells which program on a machine should receive the data. Web servers usually listen on 80 or 443, SSH on 22.",
-    "fr": "Un port est un nombre de 0 à 65535 qui indique quel programme d'une machine doit recevoir les données. Les serveurs web écoutent souvent sur 80 ou 443, SSH sur 22."
+    "en": "A port: A port is a number from 0 to 65535 that tells which program on a machine should receive the data. Web servers usually listen on 80 or 443, SSH on 22.",
+    "fr": "Un port : Un port est un nombre de 0 à 65535 qui indique quel programme d'une machine doit recevoir les données. Les serveurs web écoutent souvent sur 80 ou 443, SSH sur 22."
    },
    "meta": {
     "topic_en": "a port",
-    "topic_fr": "un port"
+    "topic_fr": "un port",
+    "answer_en": "A port is a number from 0 to 65535 that tells which program on a machine should receive the data. Web servers usually listen on 80 or 443, SSH on 22.",
+    "answer_fr": "Un port est un nombre de 0 à 65535 qui indique quel programme d'une machine doit recevoir les données. Les serveurs web écoutent souvent sur 80 ou 443, SSH sur 22."
    }
   },
   {
@@ -1884,12 +1892,14 @@
    "kind": "concept",
    "title": "TCP and UDP",
    "text": {
-    "en": "TCP opens a connection and guarantees that data arrives complete and in order, which suits the web and SSH. UDP just sends packets without a connection or guarantee, which is faster and suits DNS, video and games.",
-    "fr": "TCP ouvre une connexion et garantit que les données arrivent complètes et dans l'ordre, ce qui convient au web et à SSH. UDP envoie simplement des paquets sans connexion ni garantie, ce qui est plus rapide et convient au DNS, à la vidéo et aux jeux."
+    "en": "TCP and UDP: TCP opens a connection and guarantees that data arrives complete and in order, which suits the web and SSH. UDP just sends packets without a connection or guarantee, which is faster and suits DNS, video and games.",
+    "fr": "TCP et UDP : TCP ouvre une connexion et garantit que les données arrivent complètes et dans l'ordre, ce qui convient au web et à SSH. UDP envoie simplement des paquets sans connexion ni garantie, ce qui est plus rapide et convient au DNS, à la vidéo et aux jeux."
    },
    "meta": {
     "topic_en": "TCP and UDP",
-    "topic_fr": "TCP et UDP"
+    "topic_fr": "TCP et UDP",
+    "answer_en": "TCP opens a connection and guarantees that data arrives complete and in order, which suits the web and SSH. UDP just sends packets without a connection or guarantee, which is faster and suits DNS, video and games.",
+    "answer_fr": "TCP ouvre une connexion et garantit que les données arrivent complètes et dans l'ordre, ce qui convient au web et à SSH. UDP envoie simplement des paquets sans connexion ni garantie, ce qui est plus rapide et convient au DNS, à la vidéo et aux jeux."
    }
   },
   {
@@ -1897,12 +1907,14 @@
    "kind": "concept",
    "title": "DNS",
    "text": {
-    "en": "DNS turns names like example.com into IP addresses, like a phone book for the internet. You can query it with dig.",
-    "fr": "Le DNS traduit des noms comme example.com en adresses IP, comme un annuaire d'internet. On peut l'interroger avec dig."
+    "en": "DNS: DNS turns names like example.com into IP addresses, like a phone book for the internet. You can query it with dig.",
+    "fr": "Le DNS : Le DNS traduit des noms comme example.com en adresses IP, comme un annuaire d'internet. On peut l'interroger avec dig."
    },
    "meta": {
     "topic_en": "DNS",
-    "topic_fr": "le DNS"
+    "topic_fr": "le DNS",
+    "answer_en": "DNS turns names like example.com into IP addresses, like a phone book for the internet. You can query it with dig.",
+    "answer_fr": "Le DNS traduit des noms comme example.com en adresses IP, comme un annuaire d'internet. On peut l'interroger avec dig."
    }
   },
   {
@@ -1910,12 +1922,14 @@
    "kind": "concept",
    "title": "HTTP",
    "text": {
-    "en": "HTTP is the protocol of the web: a client sends a request (GET, POST...) and the server sends back a response with a status code, headers and a body.",
-    "fr": "HTTP est le protocole du web : un client envoie une requête (GET, POST...) et le serveur renvoie une réponse avec un code d'état, des en-têtes et un corps."
+    "en": "HTTP: HTTP is the protocol of the web: a client sends a request (GET, POST...) and the server sends back a response with a status code, headers and a body.",
+    "fr": "HTTP : HTTP est le protocole du web : un client envoie une requête (GET, POST...) et le serveur renvoie une réponse avec un code d'état, des en-têtes et un corps."
    },
    "meta": {
     "topic_en": "HTTP",
-    "topic_fr": "HTTP"
+    "topic_fr": "HTTP",
+    "answer_en": "HTTP is the protocol of the web: a client sends a request (GET, POST...) and the server sends back a response with a status code, headers and a body.",
+    "answer_fr": "HTTP est le protocole du web : un client envoie une requête (GET, POST...) et le serveur renvoie une réponse avec un code d'état, des en-têtes et un corps."
    }
   },
   {
@@ -1923,12 +1937,14 @@
    "kind": "concept",
    "title": "HTTPS",
    "text": {
-    "en": "HTTPS is HTTP inside an encrypted TLS connection: nobody on the network can read or change the traffic, and the certificate proves which server you talk to.",
-    "fr": "HTTPS est du HTTP dans une connexion TLS chiffrée : personne sur le réseau ne peut lire ou modifier le trafic, et le certificat prouve à quel serveur tu parles."
+    "en": "HTTPS: HTTPS is HTTP inside an encrypted TLS connection: nobody on the network can read or change the traffic, and the certificate proves which server you talk to.",
+    "fr": "HTTPS : HTTPS est du HTTP dans une connexion TLS chiffrée : personne sur le réseau ne peut lire ou modifier le trafic, et le certificat prouve à quel serveur tu parles."
    },
    "meta": {
     "topic_en": "HTTPS",
-    "topic_fr": "HTTPS"
+    "topic_fr": "HTTPS",
+    "answer_en": "HTTPS is HTTP inside an encrypted TLS connection: nobody on the network can read or change the traffic, and the certificate proves which server you talk to.",
+    "answer_fr": "HTTPS est du HTTP dans une connexion TLS chiffrée : personne sur le réseau ne peut lire ou modifier le trafic, et le certificat prouve à quel serveur tu parles."
    }
   },
   {
@@ -1936,12 +1952,14 @@
    "kind": "concept",
    "title": "HTTP status codes",
    "text": {
-    "en": "200 means OK, 301 and 302 are redirections, 401 means you must log in, 403 means you are logged in but not allowed, 404 means not found, and 500 means the server failed.",
-    "fr": "200 veut dire OK, 301 et 302 sont des redirections, 401 veut dire qu'il faut se connecter, 403 que tu es connecté mais pas autorisé, 404 introuvable, et 500 que le serveur a échoué."
+    "en": "HTTP status codes: 200 means OK, 301 and 302 are redirections, 401 means you must log in, 403 means you are logged in but not allowed, 404 means not found, and 500 means the server failed.",
+    "fr": "Les codes d'état HTTP : 200 veut dire OK, 301 et 302 sont des redirections, 401 veut dire qu'il faut se connecter, 403 que tu es connecté mais pas autorisé, 404 introuvable, et 500 que le serveur a échoué."
    },
    "meta": {
     "topic_en": "HTTP status codes",
-    "topic_fr": "les codes d'état HTTP"
+    "topic_fr": "les codes d'état HTTP",
+    "answer_en": "200 means OK, 301 and 302 are redirections, 401 means you must log in, 403 means you are logged in but not allowed, 404 means not found, and 500 means the server failed.",
+    "answer_fr": "200 veut dire OK, 301 et 302 sont des redirections, 401 veut dire qu'il faut se connecter, 403 que tu es connecté mais pas autorisé, 404 introuvable, et 500 que le serveur a échoué."
    }
   },
   {
@@ -1949,12 +1967,14 @@
    "kind": "concept",
    "title": "authentication and authorization",
    "text": {
-    "en": "Authentication checks who you are, for example with a password. Authorization decides what you are allowed to do once known. Logging in is authentication; being refused an admin page is authorization.",
-    "fr": "L'authentification vérifie qui tu es, par exemple avec un mot de passe. L'autorisation décide ce que tu as le droit de faire une fois identifié. Se connecter, c'est l'authentification ; se voir refuser une page admin, c'est l'autorisation."
+    "en": "Authentication and authorization: Authentication checks who you are, for example with a password. Authorization decides what you are allowed to do once known. Logging in is authentication; being refused an admin page is authorization.",
+    "fr": "L'authentification et l'autorisation : L'authentification vérifie qui tu es, par exemple avec un mot de passe. L'autorisation décide ce que tu as le droit de faire une fois identifié. Se connecter, c'est l'authentification ; se voir refuser une page admin, c'est l'autorisation."
    },
    "meta": {
     "topic_en": "authentication and authorization",
-    "topic_fr": "l'authentification et l'autorisation"
+    "topic_fr": "l'authentification et l'autorisation",
+    "answer_en": "Authentication checks who you are, for example with a password. Authorization decides what you are allowed to do once known. Logging in is authentication; being refused an admin page is authorization.",
+    "answer_fr": "L'authentification vérifie qui tu es, par exemple avec un mot de passe. L'autorisation décide ce que tu as le droit de faire une fois identifié. Se connecter, c'est l'authentification ; se voir refuser une page admin, c'est l'autorisation."
    }
   },
   {
@@ -1962,12 +1982,14 @@
    "kind": "concept",
    "title": "hashing and encryption",
    "text": {
-    "en": "Encryption can be reversed with the key: it hides data you want to read later. Hashing cannot be reversed: it turns data into a fixed fingerprint, used to store passwords and check files.",
-    "fr": "Le chiffrement peut être inversé avec la clé : il cache des données qu'on veut relire. Le hachage ne peut pas être inversé : il transforme des données en une empreinte fixe, utilisée pour stocker les mots de passe et vérifier des fichiers."
+    "en": "Hashing and encryption: Encryption can be reversed with the key: it hides data you want to read later. Hashing cannot be reversed: it turns data into a fixed fingerprint, used to store passwords and check files.",
+    "fr": "Le hachage et le chiffrement : Le chiffrement peut être inversé avec la clé : il cache des données qu'on veut relire. Le hachage ne peut pas être inversé : il transforme des données en une empreinte fixe, utilisée pour stocker les mots de passe et vérifier des fichiers."
    },
    "meta": {
     "topic_en": "hashing and encryption",
-    "topic_fr": "le hachage et le chiffrement"
+    "topic_fr": "le hachage et le chiffrement",
+    "answer_en": "Encryption can be reversed with the key: it hides data you want to read later. Hashing cannot be reversed: it turns data into a fixed fingerprint, used to store passwords and check files.",
+    "answer_fr": "Le chiffrement peut être inversé avec la clé : il cache des données qu'on veut relire. Le hachage ne peut pas être inversé : il transforme des données en une empreinte fixe, utilisée pour stocker les mots de passe et vérifier des fichiers."
    }
   },
   {
@@ -1975,12 +1997,14 @@
    "kind": "concept",
    "title": "encoding such as base64",
    "text": {
-    "en": "Encoding only changes how data is written, like base64 or hexadecimal. Anyone can decode it, so it is not protection.",
-    "fr": "L'encodage change seulement la façon d'écrire les données, comme base64 ou l'hexadécimal. N'importe qui peut le décoder, ce n'est donc pas une protection."
+    "en": "Encoding such as base64: Encoding only changes how data is written, like base64 or hexadecimal. Anyone can decode it, so it is not protection.",
+    "fr": "L'encodage comme base64 : L'encodage change seulement la façon d'écrire les données, comme base64 ou l'hexadécimal. N'importe qui peut le décoder, ce n'est donc pas une protection."
    },
    "meta": {
     "topic_en": "encoding such as base64",
-    "topic_fr": "l'encodage comme base64"
+    "topic_fr": "l'encodage comme base64",
+    "answer_en": "Encoding only changes how data is written, like base64 or hexadecimal. Anyone can decode it, so it is not protection.",
+    "answer_fr": "L'encodage change seulement la façon d'écrire les données, comme base64 ou l'hexadécimal. N'importe qui peut le décoder, ce n'est donc pas une protection."
    }
   },
   {
@@ -1988,12 +2012,14 @@
    "kind": "concept",
    "title": "Linux file permissions",
    "text": {
-    "en": "Each file has read (r), write (w) and execute (x) rights for its owner, its group and everyone else. In ls -l, -rw-r--r-- means the owner can read and write, others can only read. chmod changes them.",
-    "fr": "Chaque fichier a des droits de lecture (r), écriture (w) et exécution (x) pour son propriétaire, son groupe et les autres. Dans ls -l, -rw-r--r-- veut dire que le propriétaire peut lire et écrire, les autres seulement lire. chmod les modifie."
+    "en": "Linux file permissions: Each file has read (r), write (w) and execute (x) rights for its owner, its group and everyone else. In ls -l, -rw-r--r-- means the owner can read and write, others can only read. chmod changes them.",
+    "fr": "Les permissions des fichiers Linux : Chaque fichier a des droits de lecture (r), écriture (w) et exécution (x) pour son propriétaire, son groupe et les autres. Dans ls -l, -rw-r--r-- veut dire que le propriétaire peut lire et écrire, les autres seulement lire. chmod les modifie."
    },
    "meta": {
     "topic_en": "Linux file permissions",
-    "topic_fr": "les permissions des fichiers Linux"
+    "topic_fr": "les permissions des fichiers Linux",
+    "answer_en": "Each file has read (r), write (w) and execute (x) rights for its owner, its group and everyone else. In ls -l, -rw-r--r-- means the owner can read and write, others can only read. chmod changes them.",
+    "answer_fr": "Chaque fichier a des droits de lecture (r), écriture (w) et exécution (x) pour son propriétaire, son groupe et les autres. Dans ls -l, -rw-r--r-- veut dire que le propriétaire peut lire et écrire, les autres seulement lire. chmod les modifie."
    }
   },
   {
@@ -2001,12 +2027,14 @@
    "kind": "concept",
    "title": "chmod numbers like 755",
    "text": {
-    "en": "Each digit adds read 4, write 2 and execute 1, for owner, group and others. 755 is rwxr-xr-x: the owner does everything, others read and execute. 600 is rw-------: only the owner reads and writes.",
-    "fr": "Chaque chiffre additionne lecture 4, écriture 2 et exécution 1, pour le propriétaire, le groupe et les autres. 755 donne rwxr-xr-x : le propriétaire fait tout, les autres lisent et exécutent. 600 donne rw------- : seul le propriétaire lit et écrit."
+    "en": "Chmod numbers like 755: Each digit adds read 4, write 2 and execute 1, for owner, group and others. 755 is rwxr-xr-x: the owner does everything, others read and execute. 600 is rw-------: only the owner reads and writes.",
+    "fr": "Les nombres de chmod comme 755 : Chaque chiffre additionne lecture 4, écriture 2 et exécution 1, pour le propriétaire, le groupe et les autres. 755 donne rwxr-xr-x : le propriétaire fait tout, les autres lisent et exécutent. 600 donne rw------- : seul le propriétaire lit et écrit."
    },
    "meta": {
     "topic_en": "chmod numbers like 755",
-    "topic_fr": "les nombres de chmod comme 755"
+    "topic_fr": "les nombres de chmod comme 755",
+    "answer_en": "Each digit adds read 4, write 2 and execute 1, for owner, group and others. 755 is rwxr-xr-x: the owner does everything, others read and execute. 600 is rw-------: only the owner reads and writes.",
+    "answer_fr": "Chaque chiffre additionne lecture 4, écriture 2 et exécution 1, pour le propriétaire, le groupe et les autres. 755 donne rwxr-xr-x : le propriétaire fait tout, les autres lisent et exécutent. 600 donne rw------- : seul le propriétaire lit et écrit."
    }
   },
   {
@@ -2014,12 +2042,14 @@
    "kind": "concept",
    "title": "the root user",
    "text": {
-    "en": "root is the administrator of a Linux system and may do anything. In MOBSEC, proot makes you root inside the Linux environment, but Android still limits what the app can do.",
-    "fr": "root est l'administrateur d'un système Linux et peut tout faire. Dans MOBSEC, proot te rend root dans l'environnement Linux, mais Android limite toujours ce que l'application peut faire."
+    "en": "The root user: root is the administrator of a Linux system and may do anything. In MOBSEC, proot makes you root inside the Linux environment, but Android still limits what the app can do.",
+    "fr": "L'utilisateur root : root est l'administrateur d'un système Linux et peut tout faire. Dans MOBSEC, proot te rend root dans l'environnement Linux, mais Android limite toujours ce que l'application peut faire."
    },
    "meta": {
     "topic_en": "the root user",
-    "topic_fr": "l'utilisateur root"
+    "topic_fr": "l'utilisateur root",
+    "answer_en": "root is the administrator of a Linux system and may do anything. In MOBSEC, proot makes you root inside the Linux environment, but Android still limits what the app can do.",
+    "answer_fr": "root est l'administrateur d'un système Linux et peut tout faire. Dans MOBSEC, proot te rend root dans l'environnement Linux, mais Android limite toujours ce que l'application peut faire."
    }
   },
   {
@@ -2027,12 +2057,14 @@
    "kind": "concept",
    "title": "a process",
    "text": {
-    "en": "A process is a running program. Each has a number (PID), an owner and resources; ps lists them and kill stops one.",
-    "fr": "Un processus est un programme en cours d'exécution. Chacun a un numéro (PID), un propriétaire et des ressources ; ps les liste et kill en arrête un."
+    "en": "A process: A process is a running program. Each has a number (PID), an owner and resources; ps lists them and kill stops one.",
+    "fr": "Un processus : Un processus est un programme en cours d'exécution. Chacun a un numéro (PID), un propriétaire et des ressources ; ps les liste et kill en arrête un."
    },
    "meta": {
     "topic_en": "a process",
-    "topic_fr": "un processus"
+    "topic_fr": "un processus",
+    "answer_en": "A process is a running program. Each has a number (PID), an owner and resources; ps lists them and kill stops one.",
+    "answer_fr": "Un processus est un programme en cours d'exécution. Chacun a un numéro (PID), un propriétaire et des ressources ; ps les liste et kill en arrête un."
    }
   },
   {
@@ -2040,12 +2072,14 @@
    "kind": "concept",
    "title": "a firewall",
    "text": {
-    "en": "A firewall decides which network traffic is allowed in or out, by address, port and protocol. It blocks everything that is not needed.",
-    "fr": "Un pare-feu décide quel trafic réseau peut entrer ou sortir, selon l'adresse, le port et le protocole. Il bloque tout ce qui n'est pas nécessaire."
+    "en": "A firewall: A firewall decides which network traffic is allowed in or out, by address, port and protocol. It blocks everything that is not needed.",
+    "fr": "Un pare-feu : Un pare-feu décide quel trafic réseau peut entrer ou sortir, selon l'adresse, le port et le protocole. Il bloque tout ce qui n'est pas nécessaire."
    },
    "meta": {
     "topic_en": "a firewall",
-    "topic_fr": "un pare-feu"
+    "topic_fr": "un pare-feu",
+    "answer_en": "A firewall decides which network traffic is allowed in or out, by address, port and protocol. It blocks everything that is not needed.",
+    "answer_fr": "Un pare-feu décide quel trafic réseau peut entrer ou sortir, selon l'adresse, le port et le protocole. Il bloque tout ce qui n'est pas nécessaire."
    }
   },
   {
@@ -2053,12 +2087,14 @@
    "kind": "concept",
    "title": "SQL injection",
    "text": {
-    "en": "SQL injection happens when an application puts user input directly into a database query, so the input can change the query. The fix is parameterized queries, never string concatenation.",
-    "fr": "L'injection SQL arrive quand une application place l'entrée d'un utilisateur directement dans une requête de base de données, si bien que l'entrée peut modifier la requête. La correction : des requêtes paramétrées, jamais de concaténation de chaînes."
+    "en": "SQL injection: SQL injection happens when an application puts user input directly into a database query, so the input can change the query. The fix is parameterized queries, never string concatenation.",
+    "fr": "L'injection SQL : L'injection SQL arrive quand une application place l'entrée d'un utilisateur directement dans une requête de base de données, si bien que l'entrée peut modifier la requête. La correction : des requêtes paramétrées, jamais de concaténation de chaînes."
    },
    "meta": {
     "topic_en": "SQL injection",
-    "topic_fr": "l'injection SQL"
+    "topic_fr": "l'injection SQL",
+    "answer_en": "SQL injection happens when an application puts user input directly into a database query, so the input can change the query. The fix is parameterized queries, never string concatenation.",
+    "answer_fr": "L'injection SQL arrive quand une application place l'entrée d'un utilisateur directement dans une requête de base de données, si bien que l'entrée peut modifier la requête. La correction : des requêtes paramétrées, jamais de concaténation de chaînes."
    }
   },
   {
@@ -2066,12 +2102,14 @@
    "kind": "concept",
    "title": "cross-site scripting (XSS)",
    "text": {
-    "en": "XSS happens when a site shows user input as HTML, so an attacker's script runs in other visitors' browsers. The fix is to escape output and use a content security policy.",
-    "fr": "Le XSS arrive quand un site affiche l'entrée d'un utilisateur comme du HTML, si bien que le script d'un attaquant s'exécute dans le navigateur d'autres visiteurs. La correction : échapper l'affichage et utiliser une politique de sécurité du contenu."
+    "en": "Cross-site scripting (XSS): XSS happens when a site shows user input as HTML, so an attacker's script runs in other visitors' browsers. The fix is to escape output and use a content security policy.",
+    "fr": "Le cross-site scripting (XSS) : Le XSS arrive quand un site affiche l'entrée d'un utilisateur comme du HTML, si bien que le script d'un attaquant s'exécute dans le navigateur d'autres visiteurs. La correction : échapper l'affichage et utiliser une politique de sécurité du contenu."
    },
    "meta": {
     "topic_en": "cross-site scripting (XSS)",
-    "topic_fr": "le cross-site scripting (XSS)"
+    "topic_fr": "le cross-site scripting (XSS)",
+    "answer_en": "XSS happens when a site shows user input as HTML, so an attacker's script runs in other visitors' browsers. The fix is to escape output and use a content security policy.",
+    "answer_fr": "Le XSS arrive quand un site affiche l'entrée d'un utilisateur comme du HTML, si bien que le script d'un attaquant s'exécute dans le navigateur d'autres visiteurs. La correction : échapper l'affichage et utiliser une politique de sécurité du contenu."
    }
   },
   {
@@ -2079,12 +2117,14 @@
    "kind": "concept",
    "title": "CSRF",
    "text": {
-    "en": "CSRF tricks a logged-in user's browser into sending a request they did not intend, such as changing their password. Sites prevent it with anti-CSRF tokens and SameSite cookies.",
-    "fr": "Le CSRF pousse le navigateur d'un utilisateur connecté à envoyer une requête qu'il n'a pas voulue, comme changer son mot de passe. Les sites l'empêchent avec des jetons anti-CSRF et des cookies SameSite."
+    "en": "CSRF: CSRF tricks a logged-in user's browser into sending a request they did not intend, such as changing their password. Sites prevent it with anti-CSRF tokens and SameSite cookies.",
+    "fr": "Le CSRF : Le CSRF pousse le navigateur d'un utilisateur connecté à envoyer une requête qu'il n'a pas voulue, comme changer son mot de passe. Les sites l'empêchent avec des jetons anti-CSRF et des cookies SameSite."
    },
    "meta": {
     "topic_en": "CSRF",
-    "topic_fr": "le CSRF"
+    "topic_fr": "le CSRF",
+    "answer_en": "CSRF tricks a logged-in user's browser into sending a request they did not intend, such as changing their password. Sites prevent it with anti-CSRF tokens and SameSite cookies.",
+    "answer_fr": "Le CSRF pousse le navigateur d'un utilisateur connecté à envoyer une requête qu'il n'a pas voulue, comme changer son mot de passe. Les sites l'empêchent avec des jetons anti-CSRF et des cookies SameSite."
    }
   },
   {
@@ -2092,12 +2132,14 @@
    "kind": "concept",
    "title": "a cookie",
    "text": {
-    "en": "A cookie is a small value a site stores in the browser and receives back with each request, often to remember that you are logged in. Session cookies should be HttpOnly and Secure.",
-    "fr": "Un cookie est une petite valeur qu'un site enregistre dans le navigateur et reçoit à chaque requête, souvent pour se souvenir que tu es connecté. Les cookies de session devraient être HttpOnly et Secure."
+    "en": "A cookie: A cookie is a small value a site stores in the browser and receives back with each request, often to remember that you are logged in. Session cookies should be HttpOnly and Secure.",
+    "fr": "Un cookie : Un cookie est une petite valeur qu'un site enregistre dans le navigateur et reçoit à chaque requête, souvent pour se souvenir que tu es connecté. Les cookies de session devraient être HttpOnly et Secure."
    },
    "meta": {
     "topic_en": "a cookie",
-    "topic_fr": "un cookie"
+    "topic_fr": "un cookie",
+    "answer_en": "A cookie is a small value a site stores in the browser and receives back with each request, often to remember that you are logged in. Session cookies should be HttpOnly and Secure.",
+    "answer_fr": "Un cookie est une petite valeur qu'un site enregistre dans le navigateur et reçoit à chaque requête, souvent pour se souvenir que tu es connecté. Les cookies de session devraient être HttpOnly et Secure."
    }
   },
   {
@@ -2105,12 +2147,14 @@
    "kind": "concept",
    "title": "a pcap file",
    "text": {
-    "en": "A pcap file is a recording of network packets. You read it with tcpdump -r or tshark -r to see who talked to whom and what was sent.",
-    "fr": "Un fichier pcap est un enregistrement de paquets réseau. On le lit avec tcpdump -r ou tshark -r pour voir qui a parlé à qui et ce qui a été envoyé."
+    "en": "A pcap file: A pcap file is a recording of network packets. You read it with tcpdump -r or tshark -r to see who talked to whom and what was sent.",
+    "fr": "Un fichier pcap : Un fichier pcap est un enregistrement de paquets réseau. On le lit avec tcpdump -r ou tshark -r pour voir qui a parlé à qui et ce qui a été envoyé."
    },
    "meta": {
     "topic_en": "a pcap file",
-    "topic_fr": "un fichier pcap"
+    "topic_fr": "un fichier pcap",
+    "answer_en": "A pcap file is a recording of network packets. You read it with tcpdump -r or tshark -r to see who talked to whom and what was sent.",
+    "answer_fr": "Un fichier pcap est un enregistrement de paquets réseau. On le lit avec tcpdump -r ou tshark -r pour voir qui a parlé à qui et ce qui a été envoyé."
    }
   },
   {
@@ -2118,12 +2162,14 @@
    "kind": "concept",
    "title": "log files",
    "text": {
-    "en": "Logs are files where programs record what happened, with dates. Investigators read them to rebuild a timeline: failed logins, errors, requests.",
-    "fr": "Les journaux sont des fichiers où les programmes notent ce qui s'est passé, avec des dates. Les enquêteurs les lisent pour reconstituer une chronologie : connexions ratées, erreurs, requêtes."
+    "en": "Log files: Logs are files where programs record what happened, with dates. Investigators read them to rebuild a timeline: failed logins, errors, requests.",
+    "fr": "Les fichiers journaux : Les journaux sont des fichiers où les programmes notent ce qui s'est passé, avec des dates. Les enquêteurs les lisent pour reconstituer une chronologie : connexions ratées, erreurs, requêtes."
    },
    "meta": {
     "topic_en": "log files",
-    "topic_fr": "les fichiers journaux"
+    "topic_fr": "les fichiers journaux",
+    "answer_en": "Logs are files where programs record what happened, with dates. Investigators read them to rebuild a timeline: failed logins, errors, requests.",
+    "answer_fr": "Les journaux sont des fichiers où les programmes notent ce qui s'est passé, avec des dates. Les enquêteurs les lisent pour reconstituer une chronologie : connexions ratées, erreurs, requêtes."
    }
   },
   {
@@ -2131,12 +2177,14 @@
    "kind": "concept",
    "title": "a brute-force attack",
    "text": {
-    "en": "Brute force means trying many passwords until one works. Defences are strong passwords, rate limiting, account lockout and two-factor authentication.",
-    "fr": "La force brute consiste à essayer beaucoup de mots de passe jusqu'à ce qu'un marche. Les défenses : des mots de passe forts, la limitation des tentatives, le blocage de compte et la double authentification."
+    "en": "A brute-force attack: Brute force means trying many passwords until one works. Defences are strong passwords, rate limiting, account lockout and two-factor authentication.",
+    "fr": "Une attaque par force brute : La force brute consiste à essayer beaucoup de mots de passe jusqu'à ce qu'un marche. Les défenses : des mots de passe forts, la limitation des tentatives, le blocage de compte et la double authentification."
    },
    "meta": {
     "topic_en": "a brute-force attack",
-    "topic_fr": "une attaque par force brute"
+    "topic_fr": "une attaque par force brute",
+    "answer_en": "Brute force means trying many passwords until one works. Defences are strong passwords, rate limiting, account lockout and two-factor authentication.",
+    "answer_fr": "La force brute consiste à essayer beaucoup de mots de passe jusqu'à ce qu'un marche. Les défenses : des mots de passe forts, la limitation des tentatives, le blocage de compte et la double authentification."
    }
   },
   {
@@ -2144,12 +2192,14 @@
    "kind": "concept",
    "title": "two-factor authentication",
    "text": {
-    "en": "Two-factor authentication asks for a second proof besides the password, such as a code from an app, so a stolen password alone is not enough.",
-    "fr": "La double authentification demande une deuxième preuve en plus du mot de passe, comme un code d'une application, pour qu'un mot de passe volé ne suffise pas."
+    "en": "Two-factor authentication: Two-factor authentication asks for a second proof besides the password, such as a code from an app, so a stolen password alone is not enough.",
+    "fr": "La double authentification : La double authentification demande une deuxième preuve en plus du mot de passe, comme un code d'une application, pour qu'un mot de passe volé ne suffise pas."
    },
    "meta": {
     "topic_en": "two-factor authentication",
-    "topic_fr": "la double authentification"
+    "topic_fr": "la double authentification",
+    "answer_en": "Two-factor authentication asks for a second proof besides the password, such as a code from an app, so a stolen password alone is not enough.",
+    "answer_fr": "La double authentification demande une deuxième preuve en plus du mot de passe, comme un code d'une application, pour qu'un mot de passe volé ne suffise pas."
    }
   },
   {
@@ -2157,12 +2207,14 @@
    "kind": "concept",
    "title": "phishing",
    "text": {
-    "en": "Phishing is a fake message that imitates a trusted sender to make you click a link, give a password or open a file. Check the real sender and address before acting.",
-    "fr": "L'hameçonnage est un faux message qui imite un expéditeur de confiance pour te faire cliquer un lien, donner un mot de passe ou ouvrir un fichier. Vérifie le vrai expéditeur et l'adresse avant d'agir."
+    "en": "Phishing: Phishing is a fake message that imitates a trusted sender to make you click a link, give a password or open a file. Check the real sender and address before acting.",
+    "fr": "L'hameçonnage (phishing) : L'hameçonnage est un faux message qui imite un expéditeur de confiance pour te faire cliquer un lien, donner un mot de passe ou ouvrir un fichier. Vérifie le vrai expéditeur et l'adresse avant d'agir."
    },
    "meta": {
     "topic_en": "phishing",
-    "topic_fr": "l'hameçonnage (phishing)"
+    "topic_fr": "l'hameçonnage (phishing)",
+    "answer_en": "Phishing is a fake message that imitates a trusted sender to make you click a link, give a password or open a file. Check the real sender and address before acting.",
+    "answer_fr": "L'hameçonnage est un faux message qui imite un expéditeur de confiance pour te faire cliquer un lien, donner un mot de passe ou ouvrir un fichier. Vérifie le vrai expéditeur et l'adresse avant d'agir."
    }
   },
   {
@@ -2170,12 +2222,14 @@
    "kind": "concept",
    "title": "malware",
    "text": {
-    "en": "Malware is software made to harm: viruses, ransomware that encrypts files for a ransom, spyware. MOBSEC labs only use safe samples.",
-    "fr": "Un logiciel malveillant est fait pour nuire : virus, rançongiciels qui chiffrent les fichiers contre une rançon, logiciels espions. Les labs MOBSEC n'utilisent que des échantillons inoffensifs."
+    "en": "Malware: Malware is software made to harm: viruses, ransomware that encrypts files for a ransom, spyware. MOBSEC labs only use safe samples.",
+    "fr": "Un logiciel malveillant : Un logiciel malveillant est fait pour nuire : virus, rançongiciels qui chiffrent les fichiers contre une rançon, logiciels espions. Les labs MOBSEC n'utilisent que des échantillons inoffensifs."
    },
    "meta": {
     "topic_en": "malware",
-    "topic_fr": "un logiciel malveillant"
+    "topic_fr": "un logiciel malveillant",
+    "answer_en": "Malware is software made to harm: viruses, ransomware that encrypts files for a ransom, spyware. MOBSEC labs only use safe samples.",
+    "answer_fr": "Un logiciel malveillant est fait pour nuire : virus, rançongiciels qui chiffrent les fichiers contre une rançon, logiciels espions. Les labs MOBSEC n'utilisent que des échantillons inoffensifs."
    }
   },
   {
@@ -2183,12 +2237,14 @@
    "kind": "concept",
    "title": "a vulnerability",
    "text": {
-    "en": "A vulnerability is a weakness in software or configuration that an attacker can use. Finding and fixing them before attackers do is the job of security testing.",
-    "fr": "Une vulnérabilité est une faiblesse d'un logiciel ou d'une configuration qu'un attaquant peut exploiter. Les trouver et les corriger avant les attaquants, c'est le rôle des tests de sécurité."
+    "en": "A vulnerability: A vulnerability is a weakness in software or configuration that an attacker can use. Finding and fixing them before attackers do is the job of security testing.",
+    "fr": "Une vulnérabilité : Une vulnérabilité est une faiblesse d'un logiciel ou d'une configuration qu'un attaquant peut exploiter. Les trouver et les corriger avant les attaquants, c'est le rôle des tests de sécurité."
    },
    "meta": {
     "topic_en": "a vulnerability",
-    "topic_fr": "une vulnérabilité"
+    "topic_fr": "une vulnérabilité",
+    "answer_en": "A vulnerability is a weakness in software or configuration that an attacker can use. Finding and fixing them before attackers do is the job of security testing.",
+    "answer_fr": "Une vulnérabilité est une faiblesse d'un logiciel ou d'une configuration qu'un attaquant peut exploiter. Les trouver et les corriger avant les attaquants, c'est le rôle des tests de sécurité."
    }
   },
   {
@@ -2196,12 +2252,14 @@
    "kind": "concept",
    "title": "ethical hacking rules",
    "text": {
-    "en": "Only test systems you own or have written permission to test. MOBSEC labs are built for practice; scanning or attacking other systems without permission is illegal.",
-    "fr": "Ne teste que des systèmes qui t'appartiennent ou pour lesquels tu as une autorisation écrite. Les labs MOBSEC sont faits pour s'entraîner ; analyser ou attaquer d'autres systèmes sans autorisation est illégal."
+    "en": "Ethical hacking rules: Only test systems you own or have written permission to test. MOBSEC labs are built for practice; scanning or attacking other systems without permission is illegal.",
+    "fr": "Les règles du hacking éthique : Ne teste que des systèmes qui t'appartiennent ou pour lesquels tu as une autorisation écrite. Les labs MOBSEC sont faits pour s'entraîner ; analyser ou attaquer d'autres systèmes sans autorisation est illégal."
    },
    "meta": {
     "topic_en": "ethical hacking rules",
-    "topic_fr": "les règles du hacking éthique"
+    "topic_fr": "les règles du hacking éthique",
+    "answer_en": "Only test systems you own or have written permission to test. MOBSEC labs are built for practice; scanning or attacking other systems without permission is illegal.",
+    "answer_fr": "Ne teste que des systèmes qui t'appartiennent ou pour lesquels tu as une autorisation écrite. Les labs MOBSEC sont faits pour s'entraîner ; analyser ou attaquer d'autres systèmes sans autorisation est illégal."
    }
   },
   {
@@ -2209,12 +2267,14 @@
    "kind": "concept",
    "title": "proot",
    "text": {
-    "en": "proot lets an app run a Linux distribution without rooting the phone, by translating file paths and faking the root user. It is not a security sandbox: it does not isolate like a container.",
-    "fr": "proot permet à une application de faire tourner une distribution Linux sans rooter le téléphone, en traduisant les chemins de fichiers et en simulant l'utilisateur root. Ce n'est pas un bac à sable de sécurité : il n'isole pas comme un conteneur."
+    "en": "Proot: proot lets an app run a Linux distribution without rooting the phone, by translating file paths and faking the root user. It is not a security sandbox: it does not isolate like a container.",
+    "fr": "Proot : proot permet à une application de faire tourner une distribution Linux sans rooter le téléphone, en traduisant les chemins de fichiers et en simulant l'utilisateur root. Ce n'est pas un bac à sable de sécurité : il n'isole pas comme un conteneur."
    },
    "meta": {
     "topic_en": "proot",
-    "topic_fr": "proot"
+    "topic_fr": "proot",
+    "answer_en": "proot lets an app run a Linux distribution without rooting the phone, by translating file paths and faking the root user. It is not a security sandbox: it does not isolate like a container.",
+    "answer_fr": "proot permet à une application de faire tourner une distribution Linux sans rooter le téléphone, en traduisant les chemins de fichiers et en simulant l'utilisateur root. Ce n'est pas un bac à sable de sécurité : il n'isole pas comme un conteneur."
    }
   },
   {
@@ -2222,12 +2282,14 @@
    "kind": "concept",
    "title": "Alpine Linux",
    "text": {
-    "en": "Alpine is a very small Linux distribution. MOBSEC uses Alpine 3.24 for ARM 64-bit; its package manager is apk.",
-    "fr": "Alpine est une très petite distribution Linux. MOBSEC utilise Alpine 3.24 pour ARM 64 bits ; son gestionnaire de paquets est apk."
+    "en": "Alpine Linux: Alpine is a very small Linux distribution. MOBSEC uses Alpine 3.24 for ARM 64-bit; its package manager is apk.",
+    "fr": "Alpine Linux : Alpine est une très petite distribution Linux. MOBSEC utilise Alpine 3.24 pour ARM 64 bits ; son gestionnaire de paquets est apk."
    },
    "meta": {
     "topic_en": "Alpine Linux",
-    "topic_fr": "Alpine Linux"
+    "topic_fr": "Alpine Linux",
+    "answer_en": "Alpine is a very small Linux distribution. MOBSEC uses Alpine 3.24 for ARM 64-bit; its package manager is apk.",
+    "answer_fr": "Alpine est une très petite distribution Linux. MOBSEC utilise Alpine 3.24 pour ARM 64 bits ; son gestionnaire de paquets est apk."
    }
   },
   {
@@ -2235,12 +2297,14 @@
    "kind": "concept",
    "title": "aarch64",
    "text": {
-    "en": "aarch64 is the 64-bit ARM processor architecture used by most phones. Programs must be built for it; x86_64 programs from a PC will not run.",
-    "fr": "aarch64 est l'architecture de processeur ARM 64 bits de la plupart des téléphones. Les programmes doivent être compilés pour elle ; les programmes x86_64 d'un PC ne tourneront pas."
+    "en": "Aarch64: aarch64 is the 64-bit ARM processor architecture used by most phones. Programs must be built for it; x86_64 programs from a PC will not run.",
+    "fr": "Aarch64 : aarch64 est l'architecture de processeur ARM 64 bits de la plupart des téléphones. Les programmes doivent être compilés pour elle ; les programmes x86_64 d'un PC ne tourneront pas."
    },
    "meta": {
     "topic_en": "aarch64",
-    "topic_fr": "aarch64"
+    "topic_fr": "aarch64",
+    "answer_en": "aarch64 is the 64-bit ARM processor architecture used by most phones. Programs must be built for it; x86_64 programs from a PC will not run.",
+    "answer_fr": "aarch64 est l'architecture de processeur ARM 64 bits de la plupart des téléphones. Les programmes doivent être compilés pour elle ; les programmes x86_64 d'un PC ne tourneront pas."
    }
   },
   {
@@ -2248,12 +2312,14 @@
    "kind": "concept",
    "title": "localhost and 127.0.0.1",
    "text": {
-    "en": "localhost, or 127.0.0.1, is the machine itself. MOBSEC labs run their services there, so you can practise without internet and without touching anyone else.",
-    "fr": "localhost, ou 127.0.0.1, c'est la machine elle-même. Les labs MOBSEC y font tourner leurs services, pour s'entraîner sans internet et sans toucher personne d'autre."
+    "en": "Localhost and 127.0.0.1: localhost, or 127.0.0.1, is the machine itself. MOBSEC labs run their services there, so you can practise without internet and without touching anyone else.",
+    "fr": "Localhost et 127.0.0.1 : localhost, ou 127.0.0.1, c'est la machine elle-même. Les labs MOBSEC y font tourner leurs services, pour s'entraîner sans internet et sans toucher personne d'autre."
    },
    "meta": {
     "topic_en": "localhost and 127.0.0.1",
-    "topic_fr": "localhost et 127.0.0.1"
+    "topic_fr": "localhost et 127.0.0.1",
+    "answer_en": "localhost, or 127.0.0.1, is the machine itself. MOBSEC labs run their services there, so you can practise without internet and without touching anyone else.",
+    "answer_fr": "localhost, ou 127.0.0.1, c'est la machine elle-même. Les labs MOBSEC y font tourner leurs services, pour s'entraîner sans internet et sans toucher personne d'autre."
    }
   },
   {
@@ -2261,12 +2327,14 @@
    "kind": "concept",
    "title": "SSH",
    "text": {
-    "en": "SSH opens an encrypted remote terminal on another machine, usually on port 22. Key-based login is safer than passwords.",
-    "fr": "SSH ouvre un terminal distant chiffré sur une autre machine, en général sur le port 22. La connexion par clé est plus sûre que par mot de passe."
+    "en": "SSH: SSH opens an encrypted remote terminal on another machine, usually on port 22. Key-based login is safer than passwords.",
+    "fr": "SSH : SSH ouvre un terminal distant chiffré sur une autre machine, en général sur le port 22. La connexion par clé est plus sûre que par mot de passe."
    },
    "meta": {
     "topic_en": "SSH",
-    "topic_fr": "SSH"
+    "topic_fr": "SSH",
+    "answer_en": "SSH opens an encrypted remote terminal on another machine, usually on port 22. Key-based login is safer than passwords.",
+    "answer_fr": "SSH ouvre un terminal distant chiffré sur une autre machine, en général sur le port 22. La connexion par clé est plus sûre que par mot de passe."
    }
   },
   {
@@ -2274,12 +2342,14 @@
    "kind": "concept",
    "title": "a subnet and /24",
    "text": {
-    "en": "A subnet is a block of addresses on the same network. 192.168.1.0/24 means the 256 addresses from 192.168.1.0 to 192.168.1.255: the first 24 bits are fixed.",
-    "fr": "Un sous-réseau est un bloc d'adresses sur le même réseau. 192.168.1.0/24 désigne les 256 adresses de 192.168.1.0 à 192.168.1.255 : les 24 premiers bits sont fixes."
+    "en": "A subnet and /24: A subnet is a block of addresses on the same network. 192.168.1.0/24 means the 256 addresses from 192.168.1.0 to 192.168.1.255: the first 24 bits are fixed.",
+    "fr": "Un sous-réseau et /24 : Un sous-réseau est un bloc d'adresses sur le même réseau. 192.168.1.0/24 désigne les 256 adresses de 192.168.1.0 à 192.168.1.255 : les 24 premiers bits sont fixes."
    },
    "meta": {
     "topic_en": "a subnet and /24",
-    "topic_fr": "un sous-réseau et /24"
+    "topic_fr": "un sous-réseau et /24",
+    "answer_en": "A subnet is a block of addresses on the same network. 192.168.1.0/24 means the 256 addresses from 192.168.1.0 to 192.168.1.255: the first 24 bits are fixed.",
+    "answer_fr": "Un sous-réseau est un bloc d'adresses sur le même réseau. 192.168.1.0/24 désigne les 256 adresses de 192.168.1.0 à 192.168.1.255 : les 24 premiers bits sont fixes."
    }
   },
   {
@@ -2287,12 +2357,14 @@
    "kind": "concept",
    "title": "salted password hashes",
    "text": {
-    "en": "A salt is a random value added to each password before hashing, so two equal passwords get different hashes and precomputed tables stop working.",
-    "fr": "Un sel est une valeur aléatoire ajoutée à chaque mot de passe avant le hachage, pour que deux mots de passe égaux aient des empreintes différentes et que les tables précalculées ne servent plus."
+    "en": "Salted password hashes: A salt is a random value added to each password before hashing, so two equal passwords get different hashes and precomputed tables stop working.",
+    "fr": "Les empreintes de mots de passe salées : Un sel est une valeur aléatoire ajoutée à chaque mot de passe avant le hachage, pour que deux mots de passe égaux aient des empreintes différentes et que les tables précalculées ne servent plus."
    },
    "meta": {
     "topic_en": "salted password hashes",
-    "topic_fr": "les empreintes de mots de passe salées"
+    "topic_fr": "les empreintes de mots de passe salées",
+    "answer_en": "A salt is a random value added to each password before hashing, so two equal passwords get different hashes and precomputed tables stop working.",
+    "answer_fr": "Un sel est une valeur aléatoire ajoutée à chaque mot de passe avant le hachage, pour que deux mots de passe égaux aient des empreintes différentes et que les tables précalculées ne servent plus."
    }
   },
   {
@@ -2300,12 +2372,14 @@
    "kind": "concept",
    "title": "the principle of least privilege",
    "text": {
-    "en": "Give each user and program only the rights it needs, nothing more, so a mistake or a compromise does less damage.",
-    "fr": "Ne donner à chaque utilisateur et programme que les droits dont il a besoin, rien de plus, pour qu'une erreur ou une compromission fasse moins de dégâts."
+    "en": "The principle of least privilege: Give each user and program only the rights it needs, nothing more, so a mistake or a compromise does less damage.",
+    "fr": "Le principe du moindre privilège : Ne donner à chaque utilisateur et programme que les droits dont il a besoin, rien de plus, pour qu'une erreur ou une compromission fasse moins de dégâts."
    },
    "meta": {
     "topic_en": "the principle of least privilege",
-    "topic_fr": "le principe du moindre privilège"
+    "topic_fr": "le principe du moindre privilège",
+    "answer_en": "Give each user and program only the rights it needs, nothing more, so a mistake or a compromise does less damage.",
+    "answer_fr": "Ne donner à chaque utilisateur et programme que les droits dont il a besoin, rien de plus, pour qu'une erreur ou une compromission fasse moins de dégâts."
    }
   },
   {
@@ -2313,12 +2387,14 @@
    "kind": "concept",
    "title": "incident response",
    "text": {
-    "en": "Incident response is what a team does after an attack: detect it, contain it, remove the cause, recover, and learn from it.",
-    "fr": "La réponse à incident, c'est ce que fait une équipe après une attaque : la détecter, la contenir, en supprimer la cause, rétablir, et en tirer des leçons."
+    "en": "Incident response: Incident response is what a team does after an attack: detect it, contain it, remove the cause, recover, and learn from it.",
+    "fr": "La réponse à incident : La réponse à incident, c'est ce que fait une équipe après une attaque : la détecter, la contenir, en supprimer la cause, rétablir, et en tirer des leçons."
    },
    "meta": {
     "topic_en": "incident response",
-    "topic_fr": "la réponse à incident"
+    "topic_fr": "la réponse à incident",
+    "answer_en": "Incident response is what a team does after an attack: detect it, contain it, remove the cause, recover, and learn from it.",
+    "answer_fr": "La réponse à incident, c'est ce que fait une équipe après une attaque : la détecter, la contenir, en supprimer la cause, rétablir, et en tirer des leçons."
    }
   },
   {
@@ -2326,12 +2402,14 @@
    "kind": "concept",
    "title": "file metadata",
    "text": {
-    "en": "Metadata is data about a file: author, dates, camera, sometimes GPS location. exiftool reads it; investigators use it, and you should remove it before sharing photos.",
-    "fr": "Les métadonnées sont des données sur un fichier : auteur, dates, appareil, parfois position GPS. exiftool les lit ; les enquêteurs s'en servent, et il faut les retirer avant de partager des photos."
+    "en": "File metadata: Metadata is data about a file: author, dates, camera, sometimes GPS location. exiftool reads it; investigators use it, and you should remove it before sharing photos.",
+    "fr": "Les métadonnées d'un fichier : Les métadonnées sont des données sur un fichier : auteur, dates, appareil, parfois position GPS. exiftool les lit ; les enquêteurs s'en servent, et il faut les retirer avant de partager des photos."
    },
    "meta": {
     "topic_en": "file metadata",
-    "topic_fr": "les métadonnées d'un fichier"
+    "topic_fr": "les métadonnées d'un fichier",
+    "answer_en": "Metadata is data about a file: author, dates, camera, sometimes GPS location. exiftool reads it; investigators use it, and you should remove it before sharing photos.",
+    "answer_fr": "Les métadonnées sont des données sur un fichier : auteur, dates, appareil, parfois position GPS. exiftool les lit ; les enquêteurs s'en servent, et il faut les retirer avant de partager des photos."
    }
   },
   {
@@ -2339,10 +2417,14 @@
    "kind": "feature",
    "title": "the Learn tab",
    "text": {
-    "en": "Learn shows the roadmap, from absolute beginner to advanced. Each step has a short tutorial and exercises; the first lessons are always open, with no test or account.",
-    "fr": "Apprendre montre le parcours, de grand débutant à avancé. Chaque étape a un court tutoriel et des exercices ; les premières leçons sont toujours ouvertes, sans test ni compte."
+    "en": "The Learn tab: Learn shows the roadmap, from absolute beginner to advanced. Each step has a short tutorial and exercises; the first lessons are always open, with no test or account.",
+    "fr": "L'onglet Apprendre : Apprendre montre le parcours, de grand débutant à avancé. Chaque étape a un court tutoriel et des exercices ; les premières leçons sont toujours ouvertes, sans test ni compte."
    },
    "meta": {
+    "topic_en": "the Learn tab",
+    "topic_fr": "l'onglet Apprendre",
+    "answer_en": "Learn shows the roadmap, from absolute beginner to advanced. Each step has a short tutorial and exercises; the first lessons are always open, with no test or account.",
+    "answer_fr": "Apprendre montre le parcours, de grand débutant à avancé. Chaque étape a un court tutoriel et des exercices ; les premières leçons sont toujours ouvertes, sans test ni compte.",
     "name_en": "the Learn tab",
     "name_fr": "l'onglet Apprendre"
    }
@@ -2352,10 +2434,14 @@
    "kind": "feature",
    "title": "the Labs tab",
    "text": {
-    "en": "Labs lists the practice environments. Download one once and it works offline: its files, its local services on 127.0.0.1 and its flag checker are all on your phone.",
-    "fr": "Labs liste les environnements d'entraînement. Télécharge-en un une fois et il marche hors ligne : ses fichiers, ses services locaux sur 127.0.0.1 et son vérificateur de drapeau sont sur ton téléphone."
+    "en": "The Labs tab: Labs lists the practice environments. Download one once and it works offline: its files, its local services on 127.0.0.1 and its flag checker are all on your phone.",
+    "fr": "L'onglet Labs : Labs liste les environnements d'entraînement. Télécharge-en un une fois et il marche hors ligne : ses fichiers, ses services locaux sur 127.0.0.1 et son vérificateur de drapeau sont sur ton téléphone."
    },
    "meta": {
+    "topic_en": "the Labs tab",
+    "topic_fr": "l'onglet Labs",
+    "answer_en": "Labs lists the practice environments. Download one once and it works offline: its files, its local services on 127.0.0.1 and its flag checker are all on your phone.",
+    "answer_fr": "Labs liste les environnements d'entraînement. Télécharge-en un une fois et il marche hors ligne : ses fichiers, ses services locaux sur 127.0.0.1 et son vérificateur de drapeau sont sur ton téléphone.",
     "name_en": "the Labs tab",
     "name_fr": "l'onglet Labs"
    }
@@ -2365,10 +2451,14 @@
    "kind": "feature",
    "title": "resetting a lab",
    "text": {
-    "en": "If you broke a lab, open it in Labs and choose Reset: its files and services return to the starting state without downloading it again.",
-    "fr": "Si tu as cassé un lab, ouvre-le dans Labs et choisis Réinitialiser : ses fichiers et services reviennent à l'état de départ sans le retélécharger."
+    "en": "Resetting a lab: If you broke a lab, open it in Labs and choose Reset: its files and services return to the starting state without downloading it again.",
+    "fr": "Réinitialiser un lab : Si tu as cassé un lab, ouvre-le dans Labs et choisis Réinitialiser : ses fichiers et services reviennent à l'état de départ sans le retélécharger."
    },
    "meta": {
+    "topic_en": "resetting a lab",
+    "topic_fr": "réinitialiser un lab",
+    "answer_en": "If you broke a lab, open it in Labs and choose Reset: its files and services return to the starting state without downloading it again.",
+    "answer_fr": "Si tu as cassé un lab, ouvre-le dans Labs et choisis Réinitialiser : ses fichiers et services reviennent à l'état de départ sans le retélécharger.",
     "name_en": "resetting a lab",
     "name_fr": "réinitialiser un lab"
    }
@@ -2378,10 +2468,14 @@
    "kind": "feature",
    "title": "guided, semi-guided and unguided challenges",
    "text": {
-    "en": "Guided challenges give steps and explanations. Semi-guided ones give the goal and a few hints. Unguided ones give only the mission: the coach stays quiet unless you ask.",
-    "fr": "Les défis guidés donnent les étapes et des explications. Les semi-guidés donnent l'objectif et quelques indices. Les libres ne donnent que la mission : le coach reste silencieux sauf si tu demandes."
+    "en": "Guided, semi-guided and unguided challenges: Guided challenges give steps and explanations. Semi-guided ones give the goal and a few hints. Unguided ones give only the mission: the coach stays quiet unless you ask.",
+    "fr": "Les défis guidés, semi-guidés et libres : Les défis guidés donnent les étapes et des explications. Les semi-guidés donnent l'objectif et quelques indices. Les libres ne donnent que la mission : le coach reste silencieux sauf si tu demandes."
    },
    "meta": {
+    "topic_en": "guided, semi-guided and unguided challenges",
+    "topic_fr": "les défis guidés, semi-guidés et libres",
+    "answer_en": "Guided challenges give steps and explanations. Semi-guided ones give the goal and a few hints. Unguided ones give only the mission: the coach stays quiet unless you ask.",
+    "answer_fr": "Les défis guidés donnent les étapes et des explications. Les semi-guidés donnent l'objectif et quelques indices. Les libres ne donnent que la mission : le coach reste silencieux sauf si tu demandes.",
     "name_en": "guided, semi-guided and unguided challenges",
     "name_fr": "les défis guidés, semi-guidés et libres"
    }
@@ -2391,10 +2485,14 @@
    "kind": "feature",
    "title": "submitting a flag",
    "text": {
-    "en": "When you find a flag like MOBSEC{...}, paste it in the challenge's flag box. It is checked on your phone, offline, and your progress is saved at once.",
-    "fr": "Quand tu trouves un drapeau comme MOBSEC{...}, colle-le dans la case du défi. Il est vérifié sur ton téléphone, hors ligne, et ta progression est enregistrée tout de suite."
+    "en": "Submitting a flag: When you find a flag like MOBSEC{...}, paste it in the challenge's flag box. It is checked on your phone, offline, and your progress is saved at once.",
+    "fr": "Soumettre un drapeau : Quand tu trouves un drapeau comme MOBSEC{...}, colle-le dans la case du défi. Il est vérifié sur ton téléphone, hors ligne, et ta progression est enregistrée tout de suite."
    },
    "meta": {
+    "topic_en": "submitting a flag",
+    "topic_fr": "soumettre un drapeau",
+    "answer_en": "When you find a flag like MOBSEC{...}, paste it in the challenge's flag box. It is checked on your phone, offline, and your progress is saved at once.",
+    "answer_fr": "Quand tu trouves un drapeau comme MOBSEC{...}, colle-le dans la case du défi. Il est vérifié sur ton téléphone, hors ligne, et ta progression est enregistrée tout de suite.",
     "name_en": "submitting a flag",
     "name_fr": "soumettre un drapeau"
    }
@@ -2404,10 +2502,14 @@
    "kind": "feature",
    "title": "the Workstation",
    "text": {
-    "en": "The Workstation is a terminal on a real Alpine Linux and a code editor, built from MobCode. Open it from any lesson or lab; you start in that lab's folder.",
-    "fr": "Le Poste de travail est un terminal sur un vrai Alpine Linux et un éditeur de code, issus de MobCode. Ouvre-le depuis n'importe quelle leçon ou lab ; tu arrives dans le dossier de ce lab."
+    "en": "The Workstation: The Workstation is a terminal on a real Alpine Linux and a code editor, built from MobCode. Open it from any lesson or lab; you start in that lab's folder.",
+    "fr": "Le Poste de travail : Le Poste de travail est un terminal sur un vrai Alpine Linux et un éditeur de code, issus de MobCode. Ouvre-le depuis n'importe quelle leçon ou lab ; tu arrives dans le dossier de ce lab."
    },
    "meta": {
+    "topic_en": "the Workstation",
+    "topic_fr": "le Poste de travail",
+    "answer_en": "The Workstation is a terminal on a real Alpine Linux and a code editor, built from MobCode. Open it from any lesson or lab; you start in that lab's folder.",
+    "answer_fr": "Le Poste de travail est un terminal sur un vrai Alpine Linux et un éditeur de code, issus de MobCode. Ouvre-le depuis n'importe quelle leçon ou lab ; tu arrives dans le dossier de ce lab.",
     "name_en": "the Workstation",
     "name_fr": "le Poste de travail"
    }
@@ -2417,10 +2519,14 @@
    "kind": "feature",
    "title": "the Toolbox",
    "text": {
-    "en": "The Toolbox lists security tools with what each does, whether it exists for your phone, its size and its status. Installing goes through Alpine's package manager and always asks you first.",
-    "fr": "La Boîte à outils liste les outils de sécurité avec leur rôle, leur disponibilité pour ton téléphone, leur taille et leur état. L'installation passe par le gestionnaire de paquets d'Alpine et te demande toujours d'abord."
+    "en": "The Toolbox: The Toolbox lists security tools with what each does, whether it exists for your phone, its size and its status. Installing goes through Alpine's package manager and always asks you first.",
+    "fr": "La Boîte à outils : La Boîte à outils liste les outils de sécurité avec leur rôle, leur disponibilité pour ton téléphone, leur taille et leur état. L'installation passe par le gestionnaire de paquets d'Alpine et te demande toujours d'abord."
    },
    "meta": {
+    "topic_en": "the Toolbox",
+    "topic_fr": "la Boîte à outils",
+    "answer_en": "The Toolbox lists security tools with what each does, whether it exists for your phone, its size and its status. Installing goes through Alpine's package manager and always asks you first.",
+    "answer_fr": "La Boîte à outils liste les outils de sécurité avec leur rôle, leur disponibilité pour ton téléphone, leur taille et leur état. L'installation passe par le gestionnaire de paquets d'Alpine et te demande toujours d'abord.",
     "name_en": "the Toolbox",
     "name_fr": "la Boîte à outils"
    }
@@ -2430,10 +2536,14 @@
    "kind": "feature",
    "title": "the AI coach",
    "text": {
-    "en": "The coach is MOBSEC's own small language model, running on your phone with no internet. It explains commands, errors and concepts, checks your environment, and never installs anything or reveals a flag without your request.",
-    "fr": "Le coach est le petit modèle de langage de MOBSEC, qui tourne sur ton téléphone sans internet. Il explique les commandes, les erreurs et les notions, vérifie ton environnement, et n'installe rien ni ne révèle de drapeau sans ta demande."
+    "en": "The AI coach: The coach is MOBSEC's own small language model, running on your phone with no internet. It explains commands, errors and concepts, checks your environment, and never installs anything or reveals a flag without your request.",
+    "fr": "Le coach IA : Le coach est le petit modèle de langage de MOBSEC, qui tourne sur ton téléphone sans internet. Il explique les commandes, les erreurs et les notions, vérifie ton environnement, et n'installe rien ni ne révèle de drapeau sans ta demande."
    },
    "meta": {
+    "topic_en": "the AI coach",
+    "topic_fr": "le coach IA",
+    "answer_en": "The coach is MOBSEC's own small language model, running on your phone with no internet. It explains commands, errors and concepts, checks your environment, and never installs anything or reveals a flag without your request.",
+    "answer_fr": "Le coach est le petit modèle de langage de MOBSEC, qui tourne sur ton téléphone sans internet. Il explique les commandes, les erreurs et les notions, vérifie ton environnement, et n'installe rien ni ne révèle de drapeau sans ta demande.",
     "name_en": "the AI coach",
     "name_fr": "le coach IA"
    }
@@ -2443,10 +2553,14 @@
    "kind": "feature",
    "title": "your progress and achievements",
    "text": {
-    "en": "Profile shows the skills you practised, the labs you solved and your achievements. Everything is stored on your phone; no account is needed.",
-    "fr": "Profil montre les compétences travaillées, les labs résolus et tes succès. Tout est enregistré sur ton téléphone ; aucun compte n'est nécessaire."
+    "en": "Your progress and achievements: Profile shows the skills you practised, the labs you solved and your achievements. Everything is stored on your phone; no account is needed.",
+    "fr": "Ta progression et tes succès : Profil montre les compétences travaillées, les labs résolus et tes succès. Tout est enregistré sur ton téléphone ; aucun compte n'est nécessaire."
    },
    "meta": {
+    "topic_en": "your progress and achievements",
+    "topic_fr": "ta progression et tes succès",
+    "answer_en": "Profile shows the skills you practised, the labs you solved and your achievements. Everything is stored on your phone; no account is needed.",
+    "answer_fr": "Profil montre les compétences travaillées, les labs résolus et tes succès. Tout est enregistré sur ton téléphone ; aucun compte n'est nécessaire.",
     "name_en": "your progress and achievements",
     "name_fr": "ta progression et tes succès"
    }
@@ -2456,10 +2570,14 @@
    "kind": "feature",
    "title": "using MOBSEC offline",
    "text": {
-    "en": "After the first setup, lessons, downloaded labs, flag checks, the terminal and the coach all work offline. Only downloading new labs and installing new tools need internet.",
-    "fr": "Après la première installation, les leçons, les labs téléchargés, la vérification des drapeaux, le terminal et le coach marchent hors ligne. Seuls le téléchargement de nouveaux labs et l'installation d'outils demandent internet."
+    "en": "Using MOBSEC offline: After the first setup, lessons, downloaded labs, flag checks, the terminal and the coach all work offline. Only downloading new labs and installing new tools need internet.",
+    "fr": "Utiliser MOBSEC hors ligne : Après la première installation, les leçons, les labs téléchargés, la vérification des drapeaux, le terminal et le coach marchent hors ligne. Seuls le téléchargement de nouveaux labs et l'installation d'outils demandent internet."
    },
    "meta": {
+    "topic_en": "using MOBSEC offline",
+    "topic_fr": "utiliser MOBSEC hors ligne",
+    "answer_en": "After the first setup, lessons, downloaded labs, flag checks, the terminal and the coach all work offline. Only downloading new labs and installing new tools need internet.",
+    "answer_fr": "Après la première installation, les leçons, les labs téléchargés, la vérification des drapeaux, le terminal et le coach marchent hors ligne. Seuls le téléchargement de nouveaux labs et l'installation d'outils demandent internet.",
     "name_en": "using MOBSEC offline",
     "name_fr": "utiliser MOBSEC hors ligne"
    }
@@ -2469,10 +2587,14 @@
    "kind": "feature",
    "title": "hints",
    "text": {
-    "en": "Each challenge has hints in levels: the first points in the right direction, later ones get more precise. They never give the flag itself.",
-    "fr": "Chaque défi a des indices par niveaux : le premier oriente, les suivants sont plus précis. Ils ne donnent jamais le drapeau lui-même."
+    "en": "Hints: Each challenge has hints in levels: the first points in the right direction, later ones get more precise. They never give the flag itself.",
+    "fr": "Les indices : Chaque défi a des indices par niveaux : le premier oriente, les suivants sont plus précis. Ils ne donnent jamais le drapeau lui-même."
    },
    "meta": {
+    "topic_en": "hints",
+    "topic_fr": "les indices",
+    "answer_en": "Each challenge has hints in levels: the first points in the right direction, later ones get more precise. They never give the flag itself.",
+    "answer_fr": "Chaque défi a des indices par niveaux : le premier oriente, les suivants sont plus précis. Ils ne donnent jamais le drapeau lui-même.",
     "name_en": "hints",
     "name_fr": "les indices"
    }
@@ -2482,10 +2604,14 @@
    "kind": "feature",
    "title": "storage use",
    "text": {
-    "en": "Labs and tools take space on your phone. Labs shows each lab's size; delete finished labs to free space, your progress is kept.",
-    "fr": "Les labs et les outils prennent de la place sur ton téléphone. Labs indique la taille de chaque lab ; supprime les labs terminés pour libérer de l'espace, ta progression est gardée."
+    "en": "Storage use: Labs and tools take space on your phone. Labs shows each lab's size; delete finished labs to free space, your progress is kept.",
+    "fr": "L'utilisation du stockage : Les labs et les outils prennent de la place sur ton téléphone. Labs indique la taille de chaque lab ; supprime les labs terminés pour libérer de l'espace, ta progression est gardée."
    },
    "meta": {
+    "topic_en": "storage use",
+    "topic_fr": "l'utilisation du stockage",
+    "answer_en": "Labs and tools take space on your phone. Labs shows each lab's size; delete finished labs to free space, your progress is kept.",
+    "answer_fr": "Les labs et les outils prennent de la place sur ton téléphone. Labs indique la taille de chaque lab ; supprime les labs terminés pour libérer de l'espace, ta progression est gardée.",
     "name_en": "storage use",
     "name_fr": "l'utilisation du stockage"
    }

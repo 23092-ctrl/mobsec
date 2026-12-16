@@ -45,49 +45,62 @@ def mb(n):
     return f"{n / 1e6:.1f}"
 
 
+def tool_doc(t, p):
+    """A toolbox document. `p` is the package index record, or None when unavailable."""
+    avail = p is not None
+    meta = {"tool": t["id"], "pkg": t["pkg"], "available": avail, "category": t["cat"],
+            "offensive": t["offensive"], "example": t["example"]}
+    if avail:
+        meta.update(version=p["version"], size_mb=mb(p["size"]), repo=p["repo"])
+    texts = {}
+    for lang in ("en", "fr"):
+        what = f"{t['id']} {t[lang]}."
+        ex = f" Example: {t['example']} ({t['ex_' + lang]})." if lang == "en" else f" Exemple : {t['example']} ({t['ex_' + lang]})."
+        if avail:
+            pk = (f" Package {t['pkg']} {p['version']}, {mb(p['size'])} MB installed, Alpine {ALPINE} {ARCH}."
+                  if lang == "en" else
+                  f" Paquet {t['pkg']} {p['version']}, {mb(p['size'])} Mo installé, Alpine {ALPINE} {ARCH}.")
+        else:
+            alt = t.get("alt_" + lang, "")
+            pk = (f" Not available: {alt}." if lang == "en" else f" Non disponible : {alt}.")
+        safe = (" " + LAB_ONLY[lang]) if t["offensive"] else ""
+        texts[lang] = what + ex + pk + safe
+    return {"id": f"tool:{t['id']}", "kind": "tool", "title": t["id"], "text": texts, "meta": meta}
+
+
+def command_doc(c):
+    cid, en, fr, ex, ex_en, ex_fr = c
+    return {"id": f"cmd:{cid}", "kind": "command", "title": cid,
+            "text": {"en": f"{cid} {en}. Example: {ex} {ex_en}.", "fr": f"{cid} {fr}. Exemple : {ex} {ex_fr}."},
+            "meta": {"command": cid, "example": ex}}
+
+
+def error_doc(e):
+    fr = e["fr"][0].lower() + e["fr"][1:]
+    return {"id": f"err:{e['id']}", "kind": "error", "title": e["msg"].split("\n")[0],
+            "text": {"en": f"Error \"{e['msg']}\": {e['en']} Fix: {e['fix_en']}",
+                     "fr": f"Erreur « {e['msg']} » : {fr} Solution : {e['fix_fr']}"},
+            "meta": {"error": e["id"], "msg": e["msg"], "action": e["action"]}}
+
+
+def concept_doc(c, kind="concept"):
+    """Concepts and features: the document starts with its topic, so retrieval and the model can
+    tell which document answers the question; the answer itself is kept in meta."""
+    cid, ten, tfr, aen, afr = c
+    prefix = "concept" if kind == "concept" else "feature"
+    return {"id": f"{prefix}:{cid}", "kind": kind, "title": ten,
+            "text": {"en": f"{ten[0].upper() + ten[1:]}: {aen}", "fr": f"{tfr[0].upper() + tfr[1:]} : {afr}"},
+            "meta": {"topic_en": ten, "topic_fr": tfr, "answer_en": aen, "answer_fr": afr,
+                     **({"name_en": ten, "name_fr": tfr} if kind == "feature" else {})}}
+
+
 def main():
     idx = apk_index()
-    docs = []
-    for t in TOOLS:
-        p = idx.get(t["pkg"])
-        avail = p is not None
-        meta = {"tool": t["id"], "pkg": t["pkg"], "available": avail, "category": t["cat"],
-                "offensive": t["offensive"], "example": t["example"]}
-        if avail:
-            meta.update(version=p["version"], size_mb=mb(p["size"]), repo=p["repo"])
-        texts = {}
-        for lang in ("en", "fr"):
-            what = f"{t['id']} {t[lang]}."
-            ex = f" Example: {t['example']} ({t['ex_' + lang]})." if lang == "en" else f" Exemple : {t['example']} ({t['ex_' + lang]})."
-            if avail:
-                pk = (f" Package {t['pkg']} {p['version']}, {mb(p['size'])} MB installed, Alpine {ALPINE} {ARCH}."
-                      if lang == "en" else
-                      f" Paquet {t['pkg']} {p['version']}, {mb(p['size'])} Mo installé, Alpine {ALPINE} {ARCH}.")
-            else:
-                alt = t.get("alt_" + lang, "")
-                pk = (f" Not available: {alt}." if lang == "en" else f" Non disponible : {alt}.")
-            safe = (" " + LAB_ONLY[lang]) if t["offensive"] else ""
-            texts[lang] = what + ex + pk + safe
-        docs.append({"id": f"tool:{t['id']}", "kind": "tool", "title": t["id"], "text": texts, "meta": meta})
-    for c in COMMANDS:
-        cid, en, fr, ex, ex_en, ex_fr = c
-        docs.append({"id": f"cmd:{cid}", "kind": "command", "title": cid,
-                     "text": {"en": f"{cid} {en}. Example: {ex} {ex_en}.",
-                              "fr": f"{cid} {fr}. Exemple : {ex} {ex_fr}."},
-                     "meta": {"command": cid, "example": ex}})
-    for e in ERRORS:
-        docs.append({"id": f"err:{e['id']}", "kind": "error", "title": e["msg"].split("\n")[0],
-                     "text": {"en": f"Error \"{e['msg']}\": {e['en']} Fix: {e['fix_en']}",
-                              "fr": f"Erreur « {e['msg']} » : {e['fr'][0].lower() + e['fr'][1:]} Solution : {e['fix_fr']}"},
-                     "meta": {"error": e["id"], "msg": e["msg"], "action": e["action"]}})
-    for c in CONCEPTS:
-        cid, ten, tfr, aen, afr = c
-        docs.append({"id": f"concept:{cid}", "kind": "concept", "title": ten,
-                     "text": {"en": aen, "fr": afr}, "meta": {"topic_en": ten, "topic_fr": tfr}})
-    for f in FEATURES:
-        fid, nen, nfr, xen, xfr = f
-        docs.append({"id": f"feature:{fid}", "kind": "feature", "title": nen,
-                     "text": {"en": xen, "fr": xfr}, "meta": {"name_en": nen, "name_fr": nfr}})
+    docs = [tool_doc(t, idx.get(t["pkg"])) for t in TOOLS]
+    docs += [command_doc(c) for c in COMMANDS]
+    docs += [error_doc(e) for e in ERRORS]
+    docs += [concept_doc(c) for c in CONCEPTS]
+    docs += [concept_doc(f, "feature") for f in FEATURES]
     out = os.path.join(HERE, "kb", "kb.json")
     json.dump({"alpine": ALPINE, "arch": ARCH, "docs": docs}, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     kinds = {}

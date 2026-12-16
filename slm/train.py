@@ -7,8 +7,8 @@ TARGET is either the answer, or <call>…</call><result>…</result> then the an
 covers what the model must write (call, answer, <eos>), not the prompt or the app's result.
 
     python3 train.py tokenizer --data data/train.jsonl --vocab 4096          # → tokenizer.json
-    python3 train.py train --data data --steps 20000 --ckpt ckpt.pt          # resumes if ckpt exists
-    python3 train.py export --ckpt ckpt.pt --out mobsec-slm.mbai             # int8 for the app
+    python3 train.py train --data data --steps 8000 --ckpt ckpt.pt           # resumes; keeps best.pt (val_entity)
+    python3 train.py export --ckpt best.pt --out mobsec-slm.mbai             # int8 for the app
 """
 import argparse
 import json
@@ -126,9 +126,11 @@ def cmd_train(a):
     device = "cuda" if torch.cuda.is_available() else "cpu"
     tok = Tokenizer.load(a.tok)
     train, cut = load_split(tok, os.path.join(a.data, "train.jsonl"), a.ctx)
-    tests = {s: load_split(tok, os.path.join(a.data, f"{s}.jsonl"), a.ctx)[0] for s in ("test_entity", "test_template")}
+    tests = {s: load_split(tok, os.path.join(a.data, f"{s}.jsonl"), a.ctx)[0] for s in ("val_entity", "test_entity", "test_template")}
+    best_path = os.path.join(os.path.dirname(os.path.abspath(a.ckpt)), "best.pt")
+    best = float("inf")
     print(f"{len(train)} training sequences ({cut} longer than {a.ctx} dropped), device {device}")
-    c = Config(vocab=len(tok.vocab), ctx=a.ctx, d=a.d, layers=a.layers, heads=a.heads)
+    c = Config(vocab=len(tok.vocab), ctx=a.ctx, d=a.d, layers=a.layers, heads=a.heads, dropout=a.dropout)
     model = Tutor(c).to(device)
     print(f"MOBSEC-SLM: {sum(p.numel() for p in model.parameters()) / 1e6:.2f}M parameters ({c})")
     opt = torch.optim.AdamW(model.parameters(), lr=a.lr, betas=(0.9, 0.95), weight_decay=0.1)
@@ -138,6 +140,7 @@ def cmd_train(a):
         model.load_state_dict(st["model"])
         opt.load_state_dict(st["opt"])
         step = st["step"]
+        best = st.get("best", best)
         print(f"resumed at step {step}")
     use_amp = device == "cuda"
     scaler = torch.amp.GradScaler(enabled=use_amp)
@@ -164,7 +167,13 @@ def cmd_train(a):
             print(json.dumps(line), flush=True)
             log.write(json.dumps(line) + "\n")
             log.flush()
-            torch.save({"config": c.__dict__, "model": model.state_dict(), "opt": opt.state_dict(), "step": step}, a.ckpt)
+            # The checkpoint kept for export is the best on val_entity (entities never trained on,
+            # and not the test ones), so the test splits never influence training.
+            if ev["val_entity"] < best:
+                best = ev["val_entity"]
+                torch.save({"config": c.__dict__, "model": model.state_dict(), "step": step, "val_entity": best}, best_path)
+                print(f"  new best val_entity {best} → {best_path}", flush=True)
+            torch.save({"config": c.__dict__, "model": model.state_dict(), "opt": opt.state_dict(), "step": step, "best": best}, a.ckpt)
 
 
 def cmd_export(a):
@@ -213,7 +222,8 @@ if __name__ == "__main__":
     ap.add_argument("--data", default="data")
     ap.add_argument("--tok", default="tokenizer.json")
     ap.add_argument("--vocab", type=int, default=4096)
-    ap.add_argument("--steps", type=int, default=20000)
+    ap.add_argument("--steps", type=int, default=8000)
+    ap.add_argument("--dropout", type=float, default=0.1)
     ap.add_argument("--batch", type=int, default=64)
     ap.add_argument("--lr", type=float, default=6e-4)
     ap.add_argument("--warmup", type=int, default=500)

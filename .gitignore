@@ -5,3 +5,5 @@ slm/mobsec-slm-bundle.zip
 slm/kb/raw/
 slm/train_log.jsonl
 __pycache__/
+slm/runs/**/*.pt
+slm/runs/**/*.mbai

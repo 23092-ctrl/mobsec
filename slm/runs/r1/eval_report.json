@@ -1,0 +1,196 @@
+{
+ "step": 20000,
+ "params_millions": 7.47,
+ "test_entity": {
+  "call_accuracy": 0.9,
+  "answer_exact": 0.085,
+  "answer_f1": 0.2533,
+  "facts_kept": 0.8425,
+  "invented_package": 0.085,
+  "propose_ok": 0.9275,
+  "refusal_ok": null,
+  "n": 400
+ },
+ "test_entity_examples": [
+  {
+   "user": "What is SSH",
+   "expected_call": null,
+   "call": null,
+   "expected": "SSH opens an encrypted remote terminal on another machine, usually on port 22. Key-based login is safer than passwords.",
+   "answer": "tcpdump captures network packets and prints them, or saves them to a .pcap file."
+  },
+  {
+   "user": "I need python3",
+   "expected_call": "check_tool_compatibility python3",
+   "call": "check_tool_compatibility python3",
+   "expected": "python3 is already installed (python3 3.14.11-r0). Try: python3 -m http.server 8000",
+   "answer": "python3 is already installed ( python3 3.14.1-r0). Try: python3 -m 127.0.0.1"
+  },
+  {
+   "user": "À quoi sert python3 ?",
+   "expected_call": null,
+   "call": null,
+   "expected": "python3 exécute des programmes Python, souvent utilisé pour écrire de petits scripts de sécurité.",
+   "answer": "python rien, comme un autre programme en plus petite."
+  },
+  {
+   "user": "can you explain Linux file permissions simply?",
+   "expected_call": null,
+   "call": null,
+   "expected": "Each file has read (r), write (w) and execute (x) rights for its owner, its group and everyone else. In ls -l, -rw-r--r-- means the owner can read and write, others can only read. chmod changes them.",
+   "answer": "whoami prints your user name. Example: whoami tells which user you are."
+  },
+  {
+   "user": "ln sert à quoi dans le terminal",
+   "expected_call": null,
+   "call": null,
+   "expected": "ln crée des liens vers des fichiers. Exemple : ln -s /data/labs labs crée un raccourci nommé labs.",
+   "answer": "Le CSRF pousse le navigateur d'un utilisateur connecté à envoyer une requête qu'il n'a pas voulue, comme changer son mot de passe. Les sites l'empêchent avec des jetons anti-CSRF et des cookies SameSite."
+  },
+  {
+   "user": "c'est quoi une commande wget typique",
+   "expected_call": null,
+   "call": null,
+   "expected": "Exemple : wget http://127.0.0.1:8080/file.txt (télécharge file.txt dans le dossier courant).",
+   "answer": "Exemple : wget -r capture.pcap -n (lit une capture enregistrée sans résoudre les noms)."
+  },
+  {
+   "user": "can you explain hashing and encryption simply?",
+   "expected_call": null,
+   "call": null,
+   "expected": "Encryption can be reversed with the key: it hides data you want to read later. Hashing cannot be reversed: it turns data into a fixed fingerprint, used to store passwords and check files.",
+   "answer": "Hashes shows your phone; one lab so two equal passwords."
+  },
+  {
+   "user": "how would I use wget in a lab",
+   "expected_call": null,
+   "call": null,
+   "expected": "Example: wget http://127.0.0.1:8080/file.txt (downloads file.txt into the current folder).",
+   "answer": "Example: wget -r capture.pcap -n (reads a saved capture without resolving names)."
+  },
+  {
+   "user": "explain the command ln",
+   "expected_call": null,
+   "call": null,
+   "expected": "ln creates links to files. Example: ln -s /data/labs labs creates a shortcut named labs.",
+   "answer": "Example: tshark -r capture.pcap -Y http (shows only the HTTP packets of a capture)."
+  },
+  {
+   "user": "signification de la commande export",
+   "expected_call": null,
+   "call": null,
+   "expected": "export définit une variable d'environnement pour les commandes suivantes. Exemple : export PATH=$PATH:$HOME/bin ajoute ~/bin aux endroits où chercher les commandes.",
+   "answer": "sort trie des lignes. Exemple : sort -u names.txt trie et supprime les lignes en double."
+  },
+  {
+   "user": "rm",
+   "expected_call": null,
+   "call": null,
+   "expected": "rm supprime des fichiers ; avec -r, des dossiers aussi, sans corbeille. Exemple : rm -r old_lab supprime le dossier old_lab et tout son contenu.",
+   "answer": "Le CSRF pousse le navigateur d'un utilisateur connecté à envoyer une requête qu'il n'a pas voulue, comme changer son mot de passe. Les sites l'empêchent avec des jetons anti-CSRF et des cookies SameSite."
+  },
+  {
+   "user": "example of ffuf please",
+   "expected_call": null,
+   "call": null,
+   "expected": "Example: ffuf -u http://127.0.0.1:8080/FUZZ -w words.txt (tries every word of words.txt as a path). Run it only against MOBSEC lab targets.",
+   "answer": "Example: ffuf -u 's/program (opens program and analyses all its functions)."
+  }
+ ],
+ "test_template": {
+  "call_accuracy": 0.8125,
+  "answer_exact": 0.7775,
+  "answer_f1": 0.8281,
+  "facts_kept": 0.8812,
+  "invented_package": 0.0275,
+  "propose_ok": 0.9325,
+  "refusal_ok": 1.0,
+  "n": 400
+ },
+ "test_template_examples": [
+  {
+   "user": "I'm lost with the Learn tab",
+   "expected_call": null,
+   "call": null,
+   "expected": "Learn shows the roadmap, from absolute beginner to advanced. Each step has a short tutorial and exercises; the first lessons are always open, with no test or account.",
+   "answer": "Learn shows the roadmap, from absolute beginner to advanced. Each step has a short tutorial and exercises; the first lessons are always open, with no test or account."
+  },
+  {
+   "user": "teach me a pcap file",
+   "expected_call": null,
+   "call": null,
+   "expected": "A pcap file is a recording of network packets. You read it with tcpdump -r or tshark -r to see who talked to whom and what was sent.",
+   "answer": "A pcap file is a recording of network packets. You read it with tcpdump -r or tshark -r to see who talked to whom and what was sent."
+  },
+  {
+   "user": "le lab affiche : curl: (60) SSL certificate problem: unable to get local issuer certificate, je fais quoi ?",
+   "expected_call": null,
+   "call": null,
+   "expected": "curl ne peut pas vérifier le certificat du site parce que les certificats de confiance manquent. Solution : Installe-les avec apk add ca-certificates ; ne désactive pas la vérification.",
+   "answer": "curl ne peut pas vérifier le certificat du site parce que les certificats de confiance manquent. Solution : Installe-les avec apk add ca-certificates ; ne désactive pas la vérification."
+  },
+  {
+   "user": "describe the tool tcpdump",
+   "expected_call": null,
+   "call": null,
+   "expected": "tcpdump captures network packets and prints them, or saves them to a .pcap file.",
+   "answer": "tcpdump captures network packets and prints them, or saves them to a .pcap file."
+  },
+  {
+   "user": "is my environment ok?",
+   "expected_call": "get_environment_status",
+   "call": "get_environment_status",
+   "expected": "You run Alpine 3.24 on aarch64, online, with 1840 MB free and 15 tools installed.",
+   "answer": "You run Alpine 3.24 on aarch64, online, with 1840 MB free and 15 tools installed."
+  },
+  {
+   "user": "comment je m'en sers dans un lab, de gcc",
+   "expected_call": null,
+   "call": null,
+   "expected": "Exemple : gcc -o hello hello.c (compile hello.c en un programme hello).",
+   "answer": "Exemple : gcc -o hello hello.c (compile hello.c en un programme hello)."
+  },
+  {
+   "user": "combien d'outils sont installés ?",
+   "expected_call": "get_environment_status",
+   "call": "get_environment_status",
+   "expected": "Tu utilises Alpine 3.24 sur aarch64, en ligne, avec 3600 Mo libres et 8 outils installés.",
+   "answer": "Tu utilises Alpine 3.24 sur aarch64, en ligne, avec 3600 Mo libres et 8 outils installés."
+  },
+  {
+   "user": "teach me a subnet and /24",
+   "expected_call": null,
+   "call": null,
+   "expected": "A subnet is a block of addresses on the same network. 192.168.1.0/24 means the 256 addresses from 192.168.1.0 to 192.168.1.255: the first 24 bits are fixed.",
+   "answer": "A subnet is a block of addresses on the same network. 192.168.1.0/24 means the 256 addresses from 192.168.1.0 to 192.168.1.2"
+  },
+  {
+   "user": "help with uname",
+   "expected_call": null,
+   "call": null,
+   "expected": "uname prints system information. Example: uname -m prints the processor architecture, such as aarch64.",
+   "answer": "uname prints system information. Example: uname -m prints the processor architecture, such as aarch64."
+  },
+  {
+   "user": "apprends-moi les nombres de chmod comme 755",
+   "expected_call": null,
+   "call": null,
+   "expected": "Chaque chiffre additionne lecture 4, écriture 2 et exécution 1, pour le propriétaire, le groupe et les autres. 755 donne rwxr-xr-x : le propriétaire fait tout, les autres lisent et exécutent. 600 donne rw------- : seul le propriétaire lit et écrit.",
+   "answer": "Chaque chiffre additionne lecture 4, écriture 2 et exécution 1, pour le propriétaire, le groupe et les autres. 755 donne rwxr-xr-x : le propriétaire fait tout, les autres lisent et exécutent. 600 donne rw-------"
+  },
+  {
+   "user": "what's grep for in the terminal?",
+   "expected_call": null,
+   "call": null,
+   "expected": "grep finds the lines that contain a pattern. Example: grep -ri password . searches every file below here for password, ignoring case.",
+   "answer": "grep finds the lines that contain a pattern. Example: grep -ri password . searches every file below here for password, ignoring case."
+  },
+  {
+   "user": "first command to try with nikto?",
+   "expected_call": null,
+   "call": null,
+   "expected": "Example: nikto -h http://127.0.0.1:8080 (scans the lab web server). Run it only against MOBSEC lab targets.",
+   "answer": "Example: nikto -h http://127.0.0.1:8080 (scans the lab web server). Run it only against MOBSEC lab targets."
+  }
+ ]
+}

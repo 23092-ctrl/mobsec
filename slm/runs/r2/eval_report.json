@@ -1,0 +1,196 @@
+{
+ "step": 6000,
+ "params_millions": 7.47,
+ "test_entity": {
+  "call_accuracy": 0.9583,
+  "answer_exact": 0.2,
+  "answer_f1": 0.4157,
+  "facts_kept": 0.8667,
+  "invented_package": 0.065,
+  "propose_ok": 0.9317,
+  "refusal_ok": null,
+  "n": 600
+ },
+ "test_entity_examples": [
+  {
+   "user": "apprends-moi l'authentification et l'autorisation",
+   "expected_call": null,
+   "call": null,
+   "expected": "L'authentification vérifie qui tu es, par exemple avec un mot de passe. L'autorisation décide ce que tu as le droit de faire une fois identifié. Se connecter, c'est l'authentification ; se voir refuser une page admin, c'est l'autorisation.",
+   "answer": "Je ne peux pas donner des indices par exemple avec les corriger, et détecter les attaques et yet."
+  },
+  {
+   "user": "comment utiliser uct ?",
+   "expected_call": null,
+   "call": null,
+   "expected": "cut garde certaines colonnes de chaque ligne. Exemple : cut -d: -f1 /etc/passwd affiche les noms d'utilisateur de /etc/passwd.",
+   "answer": "head affiche les premières lignes d'un fichier. Exemple : head -n 20 access.log affiche les 20 premières lignes de access.log."
+  },
+  {
+   "user": "j'ai besoin de exiftool",
+   "expected_call": "check_tool_compatibility exiftool",
+   "call": "check_tool_compatibility exiftool",
+   "expected": "exiftool est déjà installé (exiftool 13.55-r0). Essaie : exiftool photo.jpg",
+   "answer": "exiftool est déjà installé (sleuthkit 13.55-r0). Essaie : exiftool -r 1.1.1"
+  },
+  {
+   "user": "meaning of teh cat command",
+   "expected_call": null,
+   "call": null,
+   "expected": "cat prints the content of files. Example: cat notes.txt prints notes.txt in the terminal.",
+   "answer": "DNS turns names like example.com into IP addresses, like a phone book for the internet. You can query it with dig."
+  },
+  {
+   "user": "que faut-il savoir sur l'authentification et l'autorisation ?",
+   "expected_call": null,
+   "call": null,
+   "expected": "L'authentification vérifie qui tu es, par exemple avec un mot de passe. L'autorisation décide ce que tu as le droit de faire une fois identifié. Se connecter, c'est l'authentification ; se voir refuser une page admin, c'est l'autorisation.",
+   "answer": "L'authentification vérifie qui tu es, par exemple avec un mot de passe. L'autorisation décide ce que tu as le droit de faire une fois identifié. Se connecter, c'est l'authentification ; se voir refuser une page admin, c'est l'autorisation."
+  },
+  {
+   "user": "meaning of the cut command",
+   "expected_call": null,
+   "call": null,
+   "expected": "cut keeps some columns of each line. Example: cut -d: -f1 /etc/passwd prints the user names from /etc/passwd.",
+   "answer": "DNS turns names like example.com into IP addresses, like a phone book for the internet. You can query it with dig."
+  },
+  {
+   "user": "SSH ?",
+   "expected_call": null,
+   "call": null,
+   "expected": "SSH ouvre un terminal distant chiffré sur une autre machine, en général sur le port 22. La connexion par clé est plus sûre que par mot de passe.",
+   "answer": "SSH ouvre un terminal distant chiffré sur une autre machine, en général sur le port 22. La connexion par clé est plus sûre que par mot de passe."
+  },
+  {
+   "user": "exiftool est disponible ici ? je veux l'installer",
+   "expected_call": "check_tool_compatibility exiftool",
+   "call": "check_tool_compatibility exiftool",
+   "expected": "exiftool est déjà installé (exiftool 13.55-r0). Essaie : exiftool photo.jpg",
+   "answer": "exiftool est déjà installé (sleuthkit 13.55-r0). Essaie : exiftool -A ./program"
+  },
+  {
+   "user": "parle-moi de python3",
+   "expected_call": null,
+   "call": null,
+   "expected": "python3 exécute des programmes Python, souvent utilisé pour écrire de petits scripts de sécurité.",
+   "answer": "python3 exécute un programme pas à pas pour voir ce qu'il fait : le débogueur GNU."
+  },
+  {
+   "user": "teach me hahsing and encryption",
+   "expected_call": null,
+   "call": null,
+   "expected": "Encryption can be reversed with the key: it hides data you want to read later. Hashing cannot be reversed: it turns data into a fixed fingerprint, used to store passwords and check files.",
+   "answer": "HTTP is the protocol of the web: a client sends a request (GET, POST..) and the server sends back a response with a status code, headers and a body."
+  },
+  {
+   "user": "explique l'authentification et l'autorisation",
+   "expected_call": null,
+   "call": null,
+   "expected": "L'authentification vérifie qui tu es, par exemple avec un mot de passe. L'autorisation décide ce que tu as le droit de faire une fois identifié. Se connecter, c'est l'authentification ; se voir refuser une page admin, c'est l'autorisation.",
+   "answer": "L'authentification vérifie qui tu es, par exemple avec un mot de passe. L'autorisation décide ce que tu as le droit de faire une fois identifié. Se connecter, c'est l'authentification ; se voir refuser une page admin, c'est l'autorisation."
+  },
+  {
+   "user": "describe the tool exiftool",
+   "expected_call": null,
+   "call": "check_tool_compatibility exiftool",
+   "expected": "exiftool reads the metadata of photos and documents: camera, date, location, author.",
+   "answer": "exiftool</call></call></call></call></call> exiftool is not match and data from the phone in Alpine 3.24: it is not in Alpine's packages for this version."
+  }
+ ],
+ "test_template": {
+  "call_accuracy": 0.835,
+  "answer_exact": 0.6283,
+  "answer_f1": 0.7225,
+  "facts_kept": 0.8608,
+  "invented_package": 0.0283,
+  "propose_ok": 0.9383,
+  "refusal_ok": 1.0,
+  "n": 600
+ },
+ "test_template_examples": [
+  {
+   "user": "comment je m'en sers dans un lab, de ixul9 ?",
+   "expected_call": null,
+   "call": null,
+   "expected": "Exemple : ixul9 image.png | head (montre les premiers octets de image.png).",
+   "answer": "Exemple : ixul9 image.png | head (montre les premiers octets de image.png)."
+  },
+  {
+   "user": "what's x-qubobo for in the terminal?",
+   "expected_call": null,
+   "call": null,
+   "expected": "x-qubobo lists network sockets: listening ports and connections. Example: x-qubobo -tlnp lists listening TCP ports and their programs.",
+   "answer": "x-qubobo lists network sockets: listening ports and connections. Example: x-qubobo -tlnp lists listening TCP ports and their programs."
+  },
+  {
+   "user": "how would I use hexyl in a lab",
+   "expected_call": null,
+   "call": null,
+   "expected": "Example: hexyl file.bin (shows file.bin in coloured hexadecimal).",
+   "answer": "hexyl a colourful hexadecimal viewer, easier to read than xxd."
+  },
+  {
+   "user": "how would I use kapo4 in a lab",
+   "expected_call": null,
+   "call": null,
+   "expected": "Example: kapo4 -r capture.pcap -Y http (shows only the HTTP packets of a capture).",
+   "answer": "kapo4 analyses network captures in the terminal, with protocol decoding."
+  },
+  {
+   "user": "is kt-taltal available here? I want to install it",
+   "expected_call": "check_tool_compatibility kt-taltal",
+   "call": "check_tool_compatibility kt-taltal",
+   "expected": "kt-taltal is already installed (py3-kt-taltal 0.5.7-r0). Try: kt-taltal -i",
+   "answer": "kt-taltal is already installed (py3-kt-taltal 0.5.7-r0). Try: kt-taltal -i"
+  },
+  {
+   "user": "plan my next step",
+   "expected_call": "get_learning_progress",
+   "call": "get_learning_progress",
+   "expected": "You solved 11 challenges. Your weakest skill is hashing, so open \"Hashes and salts\" (crypto-02) next.",
+   "answer": "You solved 11 challenges. Your weakest skill is hashing, so open \"Hashes and salts\" (crypto-02) next."
+  },
+  {
+   "user": "describe the tool vexsemka",
+   "expected_call": null,
+   "call": null,
+   "expected": "vexsemka lists files in a disk image, including deleted ones (The Sleuth Kit).",
+   "answer": "Example: vexsemka -r disk.img (lists every file of disk.img, recursively)."
+  },
+  {
+   "user": "aide sur py-pozedar",
+   "expected_call": null,
+   "call": null,
+   "expected": "py-pozedar garde certaines colonnes de chaque ligne. Exemple : py-pozedar -d: -f1 /etc/passwd affiche les noms d'utilisateur de /etc/passwd.",
+   "answer": "py-pozedar garde certaines colonnes de chaque ligne. Exemple : py-pozedar -d: -f1 /etc/passwd affiche les noms d'utilisateur de /etc/passwd."
+  },
+  {
+   "user": "aide sur bopo4",
+   "expected_call": null,
+   "call": null,
+   "expected": "bopo4 fusionne les lignes répétées voisines. Exemple : sort ips.txt | bopo4 -c compte combien de fois chaque IP apparaît.",
+   "answer": "bopo4 fusionne les lignes répétées voisines. Exemple : sort ips.txt | bopo4 -c compte combien de fois chaque IP apparaît."
+  },
+  {
+   "user": "describe the tool linzorni9",
+   "expected_call": null,
+   "call": null,
+   "expected": "linzorni9 downloads files from the web.",
+   "answer": "linzorni9 downloads files from the web."
+  },
+  {
+   "user": "comment je m'en sers dans un lab, de linzelin ?",
+   "expected_call": null,
+   "call": null,
+   "expected": "Exemple : linzelin user@192.168.1.10 (se connecte en tant que user sur 192.168.1.10).",
+   "answer": "Exemple : linzelin user@192.168.1.10 (se connecte en tant que user sur 192.168.1.10)."
+  },
+  {
+   "user": "is go-kavex available here? I want to install it",
+   "expected_call": "check_tool_compatibility go-kavex",
+   "call": "check_tool_compatibility go-kavex",
+   "expected": "go-kavex is available for your phone (aarch64): package py3-go-kavex, version 6.5.9-r4, about 47.1 MB once installed. You are offline: connect to the internet once to install it.",
+   "answer": "go-kavex is available for your phone (aarch64): package py3-go-kavex, version 6.5.9-r4, about 47.1 MB once installed. You are offline: connect to the internet once to install it."
+  }
+ ]
+}

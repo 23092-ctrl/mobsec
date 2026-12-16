@@ -1,0 +1,16 @@
+{"step": 500, "loss": 1.6587, "lr": 0.0005948326904730516, "eval_loss": {"val_entity": 2.4273, "test_entity": 2.5513, "test_template": 1.6941}, "secs": 68}
+{"step": 1000, "loss": 0.2069, "lr": 0.0005794880299898041, "eval_loss": {"val_entity": 0.863, "test_entity": 0.9784, "test_template": 0.2515}, "secs": 136}
+{"step": 1500, "loss": 0.066, "lr": 0.0005545556844285477, "eval_loss": {"val_entity": 0.6398, "test_entity": 0.7056, "test_template": 0.1209}, "secs": 206}
+{"step": 2000, "loss": 0.0411, "lr": 0.0005209937898469808, "eval_loss": {"val_entity": 0.6358, "test_entity": 0.7982, "test_template": 0.093}, "secs": 277}
+{"step": 2500, "loss": 0.0236, "lr": 0.0004800921110321457, "eval_loss": {"val_entity": 0.6107, "test_entity": 0.776, "test_template": 0.0876}, "secs": 348}
+{"step": 3000, "loss": 0.0113, "lr": 0.00043342247656297093, "eval_loss": {"val_entity": 0.623, "test_entity": 0.7031, "test_template": 0.0841}, "secs": 419}
+{"step": 3500, "loss": 0.0338, "lr": 0.0003827783743194743, "eval_loss": {"val_entity": 0.5457, "test_entity": 0.6661, "test_template": 0.084}, "secs": 491}
+{"step": 4000, "loss": 0.0062, "lr": 0.0003301060287493335, "eval_loss": {"val_entity": 0.6328, "test_entity": 0.753, "test_template": 0.081}, "secs": 562}
+{"step": 4500, "loss": 0.0035, "lr": 0.00027742960855381746, "eval_loss": {"val_entity": 0.5891, "test_entity": 0.6243, "test_template": 0.0765}, "secs": 634}
+{"step": 5000, "loss": 0.0085, "lr": 0.00022677343901976303, "eval_loss": {"val_entity": 0.589, "test_entity": 0.6319, "test_template": 0.0929}, "secs": 706}
+{"step": 5500, "loss": 0.0088, "lr": 0.0001800842083340567, "eval_loss": {"val_entity": 0.5462, "test_entity": 0.6753, "test_template": 0.0868}, "secs": 778}
+{"step": 6000, "loss": 0.0009, "lr": 0.00013915615744832804, "eval_loss": {"val_entity": 0.5261, "test_entity": 0.6581, "test_template": 0.0904}, "secs": 850}
+{"step": 6500, "loss": 0.0003, "lr": 0.00010556212840540028, "eval_loss": {"val_entity": 0.5495, "test_entity": 0.6714, "test_template": 0.114}, "secs": 922}
+{"step": 7000, "loss": 0.0001, "lr": 8.05931209016445e-05, "eval_loss": {"val_entity": 0.6063, "test_entity": 0.6373, "test_template": 0.1101}, "secs": 993}
+{"step": 7500, "loss": 0.0008, "lr": 6.520867989264933e-05, "eval_loss": {"val_entity": 0.5896, "test_entity": 0.69, "test_template": 0.1014}, "secs": 1065}
+{"step": 8000, "loss": 0.0005, "lr": 6.0000020818696506e-05, "eval_loss": {"val_entity": 0.5602, "test_entity": 0.6354, "test_template": 0.1102}, "secs": 1136}

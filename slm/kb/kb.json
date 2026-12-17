@@ -2455,35 +2455,35 @@
   {
    "id": "feature:learn",
    "kind": "feature",
-   "title": "the Learn tab",
+   "title": "the lessons",
    "text": {
-    "en": "The Learn tab: Learn shows the roadmap, from absolute beginner to advanced. Each step has a short tutorial and exercises; the first lessons are always open, with no test or account.",
-    "fr": "L'onglet Apprendre : Apprendre montre le parcours, de grand débutant à avancé. Chaque étape a un court tutoriel et des exercices ; les premières leçons sont toujours ouvertes, sans test ni compte."
+    "en": "The lessons: Learn shows 19 lessons, from what cybersecurity is to reading network traffic. Each has a short explanation, commands to try, a quiz and the lab that practises it; every lesson is open, with no test or account.",
+    "fr": "Les leçons : Apprendre montre 19 leçons, de ce qu'est la cybersécurité à la lecture du trafic réseau. Chacune a une courte explication, des commandes à essayer, un quiz et le lab qui la pratique ; toutes sont ouvertes, sans test ni compte."
    },
    "meta": {
-    "topic_en": "the Learn tab",
-    "topic_fr": "l'onglet Apprendre",
-    "answer_en": "Learn shows the roadmap, from absolute beginner to advanced. Each step has a short tutorial and exercises; the first lessons are always open, with no test or account.",
-    "answer_fr": "Apprendre montre le parcours, de grand débutant à avancé. Chaque étape a un court tutoriel et des exercices ; les premières leçons sont toujours ouvertes, sans test ni compte.",
-    "name_en": "the Learn tab",
-    "name_fr": "l'onglet Apprendre"
+    "topic_en": "the lessons",
+    "topic_fr": "les leçons",
+    "answer_en": "Learn shows 19 lessons, from what cybersecurity is to reading network traffic. Each has a short explanation, commands to try, a quiz and the lab that practises it; every lesson is open, with no test or account.",
+    "answer_fr": "Apprendre montre 19 leçons, de ce qu'est la cybersécurité à la lecture du trafic réseau. Chacune a une courte explication, des commandes à essayer, un quiz et le lab qui la pratique ; toutes sont ouvertes, sans test ni compte.",
+    "name_en": "the lessons",
+    "name_fr": "les leçons"
    }
   },
   {
    "id": "feature:labs",
    "kind": "feature",
-   "title": "the Labs tab",
+   "title": "labs",
    "text": {
-    "en": "The Labs tab: Labs lists the practice environments. Download one once and it works offline: its files, its local services on 127.0.0.1 and its flag checker are all on your phone.",
-    "fr": "L'onglet Labs : Labs liste les environnements d'entraînement. Télécharge-en un une fois et il marche hors ligne : ses fichiers, ses services locaux sur 127.0.0.1 et son vérificateur de drapeau sont sur ton téléphone."
+    "en": "Labs: Labs lists 21 practice challenges: Linux, crypto, passwords, logs, web, networking and forensics. Open a lab, read its objective, install the tools it lists with one tap, press Start if it has a service, then Open terminal and look for the flag MOBSEC{...}. Everything runs offline on your phone, on 127.0.0.1.",
+    "fr": "Les labs : Labs liste 21 défis d'entraînement : Linux, crypto, mots de passe, journaux, web, réseau et forensique. Ouvre un lab, lis son objectif, installe en un geste les outils qu'il liste, appuie sur Démarrer s'il a un service, puis Ouvrir le terminal et cherche le drapeau MOBSEC{...}. Tout tourne hors ligne sur ton téléphone, sur 127.0.0.1."
    },
    "meta": {
-    "topic_en": "the Labs tab",
-    "topic_fr": "l'onglet Labs",
-    "answer_en": "Labs lists the practice environments. Download one once and it works offline: its files, its local services on 127.0.0.1 and its flag checker are all on your phone.",
-    "answer_fr": "Labs liste les environnements d'entraînement. Télécharge-en un une fois et il marche hors ligne : ses fichiers, ses services locaux sur 127.0.0.1 et son vérificateur de drapeau sont sur ton téléphone.",
-    "name_en": "the Labs tab",
-    "name_fr": "l'onglet Labs"
+    "topic_en": "labs",
+    "topic_fr": "les labs",
+    "answer_en": "Labs lists 21 practice challenges: Linux, crypto, passwords, logs, web, networking and forensics. Open a lab, read its objective, install the tools it lists with one tap, press Start if it has a service, then Open terminal and look for the flag MOBSEC{...}. Everything runs offline on your phone, on 127.0.0.1.",
+    "answer_fr": "Labs liste 21 défis d'entraînement : Linux, crypto, mots de passe, journaux, web, réseau et forensique. Ouvre un lab, lis son objectif, installe en un geste les outils qu'il liste, appuie sur Démarrer s'il a un service, puis Ouvrir le terminal et cherche le drapeau MOBSEC{...}. Tout tourne hors ligne sur ton téléphone, sur 127.0.0.1.",
+    "name_en": "labs",
+    "name_fr": "les labs"
    }
   },
   {
@@ -2540,18 +2540,52 @@
   {
    "id": "feature:workstation",
    "kind": "feature",
-   "title": "the Workstation",
+   "title": "the Linux tab",
    "text": {
-    "en": "The Workstation: The Workstation is a terminal on a real Alpine Linux and a code editor, built from MobCode. Open it from any lesson or lab; you start in that lab's folder.",
-    "fr": "Le Poste de travail : Le Poste de travail est un terminal sur un vrai Alpine Linux et un éditeur de code, issus de MobCode. Ouvre-le depuis n'importe quelle leçon ou lab ; tu arrives dans le dossier de ce lab."
+    "en": "The Linux tab: The Linux tab is a terminal on a real Alpine Linux and a code editor, built from MobCode. A lab's terminal opens in that lab's folder.",
+    "fr": "L'onglet Linux : L'onglet Linux est un terminal sur un vrai Alpine Linux et un éditeur de code, issus de MobCode. Le terminal d'un lab s'ouvre dans le dossier de ce lab."
    },
    "meta": {
-    "topic_en": "the Workstation",
-    "topic_fr": "le Poste de travail",
-    "answer_en": "The Workstation is a terminal on a real Alpine Linux and a code editor, built from MobCode. Open it from any lesson or lab; you start in that lab's folder.",
-    "answer_fr": "Le Poste de travail est un terminal sur un vrai Alpine Linux et un éditeur de code, issus de MobCode. Ouvre-le depuis n'importe quelle leçon ou lab ; tu arrives dans le dossier de ce lab.",
-    "name_en": "the Workstation",
-    "name_fr": "le Poste de travail"
+    "topic_en": "the Linux tab",
+    "topic_fr": "l'onglet Linux",
+    "answer_en": "The Linux tab is a terminal on a real Alpine Linux and a code editor, built from MobCode. A lab's terminal opens in that lab's folder.",
+    "answer_fr": "L'onglet Linux est un terminal sur un vrai Alpine Linux et un éditeur de code, issus de MobCode. Le terminal d'un lab s'ouvre dans le dossier de ce lab.",
+    "name_en": "the Linux tab",
+    "name_fr": "l'onglet Linux"
+   }
+  },
+  {
+   "id": "feature:terminal",
+   "kind": "feature",
+   "title": "copy and paste in the terminal",
+   "text": {
+    "en": "Copy and paste in the terminal: In a lab terminal, the Copy button copies your selection (long-press and drag) or the whole output, and Paste types the clipboard. The key row adds Tab, Ctrl-C, the arrows, |, -, /, ~, > and *.",
+    "fr": "Copier-coller dans le terminal : Dans le terminal d'un lab, le bouton Copier copie ta sélection (appui long puis glisser) ou toute la sortie, et Coller tape le presse-papiers. La rangée de touches ajoute Tab, Ctrl-C, les flèches, |, -, /, ~, > et *."
+   },
+   "meta": {
+    "topic_en": "copy and paste in the terminal",
+    "topic_fr": "copier-coller dans le terminal",
+    "answer_en": "In a lab terminal, the Copy button copies your selection (long-press and drag) or the whole output, and Paste types the clipboard. The key row adds Tab, Ctrl-C, the arrows, |, -, /, ~, > and *.",
+    "answer_fr": "Dans le terminal d'un lab, le bouton Copier copie ta sélection (appui long puis glisser) ou toute la sortie, et Coller tape le presse-papiers. La rangée de touches ajoute Tab, Ctrl-C, les flèches, |, -, /, ~, > et *.",
+    "name_en": "copy and paste in the terminal",
+    "name_fr": "copier-coller dans le terminal"
+   }
+  },
+  {
+   "id": "feature:starter_kit",
+   "kind": "feature",
+   "title": "the starter kit",
+   "text": {
+    "en": "The starter kit: The starter kit, in the Toolbox, installs every tool the labs use in one go: curl, nmap, nc, python3, john, hydra, ffuf, tcpdump, strings, xxd, file, unzip, zip, jq, exiftool, dig, ip and git. It needs internet once; after that the tools work offline.",
+    "fr": "Le kit de départ : Le kit de départ, dans la Boîte à outils, installe d'un coup tous les outils des labs : curl, nmap, nc, python3, john, hydra, ffuf, tcpdump, strings, xxd, file, unzip, zip, jq, exiftool, dig, ip et git. Il faut internet une fois ; ensuite les outils marchent hors ligne."
+   },
+   "meta": {
+    "topic_en": "the starter kit",
+    "topic_fr": "le kit de départ",
+    "answer_en": "The starter kit, in the Toolbox, installs every tool the labs use in one go: curl, nmap, nc, python3, john, hydra, ffuf, tcpdump, strings, xxd, file, unzip, zip, jq, exiftool, dig, ip and git. It needs internet once; after that the tools work offline.",
+    "answer_fr": "Le kit de départ, dans la Boîte à outils, installe d'un coup tous les outils des labs : curl, nmap, nc, python3, john, hydra, ffuf, tcpdump, strings, xxd, file, unzip, zip, jq, exiftool, dig, ip et git. Il faut internet une fois ; ensuite les outils marchent hors ligne.",
+    "name_en": "the starter kit",
+    "name_fr": "le kit de départ"
    }
   },
   {

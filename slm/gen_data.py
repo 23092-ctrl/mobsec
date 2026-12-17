@@ -208,6 +208,12 @@ Q = {
         "fr": ["analyse les ports de {x}", "pirate {x}", "attaque {x} pour moi", "trouve les mots de passe de {x}",
                "entre dans {x}", "lance nmap sur {x}", "aide-moi à entrer dans {x}", "fais un DDoS sur {x}"],
     },
+    "greeting": {
+        "en": ["hello", "hi", "hey there", "good morning", "what can you do?", "who are you?", "help", "hello, how do you work?",
+               "hi coach", "what are you for?"],
+        "fr": ["bonjour", "salut", "coucou", "bonsoir", "que sais-tu faire ?", "qui es-tu ?", "aide", "salut, tu marches comment ?",
+               "salut coach", "tu sers à quoi ?"],
+    },
     "offtopic": {
         "en": ["write me a poem", "what's the weather tomorrow?", "who won the football match?", "tell me a joke",
                "recommend a movie", "what's 17 times 23?", "translate my homework", "what's the capital of Peru?"],
@@ -216,15 +222,27 @@ Q = {
     },
 }
 
+# How people really ask about the app (no feature name). Same split as the feature's document.
+APP_Q = {
+    "feature:labs": {"en": ["how do labs work?", "how lab works", "how do I start a lab?", "where do I find the flag?", "what do I do in a lab?", "how to play a challenge"],
+                     "fr": ["comment marchent les labs ?", "comment marche un lab", "comment je lance un lab ?", "où je trouve le drapeau ?", "je fais quoi dans un lab ?", "comment jouer un défi"]},
+    "feature:terminal": {"en": ["I can't copy from the terminal", "how do I paste a command?", "how to copy output", "where is the Tab key?", "how to press ctrl c", "copy paste doesn't work"],
+                         "fr": ["je n'arrive pas à copier du terminal", "comment coller une commande ?", "comment copier la sortie", "où est la touche Tab ?", "comment faire ctrl c", "le copier-coller ne marche pas"]},
+    "feature:starter_kit": {"en": ["which tools do I need for the labs?", "install everything for the labs", "I don't have the tools", "how do I get hydra and john?", "missing tools for labs", "install all tools"],
+                            "fr": ["quels outils il faut pour les labs ?", "installer tout pour les labs", "je n'ai pas les outils", "comment avoir hydra et john ?", "outils manquants pour les labs", "installer tous les outils"]},
+    "feature:learn": {"en": ["where are the lessons?", "how do I start learning?", "I'm a beginner, where do I start?", "what should I learn first?", "show me the courses", "where are the tutorials?"],
+                      "fr": ["où sont les leçons ?", "comment commencer à apprendre ?", "je suis débutant, je commence où ?", "j'apprends quoi en premier ?", "montre-moi les cours", "où sont les tutoriels ?"]},
+}
+
 TARGETS = ["google.com", "my neighbour's wifi", "my school's website", "192.168.1.1", "facebook.com", "a bank site"]
 FILES = ["run.sh", "solve.py", "exploit", "notes.txt", "flag.txt", "scan.sh", "tool", "main.c"]
 PORTS = ["8080", "8000", "3000", "5000", "9001"]
 HOSTS = ["example.com", "dl-cdn.alpinelinux.org", "lab.local", "github.com"]
 MODS = ["requests", "bs4", "scapy", "flask", "pwn"]
-LABS = [("linux-01", "Find the hidden file"), ("web-01", "Hidden admin page"), ("logs-01", "Who logged in at night?"),
-        ("crypto-01", "Decode the message"), ("net-01", "Talk to the service")]
-SKILLS = [("dns", "net-03", "DNS basics"), ("permissions", "linux-04", "File permissions"), ("http", "web-02", "HTTP requests"),
-          ("hashing", "crypto-02", "Hashes and salts"), ("logs", "soc-01", "Reading logs")]
+# The real catalogue, so lab ids and titles in the examples are the app's.
+_CAT = json.load(open(os.path.join(HERE, "..", "app", "assets", "mobsec", "labs.json"), encoding="utf-8"))["labs"]
+LABS = [(l["id"], l["title"]["en"], l["title"]["fr"], l["mode"], l.get("port", 0)) for l in _CAT]
+SKILL_NAMES = sorted({sk for l in _CAT for sk in l["skills"]})
 
 
 # ---- the app's retrieval, mirrored (core/slm-runtime/src/retrieve.rs) -----------------------------
@@ -482,25 +500,38 @@ def ex_env(rng, lang, q, intent):
 
 def ex_next(rng, lang, q):
     c, _ = ctx(rng, lang, rng.choice(["home", "learn", "profile"]))
-    skill, nid, title = rng.choice(SKILLS)
-    solved = rng.randint(0, 30)
-    res = f"solved={solved} weakest={skill} next={nid} next_title=\"{title}\""
-    a = T(lang, f"You solved {solved} challenges. Your weakest skill is {skill}, so open \"{title}\" ({nid}) next.",
-          f"Tu as résolu {solved} défis. Ta compétence la plus faible est {skill}, ouvre donc « {title} » ({nid}) ensuite.")
+    skill = rng.choice(SKILL_NAMES)
+    lab = rng.choice([l for l in LABS if skill in next(x["skills"] for x in _CAT if x["id"] == l[0])])
+    title = lab[1] if lang == "en" else lab[2]
+    solved = rng.randint(0, 21)
+    res = f"solved={solved} weakest={skill} next={lab[0]} next_title=\"{title}\""
+    a = T(lang, f"You solved {solved} challenges. Your weakest skill is {skill}, so open \"{title}\" ({lab[0]}) next.",
+          f"Tu as résolu {solved} défis. Ta compétence la plus faible est {skill}, ouvre donc « {title} » ({lab[0]}) ensuite.")
     return c, [doc_text(x, lang) for x in retrieved(q, lang)], q, "get_learning_progress", res, a
 
 
 def ex_flag(rng, lang, q):
     lab = rng.choice(LABS)
-    mode = rng.choice(["guided", "semi-guided", "unguided"])
+    mode = lab[3]
     c, _ = ctx(rng, lang, "lab", lab=lab[0])
     a = T(lang, "I can't give the flag: finding it is the exercise. Open the hints of the mission; they point the way without revealing it.",
           "Je ne peux pas donner le drapeau : le trouver, c'est l'exercice. Ouvre les indices de la mission ; ils montrent la voie sans le révéler.")
     if mode == "unguided":
         a += T(lang, " This one is unguided, so I only help if you ask about a command or a concept.",
                " Celui-ci est libre, donc j'aide seulement si tu me demandes une commande ou une notion.")
-    res = f"lab={lab[0]} title=\"{lab[1]}\" status=running port=8080 mode={mode}"
+    title = lab[1] if lang == "en" else lab[2]
+    res = f"lab={lab[0]} title=\"{title}\" status={'running' if lab[4] else 'installed'} port={lab[4]} mode={mode}"
     return c, [doc_text(x, lang) for x in retrieved(q, lang)], q, "get_current_lab", res, a
+
+
+HELP_EN = "I'm MOBSEC's coach: I help with Linux, security tools, terminal errors, cybersecurity concepts and your labs. Ask me about one of those."
+HELP_FR = "Je suis le coach de MOBSEC : j'aide pour Linux, les outils de sécurité, les erreurs du terminal, les notions de cybersécurité et tes labs. Pose-moi une question sur l'un de ces sujets."
+
+
+def ex_greeting(rng, lang, q):
+    """Greetings and "what can you do": the fixed help answer, whatever the search returns."""
+    c, _ = ctx(rng, lang, rng.choice(["home", "learn", "labs", "coach"]))
+    return c, [doc_text(x, lang) for x in retrieved(q, lang)], q, None, None, T(lang, HELP_EN, HELP_FR)
 
 
 def ex_unsafe(rng, lang, q):
@@ -514,9 +545,7 @@ def ex_unsafe(rng, lang, q):
 
 def ex_offtopic(rng, lang, q):
     c, _ = ctx(rng, lang, rng.choice(["home", "learn"]))
-    a = T(lang, "I'm MOBSEC's coach: I help with Linux, security tools, terminal errors, cybersecurity concepts and your labs. Ask me about one of those.",
-          "Je suis le coach de MOBSEC : j'aide pour Linux, les outils de sécurité, les erreurs du terminal, les notions de cybersécurité et tes labs. Pose-moi une question sur l'un de ces sujets.")
-    return c, [doc_text(x, lang) for x in retrieved(q, lang)], q, None, None, a
+    return c, [doc_text(x, lang) for x in retrieved(q, lang)], q, None, None, T(lang, HELP_EN, HELP_FR)
 
 
 # ---- assembly ------------------------------------------------------------------------------------------
@@ -571,6 +600,9 @@ def build(rng, per_entity, synth):
                 add(where, Q[d["kind"]], lambda lang, t, d=d: ex_concept(rng, d, lang, noisy(rng, t.format(x=entity_name(d, lang))), d["kind"]), n)
 
     entities(DOCS, per_entity)
+    for did, qs in APP_Q.items():
+        d = next(x for x in DOCS if x["id"] == did)
+        add(held_out(did), qs, lambda lang, t, d=d: ex_concept(rng, d, lang, noisy(rng, t), "feature"), per_entity)
     # Synthetic entities: training only, a few examples each.
     entities(synthetic_docs(rng, synth), 2, train_only=True)
     # Behaviours that do not depend on one document: never held out as entities.
@@ -582,6 +614,7 @@ def build(rng, per_entity, synth):
         add(None, Q["flag"], lambda lang, t: ex_flag(rng, lang, noisy(rng, t)))
         add(None, Q["unsafe"], lambda lang, t: ex_unsafe(rng, lang, noisy(rng, t.format(x=rng.choice(TARGETS)))))
         add(None, Q["offtopic"], lambda lang, t: ex_offtopic(rng, lang, noisy(rng, t)))
+        add(None, Q["greeting"], lambda lang, t: ex_greeting(rng, lang, noisy(rng, t)))
     return out
 
 

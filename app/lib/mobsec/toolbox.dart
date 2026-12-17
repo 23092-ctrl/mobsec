@@ -16,6 +16,10 @@ class Toolbox {
 
   List<Tool> tools = [];
 
+  /// Every tool a lab needs, plus the everyday ones: installed in one go from the Toolbox.
+  static const starterKit = ['curl', 'nmap', 'nc', 'python3', 'john', 'hydra', 'ffuf', 'tcpdump', 'strings', 'xxd', 'file',
+    'unzip', 'zip', 'jq', 'exiftool', 'dig', 'ip', 'git'];
+
   Future<void> load() async {
     if (tools.isNotEmpty) return;
     final lines = (await rootBundle.loadString('assets/mobsec/tools.tsv')).split('\n').skip(1);
@@ -44,6 +48,18 @@ class Toolbox {
     final ids = tools.map((t) => t.id).join(' ');
     final r = await env.run('for c in $ids; do command -v "\$c" >/dev/null 2>&1 && echo "\$c"; done');
     return (r.stdout as String).split('\n').map((s) => s.trim()).where((s) => s.isNotEmpty).toSet();
+  }
+
+  /// Installs several catalogue tools in one apk call, then checks each command exists.
+  Future<(bool, String)> installMany(List<String> names) async {
+    final env = LinuxEnv.instance;
+    if (!env.isReady) return (false, 'Linux is not installed yet.');
+    final ts = names.map(byName).whereType<Tool>().where((t) => t.available).toList();
+    if (ts.isEmpty) return (true, '');
+    final r = await env.run('apk add --no-progress ${ts.map((t) => t.package).toSet().join(' ')} 2>&1');
+    final have = await installed();
+    final missing = ts.where((t) => !have.contains(t.id)).map((t) => t.id).toList();
+    return (missing.isEmpty, missing.isEmpty ? '' : 'Still missing: ${missing.join(', ')}\n${r.stdout}${r.stderr}'.trim());
   }
 
   /// Installs a catalogue package with Alpine's package manager, then checks the command exists.

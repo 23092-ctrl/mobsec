@@ -398,15 +398,14 @@ class _LabScreenState extends State<LabScreen> {
           Wrap(spacing: 6, children: [
             _chip(Ms.modeName(lab.mode), Ms.mode(lab.mode)),
             for (final s in lab.skills) _chip(s, Ide.info),
-            if (lab.hasService) _chip('127.0.0.1:${lab.port}', Ide.textMuted),
+            if (lab.port > 0) _chip('127.0.0.1:${lab.port}', Ide.textMuted),
           ]),
           const SizedBox(height: 12),
           Text(lab.objective(_lang), style: const TextStyle(fontSize: 15, height: 1.5)),
           const SizedBox(height: 6),
           Text(tr('Files: /root/labs/${lab.id}/files', 'Fichiers : /root/labs/${lab.id}/files'),
               style: const TextStyle(fontFamily: Ide.codeFont, color: Ide.textMuted, fontSize: 12)),
-          if (lab.tools.isNotEmpty)
-            Text('${tr('Tools', 'Outils')}: ${lab.tools.join(', ')}', style: const TextStyle(color: Ide.textMuted, fontSize: 12)),
+          if (lab.tools.isNotEmpty) _LabTools(lab: lab),
           const SizedBox(height: 12),
           if (!LinuxEnv.instance.isReady)
             Text(tr('Set up Linux from Home first.', 'Installe d\'abord Linux depuis l\'accueil.'), style: const TextStyle(color: Ide.warning))
@@ -489,6 +488,54 @@ class _LabScreenState extends State<LabScreen> {
   }
 }
 
+/// The tools a lab needs, which are missing, and one button to install them (with confirmation).
+class _LabTools extends StatefulWidget {
+  final Lab lab;
+  const _LabTools({required this.lab});
+  @override
+  State<_LabTools> createState() => _LabToolsState();
+}
+
+class _LabToolsState extends State<_LabTools> {
+  Set<String> installed = {};
+  bool busy = false;
+  String? out;
+
+  @override
+  void initState() {
+    super.initState();
+    Toolbox.instance.installed().then((s) => mounted ? setState(() => installed = s) : null);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final missing = widget.lab.tools.where((t) => !installed.contains(t)).toList();
+    return Padding(
+      padding: const EdgeInsets.only(top: 6),
+      child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Wrap(spacing: 6, runSpacing: 4, children: [
+          for (final t in widget.lab.tools) _chip(t, installed.contains(t) ? Ms.green : Ide.warning),
+        ]),
+        if (missing.isNotEmpty && LinuxEnv.instance.isReady)
+          TextButton.icon(
+            onPressed: busy
+                ? null
+                : () async {
+                    setState(() => busy = true);
+                    final (ok, o) = await Toolbox.instance.installMany(missing);
+                    installed = await Toolbox.instance.installed();
+                    out = ok ? tr('Tools installed and verified.', 'Outils installés et vérifiés.') : o;
+                    if (mounted) setState(() => busy = false);
+                  },
+            icon: busy ? const SizedBox(width: 14, height: 14, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.download, size: 18),
+            label: Text(tr('Install the missing tools (${missing.join(', ')})', 'Installer les outils manquants (${missing.join(', ')})')),
+          ),
+        if (out != null) Text(out!, style: const TextStyle(fontSize: 12, color: Ide.textMuted)),
+      ]),
+    );
+  }
+}
+
 /// A shell in the lab's folder, in the built-in Linux (MobCode's terminal).
 class LabTerminal extends StatefulWidget {
   final Lab lab;
@@ -518,12 +565,72 @@ class _LabTerminalState extends State<LabTerminal> {
     super.dispose();
   }
 
+  Future<void> _copy() async {
+    await Clipboard.setData(ClipboardData(text: session.copyText()));
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+          content: Text(session.controller.selection != null ? tr('Selection copied', 'Sélection copiée') : tr('Whole output copied', 'Toute la sortie copiée')),
+          duration: const Duration(seconds: 1)));
+    }
+  }
+
+  Future<void> _paste() async {
+    final t = (await Clipboard.getData(Clipboard.kTextPlain))?.text;
+    if (t != null && t.isNotEmpty) session.terminal.paste(t);
+  }
+
+  /// Keys a phone keyboard lacks or hides.
+  Widget _keys() {
+    Widget k(String label, String seq) => Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 2),
+          child: OutlinedButton(
+            style: OutlinedButton.styleFrom(minimumSize: const Size(44, 36), padding: const EdgeInsets.symmetric(horizontal: 8), foregroundColor: Ide.text),
+            onPressed: () => session.terminal.textInput(seq),
+            child: Text(label, style: const TextStyle(fontFamily: Ide.codeFont)),
+          ),
+        );
+    return Container(
+      color: Ide.panel,
+      height: 46,
+      child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.all(4), children: [
+        k('Tab', '\t'),
+        k('^C', '\x03'),
+        k('↑', '\x1b[A'),
+        k('↓', '\x1b[B'),
+        k('←', '\x1b[D'),
+        k('→', '\x1b[C'),
+        k('|', '|'),
+        k('-', '-'),
+        k('/', '/'),
+        k('~', '~'),
+        k('>', '>'),
+        k('*', '*'),
+        k('Esc', '\x1b'),
+      ]),
+    );
+  }
+
   @override
   Widget build(BuildContext context) => Scaffold(
         backgroundColor: Ide.editor,
-        appBar: AppBar(title: Text('${widget.lab.id} · terminal'), backgroundColor: Ide.panel),
+        appBar: AppBar(
+          title: Text('${widget.lab.id} · terminal'),
+          backgroundColor: Ide.panel,
+          actions: [
+            IconButton(tooltip: tr('Copy (selection or output)', 'Copier (sélection ou sortie)'), icon: const Icon(Icons.copy), onPressed: _copy),
+            IconButton(tooltip: tr('Paste', 'Coller'), icon: const Icon(Icons.paste), onPressed: _paste),
+          ],
+        ),
         body: SafeArea(
-          child: TerminalView(session.terminal, theme: ideTerminalTheme, textStyle: const TerminalStyle(fontSize: 13, fontFamily: Ide.codeFont)),
+          child: Column(children: [
+            Expanded(
+              child: TerminalView(session.terminal,
+                  controller: session.controller,
+                  theme: ideTerminalTheme,
+                  textStyle: const TerminalStyle(fontSize: 13, fontFamily: Ide.codeFont)),
+            ),
+            _keys(),
+          ]),
         ),
       );
 }
@@ -783,6 +890,25 @@ class _ToolboxScreenState extends State<ToolboxScreen> {
       backgroundColor: Ide.editor,
       appBar: AppBar(title: Text(tr('Toolbox', 'Boîte à outils')), backgroundColor: Ide.panel),
       body: ListView(children: [
+        Padding(
+          padding: const EdgeInsets.all(12),
+          child: FilledButton.icon(
+            style: FilledButton.styleFrom(backgroundColor: Ms.green, foregroundColor: Colors.black),
+            onPressed: busy != null || !LinuxEnv.instance.isReady
+                ? null
+                : () async {
+                    final kit = Toolbox.starterKit.where((t) => !installed.contains(t)).toList();
+                    if (kit.isEmpty) return;
+                    setState(() => busy = 'kit');
+                    final (ok, out) = await Toolbox.instance.installMany(kit);
+                    message = ok ? tr('Starter kit installed and verified.', 'Kit de départ installé et vérifié.') : out;
+                    busy = null;
+                    await _refresh();
+                  },
+            icon: busy == 'kit' ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)) : const Icon(Icons.inventory_2_outlined),
+            label: Text(tr('Install the starter kit (every tool the labs use)', 'Installer le kit de départ (tous les outils des labs)')),
+          ),
+        ),
         if (message != null) Padding(padding: const EdgeInsets.all(12), child: Text(message!, style: const TextStyle(color: Ms.green))),
         for (final t in tools)
           ListTile(

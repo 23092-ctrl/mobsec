@@ -40,6 +40,8 @@ tool:gcc	gcc	gcc compile des programmes C (build-base installe gcc, make et les 
 tool:ssh	ssh	ssh ouvre un terminal sécurisé sur une autre machine. Exemple : ssh user@192.168.1.10 (se connecte en tant que user sur 192.168.1.10). Paquet openssh-client-default 10.3_p1-r2, 0.7 Mo installé, Alpine 3.24 aarch64.	
 tool:7z	7z	7z extrait et crée des archives dans de nombreux formats, dont .7z et .zip. Exemple : 7z x archive.7z (extrait archive.7z ici). Paquet 7zip 26.01-r0, 1.9 Mo installé, Alpine 3.24 aarch64.	
 tool:scapy	scapy	scapy construit, envoie et décortique des paquets réseau depuis Python. Exemple : scapy (ouvre le terminal interactif de scapy). Paquet scapy 2.7.0-r1, 9.3 Mo installé, Alpine 3.24 aarch64.	
+tool:unzip	unzip	unzip extrait les archives .zip, y compris celles protégées par mot de passe avec -P. Exemple : unzip archive.zip (extrait archive.zip dans le dossier courant). Paquet unzip 6.0-r16, 0.3 Mo installé, Alpine 3.24 aarch64.	
+tool:zip	zip	zip crée des archives .zip. Exemple : zip -r backup.zip notes/ (met le dossier notes dans backup.zip). Paquet zip 3.0-r13, 0.5 Mo installé, Alpine 3.24 aarch64.	
 tool:foremost	foremost	foremost récupère des fichiers d'une image disque en reconnaissant leurs en-têtes. Exemple : foremost -i disk.img (récupère les fichiers trouvés dans disk.img). Non disponible : il n'est pas dans les paquets Alpine de cette version ; fls de sleuthkit liste les fichiers d'une image disque.	
 cmd:ls	ls	ls liste les fichiers et dossiers d'un répertoire. Exemple : ls -la montre tous les fichiers, cachés compris, avec permissions, propriétaire et taille.	
 cmd:cd	cd	cd change le répertoire courant. Exemple : cd /tmp se déplace dans le répertoire /tmp.	

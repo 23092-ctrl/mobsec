@@ -40,6 +40,8 @@ tool:gcc	gcc	gcc compiles C programs (build-base installs gcc, make and the C li
 tool:ssh	ssh	ssh opens a secure remote shell on another machine. Example: ssh user@192.168.1.10 (logs in as user on 192.168.1.10). Package openssh-client-default 10.3_p1-r2, 0.7 MB installed, Alpine 3.24 aarch64.	
 tool:7z	7z	7z extracts and creates archives in many formats, including .7z and .zip. Example: 7z x archive.7z (extracts archive.7z here). Package 7zip 26.01-r0, 1.9 MB installed, Alpine 3.24 aarch64.	
 tool:scapy	scapy	scapy builds, sends and dissects network packets from Python. Example: scapy (opens the interactive scapy shell). Package scapy 2.7.0-r1, 9.3 MB installed, Alpine 3.24 aarch64.	
+tool:unzip	unzip	unzip extracts .zip archives, including password-protected ones with -P. Example: unzip archive.zip (extracts archive.zip into the current folder). Package unzip 6.0-r16, 0.3 MB installed, Alpine 3.24 aarch64.	
+tool:zip	zip	zip creates .zip archives. Example: zip -r backup.zip notes/ (packs the notes folder into backup.zip). Package zip 3.0-r13, 0.5 MB installed, Alpine 3.24 aarch64.	
 tool:foremost	foremost	foremost recovers files from a disk image by recognising their headers. Example: foremost -i disk.img (recovers the files found in disk.img). Not available: it is not in Alpine's packages for this version; fls from sleuthkit lists files in a disk image.	
 cmd:ls	ls	ls lists the files and folders of a directory. Example: ls -la shows every file, hidden ones included, with permissions, owner and size.	
 cmd:cd	cd	cd changes the current directory. Example: cd /tmp moves into the /tmp directory.	

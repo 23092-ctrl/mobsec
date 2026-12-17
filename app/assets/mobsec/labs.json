@@ -44,7 +44,7 @@
    },
    "flag_sha256": "749a1f9394448c89d5f2960e65d45e3802ea271060464d270e77b4e754709d39",
    "archive": "labs/linux-01.tar.gz",
-   "archive_sha256": "e71a30e7aaafc6898bac1f80ecad9edff34642db96c3749dbf03243f4fcf17a2",
+   "archive_sha256": "44f833466ff885e01360b926a45d256b71923da10fff014a0900befe04743aae",
    "size_kb": 0.4
   },
   {
@@ -99,8 +99,162 @@
    },
    "flag_sha256": "fc3b3b5c93d3681b79998937e2b440fa424591e677c3ec938a68c8da515ce2b8",
    "archive": "labs/linux-02.tar.gz",
-   "archive_sha256": "2853938d23876408448812531d8eb049c683470690395f639c0f5d5f31c41714",
+   "archive_sha256": "c51c113da35202f7d7e93c41d6c65abca658e43dbc517b9c1beb8d6075f3718b",
    "size_kb": 0.3
+  },
+  {
+   "id": "linux-03",
+   "title": {
+    "en": "Needle in a haystack",
+    "fr": "Une aiguille dans une botte de foin"
+   },
+   "mode": "guided",
+   "level": 0,
+   "skills": [
+    "linux"
+   ],
+   "tools": [],
+   "minutes": 5,
+   "objective": {
+    "en": "120 notes, one contains the flag. Search them all at once.",
+    "fr": "120 notes, une contient le drapeau. Cherche dans toutes d'un coup."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/linux-03/files",
+     "Search every file for MOBSEC: grep -r MOBSEC notes/"
+    ],
+    "fr": [
+     "cd /root/labs/linux-03/files",
+     "Cherche MOBSEC dans tous les fichiers : grep -r MOBSEC notes/"
+    ]
+   },
+   "hints": {
+    "en": [
+     "grep -r searches inside every file of a folder."
+    ],
+    "fr": [
+     "grep -r cherche dans tous les fichiers d'un dossier."
+    ]
+   },
+   "flag_sha256": "a88e0075fb10867215f285361970e6b0f7fdfa90c2d9f78e9d5963967c476f6f",
+   "archive": "labs/linux-03.tar.gz",
+   "archive_sha256": "06b24ac012be5d3c43f58bd833d1a8b5377da29d47df45d2abf98adf58902b40",
+   "size_kb": 6.0
+  },
+  {
+   "id": "linux-04",
+   "title": {
+    "en": "Count the errors",
+    "fr": "Compte les erreurs"
+   },
+   "mode": "guided",
+   "level": 0,
+   "skills": [
+    "linux",
+    "logs"
+   ],
+   "tools": [],
+   "minutes": 5,
+   "objective": {
+    "en": "How many ERROR lines does app.log contain? The flag is MOBSEC{number}.",
+    "fr": "Combien de lignes ERROR contient app.log ? Le drapeau est MOBSEC{nombre}."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/linux-04/files",
+     "Keep only the ERROR lines: grep ERROR app.log",
+     "Count them: grep ERROR app.log | wc -l"
+    ],
+    "fr": [
+     "cd /root/labs/linux-04/files",
+     "Garde seulement les lignes ERROR : grep ERROR app.log",
+     "Compte-les : grep ERROR app.log | wc -l"
+    ]
+   },
+   "hints": {
+    "en": [
+     "The | sends one command's output into the next."
+    ],
+    "fr": [
+     "Le | envoie la sortie d'une commande dans la suivante."
+    ]
+   },
+   "flag_sha256": "d8af3b9eff3102a4e0407dc55004e13a123509e9a1a9c8dd340dd23470231d5f",
+   "archive": "labs/linux-04.tar.gz",
+   "archive_sha256": "f5ee1ce439f85c69740a122f91f196c885e62c02dbb8e28da5b3ae2a9ca92991",
+   "size_kb": 1.7
+  },
+  {
+   "id": "linux-05",
+   "title": {
+    "en": "Russian dolls",
+    "fr": "Poupées russes"
+   },
+   "mode": "semi-guided",
+   "level": 0,
+   "skills": [
+    "linux"
+   ],
+   "tools": [
+    "file",
+    "unzip"
+   ],
+   "minutes": 8,
+   "objective": {
+    "en": "package.tar holds an archive, which holds another one… Open them all.",
+    "fr": "package.tar contient une archive, qui en contient une autre… Ouvre-les toutes."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "file NAME tells you what kind of archive it is.",
+     "tar xf, tar xzf and unzip open the three kinds."
+    ],
+    "fr": [
+     "file NOM te dit quel genre d'archive c'est.",
+     "tar xf, tar xzf et unzip ouvrent les trois genres."
+    ]
+   },
+   "flag_sha256": "fba82ca5692f9b862c080b81cfd085010d74e3c4886bc7382d23231427344d0a",
+   "archive": "labs/linux-05.tar.gz",
+   "archive_sha256": "981f2b841d8d53feb1e188c7f70bd27b2d59b032086b040d7f7b0e7bc0291df4",
+   "size_kb": 0.6
+  },
+  {
+   "id": "linux-06",
+   "title": {
+    "en": "The talkative process",
+    "fr": "Le processus bavard"
+   },
+   "mode": "semi-guided",
+   "level": 0,
+   "skills": [
+    "linux"
+   ],
+   "tools": [
+    "python3"
+   ],
+   "minutes": 5,
+   "port": 0,
+   "service": true,
+   "objective": {
+    "en": "Start the lab, then find the running program and read its command line.",
+    "fr": "Démarre le lab, puis trouve le programme en cours et lis sa ligne de commande."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "ps aux lists every process with its full command."
+    ],
+    "fr": [
+     "ps aux liste chaque processus avec sa commande complète."
+    ]
+   },
+   "flag_sha256": "b24f39c0529228d61b3aead27f6189342c2068c9d80a09622096eab2ee87c2e6",
+   "archive": "labs/linux-06.tar.gz",
+   "archive_sha256": "2c02c6fe2b35807ca559c52ec21fd2cbfcc4d6ccbefe4898b0255fc71c55c539",
+   "size_kb": 0.4
   },
   {
    "id": "crypto-01",
@@ -113,7 +267,9 @@
    "skills": [
     "crypto"
    ],
-   "tools": [],
+   "tools": [
+    "xxd"
+   ],
    "minutes": 10,
    "objective": {
     "en": "Undo the three encodings of message.txt to read the flag.",
@@ -145,8 +301,50 @@
    },
    "flag_sha256": "38a42548ab9415ce3c3f292d9260237c3c0921b7cf7e70464f5b0e10bd59cf86",
    "archive": "labs/crypto-01.tar.gz",
-   "archive_sha256": "0243ebdc8bc5a348b5988f90d811ceb99a891d28cab400175f8cc322dab2f6cc",
+   "archive_sha256": "c769b1289a22a50177b038ff58b80257fb9a0a86b46cdfc4ce9c6a00b0c96c27",
    "size_kb": 0.3
+  },
+  {
+   "id": "crypto-02",
+   "title": {
+    "en": "The genuine backup",
+    "fr": "La vraie sauvegarde"
+   },
+   "mode": "guided",
+   "level": 1,
+   "skills": [
+    "crypto"
+   ],
+   "tools": [],
+   "minutes": 5,
+   "objective": {
+    "en": "Find the backup whose SHA-256 matches the one in README.txt.",
+    "fr": "Trouve la sauvegarde dont le SHA-256 correspond à celui de README.txt."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/crypto-02/files",
+     "Hash them all: sha256sum backups/*",
+     "Find the match: sha256sum backups/* | grep d0851ff4"
+    ],
+    "fr": [
+     "cd /root/labs/crypto-02/files",
+     "Calcule toutes les empreintes : sha256sum backups/*",
+     "Trouve la bonne : sha256sum backups/* | grep d0851ff4"
+    ]
+   },
+   "hints": {
+    "en": [
+     "A hash is a fingerprint: same content, same hash."
+    ],
+    "fr": [
+     "Une empreinte identifie un contenu : même contenu, même empreinte."
+    ]
+   },
+   "flag_sha256": "1c4b1f576afd81cf7428dd5020023788687c612fbdc7a81e34fc3f7e16369d43",
+   "archive": "labs/crypto-02.tar.gz",
+   "archive_sha256": "d77edbb63393c1ecf9d922cc624e9fcd42fdebe29c299986882a771b226da056",
+   "size_kb": 1.1
   },
   {
    "id": "logs-01",
@@ -179,8 +377,156 @@
    },
    "flag_sha256": "13d5641c968b6cbacfafdc5e07cf77a8a61b1b6841aabe820a5fda23c9850ead",
    "archive": "labs/logs-01.tar.gz",
-   "archive_sha256": "94112487b1c49eb39bf6f65241d99fae59526f89d735261868a3ddd663ef19a5",
+   "archive_sha256": "2d932754bb2daf1dcce9850bd8b58bec82e2fba744a27c4de269d176fb5042d2",
    "size_kb": 1.3
+  },
+  {
+   "id": "logs-02",
+   "title": {
+    "en": "The SQL injection attempt",
+    "fr": "La tentative d'injection SQL"
+   },
+   "mode": "semi-guided",
+   "level": 2,
+   "skills": [
+    "logs",
+    "web"
+   ],
+   "tools": [],
+   "minutes": 10,
+   "objective": {
+    "en": "Find who tried a SQL injection in access.log.",
+    "fr": "Trouve qui a tenté une injection SQL dans access.log."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "SQL keywords in a URL are suspicious: grep -i select access.log"
+    ],
+    "fr": [
+     "Des mots SQL dans une URL sont suspects : grep -i select access.log"
+    ]
+   },
+   "flag_sha256": "dd8eba2b45d37bbedf07e918933d502e72901930089eda42510c4db83b988958",
+   "archive": "labs/logs-02.tar.gz",
+   "archive_sha256": "510ae335bc5cec812904c9f632b0625a9a05cd96cb88f51b4a4b9e1b8705d3e9",
+   "size_kb": 3.3
+  },
+  {
+   "id": "pass-01",
+   "title": {
+    "en": "Crack the hash",
+    "fr": "Casse l'empreinte"
+   },
+   "mode": "guided",
+   "level": 2,
+   "skills": [
+    "crypto",
+    "passwords"
+   ],
+   "tools": [
+    "john"
+   ],
+   "minutes": 10,
+   "objective": {
+    "en": "Find the password behind the MD5 hash with a wordlist attack.",
+    "fr": "Retrouve le mot de passe derrière l'empreinte MD5 par une attaque par dictionnaire."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/pass-01/files",
+     "Install john from the Toolbox",
+     "john --format=raw-md5 --wordlist=words.txt hash.txt",
+     "Show the result: john --show --format=raw-md5 hash.txt"
+    ],
+    "fr": [
+     "cd /root/labs/pass-01/files",
+     "Installe john depuis la Boîte à outils",
+     "john --format=raw-md5 --wordlist=words.txt hash.txt",
+     "Affiche le résultat : john --show --format=raw-md5 hash.txt"
+    ]
+   },
+   "hints": {
+    "en": [
+     "An unsalted MD5 of a common word falls in seconds: that is why sites salt and slow down hashes."
+    ],
+    "fr": [
+     "Un MD5 sans sel d'un mot courant tombe en quelques secondes : c'est pour ça que les sites salent et ralentissent les empreintes."
+    ]
+   },
+   "flag_sha256": "7d2d0c7af4ccc3c6cd428e8512572524bbdb5eaeb7287e497bfd255735873f2c",
+   "archive": "labs/pass-01.tar.gz",
+   "archive_sha256": "659edc17a1e7e3ba727ccea5443d1b8636ddb7edfd7e95df1294598c818fac19",
+   "size_kb": 0.7
+  },
+  {
+   "id": "pass-02",
+   "title": {
+    "en": "Brute-force the router",
+    "fr": "Force brute sur le routeur"
+   },
+   "mode": "semi-guided",
+   "level": 2,
+   "skills": [
+    "passwords",
+    "web"
+   ],
+   "tools": [
+    "python3",
+    "hydra",
+    "curl"
+   ],
+   "minutes": 10,
+   "port": 8081,
+   "objective": {
+    "en": "Log in to the admin page on 127.0.0.1:8081 by trying the passwords of words.txt.",
+    "fr": "Connecte-toi à la page admin sur 127.0.0.1:8081 en essayant les mots de passe de words.txt."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "hydra -l admin -P words.txt -s 8081 127.0.0.1 http-get /",
+     "Then: curl -u admin:PASSWORD http://127.0.0.1:8081/"
+    ],
+    "fr": [
+     "hydra -l admin -P words.txt -s 8081 127.0.0.1 http-get /",
+     "Puis : curl -u admin:MOTDEPASSE http://127.0.0.1:8081/"
+    ]
+   },
+   "flag_sha256": "d0f4509b5efdad5752c86906d23bb862a9afe2073ddbcd5e43ca8616915b2ddc",
+   "archive": "labs/pass-02.tar.gz",
+   "archive_sha256": "04a1c955a0d763d4c2b0f6e5f894945ef08f1d51563073fbd25611cf43f64784",
+   "size_kb": 1.2
+  },
+  {
+   "id": "pass-03",
+   "title": {
+    "en": "The locked archive",
+    "fr": "L'archive verrouillée"
+   },
+   "mode": "unguided",
+   "level": 2,
+   "skills": [
+    "passwords",
+    "linux"
+   ],
+   "tools": [
+    "unzip"
+   ],
+   "minutes": 10,
+   "objective": {
+    "en": "Open secret.zip.",
+    "fr": "Ouvre secret.zip."
+   },
+   "steps": {},
+   "hints": {
+    "en": [],
+    "fr": []
+   },
+   "flag_sha256": "98068919028355fb8c0a174cc7f332df7fbf44fa6dfd82ea107f193346d3a5b9",
+   "archive": "labs/pass-03.tar.gz",
+   "archive_sha256": "ef395fbd8e6994089c3c9cb70356f01cd164f01e41a380fcf26d027d7e4100be",
+   "size_kb": 0.8
   },
   {
    "id": "web-01",
@@ -217,8 +563,127 @@
    },
    "flag_sha256": "01f6f0ab011482aa89ab8668cd55fe0b465202d377be050f9e1c9cb83536664c",
    "archive": "labs/web-01.tar.gz",
-   "archive_sha256": "41a18a427335dfa1abcf9125511ea2cd109129cbc22bf54a5edd1610cb024da7",
+   "archive_sha256": "9e970ccd4cb835b5075b3ddc51539e93ee9113d35eb680394ad6f725bceb4ed5",
    "size_kb": 0.5
+  },
+  {
+   "id": "web-02",
+   "title": {
+    "en": "Hidden folder",
+    "fr": "Dossier caché"
+   },
+   "mode": "semi-guided",
+   "level": 3,
+   "skills": [
+    "web"
+   ],
+   "tools": [
+    "python3",
+    "ffuf",
+    "curl"
+   ],
+   "minutes": 10,
+   "port": 8082,
+   "objective": {
+    "en": "A site on 127.0.0.1:8082 hides a folder. Find it with the names in paths.txt.",
+    "fr": "Un site sur 127.0.0.1:8082 cache un dossier. Trouve-le avec les noms de paths.txt."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "ffuf -u http://127.0.0.1:8082/FUZZ/ -w paths.txt -mc 200"
+    ],
+    "fr": [
+     "ffuf -u http://127.0.0.1:8082/FUZZ/ -w paths.txt -mc 200"
+    ]
+   },
+   "flag_sha256": "d5411cd16db81a8a069e417244de8f6a5871dff56ca2c930d6f3f0d95cfadfbf",
+   "archive": "labs/web-02.tar.gz",
+   "archive_sha256": "1c8552563b734db9a9d88c5ac32f2655021e2e5671b813f7e2e36c74e8786957",
+   "size_kb": 0.6
+  },
+  {
+   "id": "web-03",
+   "title": {
+    "en": "Read the headers",
+    "fr": "Lis les en-têtes"
+   },
+   "mode": "guided",
+   "level": 3,
+   "skills": [
+    "web",
+    "http"
+   ],
+   "tools": [
+    "python3",
+    "curl"
+   ],
+   "minutes": 5,
+   "port": 8083,
+   "objective": {
+    "en": "The page on 127.0.0.1:8083 looks empty. Its HTTP headers are not.",
+    "fr": "La page sur 127.0.0.1:8083 semble vide. Ses en-têtes HTTP, non."
+   },
+   "steps": {
+    "en": [
+     "Start the lab",
+     "Show headers too: curl -i http://127.0.0.1:8083/"
+    ],
+    "fr": [
+     "Démarre le lab",
+     "Affiche aussi les en-têtes : curl -i http://127.0.0.1:8083/"
+    ]
+   },
+   "hints": {
+    "en": [
+     "-i prints the response headers before the page."
+    ],
+    "fr": [
+     "-i affiche les en-têtes de la réponse avant la page."
+    ]
+   },
+   "flag_sha256": "2b0d11c41997ab2fd319a6b3d2791a38d03763a408d9c2af0d8cb5443dc60b8e",
+   "archive": "labs/web-03.tar.gz",
+   "archive_sha256": "849dcd798454b01074fec1001b348ce3d266695257f926dcc77be1f6dc56fb9c",
+   "size_kb": 0.6
+  },
+  {
+   "id": "web-04",
+   "title": {
+    "en": "Promote yourself",
+    "fr": "Donne-toi une promotion"
+   },
+   "mode": "semi-guided",
+   "level": 3,
+   "skills": [
+    "web",
+    "http"
+   ],
+   "tools": [
+    "python3",
+    "curl"
+   ],
+   "minutes": 10,
+   "port": 8084,
+   "objective": {
+    "en": "The site on 127.0.0.1:8084 decides who is admin from a cookie you control.",
+    "fr": "Le site sur 127.0.0.1:8084 décide qui est admin d'après un cookie que tu contrôles."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Look at the Set-Cookie header with curl -i.",
+     "curl -b 'role=…' sends a cookie."
+    ],
+    "fr": [
+     "Regarde l'en-tête Set-Cookie avec curl -i.",
+     "curl -b 'role=…' envoie un cookie."
+    ]
+   },
+   "flag_sha256": "5e20e137776b9a870302d9f8a1f877281bbcbc04ebae3b6efe00d454954efa70",
+   "archive": "labs/web-04.tar.gz",
+   "archive_sha256": "7cfe8eb984f176973d1f092edc2ea5c6b741e5af47d2864188cc56661849c246",
+   "size_kb": 0.7
   },
   {
    "id": "net-01",
@@ -248,7 +713,42 @@
    },
    "flag_sha256": "732b1bad2b87b2a82243e4367d1bde0e82830adc7e8c43d7562343f1dc312e07",
    "archive": "labs/net-01.tar.gz",
-   "archive_sha256": "640537e18e9fbfafbe7896371d07669126dcc206fa925d0752dfda8dbbe4a5f2",
+   "archive_sha256": "55ab1f05341661abeb95c384b319d94f0e52c521e8b6287359e4c639254a536b",
+   "size_kb": 0.5
+  },
+  {
+   "id": "net-02",
+   "title": {
+    "en": "Sniffed password",
+    "fr": "Mot de passe intercepté"
+   },
+   "mode": "semi-guided",
+   "level": 4,
+   "skills": [
+    "networking"
+   ],
+   "tools": [
+    "tcpdump"
+   ],
+   "minutes": 10,
+   "objective": {
+    "en": "capture.pcap recorded a login over plain HTTP. Read the password.",
+    "fr": "capture.pcap a enregistré une connexion en HTTP non chiffré. Lis le mot de passe."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "tcpdump -r capture.pcap -A shows packet contents as text.",
+     "Without tcpdump: strings capture.pcap"
+    ],
+    "fr": [
+     "tcpdump -r capture.pcap -A montre le contenu des paquets en texte.",
+     "Sans tcpdump : strings capture.pcap"
+    ]
+   },
+   "flag_sha256": "6d0cf7ffa1394ce0f7afbd18ae02b569398d43d2cfd8c99aa0fb9168adfe86c1",
+   "archive": "labs/net-02.tar.gz",
+   "archive_sha256": "ccded1ed0ea3067db451c2c1a3d790f38bf6d149c53bfd8ef05c2c3aaeab9ae4",
    "size_kb": 0.5
   },
   {
@@ -262,7 +762,9 @@
    "skills": [
     "forensics"
    ],
-   "tools": [],
+   "tools": [
+    "strings"
+   ],
    "minutes": 10,
    "objective": {
     "en": "Find the flag hidden in holiday.png.",
@@ -275,8 +777,38 @@
    },
    "flag_sha256": "b86b732b8d6865fee3a2643e04e004de6209c0647e4c98cfbf89185764725f63",
    "archive": "labs/forensics-01.tar.gz",
-   "archive_sha256": "30b02567aed991575688e48e52657b7330f8f03f0160de8c3ba4ae34c07035ca",
+   "archive_sha256": "6bd6afb5c14ea9e86cf7c2703f3b5871b2775a3139bef0abc628623d16caa64b",
    "size_kb": 0.4
+  },
+  {
+   "id": "forensics-02",
+   "title": {
+    "en": "Not really a PDF",
+    "fr": "Pas vraiment un PDF"
+   },
+   "mode": "unguided",
+   "level": 6,
+   "skills": [
+    "forensics"
+   ],
+   "tools": [
+    "file",
+    "unzip"
+   ],
+   "minutes": 5,
+   "objective": {
+    "en": "report.pdf will not open as a PDF. What is it?",
+    "fr": "report.pdf ne s'ouvre pas comme un PDF. Qu'est-ce que c'est ?"
+   },
+   "steps": {},
+   "hints": {
+    "en": [],
+    "fr": []
+   },
+   "flag_sha256": "b70b6be0192a74a316a73d6a6e436802360c55bee81b1172e26b8b290b56a9fc",
+   "archive": "labs/forensics-02.tar.gz",
+   "archive_sha256": "817edb12ae8e704bd05318b3007e01356e9f1a36500639767b6a887e1f394a71",
+   "size_kb": 0.3
   }
  ]
 }

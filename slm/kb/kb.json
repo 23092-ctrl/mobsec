@@ -834,6 +834,46 @@
    }
   },
   {
+   "id": "tool:unzip",
+   "kind": "tool",
+   "title": "unzip",
+   "text": {
+    "en": "unzip extracts .zip archives, including password-protected ones with -P. Example: unzip archive.zip (extracts archive.zip into the current folder). Package unzip 6.0-r16, 0.3 MB installed, Alpine 3.24 aarch64.",
+    "fr": "unzip extrait les archives .zip, y compris celles protégées par mot de passe avec -P. Exemple : unzip archive.zip (extrait archive.zip dans le dossier courant). Paquet unzip 6.0-r16, 0.3 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "unzip",
+    "pkg": "unzip",
+    "available": true,
+    "category": "essentials",
+    "offensive": false,
+    "example": "unzip archive.zip",
+    "version": "6.0-r16",
+    "size_mb": "0.3",
+    "repo": "main"
+   }
+  },
+  {
+   "id": "tool:zip",
+   "kind": "tool",
+   "title": "zip",
+   "text": {
+    "en": "zip creates .zip archives. Example: zip -r backup.zip notes/ (packs the notes folder into backup.zip). Package zip 3.0-r13, 0.5 MB installed, Alpine 3.24 aarch64.",
+    "fr": "zip crée des archives .zip. Exemple : zip -r backup.zip notes/ (met le dossier notes dans backup.zip). Paquet zip 3.0-r13, 0.5 Mo installé, Alpine 3.24 aarch64."
+   },
+   "meta": {
+    "tool": "zip",
+    "pkg": "zip",
+    "available": true,
+    "category": "essentials",
+    "offensive": false,
+    "example": "zip -r backup.zip notes/",
+    "version": "3.0-r13",
+    "size_mb": "0.5",
+    "repo": "main"
+   }
+  },
+  {
    "id": "tool:foremost",
    "kind": "tool",
    "title": "foremost",

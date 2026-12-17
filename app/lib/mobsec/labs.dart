@@ -25,7 +25,7 @@ class Lab {
   List<String> get skills => (j['skills'] as List).cast<String>();
   List<String> get tools => (j['tools'] as List).cast<String>();
   double get sizeKb => (j['size_kb'] as num).toDouble();
-  bool get hasService => port > 0;
+  bool get hasService => port > 0 || j['service'] == true;
 }
 
 /// Installs labs into the built-in Linux (/root/labs/<id>), starts their local services, resets

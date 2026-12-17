@@ -98,4 +98,229 @@ const lessons = [
       'fr': Quiz('Le code 403 signifie…', ['la page n\'existe pas', 'tu n\'es pas autorisé', 'le serveur a planté'], 1, '404 : introuvable ; 403 : interdit ; 5xx : erreurs du serveur.'),
     },
   ),
+
+  Lesson(
+    id: 'l0-what', level: 0, skill: 'linux', lab: 'linux-01',
+    title: {'en': 'What is cybersecurity?', 'fr': 'C\'est quoi la cybersécurité ?'},
+    intro: {
+      'en': 'Cybersecurity protects three things: confidentiality (only the right people read the data), integrity (nobody changes it secretly) and availability (it works when needed). Defenders find weaknesses before attackers do. You learn by practising on systems built for it, like MOBSEC\'s labs: testing anyone else\'s system without written permission is illegal. In a CTF, each challenge hides a flag, MOBSEC{...}, that proves you solved it.',
+      'fr': 'La cybersécurité protège trois choses : la confidentialité (seules les bonnes personnes lisent les données), l\'intégrité (personne ne les modifie en secret) et la disponibilité (ça marche quand on en a besoin). Les défenseurs trouvent les failles avant les attaquants. On apprend en s\'entraînant sur des systèmes faits pour ça, comme les labs MOBSEC : tester le système de quelqu\'un d\'autre sans autorisation écrite est illégal. Dans un CTF, chaque défi cache un drapeau, MOBSEC{...}, qui prouve que tu l\'as résolu.',
+    },
+    commands: {
+      'en': [('whoami', 'who you are on this system'), ('uname -a', 'which system you are on'), ('ls /root/labs', 'the labs installed on your phone')],
+      'fr': [('whoami', 'qui tu es sur ce système'), ('uname -a', 'sur quel système tu es'), ('ls /root/labs', 'les labs installés sur ton téléphone')],
+    },
+    quiz: {
+      'en': Quiz('Someone changes a bank balance without permission. Which property is broken?', ['Confidentiality', 'Integrity', 'Availability'], 1, 'Integrity means data is not changed secretly.'),
+      'fr': Quiz('Quelqu\'un modifie un solde bancaire sans autorisation. Quelle propriété est atteinte ?', ['Confidentialité', 'Intégrité', 'Disponibilité'], 1, 'L\'intégrité, c\'est que les données ne sont pas modifiées en secret.'),
+    },
+  ),
+  Lesson(
+    id: 'l0-pipes', level: 0, skill: 'linux', lab: 'linux-04',
+    title: {'en': 'Search, filter, count: pipes', 'fr': 'Chercher, filtrer, compter : les pipes'},
+    intro: {
+      'en': 'Linux tools do one thing each, and | (a pipe) chains them: the output of one becomes the input of the next. grep keeps matching lines, wc -l counts lines, sort sorts, uniq -c counts repeats, head shows the top. With these five you can answer most questions about a file in one line.',
+      'fr': 'Les outils Linux font chacun une seule chose, et | (un pipe) les enchaîne : la sortie de l\'un devient l\'entrée du suivant. grep garde les lignes qui correspondent, wc -l compte les lignes, sort trie, uniq -c compte les répétitions, head montre le début. Avec ces cinq-là, on répond en une ligne à la plupart des questions sur un fichier.',
+    },
+    commands: {
+      'en': [('grep -r word .', 'find a word in every file here'), ('grep ERROR app.log | wc -l', 'count the error lines'), ('sort list.txt | uniq -c | sort -rn | head', 'the most frequent lines')],
+      'fr': [('grep -r mot .', 'trouver un mot dans tous les fichiers ici'), ('grep ERROR app.log | wc -l', 'compter les lignes d\'erreur'), ('sort liste.txt | uniq -c | sort -rn | head', 'les lignes les plus fréquentes')],
+    },
+    quiz: {
+      'en': Quiz('What does grep ERROR app.log | wc -l print?', ['The error lines', 'The number of error lines', 'The size of app.log'], 1, 'grep keeps the ERROR lines, wc -l counts them.'),
+      'fr': Quiz('Qu\'affiche grep ERROR app.log | wc -l ?', ['Les lignes d\'erreur', 'Le nombre de lignes d\'erreur', 'La taille de app.log'], 1, 'grep garde les lignes ERROR, wc -l les compte.'),
+    },
+  ),
+  Lesson(
+    id: 'l0-archives', level: 0, skill: 'linux', lab: 'linux-05',
+    title: {'en': 'Archives and file types', 'fr': 'Archives et types de fichiers'},
+    intro: {
+      'en': 'A file\'s name can lie; its content cannot. file reads the first bytes (the "magic number") to tell what a file really is. Archives pack many files into one: .tar (packed), .tar.gz (packed and compressed), .zip. Each has its own command to open it.',
+      'fr': 'Le nom d\'un fichier peut mentir ; son contenu, non. file lit les premiers octets (le « nombre magique ») pour dire ce qu\'est vraiment un fichier. Les archives regroupent plusieurs fichiers en un : .tar (regroupé), .tar.gz (regroupé et compressé), .zip. Chacune a sa commande pour l\'ouvrir.',
+    },
+    commands: {
+      'en': [('file mystery', 'what the file really is'), ('tar xf a.tar', 'open a tar'), ('tar xzf a.tar.gz', 'open a compressed tar'), ('unzip a.zip', 'open a zip')],
+      'fr': [('file mystere', 'ce qu\'est vraiment le fichier'), ('tar xf a.tar', 'ouvrir un tar'), ('tar xzf a.tar.gz', 'ouvrir un tar compressé'), ('unzip a.zip', 'ouvrir un zip')],
+    },
+    quiz: {
+      'en': Quiz('report.pdf will not open. What do you run first?', ['rm report.pdf', 'file report.pdf', 'cat report.pdf'], 1, 'file tells you what the content really is.'),
+      'fr': Quiz('report.pdf ne s\'ouvre pas. Que lances-tu d\'abord ?', ['rm report.pdf', 'file report.pdf', 'cat report.pdf'], 1, 'file te dit ce qu\'est vraiment le contenu.'),
+    },
+  ),
+  Lesson(
+    id: 'l0-processes', level: 0, skill: 'linux', lab: 'linux-06',
+    title: {'en': 'Processes: what is running', 'fr': 'Les processus : ce qui tourne'},
+    intro: {
+      'en': 'Every running program is a process with a number (PID), an owner and a command line. ps aux lists them all; anyone on the machine can read the command lines, which is why passwords must never be passed as arguments. kill PID stops a process.',
+      'fr': 'Chaque programme en cours est un processus avec un numéro (PID), un propriétaire et une ligne de commande. ps aux les liste tous ; tout le monde sur la machine peut lire les lignes de commande, c\'est pourquoi on ne passe jamais un mot de passe en argument. kill PID arrête un processus.',
+    },
+    commands: {
+      'en': [('ps aux', 'every process and its command'), ('ps aux | grep python3', 'only the python3 ones'), ('kill 1234', 'stop process 1234')],
+      'fr': [('ps aux', 'tous les processus et leur commande'), ('ps aux | grep python3', 'seulement ceux de python3'), ('kill 1234', 'arrêter le processus 1234')],
+    },
+    quiz: {
+      'en': Quiz('Why not run mysql -p MyPassword123?', ['It is slower', 'Other users can see it in ps', 'MySQL refuses it'], 1, 'Command lines are visible to every user through ps.'),
+      'fr': Quiz('Pourquoi ne pas lancer mysql -p MonMotDePasse123 ?', ['C\'est plus lent', 'Les autres utilisateurs le voient dans ps', 'MySQL le refuse'], 1, 'Les lignes de commande sont visibles par tous via ps.'),
+    },
+  ),
+  Lesson(
+    id: 'l1-ports', level: 1, skill: 'networking', lab: 'net-01',
+    title: {'en': 'IP addresses and ports', 'fr': 'Adresses IP et ports'},
+    intro: {
+      'en': 'An IP address finds a machine; a port finds a program on it. 127.0.0.1 is the machine itself: MOBSEC\'s labs listen there, so you practise without touching anyone. A service "listens" on a port; you connect to it with nc, curl or a browser. ss -tln lists the listening ports; nmap scans them from outside.',
+      'fr': 'Une adresse IP trouve une machine ; un port trouve un programme sur cette machine. 127.0.0.1, c\'est la machine elle-même : les labs MOBSEC y écoutent, pour s\'entraîner sans toucher personne. Un service « écoute » sur un port ; on s\'y connecte avec nc, curl ou un navigateur. ss -tln liste les ports en écoute ; nmap les analyse depuis l\'extérieur.',
+    },
+    commands: {
+      'en': [('ss -tln', 'listening TCP ports'), ('nmap -sT 127.0.0.1', 'scan this machine (connect scan)'), ('nc 127.0.0.1 9001', 'talk to a service by hand')],
+      'fr': [('ss -tln', 'ports TCP en écoute'), ('nmap -sT 127.0.0.1', 'analyser cette machine (par connexion)'), ('nc 127.0.0.1 9001', 'parler à un service à la main')],
+    },
+    quiz: {
+      'en': Quiz('A web server usually listens on port…', ['22', '80 or 443', '25'], 1, '22 is SSH, 25 is mail, 80/443 are HTTP/HTTPS.'),
+      'fr': Quiz('Un serveur web écoute en général sur le port…', ['22', '80 ou 443', '25'], 1, '22 c\'est SSH, 25 le courrier, 80/443 HTTP/HTTPS.'),
+    },
+  ),
+  Lesson(
+    id: 'l1-dns', level: 1, skill: 'networking', lab: '',
+    title: {'en': 'DNS: from names to addresses', 'fr': 'Le DNS : des noms aux adresses'},
+    intro: {
+      'en': 'Computers talk with IP addresses; people use names. DNS is the internet\'s phone book: it turns example.com into an address. Records have types: A (IPv4 address), AAAA (IPv6), MX (mail server), TXT (free text, often used to prove domain ownership). dig asks DNS servers directly. Attackers abuse DNS for phishing look-alike names; defenders watch DNS logs.',
+      'fr': 'Les ordinateurs se parlent avec des adresses IP ; les humains utilisent des noms. Le DNS est l\'annuaire d\'internet : il traduit example.com en adresse. Les enregistrements ont des types : A (adresse IPv4), AAAA (IPv6), MX (serveur de courrier), TXT (texte libre, souvent pour prouver qu\'on possède un domaine). dig interroge directement les serveurs DNS. Les attaquants abusent du DNS avec des noms ressemblants pour le phishing ; les défenseurs surveillent les journaux DNS.',
+    },
+    commands: {
+      'en': [('dig example.com A', 'the IPv4 address (needs internet)'), ('dig example.com MX', 'the mail servers'), ('cat /etc/resolv.conf', 'which DNS server you use')],
+      'fr': [('dig example.com A', 'l\'adresse IPv4 (demande internet)'), ('dig example.com MX', 'les serveurs de courrier'), ('cat /etc/resolv.conf', 'quel serveur DNS tu utilises')],
+    },
+    quiz: {
+      'en': Quiz('Which DNS record gives a domain\'s mail server?', ['A', 'MX', 'TXT'], 1, 'MX = mail exchanger.'),
+      'fr': Quiz('Quel enregistrement DNS donne le serveur de courrier d\'un domaine ?', ['A', 'MX', 'TXT'], 1, 'MX = mail exchanger.'),
+    },
+  ),
+  Lesson(
+    id: 'l1-hashes', level: 1, skill: 'crypto', lab: 'crypto-02',
+    title: {'en': 'Hashes: fingerprints of data', 'fr': 'Les empreintes : l\'identité des données'},
+    intro: {
+      'en': 'A hash function turns any data into a short fixed fingerprint. The same data always gives the same hash; change one byte and the hash changes completely; and you cannot go back from the hash to the data. That is how downloads are checked (compare sha256sum with the published value) and how sites store passwords.',
+      'fr': 'Une fonction de hachage transforme n\'importe quelle donnée en une courte empreinte fixe. Les mêmes données donnent toujours la même empreinte ; un seul octet changé et l\'empreinte change complètement ; et on ne peut pas revenir de l\'empreinte aux données. C\'est ainsi qu\'on vérifie les téléchargements (comparer sha256sum à la valeur publiée) et que les sites stockent les mots de passe.',
+    },
+    commands: {
+      'en': [('sha256sum file', 'the SHA-256 fingerprint of a file'), ('echo -n hi | sha256sum', 'the fingerprint of a word'), ('sha256sum * | grep 3a7b', 'which file has this fingerprint')],
+      'fr': [('sha256sum fichier', 'l\'empreinte SHA-256 d\'un fichier'), ('echo -n hi | sha256sum', 'l\'empreinte d\'un mot'), ('sha256sum * | grep 3a7b', 'quel fichier a cette empreinte')],
+    },
+    quiz: {
+      'en': Quiz('Two different files have the same SHA-256. This is…', ['normal', 'practically impossible', 'how compression works'], 1, 'Collisions exist in theory but nobody can produce one for SHA-256.'),
+      'fr': Quiz('Deux fichiers différents ont le même SHA-256. C\'est…', ['normal', 'pratiquement impossible', 'le principe de la compression'], 1, 'Les collisions existent en théorie mais personne ne sait en produire pour SHA-256.'),
+    },
+  ),
+  Lesson(
+    id: 'l2-passwords', level: 2, skill: 'passwords', lab: 'pass-01',
+    title: {'en': 'How passwords get cracked', 'fr': 'Comment on casse les mots de passe'},
+    intro: {
+      'en': 'Sites store a hash of your password, not the password. If the hashes leak, attackers try words from huge lists (wordlists) and compare hashes: a common password falls in seconds. Defences: long unique passwords, a password manager, and on the server side slow salted hashes (bcrypt, argon2) instead of MD5.',
+      'fr': 'Les sites stockent une empreinte de ton mot de passe, pas le mot de passe. Si les empreintes fuient, les attaquants essaient les mots d\'énormes listes (dictionnaires) et comparent les empreintes : un mot de passe courant tombe en quelques secondes. Défenses : des mots de passe longs et uniques, un gestionnaire de mots de passe, et côté serveur des empreintes lentes et salées (bcrypt, argon2) au lieu de MD5.',
+    },
+    commands: {
+      'en': [('john --format=raw-md5 --wordlist=words.txt hash.txt', 'dictionary attack on MD5 hashes'), ('john --show --format=raw-md5 hash.txt', 'show cracked passwords')],
+      'fr': [('john --format=raw-md5 --wordlist=words.txt hash.txt', 'attaque par dictionnaire sur des empreintes MD5'), ('john --show --format=raw-md5 hash.txt', 'afficher les mots de passe trouvés')],
+    },
+    quiz: {
+      'en': Quiz('Which password resists a wordlist attack best?', ['sunshine2024', 'Nouakchott!', 'correct-horse-battery-staple-91'], 2, 'Length and unpredictability beat substitutions of common words.'),
+      'fr': Quiz('Quel mot de passe résiste le mieux à une attaque par dictionnaire ?', ['sunshine2024', 'Nouakchott!', 'cheval-correct-batterie-agrafe-91'], 2, 'La longueur et l\'imprévisibilité battent les variantes de mots courants.'),
+    },
+  ),
+  Lesson(
+    id: 'l2-bruteforce', level: 2, skill: 'passwords', lab: 'pass-02',
+    title: {'en': 'Online brute force, and how to stop it', 'fr': 'La force brute en ligne, et comment l\'arrêter'},
+    intro: {
+      'en': 'Without the hash, an attacker can still try passwords against the login itself. hydra automates this for many protocols. It is noisy: hundreds of failed logins in the logs. Defences: rate limiting, account lockout, two-factor authentication, and never leaving default passwords on routers and cameras.',
+      'fr': 'Sans l\'empreinte, un attaquant peut quand même essayer des mots de passe sur la page de connexion. hydra automatise cela pour de nombreux protocoles. C\'est bruyant : des centaines d\'échecs dans les journaux. Défenses : limiter les tentatives, bloquer le compte, la double authentification, et ne jamais laisser les mots de passe par défaut des routeurs et caméras.',
+    },
+    commands: {
+      'en': [('hydra -l admin -P words.txt -s 8081 127.0.0.1 http-get /', 'try every password of the list'), ('curl -u admin:PASSWORD http://127.0.0.1:8081/', 'log in with the one found')],
+      'fr': [('hydra -l admin -P words.txt -s 8081 127.0.0.1 http-get /', 'essayer chaque mot de passe de la liste'), ('curl -u admin:MOTDEPASSE http://127.0.0.1:8081/', 'se connecter avec celui trouvé')],
+    },
+    quiz: {
+      'en': Quiz('Which defence makes online brute force impractical?', ['A longer username', 'Rate limiting and lockout', 'HTTPS'], 1, 'Few tries per minute means a wordlist takes years.'),
+      'fr': Quiz('Quelle défense rend la force brute en ligne impraticable ?', ['Un nom d\'utilisateur plus long', 'Limiter les tentatives et bloquer', 'HTTPS'], 1, 'Peu d\'essais par minute : un dictionnaire prendrait des années.'),
+    },
+  ),
+  Lesson(
+    id: 'l2-sqli', level: 2, skill: 'web', lab: 'logs-02',
+    title: {'en': 'SQL injection, seen from the logs', 'fr': 'L\'injection SQL, vue depuis les journaux'},
+    intro: {
+      'en': 'When an application glues user input into a database query, the input can change the query: ?id=3 UNION SELECT password FROM users asks for passwords. The fix is parameterised queries. Defenders spot attempts in web logs: SQL words (UNION, SELECT, OR 1=1, quotes) inside URLs, often with error codes 500.',
+      'fr': 'Quand une application colle l\'entrée d\'un utilisateur dans une requête de base de données, l\'entrée peut modifier la requête : ?id=3 UNION SELECT password FROM users demande les mots de passe. La correction : des requêtes paramétrées. Les défenseurs repèrent les tentatives dans les journaux web : des mots SQL (UNION, SELECT, OR 1=1, apostrophes) dans les URL, souvent avec des codes d\'erreur 500.',
+    },
+    commands: {
+      'en': [('grep -i "union\\|select" access.log', 'SQL words in requests'), ("awk '{print \$1}' access.log | sort | uniq -c | sort -rn", 'requests per IP')],
+      'fr': [('grep -i "union\\|select" access.log', 'des mots SQL dans les requêtes'), ("awk '{print \$1}' access.log | sort | uniq -c | sort -rn", 'requêtes par IP')],
+    },
+    quiz: {
+      'en': Quiz('What really fixes SQL injection?', ['Hiding error messages', 'Parameterised queries', 'Blocking the word SELECT'], 1, 'Parameters keep data from ever being read as SQL.'),
+      'fr': Quiz('Qu\'est-ce qui corrige vraiment l\'injection SQL ?', ['Cacher les messages d\'erreur', 'Les requêtes paramétrées', 'Bloquer le mot SELECT'], 1, 'Avec des paramètres, les données ne sont jamais lues comme du SQL.'),
+    },
+  ),
+  Lesson(
+    id: 'l3-cookies', level: 3, skill: 'web', lab: 'web-04',
+    title: {'en': 'Headers and cookies', 'fr': 'En-têtes et cookies'},
+    intro: {
+      'en': 'Every HTTP response carries headers before the page: server name, cookies to store, security policies. Developers sometimes leave debug values there. Cookies come back with every request, and the client controls them completely: a server must never trust a cookie like role=user to decide who is admin.',
+      'fr': 'Chaque réponse HTTP porte des en-têtes avant la page : nom du serveur, cookies à enregistrer, politiques de sécurité. Les développeurs y laissent parfois des valeurs de débogage. Les cookies reviennent à chaque requête, et le client les contrôle entièrement : un serveur ne doit jamais faire confiance à un cookie comme role=user pour décider qui est admin.',
+    },
+    commands: {
+      'en': [('curl -i http://127.0.0.1:8083/', 'headers and page'), ('curl -b "role=admin" http://127.0.0.1:8084/', 'send a cookie of your choice')],
+      'fr': [('curl -i http://127.0.0.1:8083/', 'en-têtes et page'), ('curl -b "role=admin" http://127.0.0.1:8084/', 'envoyer un cookie de ton choix')],
+    },
+    quiz: {
+      'en': Quiz('Where should "is this user admin?" be decided?', ['In a cookie', 'On the server, from the session', 'In the page\'s JavaScript'], 1, 'Anything the client sends can be changed by the client.'),
+      'fr': Quiz('Où doit-on décider « cet utilisateur est-il admin ? »', ['Dans un cookie', 'Sur le serveur, à partir de la session', 'Dans le JavaScript de la page'], 1, 'Tout ce que le client envoie peut être modifié par le client.'),
+    },
+  ),
+  Lesson(
+    id: 'l3-enum', level: 3, skill: 'web', lab: 'web-02',
+    title: {'en': 'Finding hidden content', 'fr': 'Trouver le contenu caché'},
+    intro: {
+      'en': 'A page that is not linked is not secret: if it exists, it can be found. Testers try common names from wordlists (backup, admin, old…) and watch the status codes: 200 means found, 404 not found, 403 exists but forbidden. ffuf does this fast. The defence is to not publish what should not be public.',
+      'fr': 'Une page non liée n\'est pas secrète : si elle existe, on peut la trouver. Les testeurs essaient des noms courants de listes (backup, admin, old…) et regardent les codes : 200 trouvé, 404 introuvable, 403 existe mais interdit. ffuf le fait vite. La défense : ne pas publier ce qui ne doit pas être public.',
+    },
+    commands: {
+      'en': [('ffuf -u http://127.0.0.1:8082/FUZZ/ -w paths.txt -mc 200', 'try every name, keep the 200s'), ('curl -s -o /dev/null -w "%{http_code}" URL', 'just the status code')],
+      'fr': [('ffuf -u http://127.0.0.1:8082/FUZZ/ -w paths.txt -mc 200', 'essayer chaque nom, garder les 200'), ('curl -s -o /dev/null -w "%{http_code}" URL', 'seulement le code d\'état')],
+    },
+    quiz: {
+      'en': Quiz('ffuf reports /old-backup/ with status 200. It means…', ['the folder exists and is readable', 'the server crashed', 'access is forbidden'], 0, '200 = OK.'),
+      'fr': Quiz('ffuf signale /old-backup/ avec le code 200. Ça veut dire…', ['le dossier existe et se lit', 'le serveur a planté', 'l\'accès est interdit'], 0, '200 = OK.'),
+    },
+  ),
+  Lesson(
+    id: 'l4-traffic', level: 4, skill: 'networking', lab: 'net-02',
+    title: {'en': 'Reading network traffic', 'fr': 'Lire le trafic réseau'},
+    intro: {
+      'en': 'A packet capture (.pcap) records what crossed the network. Anything sent without encryption, such as HTTP, FTP or Telnet, can be read in it, passwords included. That is why HTTPS matters. On an unrooted phone you cannot capture live, but you can analyse captures with tcpdump -r or tshark -r.',
+      'fr': 'Une capture de paquets (.pcap) enregistre ce qui a traversé le réseau. Tout ce qui est envoyé sans chiffrement, comme HTTP, FTP ou Telnet, s\'y lit, mots de passe compris. C\'est pour ça que HTTPS compte. Sur un téléphone non rooté on ne peut pas capturer en direct, mais on peut analyser des captures avec tcpdump -r ou tshark -r.',
+    },
+    commands: {
+      'en': [('tcpdump -r capture.pcap -n', 'one line per packet'), ('tcpdump -r capture.pcap -A', 'packet contents as text'), ('strings capture.pcap', 'readable text, without any analyser')],
+      'fr': [('tcpdump -r capture.pcap -n', 'une ligne par paquet'), ('tcpdump -r capture.pcap -A', 'le contenu des paquets en texte'), ('strings capture.pcap', 'le texte lisible, sans analyseur')],
+    },
+    quiz: {
+      'en': Quiz('A login form posts over http:// on public Wi-Fi. Who can read the password?', ['Nobody', 'Anyone capturing the traffic', 'Only the server'], 1, 'Without TLS the password crosses the network in clear text.'),
+      'fr': Quiz('Un formulaire de connexion envoie en http:// sur un Wi-Fi public. Qui peut lire le mot de passe ?', ['Personne', 'Quiconque capture le trafic', 'Seulement le serveur'], 1, 'Sans TLS, le mot de passe traverse le réseau en clair.'),
+    },
+  ),
+  Lesson(
+    id: 'l6-files', level: 6, skill: 'forensics', lab: 'forensics-02',
+    title: {'en': 'Files that lie about themselves', 'fr': 'Les fichiers qui mentent'},
+    intro: {
+      'en': 'Investigators never trust a file\'s name or extension. They check its real type (file, magic bytes with xxd | head), its metadata (exiftool: author, dates, GPS), and the text hidden inside binaries (strings). Malware often hides behind a harmless-looking name like invoice.pdf.exe.',
+      'fr': 'Les enquêteurs ne font jamais confiance au nom ni à l\'extension d\'un fichier. Ils vérifient son vrai type (file, octets magiques avec xxd | head), ses métadonnées (exiftool : auteur, dates, GPS) et le texte caché dans les binaires (strings). Les logiciels malveillants se cachent souvent derrière un nom anodin comme facture.pdf.exe.',
+    },
+    commands: {
+      'en': [('file report.pdf', 'real type'), ('xxd report.pdf | head -2', 'first bytes: PK means zip, %PDF means PDF'), ('exiftool photo.jpg', 'metadata'), ('strings program | less', 'text inside a binary')],
+      'fr': [('file report.pdf', 'vrai type'), ('xxd report.pdf | head -2', 'premiers octets : PK veut dire zip, %PDF veut dire PDF'), ('exiftool photo.jpg', 'métadonnées'), ('strings programme | less', 'le texte dans un binaire')],
+    },
+    quiz: {
+      'en': Quiz('A file starts with the bytes "PK". It is probably…', ['a PDF', 'a zip archive', 'an image'], 1, 'PK are the initials of Phil Katz, the author of the zip format.'),
+      'fr': Quiz('Un fichier commence par les octets « PK ». C\'est probablement…', ['un PDF', 'une archive zip', 'une image'], 1, 'PK sont les initiales de Phil Katz, l\'auteur du format zip.'),
+    },
+  ),
 ];

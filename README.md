@@ -53,20 +53,26 @@ end-to-end test):
 
 ## Labs
 
-Seven labs, each a `.tar.gz` with its SHA-256 in `app/assets/mobsec/labs.json`. Only the
-**hash** of each flag is stored, never the flag.
+21 labs, each a `.tar.gz` with its SHA-256 in `app/assets/mobsec/labs.json`. Only the **hash**
+of each flag is stored, never the flag. `labs/verify_labs.py` solves every lab with the real
+tools, the way a student would, and checks the flag: **21/21 solved**.
 
-| Lab | Mode | Skill |
+| Track | Labs | Tools practised |
 |---|---|---|
-| Find the hidden file | guided | Linux |
-| Locked file | guided | permissions (`chmod`; Android's kernel really refuses the file) |
-| Decode the message | guided | encoding (base64, hexadecimal, ROT13) |
-| Who logged in at night? | semi-guided | log investigation |
-| Hidden admin page | semi-guided | web (a local server on 127.0.0.1:8080) |
-| Talk to the service | unguided | networking (a TCP service on 127.0.0.1:9001) |
-| What's in the picture? | unguided | forensics (image metadata) |
+| Linux basics | hidden files, permissions, grep across 120 files, counting with pipes, nested archives, processes | `find`, `chmod`, `grep`, `wc`, `tar`, `unzip`, `file`, `ps` |
+| Crypto | encodings (base64, hex, ROT13), matching a SHA-256 | `base64`, `xxd`, `sha256sum` |
+| Passwords | crack an MD5 with a wordlist, brute-force a router login, open a locked zip | `john`, `hydra`, `unzip` |
+| Logs | night-time logins, a SQL injection attempt | `grep`, `awk` |
+| Web (local servers) | robots.txt, hidden folders, response headers, a trusted cookie | `curl`, `ffuf` |
+| Networking | talk to a TCP service, read a password from a packet capture | `nc`, `tcpdump` |
+| Forensics | image metadata, a zip disguised as a PDF | `strings`, `exiftool`, `file` |
 
-Each lab has a **Reset**, which reinstalls its original state from the archive.
+Modes go from guided (every step) to unguided (an objective only). Each lab lists its tools
+with a one-tap install, and the Toolbox has a starter kit with every tool the labs use. Each lab
+has a **Reset**, which reinstalls its original state from the archive.
+
+**Learn:** 19 lessons in English and French, from "What is cybersecurity?" to reading network
+traffic, each with commands, a quiz and the lab that practises it.
 
 ## Skill model
 
@@ -84,6 +90,7 @@ python3 labs/build_labs.py              # lab archives
 ./tools/build_mobsec_android.sh         # libmobsec_core.so (Rust → Android, NDK)
 cd app && flutter build apk --release --target-platform android-arm64
 cd core && cargo test --workspace       # Rust tests (coach, search, parity, grounding)
+python3 labs/verify_labs.py             # solves all labs with the real tools
 ```
 
 Training: `slm/colab_train.ipynb`, with the bundle from `python3 slm/bundle.py`.

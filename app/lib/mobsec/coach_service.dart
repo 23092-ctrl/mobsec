@@ -59,7 +59,7 @@ class CoachService extends ChangeNotifier {
   /// One question. `screen` and `lab` describe where the user is, as the model was trained.
   Future<void> ask(String question, {String screen = 'home', String lab = 'none'}) async {
     if (!ready || busy || question.trim().isEmpty) return;
-    final lang = appLanguage.value == 'fr' ? 'fr' : 'en';
+    final lang = questionLanguage(question, appLanguage.value == 'fr' ? 'fr' : 'en');
     messages.add(CoachMessage(user: true, text: question.trim()));
     busy = true;
     notifyListeners();
@@ -131,4 +131,19 @@ class CoachService extends ChangeNotifier {
     m.propose = null;
     notifyListeners();
   }
+}
+
+/// The language the question is written in (the coach answers in it), or [fallback] when unclear.
+String questionLanguage(String q, String fallback) {
+  const fr = {'je', 'tu', 'comment', 'quoi', 'est', 'les', 'des', 'pour', 'avec', 'une', 'un', 'le', 'la', 'du', 'mon', 'ma', 'mes',
+    'pourquoi', 'quel', 'quelle', 'où', 'ça', 'marche', 'faire', 'installer', 'bonjour', 'salut', 'merci', 'dans', 'sur', 'pas', 'qui', 'que'};
+  const en = {'the', 'how', 'what', 'is', 'do', 'does', 'can', 'why', 'i', 'my', 'to', 'with', 'a', 'an', 'of', 'in', 'on', 'work',
+    'works', 'install', 'hello', 'hi', 'hey', 'thanks', 'please', 'where', 'which', 'who', 'it', 'this', 'not', 'and', 'you'};
+  final words = q.toLowerCase().split(RegExp(r"[^a-zàâçéèêëîïôûùüÿœ']+")).expand((w) => w.split("'")).where((w) => w.isNotEmpty);
+  var f = RegExp(r'[àâçéèêëîïôûùüÿœ]').hasMatch(q.toLowerCase()) ? 1 : 0, e = 0;
+  for (final w in words) {
+    if (fr.contains(w)) f++;
+    if (en.contains(w)) e++;
+  }
+  return f > e ? 'fr' : e > f ? 'en' : fallback;
 }

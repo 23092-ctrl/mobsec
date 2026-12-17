@@ -270,7 +270,7 @@ btn.addEventListener('click', () => {
     entry: 'lib/main.dart',
     files: {
       'pubspec.yaml': '''name: {{pkg}}
-description: Flutter app created with MobCode.
+description: Flutter app created with MOBSEC.
 publish_to: none
 version: 1.0.0+1
 

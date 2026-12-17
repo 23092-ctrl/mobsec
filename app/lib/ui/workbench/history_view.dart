@@ -55,7 +55,7 @@ class _LocalHistoryScreenState extends State<LocalHistoryScreen> {
               child: Padding(
                 padding: EdgeInsets.all(24),
                 child: Text(
-                  tr('No saved versions.\nMobCode keeps a version every time you save.', 'Aucune version enregistrée.\nMobCode garde une version à chaque enregistrement.'),
+                  tr('No saved versions.\nMOBSEC keeps a version every time you save.', 'Aucune version enregistrée.\nMOBSEC garde une version à chaque enregistrement.'),
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Ide.textMuted),
                 ),

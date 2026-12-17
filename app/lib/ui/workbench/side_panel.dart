@@ -1008,7 +1008,7 @@ class _RunViewState extends State<RunView> {
                                     Text(t.label, style: const TextStyle(fontSize: 13.5)),
                                     Text(
                                       t.command == 'mobcode:serve'
-                                          ? tr('Built into MobCode, nothing to install', 'Intégré à MobCode, rien à installer')
+                                          ? tr('Built into MOBSEC, nothing to install', 'Intégré à MOBSEC, rien à installer')
                                           : t.command,
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,

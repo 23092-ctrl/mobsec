@@ -26,7 +26,7 @@ for c in node npm python3 pip3 git gcc clang cmake java go cargo; do
   else echo "  · $c not installed"; fi
 done
 echo "Android fixes"
-[ -f /etc/mobcode/node-android.cjs ] && ok "Node: network interfaces & CPU (config v$(cat /etc/mobcode/version))" || ko "missing: restart MobCode"
+[ -f /etc/mobcode/node-android.cjs ] && ok "Node: network interfaces & CPU (config v$(cat /etc/mobcode/version))" || ko "missing: restart MOBSEC"
 command -v node >/dev/null && node -e "console.log('  · CPUs seen by Node:', require('os').cpus().length)"
 echo "Done."
 ''';

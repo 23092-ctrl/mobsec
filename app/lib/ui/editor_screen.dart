@@ -1041,7 +1041,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       final r = await installApk(target, path);
       await temp?.close();
       if (r == ApkInstallResult.needsPermission) {
-        _snack(tr('Allow MobCode to install apps, then start the install again', 'Autorisez MobCode à installer des applications, puis relancez l\'installation'));
+        _snack(tr('Allow MOBSEC to install apps, then start the install again', 'Autorisez MOBSEC à installer des applications, puis relancez l\'installation'));
       }
     } catch (e) {
       _snack('Installation impossible : $e');
@@ -1052,7 +1052,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     try {
       final r = await installApk(fs!, path);
       if (r == ApkInstallResult.needsPermission) {
-        _snack(tr('Allow MobCode to install apps, then try again', 'Autorisez MobCode à installer des applications, puis réessayez'));
+        _snack(tr('Allow MOBSEC to install apps, then try again', 'Autorisez MOBSEC à installer des applications, puis réessayez'));
       }
     } catch (e) {
       _snack('Installation impossible : $e');

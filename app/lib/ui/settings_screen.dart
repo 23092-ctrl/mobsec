@@ -157,7 +157,7 @@ class SettingsScreen extends StatelessWidget {
             ),
             _Section(tr('About', 'À propos')),
             ListTile(
-              title: const Text('MobCode $appVersion'),
+              title: const Text('MOBSEC $appVersion'),
               subtitle: Text(
                 tr('${AppServices.instance.registry.length} plugins · ${NativeCore.available ? 'native core (Rust)' : 'Dart core'}\nJetBrains Mono font (SIL OFL 1.1)', '${AppServices.instance.registry.length} plugins · cœur ${NativeCore.available ? 'natif (Rust)' : 'Dart'}\n'
                 'Police JetBrains Mono (SIL OFL 1.1)'),

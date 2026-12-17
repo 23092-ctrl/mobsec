@@ -264,7 +264,7 @@ class _LessonScreenState extends State<LessonScreen> {
     return Scaffold(
       backgroundColor: Ide.editor,
       appBar: AppBar(title: Text(l.title[_lang]!), backgroundColor: Ide.panel),
-      body: ListView(padding: const EdgeInsets.all(16), children: [
+      body: ListView(padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + MediaQuery.of(context).padding.bottom + 24), children: [
         Text(l.intro[_lang]!, style: const TextStyle(fontSize: 15, height: 1.5)),
         const SizedBox(height: 16),
         Text(tr('COMMANDS', 'COMMANDES'), style: Ide.label),
@@ -325,6 +325,7 @@ class LabsTab extends StatelessWidget {
             child: Text(tr('Every lab runs on your phone, on 127.0.0.1. No internet needed.', 'Chaque lab tourne sur ton téléphone, sur 127.0.0.1. Pas besoin d\'internet.'),
                 style: const TextStyle(color: Ide.textMuted)),
           ),
+          const _InstallAllLabs(),
           for (final lab in LabManager.instance.labs)
             _card(
               onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => LabScreen(lab: lab))),
@@ -394,7 +395,7 @@ class _LabScreenState extends State<LabScreen> {
       appBar: AppBar(title: Text(lab.title(_lang)), backgroundColor: Ide.panel),
       body: ListenableBuilder(
         listenable: Listenable.merge([mgr, LinuxEnv.instance]),
-        builder: (context, _) => ListView(padding: const EdgeInsets.all(16), children: [
+        builder: (context, _) => ListView(padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + MediaQuery.of(context).padding.bottom + 24), children: [
           Wrap(spacing: 6, children: [
             _chip(Ms.modeName(lab.mode), Ms.mode(lab.mode)),
             for (final s in lab.skills) _chip(s, Ide.info),
@@ -484,6 +485,53 @@ class _LabScreenState extends State<LabScreen> {
               style: const TextStyle(color: Ide.textFaint, fontSize: 11)),
         ]),
       ),
+    );
+  }
+}
+
+/// One button that unpacks every lab into the built-in Linux (they ship inside the app: no download).
+class _InstallAllLabs extends StatefulWidget {
+  const _InstallAllLabs();
+  @override
+  State<_InstallAllLabs> createState() => _InstallAllLabsState();
+}
+
+class _InstallAllLabsState extends State<_InstallAllLabs> {
+  int? done;
+
+  @override
+  Widget build(BuildContext context) {
+    final m = LabManager.instance;
+    final ready = LinuxEnv.instance.isReady;
+    final missing = ready ? m.labs.where((l) => !m.installed(l)).toList() : m.labs;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      child: !ready
+          ? Text(tr('Install Linux from the Linux tab first; then all labs install in one tap.', 'Installe d\'abord Linux depuis l\'onglet Linux ; ensuite tous les labs s\'installent en un geste.'),
+              style: const TextStyle(color: Ide.warning))
+          : missing.isEmpty
+              ? Text(tr('All ${m.labs.length} labs are installed.', 'Les ${m.labs.length} labs sont installés.'), style: const TextStyle(color: Ms.green))
+              : FilledButton.icon(
+                  style: FilledButton.styleFrom(backgroundColor: Ms.green, foregroundColor: Colors.black),
+                  onPressed: done != null
+                      ? null
+                      : () async {
+                          setState(() => done = 0);
+                          for (final l in missing) {
+                            try {
+                              await m.install(l);
+                            } catch (_) {}
+                            if (mounted) setState(() => done = done! + 1);
+                          }
+                          if (mounted) setState(() => done = null);
+                        },
+                  icon: done != null
+                      ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
+                      : const Icon(Icons.download),
+                  label: Text(done != null
+                      ? tr('Installing… $done/${missing.length}', 'Installation… $done/${missing.length}')
+                      : tr('Install all labs (${missing.length})', 'Installer tous les labs (${missing.length})')),
+                ),
     );
   }
 }
@@ -684,7 +732,7 @@ class _CoachTabState extends State<CoachTab> {
         ),
         Expanded(
           child: c.messages.isEmpty
-              ? ListView(padding: const EdgeInsets.all(16), children: [
+              ? ListView(padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + MediaQuery.of(context).padding.bottom + 24), children: [
                   Text(tr('Ask about a command, an error, a tool or a concept.', 'Pose une question sur une commande, une erreur, un outil ou une notion.'),
                       style: const TextStyle(color: Ide.textMuted)),
                   const SizedBox(height: 12),
@@ -784,7 +832,7 @@ class ProfileTab extends StatelessWidget {
     };
     return ListenableBuilder(
       listenable: Progress.instance,
-      builder: (context, _) => ListView(padding: const EdgeInsets.symmetric(vertical: 12), children: [
+      builder: (context, _) => ListView(padding: EdgeInsets.only(top: 12, bottom: 12 + MediaQuery.of(context).padding.bottom + 24), children: [
         Padding(
           padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
           child: Text(tr('Stored on this phone only. No account needed.', 'Enregistré sur ce téléphone uniquement. Aucun compte nécessaire.'),
@@ -889,7 +937,7 @@ class _ToolboxScreenState extends State<ToolboxScreen> {
     return Scaffold(
       backgroundColor: Ide.editor,
       appBar: AppBar(title: Text(tr('Toolbox', 'Boîte à outils')), backgroundColor: Ide.panel),
-      body: ListView(children: [
+      body: ListView(padding: EdgeInsets.only(bottom: MediaQuery.of(context).padding.bottom + 24), children: [
         Padding(
           padding: const EdgeInsets.all(12),
           child: FilledButton.icon(

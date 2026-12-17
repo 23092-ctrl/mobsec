@@ -84,6 +84,31 @@ pub fn facts(result: &str, lang: &str) -> String {
             format!("{t}: package {}, version {}, {} MB, {}.", kv("package"), kv("version"), kv("size_mb"), if inst { "already installed" } else { "not installed yet" })
         };
     }
+    if result == "help" {
+        return if fr {
+            "Je suis le coach de MOBSEC : j'aide pour Linux, les outils de sécurité, les erreurs du terminal, les notions de cybersécurité et tes labs. Pose-moi une question sur l'un de ces sujets.".into()
+        } else {
+            "I'm MOBSEC's coach: I help with Linux, security tools, terminal errors, cybersecurity concepts and your labs. Ask me about one of those.".into()
+        };
+    }
+    if !kv("weakest").is_empty() {
+        let (w, t, n) = (kv("weakest"), result.split("next_title=").nth(1).unwrap_or("").trim_matches('"'), kv("solved"));
+        return if fr { format!("Défis résolus : {n}. Compétence la plus faible : {w}. Prochain lab conseillé : « {t} ».") }
+               else { format!("Challenges solved: {n}. Weakest skill: {w}. Recommended next lab: \"{t}\".") };
+    }
+    if !kv("free_mb").is_empty() {
+        let on = kv("online") == "yes";
+        return if fr { format!("Alpine 3.24 sur {}, {}, {} Mo libres, {} outils installés.", kv("arch"), if on { "en ligne" } else { "hors ligne" }, kv("free_mb"), kv("tools_installed")) }
+               else { format!("Alpine 3.24 on {}, {}, {} MB free, {} tools installed.", kv("arch"), if on { "online" } else { "offline" }, kv("free_mb"), kv("tools_installed")) };
+    }
+    if let Some(list) = result.strip_prefix("installed=") {
+        return if list.is_empty() { if fr { "Aucun outil installé pour l'instant.".into() } else { "No tools installed yet.".into() } }
+               else if fr { format!("Outils installés : {}.", list.replace(',', ", ")) } else { format!("Installed tools: {}.", list.replace(',', ", ")) };
+    }
+    if !kv("lab").is_empty() {
+        return if kv("lab") == "none" { if fr { "Aucun lab en cours.".into() } else { "No lab is running.".into() } }
+               else { format!("lab {} ({}), port {}, {}.", kv("lab"), kv("status"), kv("port"), kv("mode")) };
+    }
     result.to_string()
 }
 

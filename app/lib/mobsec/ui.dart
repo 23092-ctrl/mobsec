@@ -76,7 +76,7 @@ class _MobsecShellState extends State<MobsecShell> {
           NavigationDestination(icon: const Icon(Icons.route_outlined), label: tr('Learn', 'Apprendre')),
           NavigationDestination(icon: const Icon(Icons.flag_outlined), label: 'Labs'),
           NavigationDestination(icon: const Icon(Icons.psychology_outlined), label: 'Coach'),
-          NavigationDestination(icon: const Icon(Icons.terminal), label: tr('Workstation', 'Poste')),
+          const NavigationDestination(icon: Icon(Icons.terminal), label: 'Linux'),
           NavigationDestination(icon: const Icon(Icons.person_outline), label: tr('Profile', 'Profil')),
         ],
       ),

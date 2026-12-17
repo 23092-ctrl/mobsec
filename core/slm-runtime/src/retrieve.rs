@@ -18,11 +18,19 @@ pub struct Index {
     avg: f32,
 }
 
+/// Words that say nothing about which document is meant (greetings, question words).
+const STOP: [&str; 40] = [
+    "hello", "hi", "hey", "salut", "bonjour", "how", "what", "why", "the", "is", "are", "do", "does", "can", "to", "of", "in",
+    "and", "my", "me", "it", "this", "comment", "quoi", "est", "le", "la", "les", "de", "du", "des", "un", "une", "et", "je",
+    "mon", "ma", "pour", "sur", "ce",
+];
+
+/// Lower-case words, without stop words; a final "s" is dropped so "labs" finds "lab".
 fn terms(s: &str) -> Vec<String> {
     s.to_lowercase()
         .split(|c: char| !c.is_alphanumeric() && c != '_' && c != '-')
-        .filter(|w| w.chars().count() > 1)
-        .map(String::from)
+        .filter(|w| w.chars().count() > 1 && !STOP.contains(w))
+        .map(|w| if w.chars().count() > 3 && w.ends_with('s') && !w.ends_with("ss") { w[..w.len() - 1].to_string() } else { w.to_string() })
         .collect()
 }
 
@@ -109,6 +117,7 @@ mod tests {
         assert_eq!(i.search("how do I install nmap?", 1)[0].id, "tool:nmap");
         assert_eq!(i.search("how does a name become an IP address", 1)[0].id, "concept:dns");
         assert_eq!(i.search("change permissions of a file", 1)[0].id, "cmd:chmod");
+        assert!(i.search("hello", 1).is_empty());
     }
 }
 

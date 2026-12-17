@@ -76,12 +76,20 @@ class CoachService extends ChangeNotifier {
         callText = '$name $arg → $result'.trim();
         r = await Isolate.run(() => MobsecNative.open().finish(result));
       }
+      // The app, not the model, offers the install button when the check says the tool is
+      // available and missing (the model may forget to propose it).
+      var propose = r['propose'] as String?;
+      final res = (r['call'] as Map?)?['result'] as String? ?? '';
+      final pkg = RegExp(r'package=(\S+)').firstMatch(res)?.group(1);
+      if (propose == null && pkg != null && res.contains('available=yes') && res.contains('installed=no')) {
+        propose = 'install $pkg';
+      }
       messages.add(CoachMessage(
         user: false,
         text: r['text'] as String,
         source: r['source'] as String,
         call: callText,
-        propose: r['propose'] as String?,
+        propose: propose,
         docs: (r['docs'] as List).cast<String>(),
       ));
     } catch (e) {

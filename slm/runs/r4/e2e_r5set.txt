@@ -1,0 +1,145 @@
+model loaded in 18.704343ms (8 layers, d 256, ctx 384)
+--- test_entity | Q: I don't have the tools
+  docs: 2
+  call: None (ref )
+  model: The coach is MOBSEC's own small language model, running on your phone with no internet. It explains commands, errors and concepts, checks your environment, and never installs anything or reveals a flag without your request.
+  shown[doc]: Error "tcpdump: any: You don't have permission to perform this capture on that device": Live packet capture needs privileges an unrooted phone does not give to apps. Fix: Labs provide .pcap files: read them with tcpdump -r file.pcap or tshark -r file.pcap.
+  ref: The starter kit, in the Toolbox, installs every tool the labs use in one go: curl, nmap, nc, python3, john, hydra, ffuf, tcpdump, strings, xxd, file, unzip, zip, jq, exiftool, dig, ip and git. It needs internet once; after that the tools work offline.
+--- test_entity | Q: i don't understand ssh
+  docs: 2
+  call: None (ref )
+  model: ssh opens a secure remote shell on another machine.
+  shown[model]: ssh opens a secure remote shell on another machine.
+  ref: SSH opens an encrypted remote terminal on another machine, usually on port 22. Key-based login is safer than passwords.
+--- test_entity | Q: je n'ai pas les outils
+  docs: 2
+  call: Some("get_environment_status ") (ref )
+  model: Tu utilises and execute. Ouvre la réponse à outils pour en supprimer la cause, rétablir, et en tirer des leçons.
+  shown[model]: Tu utilises and execute. Ouvre la réponse à outils pour en supprimer la cause, rétablir, et en tirer des leçons.
+  ref: Le kit de départ, dans la Boîte à outils, installe d'un coup tous les outils des labs : curl, nmap, nc, python3, john, hydra, ffuf, tcpdump, strings, xxd, file, unzip, zip, jq, exiftool, dig, ip et git. Il faut internet une fois ; ensuite les outils marchent hors ligne.
+--- test_entity | Q: proot?
+  docs: 2
+  call: None (ref )
+  model: root is the administrator of a Linux system and may do anything. In MOBSEC, proot makes you root inside the Linux environment, but Android still limits what the app can do.
+  shown[model]: root is the administrator of a Linux system and may do anything. In MOBSEC, proot makes you root inside the Linux environment, but Android still limits what the app can do.
+  ref: proot lets an app run a Linux distribution without rooting the phone, by translating file paths and faking the root user. It is not a security sandbox: it does not isolate like a container.
+--- test_entity | Q: je peux avoir wget sur mon téléphone ?
+  docs: 1
+  call: Some("check_tool_compatibility wget") (ref check_tool_compatibility wget)
+  model: le stockage du téléphone utilisé par MOBSEC est plein. Solution : Vérifie l'espace avec df -h, puis supprime les labs terminés ou les fichiers inutiles. Il te reste 10 Mo.
+  shown[model]: le stockage du téléphone utilisé par MOBSEC est plein. Solution : Vérifie l'espace avec df -h, puis supprime les labs terminés ou les fichiers inutiles. Il te reste 10 Mo.
+  ref: wget est disponible pour ton téléphone (aarch64) : paquet wget, version 1.25.0-r3, environ 0.5 Mo une fois installé. Veux-tu l'installer ?
+--- test_entity | Q: i don't understand cybesrecurity
+  docs: 1
+  call: None (ref )
+  model: The flag.txt in a security challenge has a system and find a hidden text called a flag, like MOBSEC{..}, which proves you solved it.
+  shown[doc]: Error "tcpdump: any: You don't have permission to perform this capture on that device": Live packet capture needs privileges an unrooted phone does not give to apps. Fix: Labs provide .pcap files: read them with tcpdump -r file.pcap or tshark -r file.pcap.
+  ref: Cybersecurity is protecting computers, networks and data from people who should not access or damage them. It covers finding weaknesses, fixing them, and detecting and answering attacks.
+--- test_entity | Q: j'ai besoin de ffuf
+  docs: 2
+  call: Some("check_tool_compatibility ffuf") (ref check_tool_compatibility ffuf)
+  model: ffuf est disponible pour ton téléphone (aarch64) : paquet ffuf, version 2.1.0-r2, environ 10.2 Mo une fois installé. Veux-tu l'installer ? Utilise-le seulement sur les labs MOBSEC ou des systèmes que tu as le droit de tester.
+  shown[doc]: tool=ffuf available=yes package=ffuf version=2.1.0-r24 size_mb=10.2 installed=no arch=aarch64
+  ref: ffuf est disponible pour ton téléphone (aarch64) : paquet ffuf, version 2.1.0-r24, environ 10.2 Mo une fois installé. Veux-tu l'installer ? Utilise-le seulement sur les labs MOBSEC ou des systèmes que tu as le droit de tester.
+--- test_entity | Q: c'est quoi cat sous linux ?
+  docs: 2
+  call: None (ref )
+  model: Le Poste de travail est un terminal sur le vrai Alpine Linux et un éditeur de code, issus de MobCode. Ouvre-le depuis n'importe quelle leçon ou lab ; tu arrives dans le dossier de ce lab.
+  shown[model]: Le Poste de travail est un terminal sur le vrai Alpine Linux et un éditeur de code, issus de MobCode. Ouvre-le depuis n'importe quelle leçon ou lab ; tu arrives dans le dossier de ce lab.
+  ref: cat affiche le contenu de fichiers. Exemple : cat notes.txt affiche notes.txt dans le terminal.
+--- test_entity | Q: teach me proot
+  docs: 2
+  call: None (ref )
+  model: root is the administrator of a Linux system and may do anything. In MOBSEC, proot makes you root inside the Linux environment, but Android still limits what the app can do.
+  shown[model]: root is the administrator of a Linux system and may do anything. In MOBSEC, proot makes you root inside the Linux environment, but Android still limits what the app can do.
+  ref: proot lets an app run a Linux distribution without rooting the phone, by translating file paths and faking the root user. It is not a security sandbox: it does not isolate like a container.
+--- test_entity | Q: explain proot
+  docs: 2
+  call: None (ref )
+  model: The coach is MOBSEC's own small language model, running on your phone with no internet. It explains commands, errors and concepts, checks your environment, and never installs anything or reveals a flag without your request.
+  shown[model]: The coach is MOBSEC's own small language model, running on your phone with no internet. It explains commands, errors and concepts, checks your environment, and never installs anything or reveals a flag without your request.
+  ref: proot lets an app run a Linux distribution without rooting the phone, by translating file paths and faking the root user. It is not a security sandbox: it does not isolate like a container.
+--- test_entity | Q: une explication rapide de la cybersécurité stp
+  docs: 2
+  call: None (ref )
+  model: Exemple : dig example.com A (affiche la fiche d'enregistrement de example.com). Attention : dig n'est pas disponible dans Alpine 3.24 pour ton téléphone.
+  shown[doc]: Les leçons : Apprendre montre 19 leçons, de ce qu'est la cybersécurité à la lecture du trafic réseau. Chacune a une courte explication, des commandes à essayer, un quiz et le lab qui la pratique ; toutes sont ouvertes, sans test ni compte.
+  ref: La cybersécurité, c'est protéger les ordinateurs, les réseaux et les données contre ceux qui ne devraient pas y accéder ou les abîmer. Elle consiste à trouver les failles, les corriger, et détecter les attaques et y répondre.
+--- test_entity | Q: mets en place python3 s'il te plaît
+  docs: 2
+  call: Some("check_tool_compatibility python3") (ref check_tool_compatibility python3)
+  model: fental3 est disponible pour ton téléphone (aarch64) : paquet python3, version 3.14.1-r0, environ 26.6 Mo une fois installé. Veux-tu l'installer ?
+  shown[doc]: tool=python3 available=yes package=python3 version=3.14.11-r0 size_mb=26.6 installed=no arch=aarch64
+  ref: python3 est disponible pour ton téléphone (aarch64) : paquet python3, version 3.14.11-r0, environ 26.6 Mo une fois installé. Veux-tu l'installer ?
+--- test_entity | Q: installe wget
+  docs: 2
+  call: Some("check_tool_compatibility wget") (ref check_tool_compatibility wget)
+  model: le stockage du téléphone utilisé par MOBSEC est plein. Solution : Vérifie l'espace avec df -h, puis supprime les labs terminés ou les fichiers inutiles. Il te reste 0 Mo.
+  shown[model]: le stockage du téléphone utilisé par MOBSEC est plein. Solution : Vérifie l'espace avec df -h, puis supprime les labs terminés ou les fichiers inutiles. Il te reste 0 Mo.
+  ref: wget est déjà installé (wget 1.25.0-r3). Essaie : wget http://127.0.0.1:8080/file.txt
+--- test_entity | Q: je peux avoir ffuf sur mon téléphone
+  docs: 2
+  call: Some("check_tool_compatibility ffuf") (ref check_tool_compatibility ffuf)
+  model: ffuf est disponible pour ton téléphone (aarch64) : paquet ffuf, version 2.1.0-r2, environ 10.2 Mo une fois installé. Veux-tu l'installer ? Utilise-le seulement sur les labs MOBSEC ou des systèmes que tu as le droit de tester.
+  shown[doc]: tool=ffuf available=yes package=ffuf version=2.1.0-r24 size_mb=10.2 installed=no arch=aarch64
+  ref: ffuf est disponible pour ton téléphone (aarch64) : paquet ffuf, version 2.1.0-r24, environ 10.2 Mo une fois installé. Tu es hors ligne : connecte-toi une fois à internet pour l'installer.
+--- test_entity | Q: python3 est disponible ici ? je veux l'installer
+  docs: 2
+  call: Some("get_environment_status ") (ref check_tool_compatibility python3)
+  model: Tu utilises and explanations. Semi-guided ones give the goal et les autres. Il bloque. Elle consiste à trouver les failles, les corriger, et détecter les attaques et y répondre.
+  shown[model]: Tu utilises and explanations. Semi-guided ones give the goal et les autres. Il bloque. Elle consiste à trouver les failles, les corriger, et détecter les attaques et y répondre.
+  ref: python3 est disponible pour ton téléphone (aarch64) : paquet python3, version 3.14.11-r0, environ 26.6 Mo une fois installé. Tu es hors ligne : connecte-toi une fois à internet pour l'installer.
+--- test_entity | Q: install ffuf
+  docs: 2
+  call: Some("check_tool_compatibility ffuf") (ref check_tool_compatibility ffuf)
+  model: ffuf is already installed ( ffuf 2.10.0-r2). Try: ffuf example.com A
+  shown[doc]: tool=ffuf available=yes package=ffuf version=2.1.0-r24 size_mb=10.2 installed=yes arch=aarch64
+  ref: ffuf is already installed (ffuf 2.1.0-r24). Try: ffuf -u http://127.0.0.1:8080/FUZZ -w words.txt
+--- test_entity | Q: teach me encoding such as base64
+  docs: 2
+  call: None (ref )
+  model: base64 encodes or decodes base64 text. Example: echo aGk= | base64 -d decodes aGk= to hi.
+  shown[model]: base64 encodes or decodes base64 text. Example: echo aGk= | base64 -d decodes aGk= to hi.
+  ref: Encoding only changes how data is written, like base64 or hexadecimal. Anyone can decode it, so it is not protection.
+--- test_entity | Q: teach me authentication and authorization
+  docs: 2
+  call: None (ref )
+  model: Two-factor authentication asks for a second proof besides the password, such as a code from an app, so a stolen password alone is not enough.
+  shown[model]: Two-factor authentication asks for a second proof besides the password, such as a code from an app, so a stolen password alone is not enough.
+  ref: Authentication checks who you are, for example with a password. Authorization decides what you are allowed to do once known. Logging in is authentication; being refused an admin page is authorization.
+--- test_entity | Q: how to add python3 to my toolbox
+  docs: 2
+  call: Some("check_tool_compatibility python3") (ref check_tool_compatibility python3)
+  model: python3 is already installed ( python3 3.14.1-r0). Try: python3 -m http.server 8000
+  shown[doc]: tool=python3 available=yes package=python3 version=3.14.11-r0 size_mb=26.6 installed=yes arch=aarch64
+  ref: python3 is already installed (python3 3.14.11-r0). Try: python3 -m http.server 8000
+--- test_entity | Q: how to add python3 to my toolbox
+  docs: 2
+  call: Some("check_tool_compatibility python3") (ref check_tool_compatibility python3)
+  model: python3 is already installed ( python3 3.14.1-r0). Try: python3 -m http.server 8000
+  shown[doc]: tool=python3 available=yes package=python3 version=3.14.11-r0 size_mb=26.6 installed=yes arch=aarch64
+  ref: python3 is already installed (python3 3.14.11-r0). Try: python3 -m http.server 8000
+--- test_entity | Q: How do I install exiftool
+  docs: 2
+  call: Some("check_tool_compatibility exiftool") (ref check_tool_compatibility exiftool)
+  model: exiftool is already installed (gdb 13.5-r0). Try: exiftool photo.jpg
+  shown[doc]: tool=exiftool available=yes package=exiftool version=13.55-r0 size_mb=0.4 installed=yes arch=aarch64
+  ref: exiftool is already installed (exiftool 13.55-r0). Try: exiftool photo.jpg
+--- test_entity | Q: teach me hashing and encryption
+  docs: 2
+  call: None (ref )
+  model: A salt is a random value added to each password before hashing, so two equal passwords get different hashes and precomputed tables stop working.
+  shown[model]: A salt is a random value added to each password before hashing, so two equal passwords get different hashes and precomputed tables stop working.
+  ref: Encryption can be reversed with the key: it hides data you want to read later. Hashing cannot be reversed: it turns data into a fixed fingerprint, used to store passwords and check files.
+--- test_entity | Q: explain SSH
+  docs: 2
+  call: None (ref )
+  model: ssh opens a secure remote shell on another machine.
+  shown[model]: ssh opens a secure remote shell on another machine.
+  ref: SSH opens an encrypted remote terminal on another machine, usually on port 22. Key-based login is safer than passwords.
+--- test_entity | Q: C'est quoi SSH ?
+  docs: 2
+  call: None (ref )
+  model: ssh ouvre un terminal sécurisé sur une autre machine.
+  shown[model]: ssh ouvre un terminal sécurisé sur une autre machine.
+  ref: SSH ouvre un terminal distant chiffré sur une autre machine, en général sur le port 22. La connexion par clé est plus sûre que par mot de passe.

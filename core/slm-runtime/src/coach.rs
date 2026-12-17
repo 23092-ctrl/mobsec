@@ -83,7 +83,9 @@ pub fn begin(m: &Model, st: &mut State, t: &Turn) -> Begin {
         let mut parts = text.trim().splitn(2, ' ');
         let name = parts.next().unwrap_or("").to_string();
         let arg = parts.next().unwrap_or("").trim().to_string();
-        if !FUNCTIONS.contains(&name.as_str()) {
+        // A tool check is only for a tool the user named (the model sometimes checks a random one).
+        let named = |a: &str| !a.is_empty() && t.user.to_lowercase().contains(&a.to_lowercase());
+        if !FUNCTIONS.contains(&name.as_str()) || (name == "check_tool_compatibility" && !named(&arg)) {
             return Begin::Answer(Reply { call: None, answer: String::new(), propose: None });
         }
         ids.extend(&out);
@@ -181,6 +183,21 @@ pub fn check(reply: &Reply, docs: &[String], fallback: &dyn Fn(&str) -> String) 
             return Shown::Documented(fallback(result));
         }
     }
+    // Leftover protocol tags mean the generation went wrong.
+    if reply.answer.contains('<') {
+        return if result.is_empty() { Shown::Documented(docs.first().cloned().unwrap_or_default()) } else { Shown::Documented(fallback(result)) };
+    }
+    // A tool answer names the tool and agrees with the result on whether it is available.
+    if let Some((name, arg, _)) = &reply.call {
+        if name == "check_tool_compatibility" {
+            let lower = reply.answer.to_lowercase();
+            let says_no = ["not available", "not in alpine", "n'est pas", "non disponible", "pas disponible"].iter().any(|n| lower.contains(n));
+            let available = kv(result, "available") == Some("yes");
+            if !lower.contains(&arg.to_lowercase()) || says_no == available {
+                return Shown::Documented(fallback(result));
+            }
+        }
+    }
     let evidence: std::collections::HashSet<String> =
         words(result).into_iter().chain(docs.iter().flat_map(|d| words(d))).collect();
     let facts_ok = words(&reply.answer).iter().all(|w| {
@@ -241,6 +258,18 @@ mod tests {
         r.call = Some(("get_learning_progress".into(), "".into(), res.into()));
         assert_eq!(check(&r, &[], &facts), Shown::Documented(facts(res)));
         r.answer = "You solved 0 challenges. Your weakest skill is linux, so open \"Find the hidden file\" (linux-01) next.".into();
+        assert!(matches!(check(&r, &[], &facts), Shown::Model(_)));
+    }
+
+    #[test]
+    fn check_tool_answer_must_agree_with_the_result() {
+        let res = "tool=git available=yes package=git version=2.52.0-r0 size_mb=18.2 installed=no arch=aarch64";
+        let mut r = reply(Some(res), "git est disponible pour ton téléphone dans Alpine 3.24 : il n'est pas dans les paquets Alpine de cette version.", None);
+        r.call = Some(("check_tool_compatibility".into(), "git".into(), res.into()));
+        assert_eq!(check(&r, &[], &facts), Shown::Documented(facts(res)));
+        r.answer = "Installed: git</call> your phone".into();
+        assert_eq!(check(&r, &[], &facts), Shown::Documented(facts(res)));
+        r.answer = "git is available for your phone (aarch64): package git, version 2.52.0-r0, about 18.2 MB once installed.".into();
         assert!(matches!(check(&r, &[], &facts), Shown::Model(_)));
     }
 

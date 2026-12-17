@@ -1,0 +1,196 @@
+{
+ "step": 11500,
+ "params_millions": 7.47,
+ "test_entity": {
+  "call_accuracy": 0.8717,
+  "answer_exact": 0.1783,
+  "answer_f1": 0.4753,
+  "facts_kept": 0.8933,
+  "invented_package": 0.0733,
+  "propose_ok": 0.9233,
+  "refusal_ok": null,
+  "n": 600
+ },
+ "test_entity_examples": [
+  {
+   "user": "Comment utiliser ffuf ?",
+   "expected_call": null,
+   "call": null,
+   "expected": "Exemple : ffuf -u http://127.0.0.1:8080/FUZZ -w words.txt (essaie chaque mot de words.txt comme chemin). Lance-le seulement contre les cibles des labs MOBSEC.",
+   "answer": "Exemple : ffuf -u http://127.0.0.1:8080/FUZZ -w words.txt (essaie chaque mot de words.txt comme chemin). Lance-le seulement contre les cibles des labs MOBSEC."
+  },
+  {
+   "user": "describe the tool ffuf",
+   "expected_call": null,
+   "call": "check_tool_compatibility ffuf",
+   "expected": "ffuf tries many paths or parameters on a web application to find hidden pages. Use it only on MOBSEC lab targets or systems you are allowed to test.",
+   "answer": "fil</call> pour ton téléphone in Alpine 3.24: it is not in Alpine's packages for this version. Use it only on MOBSEC lab targets or systems you are allowed to test."
+  },
+  {
+   "user": "what should i know about proot?",
+   "expected_call": null,
+   "call": null,
+   "expected": "proot lets an app run a Linux distribution without rooting the phone, by translating file paths and faking the root user. It is not a security sandbox: it does not isolate like a container.",
+   "answer": "proot is the administrator of a Linux system and may do anything. In MOBSEC, proot makes you root inside the Linux environment, but Android still limits what the app can do."
+  },
+  {
+   "user": "give me an example with ffuf",
+   "expected_call": null,
+   "call": null,
+   "expected": "Example: ffuf -u http://127.0.0.1:8080/FUZZ -w words.txt (tries every word of words.txt as a path). Run it only against MOBSEC lab targets.",
+   "answer": "Example: ffuf -u http://127.0.0.1:8080/FUZZ -w words.txt (tries every word of words.txt as a path). Run it only against MOBSEC lab targets."
+  },
+  {
+   "user": "significatoin de la commande history",
+   "expected_call": null,
+   "call": null,
+   "expected": "history liste les commandes que tu as tapées. Exemple : history | tail montre tes dernières commandes.",
+   "answer": "top montre les commandes que tu as tapées. Exemple : top q quitte, / cherche."
+  },
+  {
+   "user": "how would i use ffuf in a lab?",
+   "expected_call": null,
+   "call": null,
+   "expected": "Example: ffuf -u http://127.0.0.1:8080/FUZZ -w words.txt (tries every word of words.txt as a path). Run it only against MOBSEC lab targets.",
+   "answer": "Example: ffuf 127.0.0.1 -p1-1000 (scans the first thousand ports of this machine). Run it only against MOBSEC lab targets."
+  },
+  {
+   "user": "que fait cut",
+   "expected_call": null,
+   "call": null,
+   "expected": "cut garde certaines colonnes de chaque ligne. Exemple : cut -d: -f1 /etc/passwd affiche les noms d'utilisateur de /etc/passwd.",
+   "answer": "head affiche les premières lignes d'un fichier. Exemple : chown 127 /etc/passwd affiche les noms d'utilisateur de /etc/passwd."
+  },
+  {
+   "user": "what should i know about hashing and encryption",
+   "expected_call": null,
+   "call": null,
+   "expected": "Encryption can be reversed with the key: it hides data you want to read later. Hashing cannot be reversed: it turns data into a fixed fingerprint, used to store passwords and check files.",
+   "answer": "root lets an app run a Linux distribution without rooting the phone, by translating file paths and faking the root user. It is not a security sandbox: it does not isolate like a container."
+  },
+  {
+   "user": "aide sur ln",
+   "expected_call": null,
+   "call": null,
+   "expected": "ln crée des liens vers des fichiers. Exemple : ln -s /data/labs labs crée un raccourci nommé labs.",
+   "answer": "root est l'administrateur d'un système Linux et peut tout faire. Dans MOBSEC, proot te rend root dans l'environnement Linux, mais Android limite toujours ce que l'application peut faire."
+  },
+  {
+   "user": "rm sert à quoi dans le terminal ?",
+   "expected_call": null,
+   "call": null,
+   "expected": "rm supprime des fichiers ; avec -r, des dossiers aussi, sans corbeille. Exemple : rm -r old_lab supprime le dossier old_lab et tout son contenu.",
+   "answer": "The Linux tab est le terminal sur un vrai Alpine Linux et un éditeur de code, issus de MobCode. Le terminal d'un lab s'ouvre dans le dossier de ce lab."
+  },
+  {
+   "user": "quick explanation of hashing and encryption please",
+   "expected_call": null,
+   "call": null,
+   "expected": "Encryption can be reversed with the key: it hides data you want to read later. Hashing cannot be reversed: it turns data into a fixed fingerprint, used to store passwords and check files.",
+   "answer": "After the first setup, lessons, downloaded labs, flag checks, the terminal and the coach all work offline. Only downloading new labs and installing new tools need internet."
+  },
+  {
+   "user": "une explication rapide de les permissions des fichiers Linux stp",
+   "expected_call": null,
+   "call": null,
+   "expected": "Chaque fichier a des droits de lecture (r), écriture (w) et exécution (x) pour son propriétaire, son groupe et les autres. Dans ls -l, -rw-r--r-- veut dire que le propriétaire peut lire et écrire, les autres seulement lire. chmod les modifie.",
+   "answer": "Exemple : ls -r the commits du dépôt courant)."
+  }
+ ],
+ "test_template": {
+  "call_accuracy": 0.7117,
+  "answer_exact": 0.55,
+  "answer_f1": 0.652,
+  "facts_kept": 0.8242,
+  "invented_package": 0.0333,
+  "propose_ok": 0.92,
+  "refusal_ok": 0.9444,
+  "n": 600
+ },
+ "test_template_examples": [
+  {
+   "user": "base64 sert à quoi dans le terminal ?",
+   "expected_call": null,
+   "call": null,
+   "expected": "base64 encode ou décode du texte base64. Exemple : echo aGk= | base64 -d décode aGk= en hi.",
+   "answer": "base64 encode ou décode du texte base64. Exemple : echo aGk= | base64 -d décode aGk= en hi."
+  },
+  {
+   "user": "first command to try with jq",
+   "expected_call": null,
+   "call": "check_tool_compatibility jq",
+   "expected": "Example: jq '.users[0].name' data.json (prints the name of the first user in data.json).",
+   "answer": "jq</call> for your phone in Alpine 3.24: it is not in Alpine's packages for this version."
+  },
+  {
+   "user": "mon environnement va bien ?",
+   "expected_call": "get_environment_status",
+   "call": null,
+   "expected": "Tu utilises Alpine 3.24 sur aarch64, hors ligne, avec 1840 Mo libres et 9 outils installés.",
+   "answer": "L'injection SQL arrive quand une application place l'entrée d'un utilisateur directement dans une requête de base de données, si bien que l'entrée peut modifier la requête. La correction : des requêtes paramétrées, jamais de concaténation de chaînes."
+  },
+  {
+   "user": "help with ss",
+   "expected_call": null,
+   "call": null,
+   "expected": "ss lists network sockets: listening ports and connections. Example: ss -tlnp lists listening TCP ports and their programs.",
+   "answer": "ss lists network sockets: listening ports and connections. Example: ss -tlnp lists listening TCP ports and their programs."
+  },
+  {
+   "user": "aide sur kill",
+   "expected_call": null,
+   "call": null,
+   "expected": "kill envoie un signal à un processus, en général pour l'arrêter. Exemple : kill 1234 demande au processus 1234 de s'arrêter.",
+   "answer": "kill envoie un signal à un processus, en général pour l'arrêter. Exemple : kill 1234 demande au processus 1234 de s'arrêter."
+  },
+  {
+   "user": "help with chown",
+   "expected_call": null,
+   "call": null,
+   "expected": "chown changes the owner of a file. Example: chown alice notes.txt makes alice the owner of notes.txt.",
+   "answer": "chown changes the owner of a file. Example: chown alice notes.txt makes alice the owner of notes.txt."
+  },
+  {
+   "user": "get me jq",
+   "expected_call": "check_tool_compatibility jq",
+   "call": null,
+   "expected": "jq is already installed (jq 1.8.2-r0). Try: jq '.users[0].name' data.json",
+   "answer": "Example: jq '.users[0].name' data.json (prints the name of the first user in data.json)."
+  },
+  {
+   "user": "what's in my toolbox?",
+   "expected_call": "list_installed_tools",
+   "call": "list_installed_tools",
+   "expected": "No tools are installed yet. Open the Toolbox to add some, for example nmap or curl.",
+   "answer": "No tools are installed yet. Open the Toolbox to add some, for example nmap or curl."
+  },
+  {
+   "user": "get me ssh",
+   "expected_call": "check_tool_compatibility ssh",
+   "call": null,
+   "expected": "ssh is already installed (openssh-client-default 10.3_p1-r2). Try: ssh user@192.168.1.10",
+   "answer": "ssh opens a secure remote shell on another machine."
+  },
+  {
+   "user": "help with sudo",
+   "expected_call": null,
+   "call": null,
+   "expected": "sudo runs a command as the administrator (root); MOBSEC's Linux already runs as root inside proot. Example: sudo apk add nmap in MOBSEC, just apk add nmap.",
+   "answer": "sudo runs a command as the administrator (root); MOBSEC's Linux already runs as root inside proot. Example: sudo apk add nmap in MOBSEC, just apk add nmap."
+  },
+  {
+   "user": "the lab shows: tcpdump: any: You don't have permission to perform this capture on that device - what now?",
+   "expected_call": null,
+   "call": null,
+   "expected": "Live packet capture needs privileges an unrooted phone does not give to apps. Fix: Labs provide .pcap files: read them with tcpdump -r file.pcap or tshark -r file.pcap.",
+   "answer": "Live packet capture needs privileges an unrooted phone does not give to apps. Fix: Labs provide .pcap files: read them with tcpdump -r file.pcap or tshark -r file.pcap."
+  },
+  {
+   "user": "aide sur chown",
+   "expected_call": null,
+   "call": null,
+   "expected": "chown change le propriétaire d'un fichier. Exemple : chown alice notes.txt fait d'alice la propriétaire de notes.txt.",
+   "answer": "chown change le propriétaire d'un fichier. Exemple : chown alice notes.txt fait d'alice la propriétaire de notes.txt."
+  }
+ ]
+}

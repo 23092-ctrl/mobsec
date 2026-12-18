@@ -428,6 +428,8 @@ def main():
         steps={}, hints={"en": [], "fr": []})
 
     more_labs()
+    from hero_labs import hero_labs
+    hero_labs(globals())
     LABS.sort(key=lambda m: (m["level"], m["id"]))
 
     # One archive per lab (keeps hidden files and modes), with its SHA-256 in the catalogue.

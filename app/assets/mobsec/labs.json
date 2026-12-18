@@ -44,7 +44,7 @@
    },
    "flag_sha256": "749a1f9394448c89d5f2960e65d45e3802ea271060464d270e77b4e754709d39",
    "archive": "labs/linux-01.tar.gz",
-   "archive_sha256": "44f833466ff885e01360b926a45d256b71923da10fff014a0900befe04743aae",
+   "archive_sha256": "d53dccec72b63c642016949df86cdb8f129c3098cad4689d6bb5479116a777e3",
    "size_kb": 0.4
   },
   {
@@ -99,7 +99,7 @@
    },
    "flag_sha256": "fc3b3b5c93d3681b79998937e2b440fa424591e677c3ec938a68c8da515ce2b8",
    "archive": "labs/linux-02.tar.gz",
-   "archive_sha256": "c51c113da35202f7d7e93c41d6c65abca658e43dbc517b9c1beb8d6075f3718b",
+   "archive_sha256": "2fb5fba33b8131e3ca2e7440217f2a92066c536ac4bb901cd51bec426dcdb41f",
    "size_kb": 0.3
   },
   {
@@ -139,7 +139,7 @@
    },
    "flag_sha256": "a88e0075fb10867215f285361970e6b0f7fdfa90c2d9f78e9d5963967c476f6f",
    "archive": "labs/linux-03.tar.gz",
-   "archive_sha256": "06b24ac012be5d3c43f58bd833d1a8b5377da29d47df45d2abf98adf58902b40",
+   "archive_sha256": "dc1df63aa8fadfdb42f8740239c83d3fd42adfa877e1864cc98e2b9699268fc5",
    "size_kb": 6.0
   },
   {
@@ -182,7 +182,7 @@
    },
    "flag_sha256": "d8af3b9eff3102a4e0407dc55004e13a123509e9a1a9c8dd340dd23470231d5f",
    "archive": "labs/linux-04.tar.gz",
-   "archive_sha256": "f5ee1ce439f85c69740a122f91f196c885e62c02dbb8e28da5b3ae2a9ca92991",
+   "archive_sha256": "f5ee3f4b97725bb2afbbbe22a1bdad2e773f93ba3d4283bda5f9b7c52861ad0c",
    "size_kb": 1.7
   },
   {
@@ -218,7 +218,7 @@
    },
    "flag_sha256": "fba82ca5692f9b862c080b81cfd085010d74e3c4886bc7382d23231427344d0a",
    "archive": "labs/linux-05.tar.gz",
-   "archive_sha256": "981f2b841d8d53feb1e188c7f70bd27b2d59b032086b040d7f7b0e7bc0291df4",
+   "archive_sha256": "ef97cb433ad42fe9cc441a40d1f9a283e6892f92d4d171f5d2f316901a6a19f5",
    "size_kb": 0.6
   },
   {
@@ -253,7 +253,7 @@
    },
    "flag_sha256": "b24f39c0529228d61b3aead27f6189342c2068c9d80a09622096eab2ee87c2e6",
    "archive": "labs/linux-06.tar.gz",
-   "archive_sha256": "2c02c6fe2b35807ca559c52ec21fd2cbfcc4d6ccbefe4898b0255fc71c55c539",
+   "archive_sha256": "db3a84749a8f38922e9f9bb1cbefc0765edea82e8c74787aa0933bd2544afd22",
    "size_kb": 0.4
   },
   {
@@ -301,7 +301,7 @@
    },
    "flag_sha256": "38a42548ab9415ce3c3f292d9260237c3c0921b7cf7e70464f5b0e10bd59cf86",
    "archive": "labs/crypto-01.tar.gz",
-   "archive_sha256": "c769b1289a22a50177b038ff58b80257fb9a0a86b46cdfc4ce9c6a00b0c96c27",
+   "archive_sha256": "c29ce7456cb088d7a34523ebbcb5b85975e4c3887d85f7967a8ea5f42f890acd",
    "size_kb": 0.3
   },
   {
@@ -343,8 +343,299 @@
    },
    "flag_sha256": "1c4b1f576afd81cf7428dd5020023788687c612fbdc7a81e34fc3f7e16369d43",
    "archive": "labs/crypto-02.tar.gz",
-   "archive_sha256": "d77edbb63393c1ecf9d922cc624e9fcd42fdebe29c299986882a771b226da056",
+   "archive_sha256": "622d626317054c6e5979f01fd00d7ff684c4322b344e85036ba9c0ab81eaf967",
    "size_kb": 1.1
+  },
+  {
+   "id": "linux-07",
+   "title": {
+    "en": "A second root",
+    "fr": "Un deuxième root"
+   },
+   "mode": "guided",
+   "level": 1,
+   "skills": [
+    "linux"
+   ],
+   "tools": [],
+   "minutes": 5,
+   "objective": {
+    "en": "This copy of /etc/passwd hides a second account with UID 0, which makes it root. Its comment field is the flag.",
+    "fr": "Cette copie de /etc/passwd cache un deuxième compte d'UID 0, donc root. Son champ commentaire est le drapeau."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/linux-07/files",
+     "Fields are separated by ':'; the 3rd is the UID.",
+     "awk -F: '$3 == 0' passwd"
+    ],
+    "fr": [
+     "cd /root/labs/linux-07/files",
+     "Les champs sont séparés par ':' ; le 3e est l'UID.",
+     "awk -F: '$3 == 0' passwd"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Only root should have UID 0."
+    ],
+    "fr": [
+     "Seul root devrait avoir l'UID 0."
+    ]
+   },
+   "flag_sha256": "a9037a11c0af91f90efa7f43bb279024bd21abdb11fdc6395ec173e4a81481e8",
+   "archive": "labs/linux-07.tar.gz",
+   "archive_sha256": "d39d1de1a1073709d57e2d1c0519f9ae7730fda6168aa73b95b455006864b071",
+   "size_kb": 0.6
+  },
+  {
+   "id": "linux-08",
+   "title": {
+    "en": "Debug mode",
+    "fr": "Mode débogage"
+   },
+   "mode": "semi-guided",
+   "level": 1,
+   "skills": [
+    "linux"
+   ],
+   "tools": [],
+   "minutes": 5,
+   "objective": {
+    "en": "run.sh prints the flag only in debug mode. Read it and find how to switch that on.",
+    "fr": "run.sh n'affiche le drapeau qu'en mode débogage. Lis-le et trouve comment l'activer."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "cat run.sh: it reads an environment variable.",
+     "VAR=value ./run.sh sets a variable for one command."
+    ],
+    "fr": [
+     "cat run.sh : il lit une variable d'environnement.",
+     "VAR=valeur ./run.sh définit une variable pour une commande."
+    ]
+   },
+   "flag_sha256": "4b56ea518d02dcd6ae45a630ecbd49b351f8f972512296a2966932a25becdb85",
+   "archive": "labs/linux-08.tar.gz",
+   "archive_sha256": "5fa56033e00bedbd8b6fbfc2be95026059416c839a190dfd3a345f9d5c9145cd",
+   "size_kb": 0.3
+  },
+  {
+   "id": "linux-09",
+   "title": {
+    "en": "The 1337-byte file",
+    "fr": "Le fichier de 1337 octets"
+   },
+   "mode": "semi-guided",
+   "level": 1,
+   "skills": [
+    "linux"
+   ],
+   "tools": [],
+   "minutes": 8,
+   "objective": {
+    "en": "Among 61 files in data/, the flag is in the one that is exactly 1337 bytes.",
+    "fr": "Parmi 61 fichiers de data/, le drapeau est dans celui qui fait exactement 1337 octets."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "find can filter by size: -size 1337c (c = bytes)."
+    ],
+    "fr": [
+     "find filtre par taille : -size 1337c (c = octets)."
+    ]
+   },
+   "flag_sha256": "f7f08b7eaeb102e61aba38dc92f859982db480b705d4d47e126ba6e487ff1228",
+   "archive": "labs/linux-09.tar.gz",
+   "archive_sha256": "9d8bc068a30a0b0708e89d0e60a6d3948407181bcbc2dea5849288ac15ccca10",
+   "size_kb": 87.0
+  },
+  {
+   "id": "net-03",
+   "title": {
+    "en": "Banner grab",
+    "fr": "Récupérer la bannière"
+   },
+   "mode": "guided",
+   "level": 1,
+   "skills": [
+    "networking"
+   ],
+   "tools": [
+    "python3",
+    "nc"
+   ],
+   "minutes": 5,
+   "port": 9002,
+   "objective": {
+    "en": "A service on 127.0.0.1:9002 introduces itself as soon as you connect.",
+    "fr": "Un service sur 127.0.0.1:9002 se présente dès qu'on s'y connecte."
+   },
+   "steps": {
+    "en": [
+     "Start the lab",
+     "nc 127.0.0.1 9002",
+     "Ctrl-C to quit"
+    ],
+    "fr": [
+     "Démarre le lab",
+     "nc 127.0.0.1 9002",
+     "Ctrl-C pour quitter"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Services often announce their name and version: that is how scanners identify them."
+    ],
+    "fr": [
+     "Les services annoncent souvent leur nom et version : c'est ainsi que les scanners les identifient."
+    ]
+   },
+   "flag_sha256": "715536fbe0afce88d3397598defda2e2abb477e06dbbcf335849db24e35abfa9",
+   "archive": "labs/net-03.tar.gz",
+   "archive_sha256": "df3beac1cd3eb99f232644e5cb99ea2be5e7fa6659d0b7963bd3fe41ff4ce7d9",
+   "size_kb": 0.5
+  },
+  {
+   "id": "net-04",
+   "title": {
+    "en": "Which port?",
+    "fr": "Quel port ?"
+   },
+   "mode": "semi-guided",
+   "level": 1,
+   "skills": [
+    "networking"
+   ],
+   "tools": [
+    "python3",
+    "nmap",
+    "nc"
+   ],
+   "minutes": 8,
+   "port": 0,
+   "service": true,
+   "objective": {
+    "en": "A service listens somewhere between ports 9100 and 9200 on 127.0.0.1. Find it, then connect.",
+    "fr": "Un service écoute quelque part entre les ports 9100 et 9200 de 127.0.0.1. Trouve-le, puis connecte-toi."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "nmap -sT -p 9100-9200 127.0.0.1",
+     "Then nc 127.0.0.1 PORT"
+    ],
+    "fr": [
+     "nmap -sT -p 9100-9200 127.0.0.1",
+     "Puis nc 127.0.0.1 PORT"
+    ]
+   },
+   "flag_sha256": "58e19bab6d00e7503476e04ea7edc6cc6391d93853b7ee89716ba89e7e973fa7",
+   "archive": "labs/net-04.tar.gz",
+   "archive_sha256": "8a338a0ce847db5fe9057f6c133c14d8ff4fae99bfd65815075745d7a00861b7",
+   "size_kb": 0.5
+  },
+  {
+   "id": "crypto-03",
+   "title": {
+    "en": "Caesar's key",
+    "fr": "La clé de César"
+   },
+   "mode": "semi-guided",
+   "level": 2,
+   "skills": [
+    "crypto"
+   ],
+   "tools": [],
+   "minutes": 8,
+   "objective": {
+    "en": "message.txt is a Caesar cipher with an unknown shift (not 13). Try them all.",
+    "fr": "message.txt est un chiffre de César avec un décalage inconnu (pas 13). Essaie-les tous."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Only the letters move; MOBSEC shifted by k starts the message.",
+     "for k in $(seq 1 25); do python3 -c \"import sys;k=$k;print(k,''.join(chr((ord(c)-b-k)%26+b) if c.isalpha() else c for c in open('message.txt').read() for b in [65 if c.isupper() else 97]))\"; done"
+    ],
+    "fr": [
+     "Seules les lettres bougent ; MOBSEC décalé de k commence le message.",
+     "Une boucle sur les 25 décalages possibles avec python3 suffit."
+    ]
+   },
+   "flag_sha256": "53b2e76de1082e393bbde8b804d25abc2c318b807c2f170fe21cb9d710a9f6b4",
+   "archive": "labs/crypto-03.tar.gz",
+   "archive_sha256": "d0035dcb000daaec6ba16c2ec0204346e3c047daa3663be6a816a434bed7f528",
+   "size_kb": 0.2
+  },
+  {
+   "id": "crypto-04",
+   "title": {
+    "en": "Single-byte XOR",
+    "fr": "XOR sur un octet"
+   },
+   "mode": "semi-guided",
+   "level": 2,
+   "skills": [
+    "crypto",
+    "programming"
+   ],
+   "tools": [
+    "python3"
+   ],
+   "minutes": 10,
+   "objective": {
+    "en": "Recover secret.bin. The key is one byte: 256 possibilities.",
+    "fr": "Retrouve secret.bin. La clé fait un octet : 256 possibilités."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "The first byte XOR 'M' gives the key.",
+     "python3 -c \"d=open('secret.bin','rb').read();k=d[0]^ord('M');print(bytes(b^k for b in d))\""
+    ],
+    "fr": [
+     "Le premier octet XOR 'M' donne la clé.",
+     "python3 -c \"d=open('secret.bin','rb').read();k=d[0]^ord('M');print(bytes(b^k for b in d))\""
+    ]
+   },
+   "flag_sha256": "8adc9a207a9c02d5e1812261605fcc0a6433c42f7d584e470e91b82eeb27fd00",
+   "archive": "labs/crypto-04.tar.gz",
+   "archive_sha256": "3f9eeed7e7894dc8834f834082089c01d16dd308f7adf6c649e54e8806a6a671",
+   "size_kb": 0.3
+  },
+  {
+   "id": "crypto-05",
+   "title": {
+    "en": "Salt is not enough",
+    "fr": "Le sel ne suffit pas"
+   },
+   "mode": "unguided",
+   "level": 2,
+   "skills": [
+    "crypto",
+    "passwords",
+    "programming"
+   ],
+   "tools": [
+    "python3"
+   ],
+   "minutes": 12,
+   "objective": {
+    "en": "A salted SHA-256 leaked. Find the password with words.txt. The flag is MOBSEC{password}.",
+    "fr": "Une empreinte SHA-256 salée a fuité. Trouve le mot de passe avec words.txt. Le drapeau est MOBSEC{motdepasse}."
+   },
+   "steps": {},
+   "hints": {
+    "en": [],
+    "fr": []
+   },
+   "flag_sha256": "c6725853280c63c8cfef466f9788b7d67588bff1f14d78c5bfb99a8f4116ebe6",
+   "archive": "labs/crypto-05.tar.gz",
+   "archive_sha256": "652c1998db4e06d99a60049db3284a50c4762ef7e23e73d18da0badacd15399c",
+   "size_kb": 0.7
   },
   {
    "id": "logs-01",
@@ -377,7 +668,7 @@
    },
    "flag_sha256": "13d5641c968b6cbacfafdc5e07cf77a8a61b1b6841aabe820a5fda23c9850ead",
    "archive": "labs/logs-01.tar.gz",
-   "archive_sha256": "2d932754bb2daf1dcce9850bd8b58bec82e2fba744a27c4de269d176fb5042d2",
+   "archive_sha256": "ef8a6e492bbc63f09c73e65bbd6470720a15da4f0042c315e00b2a50fbf52583",
    "size_kb": 1.3
   },
   {
@@ -409,7 +700,7 @@
    },
    "flag_sha256": "dd8eba2b45d37bbedf07e918933d502e72901930089eda42510c4db83b988958",
    "archive": "labs/logs-02.tar.gz",
-   "archive_sha256": "510ae335bc5cec812904c9f632b0625a9a05cd96cb88f51b4a4b9e1b8705d3e9",
+   "archive_sha256": "f683e6581744fc6280b2d2a60fff1903e4076151ef768a4ef42305af95f826e2",
    "size_kb": 3.3
   },
   {
@@ -456,7 +747,7 @@
    },
    "flag_sha256": "7d2d0c7af4ccc3c6cd428e8512572524bbdb5eaeb7287e497bfd255735873f2c",
    "archive": "labs/pass-01.tar.gz",
-   "archive_sha256": "659edc17a1e7e3ba727ccea5443d1b8636ddb7edfd7e95df1294598c818fac19",
+   "archive_sha256": "7d4cef2de58ae254b6fbb9f20fc162610174aa86d16bf25178ec96a21c8c7c2a",
    "size_kb": 0.7
   },
   {
@@ -495,7 +786,7 @@
    },
    "flag_sha256": "d0f4509b5efdad5752c86906d23bb862a9afe2073ddbcd5e43ca8616915b2ddc",
    "archive": "labs/pass-02.tar.gz",
-   "archive_sha256": "04a1c955a0d763d4c2b0f6e5f894945ef08f1d51563073fbd25611cf43f64784",
+   "archive_sha256": "688805c2d3f6cb4c9f1cc1da4ae5a927c696e2acf18ed8088f3efa2e8de85386",
    "size_kb": 1.2
   },
   {
@@ -525,7 +816,80 @@
    },
    "flag_sha256": "98068919028355fb8c0a174cc7f332df7fbf44fa6dfd82ea107f193346d3a5b9",
    "archive": "labs/pass-03.tar.gz",
-   "archive_sha256": "ef395fbd8e6994089c3c9cb70356f01cd164f01e41a380fcf26d027d7e4100be",
+   "archive_sha256": "c4b26277714a694a325aa55d49bcbca10c7caf420dbe40aa8efcc2fbf03f3430",
+   "size_kb": 0.8
+  },
+  {
+   "id": "pass-04",
+   "title": {
+    "en": "The shadow file",
+    "fr": "Le fichier shadow"
+   },
+   "mode": "semi-guided",
+   "level": 2,
+   "skills": [
+    "passwords",
+    "linux"
+   ],
+   "tools": [
+    "john"
+   ],
+   "minutes": 12,
+   "objective": {
+    "en": "A copy of /etc/shadow leaked. Crack brahim's password ($6$ = SHA-512 crypt). Flag: MOBSEC{password}.",
+    "fr": "Une copie de /etc/shadow a fuité. Casse le mot de passe de brahim ($6$ = SHA-512 crypt). Drapeau : MOBSEC{motdepasse}."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "john --format=sha512crypt --wordlist=words.txt shadow",
+     "john --show --format=sha512crypt shadow"
+    ],
+    "fr": [
+     "john --format=sha512crypt --wordlist=words.txt shadow",
+     "john --show --format=sha512crypt shadow"
+    ]
+   },
+   "flag_sha256": "9bbcbbb16dced1a1b81f57b7ce5ef4758af3b98f477e5c63ec2cc657d9ecd6cd",
+   "archive": "labs/pass-04.tar.gz",
+   "archive_sha256": "bdff21e5afa36855892587a1ebde1adaa10ee15862e75d3eb97a2ce5b7029ec0",
+   "size_kb": 0.7
+  },
+  {
+   "id": "prog-01",
+   "title": {
+    "en": "Too fast for humans",
+    "fr": "Trop rapide pour un humain"
+   },
+   "mode": "semi-guided",
+   "level": 2,
+   "skills": [
+    "programming",
+    "networking"
+   ],
+   "tools": [
+    "python3"
+   ],
+   "minutes": 15,
+   "port": 9003,
+   "objective": {
+    "en": "The service on 127.0.0.1:9003 asks 30 additions, 2 seconds each. Write a script.",
+    "fr": "Le service sur 127.0.0.1:9003 pose 30 additions, 2 secondes chacune. Écris un script."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Start from solve_template.py.",
+     "a, b = line.split(' = ')[0].split(' + ')"
+    ],
+    "fr": [
+     "Pars de solve_template.py.",
+     "a, b = line.split(' = ')[0].split(' + ')"
+    ]
+   },
+   "flag_sha256": "0024b2d79436d59809aa77e831a29936c766b515577bdf4b02605cd83fcb4461",
+   "archive": "labs/prog-01.tar.gz",
+   "archive_sha256": "4921bf0e09aeff4ca9bb07faf0c02594313e958bd764c2d918d4606bc4503043",
    "size_kb": 0.8
   },
   {
@@ -563,7 +927,7 @@
    },
    "flag_sha256": "01f6f0ab011482aa89ab8668cd55fe0b465202d377be050f9e1c9cb83536664c",
    "archive": "labs/web-01.tar.gz",
-   "archive_sha256": "9e970ccd4cb835b5075b3ddc51539e93ee9113d35eb680394ad6f725bceb4ed5",
+   "archive_sha256": "0d7eb10ae8de1e38236ec4289dd1e403d2d8f295d3da72a8cd9823d22e43d521",
    "size_kb": 0.5
   },
   {
@@ -599,7 +963,7 @@
    },
    "flag_sha256": "d5411cd16db81a8a069e417244de8f6a5871dff56ca2c930d6f3f0d95cfadfbf",
    "archive": "labs/web-02.tar.gz",
-   "archive_sha256": "1c8552563b734db9a9d88c5ac32f2655021e2e5671b813f7e2e36c74e8786957",
+   "archive_sha256": "ef201331248bc3bf566dc94bb21ccbe82871d6d7d55a3833b831e29953372c0f",
    "size_kb": 0.6
   },
   {
@@ -644,7 +1008,7 @@
    },
    "flag_sha256": "2b0d11c41997ab2fd319a6b3d2791a38d03763a408d9c2af0d8cb5443dc60b8e",
    "archive": "labs/web-03.tar.gz",
-   "archive_sha256": "849dcd798454b01074fec1001b348ce3d266695257f926dcc77be1f6dc56fb9c",
+   "archive_sha256": "a7ad7a6901a26faa35ceeaa45939c73f0ff639639840a54dc7efbd56c6f27ca0",
    "size_kb": 0.6
   },
   {
@@ -682,8 +1046,231 @@
    },
    "flag_sha256": "5e20e137776b9a870302d9f8a1f877281bbcbc04ebae3b6efe00d454954efa70",
    "archive": "labs/web-04.tar.gz",
-   "archive_sha256": "7cfe8eb984f176973d1f092edc2ea5c6b741e5af47d2864188cc56661849c246",
+   "archive_sha256": "4d5a59cbde3f0207cc37565465f1d7bdab9b0fbbe09da179c8efef391aeecbb8",
    "size_kb": 0.7
+  },
+  {
+   "id": "web-05",
+   "title": {
+    "en": "Read the source",
+    "fr": "Lis le code source"
+   },
+   "mode": "guided",
+   "level": 3,
+   "skills": [
+    "web"
+   ],
+   "tools": [
+    "python3",
+    "curl"
+   ],
+   "minutes": 5,
+   "port": 8085,
+   "objective": {
+    "en": "The page on 127.0.0.1:8085 shows only 'Welcome'. Its HTML says more.",
+    "fr": "La page sur 127.0.0.1:8085 n'affiche que « Welcome ». Son HTML en dit plus."
+   },
+   "steps": {
+    "en": [
+     "Start the lab",
+     "curl http://127.0.0.1:8085/"
+    ],
+    "fr": [
+     "Démarre le lab",
+     "curl http://127.0.0.1:8085/"
+    ]
+   },
+   "hints": {
+    "en": [
+     "HTML comments <!-- … --> are not displayed, but they are sent."
+    ],
+    "fr": [
+     "Les commentaires HTML <!-- … --> ne s'affichent pas, mais ils sont envoyés."
+    ]
+   },
+   "flag_sha256": "b9bc7c7055e3751bbbbc3900c445d57b9b5e86052d41698765b8651745ff68d8",
+   "archive": "labs/web-05.tar.gz",
+   "archive_sha256": "d8f6faaf0e671439997ce9d6761a5f9aa87d29c2f1c2e9abcba567769eedfbfd",
+   "size_kb": 0.6
+  },
+  {
+   "id": "web-06",
+   "title": {
+    "en": "Someone else's profile",
+    "fr": "Le profil d'un autre"
+   },
+   "mode": "semi-guided",
+   "level": 3,
+   "skills": [
+    "web"
+   ],
+   "tools": [
+    "python3",
+    "curl"
+   ],
+   "minutes": 8,
+   "port": 8086,
+   "objective": {
+    "en": "You are user 5 on 127.0.0.1:8086/profile?id=5. Can you read the other profiles?",
+    "fr": "Tu es l'utilisateur 5 sur 127.0.0.1:8086/profile?id=5. Peux-tu lire les autres profils ?"
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Change the id. Which number would an administrator have?"
+    ],
+    "fr": [
+     "Change l'id. Quel numéro aurait un administrateur ?"
+    ]
+   },
+   "flag_sha256": "77a3f5f4feaea89e93e4f4f8da6a63e3ae46b53fb1d25f001d693db6c3529924",
+   "archive": "labs/web-06.tar.gz",
+   "archive_sha256": "c4f1cffdf6bcd54fbfadf66de4fd0885ef9a376a0cd1c1660437309d7c124c4f",
+   "size_kb": 0.7
+  },
+  {
+   "id": "web-07",
+   "title": {
+    "en": "SQL injection login",
+    "fr": "Connexion par injection SQL"
+   },
+   "mode": "semi-guided",
+   "level": 3,
+   "skills": [
+    "web",
+    "sqli"
+   ],
+   "tools": [
+    "python3",
+    "curl"
+   ],
+   "minutes": 12,
+   "port": 8087,
+   "objective": {
+    "en": "Log in as admin on 127.0.0.1:8087 without knowing the password.",
+    "fr": "Connecte-toi en admin sur 127.0.0.1:8087 sans connaître le mot de passe."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Send a quote ' as the user and read the error: it shows the query.",
+     "In SQL, -- starts a comment: everything after is ignored.",
+     "curl -d \"user=admin' --&password=x\" http://127.0.0.1:8087/login"
+    ],
+    "fr": [
+     "Envoie une apostrophe ' comme utilisateur et lis l'erreur : elle montre la requête.",
+     "En SQL, -- commence un commentaire : la suite est ignorée.",
+     "curl -d \"user=admin' --&password=x\" http://127.0.0.1:8087/login"
+    ]
+   },
+   "flag_sha256": "34917612f61e42562a3f8e4a5a813a2542fe6e60b8260b20b269ed363b76b037",
+   "archive": "labs/web-07.tar.gz",
+   "archive_sha256": "81a30125db9ab73668a7f6387c3e82d506542b652f4be47d5323d63cda4c8c1f",
+   "size_kb": 1.0
+  },
+  {
+   "id": "web-08",
+   "title": {
+    "en": "Command injection",
+    "fr": "Injection de commande"
+   },
+   "mode": "semi-guided",
+   "level": 3,
+   "skills": [
+    "web"
+   ],
+   "tools": [
+    "python3",
+    "curl"
+   ],
+   "minutes": 12,
+   "port": 8088,
+   "objective": {
+    "en": "The 'network checker' on 127.0.0.1:8088 puts your input into a shell command. Read flag.txt through it.",
+    "fr": "Le « vérificateur réseau » sur 127.0.0.1:8088 met ton entrée dans une commande shell. Lis flag.txt à travers lui."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "In a shell, ; ends one command and starts another.",
+     "Spaces in a URL are written %20: curl 'http://127.0.0.1:8088/check?host=x;cat%20flag.txt'"
+    ],
+    "fr": [
+     "Dans un shell, ; termine une commande et en commence une autre.",
+     "Les espaces dans une URL s'écrivent %20 : curl 'http://127.0.0.1:8088/check?host=x;cat%20flag.txt'"
+    ]
+   },
+   "flag_sha256": "a24ed94c5b1b93194a96019bfa0e4f69d5cfddb3a8be5159ee352a0ab864a620",
+   "archive": "labs/web-08.tar.gz",
+   "archive_sha256": "4298b4a7da67199adbcbcc21ca7d3cd7cc8111fba6726bb8f68855b62dc67deb",
+   "size_kb": 0.8
+  },
+  {
+   "id": "web-09",
+   "title": {
+    "en": "Forge the token",
+    "fr": "Forge le jeton"
+   },
+   "mode": "unguided",
+   "level": 3,
+   "skills": [
+    "web",
+    "crypto"
+   ],
+   "tools": [
+    "python3",
+    "curl"
+   ],
+   "minutes": 12,
+   "port": 8089,
+   "objective": {
+    "en": "127.0.0.1:8089 gives you a session token. Become admin.",
+    "fr": "127.0.0.1:8089 te donne un jeton de session. Deviens admin."
+   },
+   "steps": {},
+   "hints": {
+    "en": [],
+    "fr": []
+   },
+   "flag_sha256": "0937250b84a4be735bcec0a65472b05dcedfe5196bdb027c90630704fe6a963c",
+   "archive": "labs/web-09.tar.gz",
+   "archive_sha256": "fa9b72d9813c69f6e4df88ab0000f3e62bfc20b26ed4a506d001672b5815cf30",
+   "size_kb": 0.8
+  },
+  {
+   "id": "web-10",
+   "title": {
+    "en": "Path traversal",
+    "fr": "Traversée de répertoires"
+   },
+   "mode": "semi-guided",
+   "level": 3,
+   "skills": [
+    "web"
+   ],
+   "tools": [
+    "python3",
+    "curl"
+   ],
+   "minutes": 10,
+   "port": 8090,
+   "objective": {
+    "en": "127.0.0.1:8090/download serves files from public/. The flag is in secret/flag.txt, next to it.",
+    "fr": "127.0.0.1:8090/download sert les fichiers de public/. Le drapeau est dans secret/flag.txt, à côté."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "../ means the parent folder."
+    ],
+    "fr": [
+     "../ veut dire le dossier parent."
+    ]
+   },
+   "flag_sha256": "7c83e78e08c5e9669350da58e407563f161924d87b8d9b0821c0fcbbb58fe085",
+   "archive": "labs/web-10.tar.gz",
+   "archive_sha256": "df0c7a0a9a2b1e7b33118d09902a4d5f990f00441e017311be5c4e446bc949fe",
+   "size_kb": 0.8
   },
   {
    "id": "net-01",
@@ -713,7 +1300,7 @@
    },
    "flag_sha256": "732b1bad2b87b2a82243e4367d1bde0e82830adc7e8c43d7562343f1dc312e07",
    "archive": "labs/net-01.tar.gz",
-   "archive_sha256": "55ab1f05341661abeb95c384b319d94f0e52c521e8b6287359e4c639254a536b",
+   "archive_sha256": "2b67df86a735641f4dd919988e9bf068e07875cf77e06fe9ac3b7d4995140114",
    "size_kb": 0.5
   },
   {
@@ -748,8 +1335,231 @@
    },
    "flag_sha256": "6d0cf7ffa1394ce0f7afbd18ae02b569398d43d2cfd8c99aa0fb9168adfe86c1",
    "archive": "labs/net-02.tar.gz",
-   "archive_sha256": "ccded1ed0ea3067db451c2c1a3d790f38bf6d149c53bfd8ef05c2c3aaeab9ae4",
+   "archive_sha256": "d78dd145a2acdf28ea21cd1ea4f9812ad1f7329e64bf7216157c769464854776",
    "size_kb": 0.5
+  },
+  {
+   "id": "net-05",
+   "title": {
+    "en": "Spot the scanner",
+    "fr": "Repère le scanner"
+   },
+   "mode": "semi-guided",
+   "level": 4,
+   "skills": [
+    "networking",
+    "logs"
+   ],
+   "tools": [
+    "tcpdump"
+   ],
+   "minutes": 10,
+   "objective": {
+    "en": "One address in traffic.pcap touched over a hundred ports. The flag is MOBSEC{its IP}.",
+    "fr": "Une adresse de traffic.pcap a touché plus de cent ports. Le drapeau est MOBSEC{son IP}."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "tcpdump -r traffic.pcap -n | awk '{print $3}' | cut -d. -f1-4 | sort | uniq -c | sort -rn"
+    ],
+    "fr": [
+     "tcpdump -r traffic.pcap -n | awk '{print $3}' | cut -d. -f1-4 | sort | uniq -c | sort -rn"
+    ]
+   },
+   "flag_sha256": "66d357d92d2e719af644869ea9cad00c3e8f0d41a5c5a741fbca2e2a37f48357",
+   "archive": "labs/net-05.tar.gz",
+   "archive_sha256": "03bb8b7cfccfc710f0ba8244b42b101a8afb6079daa288962b02148db28b9225",
+   "size_kb": 2.2
+  },
+  {
+   "id": "net-06",
+   "title": {
+    "en": "Split password",
+    "fr": "Mot de passe en morceaux"
+   },
+   "mode": "unguided",
+   "level": 4,
+   "skills": [
+    "networking"
+   ],
+   "tools": [
+    "tcpdump"
+   ],
+   "minutes": 12,
+   "objective": {
+    "en": "An FTP login in ftp.pcap sent the password over several packets. Put it back together.",
+    "fr": "Une connexion FTP dans ftp.pcap a envoyé le mot de passe en plusieurs paquets. Recolle-le."
+   },
+   "steps": {},
+   "hints": {
+    "en": [],
+    "fr": []
+   },
+   "flag_sha256": "daf57cb70c1206189bebda81b6466da8f0da63ba05a1b3f5a7138060c0281ac7",
+   "archive": "labs/net-06.tar.gz",
+   "archive_sha256": "1f4b43fdde1b75cf2d4b0857d9e4cd84b4584c53b6133b69f3c6f141b6cdb509",
+   "size_kb": 0.4
+  },
+  {
+   "id": "sys-01",
+   "title": {
+    "en": "The writable cron job",
+    "fr": "La tâche cron modifiable"
+   },
+   "mode": "guided",
+   "level": 5,
+   "skills": [
+    "linux",
+    "privesc"
+   ],
+   "tools": [],
+   "minutes": 8,
+   "perms": [
+    [
+     "opt/scripts/rotate.sh",
+     "777"
+    ]
+   ],
+   "objective": {
+    "en": "root runs three scripts from cron. One of them anyone can modify: that is a way to become root. Find it.",
+    "fr": "root lance trois scripts par cron. L'un d'eux est modifiable par tout le monde : c'est un moyen de devenir root. Trouve-le."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/sys-01/files",
+     "cat etc/crontab",
+     "ls -l opt/scripts/",
+     "find opt -perm -o+w -type f",
+     "Read the writable one."
+    ],
+    "fr": [
+     "cd /root/labs/sys-01/files",
+     "cat etc/crontab",
+     "ls -l opt/scripts/",
+     "find opt -perm -o+w -type f",
+     "Lis celui qui est modifiable."
+    ]
+   },
+   "hints": {
+    "en": [
+     "rwxrwxrwx: the last rwx is 'everyone else'."
+    ],
+    "fr": [
+     "rwxrwxrwx : le dernier rwx, c'est « tous les autres »."
+    ]
+   },
+   "flag_sha256": "d2662b23a5da6cc534b92b03b004837235f5557305c76e3878689216ad9ca506",
+   "archive": "labs/sys-01.tar.gz",
+   "archive_sha256": "fe8ca4b54f67efee9508f22649882d56216569c96147d18aa6304d88db684877",
+   "size_kb": 0.4
+  },
+  {
+   "id": "sys-02",
+   "title": {
+    "en": "What the shell remembers",
+    "fr": "Ce dont le shell se souvient"
+   },
+   "mode": "semi-guided",
+   "level": 5,
+   "skills": [
+    "linux",
+    "privesc"
+   ],
+   "tools": [],
+   "minutes": 5,
+   "objective": {
+    "en": "Samir typed a database password on the command line once. Find it in his home folder.",
+    "fr": "Samir a tapé un jour un mot de passe de base de données en ligne de commande. Trouve-le dans son dossier."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "ls -la shows hidden files.",
+     "Shells keep a history file."
+    ],
+    "fr": [
+     "ls -la montre les fichiers cachés.",
+     "Les shells gardent un fichier d'historique."
+    ]
+   },
+   "flag_sha256": "1fa457c8398f0c75b193f970f9082542dfec22b1f22ca9c12642aa4b4c43da60",
+   "archive": "labs/sys-02.tar.gz",
+   "archive_sha256": "6aa7d3606e91ec220adbcd0b46311685d63db8953b27f05fd0a012617d902278",
+   "size_kb": 0.3
+  },
+  {
+   "id": "sys-03",
+   "title": {
+    "en": "Secrets in configs",
+    "fr": "Secrets dans les configurations"
+   },
+   "mode": "semi-guided",
+   "level": 5,
+   "skills": [
+    "linux",
+    "privesc"
+   ],
+   "tools": [],
+   "minutes": 8,
+   "objective": {
+    "en": "26 configuration files in srv/. One holds a password in clear text.",
+    "fr": "26 fichiers de configuration dans srv/. L'un contient un mot de passe en clair."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "grep -ri password srv/"
+    ],
+    "fr": [
+     "grep -ri password srv/"
+    ]
+   },
+   "flag_sha256": "43b8ff6f118e8132f12be2745fea81b8a367ce8b34205967d2305f3b9361448e",
+   "archive": "labs/sys-03.tar.gz",
+   "archive_sha256": "ac7c40fbb52f4e853f785ffd4182f14fd1cb82c817b38fa7572e39aef03811ff",
+   "size_kb": 0.8
+  },
+  {
+   "id": "sys-04",
+   "title": {
+    "en": "Sudo rules",
+    "fr": "Les règles sudo"
+   },
+   "mode": "guided",
+   "level": 5,
+   "skills": [
+    "linux",
+    "privesc"
+   ],
+   "tools": [],
+   "minutes": 5,
+   "objective": {
+    "en": "Read sudoers: which program can karim run as root without a password?",
+    "fr": "Lis sudoers : quel programme karim peut-il lancer en root sans mot de passe ?"
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/sys-04/files",
+     "grep karim sudoers"
+    ],
+    "fr": [
+     "cd /root/labs/sys-04/files",
+     "grep karim sudoers"
+    ]
+   },
+   "hints": {
+    "en": [
+     "NOPASSWD: lists what runs without a password."
+    ],
+    "fr": [
+     "NOPASSWD: liste ce qui tourne sans mot de passe."
+    ]
+   },
+   "flag_sha256": "135ceeef4d8fbc66883371abc100be64cddc3eff60054d62d08bfc1d0d8b1a9e",
+   "archive": "labs/sys-04.tar.gz",
+   "archive_sha256": "08e6040d7e9bef2fb05afdc13b1a729bc925fe825454541a06ca4adccc8c3c25",
+   "size_kb": 0.4
   },
   {
    "id": "forensics-01",
@@ -777,7 +1587,7 @@
    },
    "flag_sha256": "b86b732b8d6865fee3a2643e04e004de6209c0647e4c98cfbf89185764725f63",
    "archive": "labs/forensics-01.tar.gz",
-   "archive_sha256": "6bd6afb5c14ea9e86cf7c2703f3b5871b2775a3139bef0abc628623d16caa64b",
+   "archive_sha256": "4e09e3cd424fcd2268a126d0d85971c9d08be37411fa668df567f66d4aac8e64",
    "size_kb": 0.4
   },
   {
@@ -807,8 +1617,229 @@
    },
    "flag_sha256": "b70b6be0192a74a316a73d6a6e436802360c55bee81b1172e26b8b290b56a9fc",
    "archive": "labs/forensics-02.tar.gz",
-   "archive_sha256": "817edb12ae8e704bd05318b3007e01356e9f1a36500639767b6a887e1f394a71",
+   "archive_sha256": "75c086c9ee70d3e6bb6ad59b64b3f7c4d9bf95147e499aa37ebc5dde9a2b5cf1",
    "size_kb": 0.3
+  },
+  {
+   "id": "forensics-03",
+   "title": {
+    "en": "Inside the Word file",
+    "fr": "Dans le fichier Word"
+   },
+   "mode": "semi-guided",
+   "level": 6,
+   "skills": [
+    "forensics"
+   ],
+   "tools": [
+    "unzip"
+   ],
+   "minutes": 8,
+   "objective": {
+    "en": "notes.docx looks like a plain meeting note. Look inside the file itself.",
+    "fr": "notes.docx ressemble à une simple note de réunion. Regarde à l'intérieur du fichier."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "A .docx is a zip: unzip -l notes.docx"
+    ],
+    "fr": [
+     "Un .docx est un zip : unzip -l notes.docx"
+    ]
+   },
+   "flag_sha256": "510fb5261d40d981c0f155204e0f2fec345096e286b0caec33ec0b99f5fba68c",
+   "archive": "labs/forensics-03.tar.gz",
+   "archive_sha256": "ff9afe19525e4a121db15c93f1ca09636a37fed6888a3a9861ab4cf00ba27d6b",
+   "size_kb": 0.4
+  },
+  {
+   "id": "forensics-04",
+   "title": {
+    "en": "More than a picture",
+    "fr": "Plus qu'une image"
+   },
+   "mode": "unguided",
+   "level": 6,
+   "skills": [
+    "forensics"
+   ],
+   "tools": [
+    "unzip",
+    "xxd"
+   ],
+   "minutes": 10,
+   "objective": {
+    "en": "cat.png is bigger than such a tiny image should be.",
+    "fr": "cat.png est plus gros qu'une si petite image ne devrait l'être."
+   },
+   "steps": {},
+   "hints": {
+    "en": [],
+    "fr": []
+   },
+   "flag_sha256": "e9914cfd95235a9c990b9ea8b8cdb0ba38634ffd979b8052a3b02215bdf8b20f",
+   "archive": "labs/forensics-04.tar.gz",
+   "archive_sha256": "a03ab8467c3f5dddaa0cc64e7a3afe597dedad3e86f03a99a3b7bed8ae64e2ea",
+   "size_kb": 0.4
+  },
+  {
+   "id": "logs-03",
+   "title": {
+    "en": "The brute force that worked",
+    "fr": "La force brute qui a réussi"
+   },
+   "mode": "semi-guided",
+   "level": 6,
+   "skills": [
+    "logs"
+   ],
+   "tools": [],
+   "minutes": 10,
+   "objective": {
+    "en": "auth.log is full of failed logins. One attacker finally got in. The flag is MOBSEC{ip_user}.",
+    "fr": "auth.log est plein d'échecs de connexion. Un attaquant a fini par entrer. Le drapeau est MOBSEC{ip_utilisateur}."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "grep Accepted auth.log"
+    ],
+    "fr": [
+     "grep Accepted auth.log"
+    ]
+   },
+   "flag_sha256": "4d9e29a262a80070331a3c4a124a1c654a95b712488e19009c74de51abdef224",
+   "archive": "labs/logs-03.tar.gz",
+   "archive_sha256": "59ef171f5dbbce5e8647ff0f17f048220eb03e2f12cc845046cdc24a137f6d24",
+   "size_kb": 3.8
+  },
+  {
+   "id": "soc-01",
+   "title": {
+    "en": "Build the timeline",
+    "fr": "Reconstitue la chronologie"
+   },
+   "mode": "semi-guided",
+   "level": 6,
+   "skills": [
+    "logs",
+    "web"
+   ],
+   "tools": [],
+   "minutes": 10,
+   "objective": {
+    "en": "Find when the attacker's web shell ran its first command.",
+    "fr": "Trouve quand le web shell de l'attaquant a exécuté sa première commande."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Look for upload, then for a request with cmd=."
+    ],
+    "fr": [
+     "Cherche upload, puis une requête avec cmd=."
+    ]
+   },
+   "flag_sha256": "b26c70ac82e49852e2863d30f39ab9d19c697821287f02f404d9afb300c8446c",
+   "archive": "labs/soc-01.tar.gz",
+   "archive_sha256": "34e737828b81f0628b1f092085c40da3b16f37ce0cbec1f936f8a4906668aa3c",
+   "size_kb": 1.3
+  },
+  {
+   "id": "adv-01",
+   "title": {
+    "en": "Reverse the checker",
+    "fr": "Inverse le vérificateur"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "reversing",
+    "programming"
+   ],
+   "tools": [
+    "python3"
+   ],
+   "minutes": 20,
+   "objective": {
+    "en": "checker.py accepts exactly one password, which is the flag. Read the code and undo it.",
+    "fr": "checker.py n'accepte qu'un mot de passe, qui est le drapeau. Lis le code et inverse-le."
+   },
+   "steps": {},
+   "hints": {
+    "en": [],
+    "fr": []
+   },
+   "flag_sha256": "4294b3c01b9f1fe7c4f3f8b05d1cc8f9bb8f29e50037aff2dbb23bd3ee035942",
+   "archive": "labs/adv-01.tar.gz",
+   "archive_sha256": "f4be9604263dcfcb24e1c967844c176556a0d7fc75c6f4643b7a7259842faa04",
+   "size_kb": 0.4
+  },
+  {
+   "id": "adv-02",
+   "title": {
+    "en": "Hidden in the pixels",
+    "fr": "Caché dans les pixels"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "forensics",
+    "programming"
+   ],
+   "tools": [
+    "python3"
+   ],
+   "minutes": 20,
+   "objective": {
+    "en": "image.ppm hides a message in the lowest bit of each colour byte, 8 bits per character, ending with a zero byte.",
+    "fr": "image.ppm cache un message dans le bit de poids faible de chaque octet de couleur, 8 bits par caractère, terminé par un octet nul."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "The pixel bytes start after the 3-line header."
+    ],
+    "fr": [
+     "Les octets des pixels commencent après l'en-tête de 3 lignes."
+    ]
+   },
+   "flag_sha256": "dc28484bede19a177ff54b310b5a529404e78627239757d3be0e8e07cb083245",
+   "archive": "labs/adv-02.tar.gz",
+   "archive_sha256": "2d686752996fc2842fa3bcae00fc4e6618b3a1ee42c2c97c163870aae38e1b53",
+   "size_kb": 0.2
+  },
+  {
+   "id": "adv-03",
+   "title": {
+    "en": "Chain the bugs",
+    "fr": "Enchaîne les failles"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "web"
+   ],
+   "tools": [
+    "python3",
+    "curl"
+   ],
+   "minutes": 25,
+   "port": 8091,
+   "objective": {
+    "en": "The ops portal on 127.0.0.1:8091 has several small mistakes. Together they open /admin.",
+    "fr": "Le portail ops sur 127.0.0.1:8091 a plusieurs petites erreurs. Ensemble, elles ouvrent /admin."
+   },
+   "steps": {},
+   "hints": {
+    "en": [],
+    "fr": []
+   },
+   "flag_sha256": "f92f133a24b6d1e614aaacdc541e03cae8923d59b81ed8ffd1758fad37207e85",
+   "archive": "labs/adv-03.tar.gz",
+   "archive_sha256": "5d8be680694a4b1e32cb3d8284f122e3f46981e58dffc706fb761b414d1db005",
+   "size_kb": 0.9
   }
  ]
 }

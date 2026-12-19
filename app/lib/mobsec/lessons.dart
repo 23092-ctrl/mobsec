@@ -323,4 +323,68 @@ const lessons = [
       'fr': Quiz('Un fichier commence par les octets « PK ». C\'est probablement…', ['un PDF', 'une archive zip', 'une image'], 1, 'PK sont les initiales de Phil Katz, l\'auteur du format zip.'),
     },
   ),
+  Lesson(
+    id: 'l2-osint-metadata', level: 2, skill: 'osint', lab: 'osint-01',
+    title: {'en': 'Open sources and metadata', 'fr': 'Sources ouvertes et métadonnées'},
+    intro: {
+      'en': 'OSINT (open-source intelligence) answers questions from public information. Files carry metadata: a photo can keep where and when it was taken, a document its author. Metadata is evidence to corroborate, not proof: it can be stripped or forged. MOBSEC\'s OSINT labs use fictional people and places only.',
+      'fr': 'L\'OSINT (renseignement en sources ouvertes) répond à des questions à partir d\'informations publiques. Les fichiers portent des métadonnées : une photo peut garder où et quand elle a été prise, un document son auteur. Les métadonnées sont un indice à recouper, pas une preuve : on peut les effacer ou les falsifier. Les labs OSINT de MOBSEC n\'utilisent que des personnes et lieux fictifs.',
+    },
+    commands: {
+      'en': [('exiftool photo.png', 'show every metadata field'), ('strings photo.png | grep GPS', 'find text such as coordinates'), ('grep -i name file.json', 'search a dataset')],
+      'fr': [('exiftool photo.png', 'afficher toutes les métadonnées'), ('strings photo.png | grep GPS', 'trouver du texte comme des coordonnées'), ('grep -i nom fichier.json', 'chercher dans un jeu de données')],
+    },
+    quiz: {
+      'en': Quiz('A photo\'s GPS metadata says it was taken far from where its author claims. What do you conclude?', ['The author lied, case closed', 'It is evidence to corroborate with other sources', 'Metadata is always fake'], 1, 'Metadata can be wrong or forged: cross-check it before concluding.'),
+      'fr': Quiz('Les métadonnées GPS d\'une photo la placent loin de là où son auteur dit être. Que conclure ?', ['L\'auteur a menti, affaire close', 'C\'est un indice à recouper avec d\'autres sources', 'Les métadonnées sont toujours fausses'], 1, 'Les métadonnées peuvent être fausses ou falsifiées : recoupe avant de conclure.'),
+    },
+  ),
+  Lesson(
+    id: 'l3-mobile', level: 3, skill: 'mobile', lab: 'mob-01',
+    title: {'en': 'Inside an Android app', 'fr': 'Dans une app Android'},
+    intro: {
+      'en': 'An APK is a zip: the manifest (AndroidManifest.xml) declares the app\'s components and permissions; resources hold its texts. A component with android:exported="true" can be started by any other app: fine for the launcher, dangerous for an admin screen. Apps store settings in shared_prefs XML files; base64 there is encoding, not protection.',
+      'fr': 'Un APK est un zip : le manifeste (AndroidManifest.xml) déclare les composants et permissions de l\'app ; les ressources contiennent ses textes. Un composant android:exported="true" peut être lancé par n\'importe quelle autre app : normal pour le lanceur, dangereux pour un écran d\'administration. Les apps rangent leurs réglages dans des fichiers XML shared_prefs ; du base64 y est un encodage, pas une protection.',
+    },
+    commands: {
+      'en': [('unzip -o app.apk -d app', 'open the APK'), ('grep -n \'exported="true"\' app/AndroidManifest.xml', 'components other apps can start'), ('grep -r token shared_prefs/', 'look for stored secrets'), ('echo VALUE | base64 -d', 'decode base64')],
+      'fr': [('unzip -o app.apk -d app', 'ouvrir l\'APK'), ('grep -n \'exported="true"\' app/AndroidManifest.xml', 'composants que d\'autres apps peuvent lancer'), ('grep -r token shared_prefs/', 'chercher des secrets stockés'), ('echo VALEUR | base64 -d', 'décoder du base64')],
+    },
+    quiz: {
+      'en': Quiz('Which component may safely be exported without a permission?', ['The launcher activity', 'An admin panel activity', 'A service that deletes data'], 0, 'The launcher must be reachable; everything sensitive should not be exported, or require a permission.'),
+      'fr': Quiz('Quel composant peut être exporté sans permission sans risque ?', ['L\'activité de lancement', 'Une activité d\'administration', 'Un service qui supprime des données'], 0, 'Le lanceur doit être accessible ; tout ce qui est sensible ne doit pas être exporté, ou exiger une permission.'),
+    },
+  ),
+  Lesson(
+    id: 'l4-containers', level: 4, skill: 'containers', lab: 'cont-01',
+    title: {'en': 'Containers: layers and isolation', 'fr': 'Conteneurs : couches et isolation'},
+    intro: {
+      'en': 'A container image is a stack of tar layers; a later layer can hide a file (a whiteout) but the earlier layer still contains it, so a secret copied into an image stays in it. Isolation comes from namespaces and dropped Linux capabilities: privileged mode, cap_add: SYS_ADMIN or the Docker socket mounted inside give a container power over the host. (MOBSEC has no Docker on the phone: you analyse saved images and compose files.)',
+      'fr': 'Une image de conteneur est une pile de couches tar ; une couche suivante peut cacher un fichier (un « whiteout ») mais la couche d\'avant le contient encore : un secret copié dans une image y reste. L\'isolation vient des espaces de noms et des capacités Linux retirées : le mode privilégié, cap_add: SYS_ADMIN ou le socket Docker monté dedans donnent au conteneur du pouvoir sur l\'hôte. (MOBSEC n\'a pas Docker sur le téléphone : tu analyses des images enregistrées et des fichiers compose.)',
+    },
+    commands: {
+      'en': [('tar xf image.tar -C img', 'unpack a docker save archive'), ('jq . img/manifest.json', 'layer order'), ('tar tf layer.tar', 'list a layer'), ('grep -n privileged docker-compose.yml', 'find dangerous settings')],
+      'fr': [('tar xf image.tar -C img', 'déballer une archive docker save'), ('jq . img/manifest.json', 'ordre des couches'), ('tar tf couche.tar', 'lister une couche'), ('grep -n privileged docker-compose.yml', 'trouver les réglages dangereux')],
+    },
+    quiz: {
+      'en': Quiz('A Dockerfile copies .env, then a later step runs rm .env. Is the secret gone from the image?', ['Yes, rm deleted it', 'No, the earlier layer still contains it', 'Only if the image is compressed'], 1, 'rm adds a whiteout in a new layer; the layer that added .env is unchanged.'),
+      'fr': Quiz('Un Dockerfile copie .env, puis une étape suivante fait rm .env. Le secret a-t-il disparu de l\'image ?', ['Oui, rm l\'a supprimé', 'Non, la couche d\'avant le contient encore', 'Seulement si l\'image est compressée'], 1, 'rm ajoute un « whiteout » dans une nouvelle couche ; celle qui a ajouté .env ne change pas.'),
+    },
+  ),
+  Lesson(
+    id: 'l4-malware-triage', level: 4, skill: 'malware', lab: 'mal-01',
+    title: {'en': 'Malware triage without running it', 'fr': 'Trier un malware sans le lancer'},
+    intro: {
+      'en': 'Static analysis studies a suspicious file without running it: read scripts, decode their layers (base64, gzip) into a file instead of executing them, list readable strings, and compute hashes to compare with threat feeds. What you extract (hosts, hashes, file names) are indicators of compromise (IOCs). MOBSEC\'s samples are inert training files.',
+      'fr': 'L\'analyse statique étudie un fichier suspect sans le lancer : lire les scripts, décoder leurs couches (base64, gzip) dans un fichier au lieu de les exécuter, lister les textes lisibles, calculer des empreintes pour les comparer à des flux de menaces. Ce que tu extrais (hôtes, empreintes, noms de fichiers) sont des indicateurs de compromission (IOC). Les échantillons de MOBSEC sont des fichiers d\'entraînement inertes.',
+    },
+    commands: {
+      'en': [('cat suspicious.sh', 'read, never run'), ('echo DATA | base64 -d | gunzip > stage2.txt', 'decode a layer into a file'), ('strings sample.bin', 'readable text inside a binary'), ('sha256sum sample.bin', 'fingerprint to compare with a feed')],
+      'fr': [('cat suspect.sh', 'lire, ne jamais lancer'), ('echo DONNEES | base64 -d | gunzip > etape2.txt', 'décoder une couche dans un fichier'), ('strings echantillon.bin', 'texte lisible dans un binaire'), ('sha256sum echantillon.bin', 'empreinte à comparer à un flux')],
+    },
+    quiz: {
+      'en': Quiz('A script ends with eval "\$(echo \$P | base64 -d)". How do you see what it would run?', ['Run it in the terminal', 'Decode \$P yourself into a file and read it', 'Rename it to .txt'], 1, 'Reproduce the decoding without eval: you read the next stage instead of executing it.'),
+      'fr': Quiz('Un script se termine par eval "\$(echo \$P | base64 -d)". Comment voir ce qu\'il exécuterait ?', ['Le lancer dans le terminal', 'Décoder \$P toi-même dans un fichier et le lire', 'Le renommer en .txt'], 1, 'Reproduis le décodage sans eval : tu lis l\'étape suivante au lieu de l\'exécuter.'),
+    },
+  ),
 ];

@@ -1,3 +1,4 @@
+import 'learning_path.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
@@ -57,7 +58,7 @@ class Progress extends ChangeNotifier {
   /// Every skill a lab trains (labs.json); one missing here would never be tracked.
   static const skills = [
     'linux', 'permissions', 'crypto', 'passwords', 'logs', 'web', 'http', 'sqli', 'networking', 'forensics',
-    'privesc', 'programming', 'reversing',
+    'privesc', 'programming', 'reversing', 'mobile', 'containers', 'malware', 'osint',
   ];
 
   final Map<String, Bkt> skill = {for (final s in skills) s: Bkt()};
@@ -74,6 +75,15 @@ class Progress extends ChangeNotifier {
 
   /// Labs in catalogue order (set by the lab manager): id, title, skills, level.
   List<(String, String, List<String>, int)> catalogue = [];
+
+  /// The learning path (assets/mobsec/curriculum.json), loaded with the labs.
+  LearningPath? path;
+
+  /// What the path reads from this progress (no extra storage: existing data works as is).
+  Evidence get evidence => Evidence(solvedAt: solvedAt, hints: hints, wrong: wrong, lessons: lessons);
+
+  /// The next step on the path, with its reason; null before the curriculum is loaded.
+  Step? nextStep() => path?.next(evidence, DateTime.now(), labTitle: (id) => catalogue.where((c) => c.$1 == id).firstOrNull?.$2 ?? id);
 
   late File _file;
 

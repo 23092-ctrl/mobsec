@@ -704,6 +704,67 @@
    "size_kb": 3.3
   },
   {
+   "id": "osint-01",
+   "title": {
+    "en": "The photo talks",
+    "fr": "La photo parle"
+   },
+   "mode": "guided",
+   "level": 2,
+   "skills": [
+    "osint",
+    "forensics"
+   ],
+   "tools": [
+    "exiftool"
+   ],
+   "minutes": 10,
+   "domain": "osint",
+   "concepts": [
+    "metadata",
+    "geolocation",
+    "source_verification"
+   ],
+   "objective": {
+    "en": "Use the photo's metadata and the offline gazetteer to find where it was taken.",
+    "fr": "Utilise les métadonnées de la photo et le répertoire hors ligne pour trouver où elle a été prise."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/osint-01/files && exiftool post_photo.png (or strings post_photo.png)",
+     "Note the GPS line: 22.1043 N, 11.8721 W means lat 22.1043, lon -11.8721",
+     "Find the closest place in gazetteer.csv: cat gazetteer.csv",
+     "Careful: Tiris_North has the same longitude but not the same latitude"
+    ],
+    "fr": [
+     "cd /root/labs/osint-01/files && exiftool post_photo.png (ou strings post_photo.png)",
+     "Note la ligne GPS : 22.1043 N, 11.8721 W veut dire lat 22.1043, lon -11.8721",
+     "Trouve le lieu le plus proche dans gazetteer.csv : cat gazetteer.csv",
+     "Attention : Tiris_North a la même longitude mais pas la même latitude"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Photos often keep where and when they were taken in their metadata.",
+     "exiftool post_photo.png shows a GPS field. W means a negative longitude.",
+     "Compare both coordinates, not just one: only one place is within 0.001 of both."
+    ],
+    "fr": [
+     "Les photos gardent souvent où et quand elles ont été prises dans leurs métadonnées.",
+     "exiftool post_photo.png montre un champ GPS. W veut dire une longitude négative.",
+     "Compare les deux coordonnées, pas une seule : un seul lieu est à moins de 0,001 des deux."
+    ]
+   },
+   "solution": {
+    "en": "exiftool shows GPS 22.1043 N, 11.8721 W (the creation time too). In the gazetteer, west is negative, so look for lat ≈ 22.104 and lon ≈ -11.872. Tiris_Oasis (22.1040, -11.8725) matches both; Tiris_North and Wadi_Lune match only one coordinate. The flag is MOBSEC{Tiris_Oasis}. The post's claim is contradicted by its own metadata; in a real investigation, metadata can be stripped or forged, so it is evidence to corroborate, not proof.",
+    "fr": "exiftool montre GPS 22.1043 N, 11.8721 W (et l'heure de création). Dans le répertoire, l'ouest est négatif : cherche lat ≈ 22.104 et lon ≈ -11.872. Tiris_Oasis (22.1040, -11.8725) correspond aux deux ; Tiris_North et Wadi_Lune n'en correspondent qu'à une. Le drapeau est MOBSEC{Tiris_Oasis}. L'affirmation du message est contredite par ses propres métadonnées ; dans une vraie enquête, les métadonnées peuvent être effacées ou falsifiées : c'est un indice à recouper, pas une preuve."
+   },
+   "flag_sha256": "aae82f61d141226fdc2a0d382bedcb1f3215cf539af083c723733a90789a7c46",
+   "archive": "labs/osint-01.tar.gz",
+   "archive_sha256": "94baa4e9328c821da2e50f1462b0cdb31b188dcf674033838e92d544784bb52b",
+   "size_kb": 0.7
+  },
+  {
    "id": "pass-01",
    "title": {
     "en": "Crack the hash",
@@ -891,6 +952,65 @@
    "archive": "labs/prog-01.tar.gz",
    "archive_sha256": "4921bf0e09aeff4ca9bb07faf0c02594313e958bd764c2d918d4606bc4503043",
    "size_kb": 0.8
+  },
+  {
+   "id": "mob-01",
+   "title": {
+    "en": "Open doors in the manifest",
+    "fr": "Des portes ouvertes dans le manifeste"
+   },
+   "mode": "semi-guided",
+   "level": 3,
+   "skills": [
+    "mobile"
+   ],
+   "tools": [
+    "unzip"
+   ],
+   "minutes": 12,
+   "domain": "mobile",
+   "concepts": [
+    "android_manifest",
+    "exported_components"
+   ],
+   "objective": {
+    "en": "Find the activity any app can open, and the secret it unlocks.",
+    "fr": "Trouve l'activité que n'importe quelle app peut ouvrir, et le secret qu'elle débloque."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/mob-01/files && unzip -o shopnotes-decoded.apk -d app",
+     "List the components marked exported: grep -n 'exported=\"true\"' app/AndroidManifest.xml",
+     "One of them is not the launcher: read its meta-data, it points to a string resource",
+     "Look that resource up in app/res/values/strings.xml"
+    ],
+    "fr": [
+     "cd /root/labs/mob-01/files && unzip -o shopnotes-decoded.apk -d app",
+     "Liste les composants exportés : grep -n 'exported=\"true\"' app/AndroidManifest.xml",
+     "L'un d'eux n'est pas le lanceur : lis sa meta-data, elle renvoie à une ressource texte",
+     "Cherche cette ressource dans app/res/values/strings.xml"
+    ]
+   },
+   "hints": {
+    "en": [
+     "An APK is a zip. An exported component can be started by any other app.",
+     "MainActivity must be exported (it is the launcher). Look at the other exported activity.",
+     "Its meta-data value is @string/admin_unlock_code: grep admin_unlock_code app/res/values/strings.xml"
+    ],
+    "fr": [
+     "Un APK est un zip. Un composant exporté peut être lancé par n'importe quelle autre app.",
+     "MainActivity doit être exportée (c'est le lanceur). Regarde l'autre activité exportée.",
+     "Sa meta-data vaut @string/admin_unlock_code : grep admin_unlock_code app/res/values/strings.xml"
+    ]
+   },
+   "solution": {
+    "en": "Unzip the APK, then search the manifest for android:exported=\"true\". MainActivity is exported because it is the launcher, which is normal. AdminPanelActivity is also exported and has no permission, so any app could open the admin panel. Its meta-data names the string resource admin_unlock_code, whose value in res/values/strings.xml is the flag. Fix: android:exported=\"false\", or require a signature permission.",
+    "fr": "Décompresse l'APK, puis cherche android:exported=\"true\" dans le manifeste. MainActivity est exportée parce que c'est le lanceur : c'est normal. AdminPanelActivity est aussi exportée, sans permission : n'importe quelle app peut ouvrir le panneau d'administration. Sa meta-data désigne la ressource admin_unlock_code, dont la valeur dans res/values/strings.xml est le drapeau. Correction : android:exported=\"false\", ou une permission de signature."
+   },
+   "flag_sha256": "470d2571f380b9d185a82fbf051ea7db5d2a3e571385b0ca61f02d7f9a2eecc3",
+   "archive": "labs/mob-01.tar.gz",
+   "archive_sha256": "a0d4ebb2417f40b59af38059e0f79e7c93fabae65496388f10c4758addb8c91f",
+   "size_kb": 1.5
   },
   {
    "id": "web-01",
@@ -1273,6 +1393,124 @@
    "size_kb": 0.8
   },
   {
+   "id": "cont-01",
+   "title": {
+    "en": "Deleted is not gone",
+    "fr": "Supprimé n'est pas effacé"
+   },
+   "mode": "semi-guided",
+   "level": 4,
+   "skills": [
+    "containers"
+   ],
+   "tools": [
+    "jq"
+   ],
+   "minutes": 15,
+   "domain": "containers",
+   "concepts": [
+    "image_layers",
+    "secrets_in_images"
+   ],
+   "objective": {
+    "en": "Recover the API key that the last layer \"removed\" from the image.",
+    "fr": "Récupère la clé d'API que la dernière couche a « supprimée » de l'image."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/cont-01/files && mkdir -p img && tar xf shopapp-1.2.tar -C img",
+     "Read the layer order: jq . img/manifest.json, and the history in the config file",
+     "List each layer: for l in img/*/layer.tar; do echo $l; tar tf $l; done",
+     "A file named .wh.<name> deletes <name> in later layers: the earlier layer still holds it"
+    ],
+    "fr": [
+     "cd /root/labs/cont-01/files && mkdir -p img && tar xf shopapp-1.2.tar -C img",
+     "Lis l'ordre des couches : jq . img/manifest.json, et l'historique dans le fichier de config",
+     "Liste chaque couche : for l in img/*/layer.tar; do echo $l; tar tf $l; done",
+     "Un fichier .wh.<nom> supprime <nom> dans les couches suivantes : la couche d'avant le contient encore"
+    ]
+   },
+   "hints": {
+    "en": [
+     "An image is a stack of tar layers; each layer only adds or masks files.",
+     "The history says the .env file was copied in one layer and removed in the next one.",
+     "Extract app/.env from the layer that added it: tar xOf img/<layer>/layer.tar app/.env"
+    ],
+    "fr": [
+     "Une image est une pile de couches tar ; chaque couche ajoute ou masque des fichiers.",
+     "L'historique dit que .env a été copié dans une couche et supprimé dans la suivante.",
+     "Extrais app/.env de la couche qui l'a ajouté : tar xOf img/<couche>/layer.tar app/.env"
+    ]
+   },
+   "solution": {
+    "en": "Extract the saved image: manifest.json lists three layers. The config history shows COPY .env in the second layer and RUN rm in the third. The third layer only contains a whiteout file app/.wh..env, which hides .env in the running container, but the second layer still contains app/.env with API_KEY, the flag. Anyone who can pull the image can read it. Fix: never COPY secrets into an image; pass them at run time (secrets, environment) or use multi-stage builds.",
+    "fr": "Extrais l'image : manifest.json liste trois couches. L'historique de la config montre COPY .env dans la deuxième couche et RUN rm dans la troisième. La troisième ne contient qu'un fichier de masquage app/.wh..env, qui cache .env dans le conteneur, mais la deuxième contient toujours app/.env avec API_KEY, le drapeau. Quiconque peut télécharger l'image peut le lire. Correction : ne jamais COPY de secrets dans une image ; les fournir à l'exécution (secrets, variables) ou utiliser un build multi-étapes."
+   },
+   "flag_sha256": "f20e4e535c6893040f5d2fe03f00c379599acc275a0aa199c16837b5193e5f90",
+   "archive": "labs/cont-01.tar.gz",
+   "archive_sha256": "e4f890df13a4ca359921a976316f26fa96e052cc13a30d5a85e8a8cf8bd6cfb1",
+   "size_kb": 1.1
+  },
+  {
+   "id": "mal-01",
+   "title": {
+    "en": "Unwrap the dropper",
+    "fr": "Déballe le dropper"
+   },
+   "mode": "semi-guided",
+   "level": 4,
+   "skills": [
+    "malware",
+    "forensics"
+   ],
+   "tools": [],
+   "minutes": 12,
+   "domain": "malware",
+   "concepts": [
+    "static_analysis",
+    "deobfuscation",
+    "ioc_extraction"
+   ],
+   "objective": {
+    "en": "Without running update.sh, decode what it would execute and find its C2 host.",
+    "fr": "Sans lancer update.sh, décode ce qu'il exécuterait et trouve son hôte C2."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/mal-01/files && cat update.sh (read it, never run it)",
+     "The last line evals text that is base64, then gzip",
+     "Decode it yourself into a file: grep \"^P=\" update.sh | cut -d\"'\" -f2 | base64 -d | gunzip > stage2.txt",
+     "Read stage2.txt and find the host"
+    ],
+    "fr": [
+     "cd /root/labs/mal-01/files && cat update.sh (lis-le, ne le lance jamais)",
+     "La dernière ligne exécute (eval) un texte en base64 puis gzip",
+     "Décode-le toi-même dans un fichier : grep \"^P=\" update.sh | cut -d\"'\" -f2 | base64 -d | gunzip > stage2.txt",
+     "Lis stage2.txt et trouve l'hôte"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Never run a sample: read it. eval runs whatever text it is given.",
+     "The text goes through base64 -d then gunzip before eval: do the same, but write to a file instead of eval.",
+     "In the decoded stage, the C2 variable holds the host."
+    ],
+    "fr": [
+     "Ne lance jamais un échantillon : lis-le. eval exécute le texte qu'on lui donne.",
+     "Le texte passe par base64 -d puis gunzip avant eval : fais pareil, mais écris dans un fichier au lieu d'eval.",
+     "Dans l'étape décodée, la variable C2 contient l'hôte."
+    ]
+   },
+   "solution": {
+    "en": "Reading update.sh shows P='...' and eval \"$(echo \"$P\" | base64 -d | gunzip)\". Reproduce the decoding without eval: extract P, base64 -d, gunzip, and save the result. The second stage sets C2=\"update-c2.example.invalid\": that host is the indicator of compromise to block and search for in logs. The flag is MOBSEC{update-c2.example.invalid}. The lesson: static analysis decodes layers by hand; running a sample to see what it does is how infections spread.",
+    "fr": "La lecture de update.sh montre P='...' et eval \"$(echo \"$P\" | base64 -d | gunzip)\". Reproduis le décodage sans eval : extrais P, base64 -d, gunzip, et enregistre le résultat. La deuxième étape fixe C2=\"update-c2.example.invalid\" : cet hôte est l'indicateur de compromission à bloquer et à chercher dans les journaux. Le drapeau est MOBSEC{update-c2.example.invalid}. La leçon : l'analyse statique décode les couches à la main ; lancer un échantillon pour voir ce qu'il fait, c'est ainsi que les infections se propagent."
+   },
+   "flag_sha256": "ecd10442fadcd0bd0a5a353c4e40290b033e6528d205486e3f8926788e61a99b",
+   "archive": "labs/mal-01.tar.gz",
+   "archive_sha256": "a0c7bc165220f4fe135eff7d310b0e60605084f5534e77dacd0534a2770cf5ca",
+   "size_kb": 0.5
+  },
+  {
    "id": "net-01",
    "title": {
     "en": "Talk to the service",
@@ -1400,6 +1638,142 @@
    "archive": "labs/net-06.tar.gz",
    "archive_sha256": "1f4b43fdde1b75cf2d4b0857d9e4cd84b4584c53b6133b69f3c6f141b6cdb509",
    "size_kb": 0.4
+  },
+  {
+   "id": "cont-02",
+   "title": {
+    "en": "Who can escape?",
+    "fr": "Qui peut s'échapper ?"
+   },
+   "mode": "unguided",
+   "level": 5,
+   "skills": [
+    "containers",
+    "privesc"
+   ],
+   "tools": [],
+   "minutes": 10,
+   "domain": "containers",
+   "concepts": [
+    "container_isolation",
+    "linux_capabilities"
+   ],
+   "objective": {
+    "en": "Find the service that breaks container isolation and the capability it adds.",
+    "fr": "Trouve le service qui casse l'isolation des conteneurs et la capacité qu'il ajoute."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Isolation breaks with privileged mode, extra capabilities, or the Docker socket mounted inside.",
+     "grep -n -E 'privileged|cap_add|docker.sock' docker-compose.yml",
+     "One service has all three; the flag uses its name and the capability in cap_add."
+    ],
+    "fr": [
+     "L'isolation casse avec le mode privilégié, des capacités en plus, ou le socket Docker monté dedans.",
+     "grep -n -E 'privileged|cap_add|docker.sock' docker-compose.yml",
+     "Un service a les trois ; le drapeau utilise son nom et la capacité de cap_add."
+    ]
+   },
+   "solution": {
+    "en": "Search the file for privileged, cap_add and docker.sock. Only metrics has them: privileged: true disables most isolation, cap_add SYS_ADMIN grants mount and many admin operations, and mounting /var/run/docker.sock lets it start new privileged containers on the host. Read-only access to / also exposes host files. The flag is MOBSEC{metrics_SYS_ADMIN}. Fix: no privileged mode, drop all capabilities and add back only what is needed, never mount the Docker socket into an app container.",
+    "fr": "Cherche privileged, cap_add et docker.sock dans le fichier. Seul metrics les a : privileged: true désactive l'essentiel de l'isolation, cap_add SYS_ADMIN donne le montage et beaucoup d'opérations d'administration, et monter /var/run/docker.sock lui permet de lancer de nouveaux conteneurs privilégiés sur l'hôte. L'accès en lecture à / expose aussi les fichiers de l'hôte. Le drapeau est MOBSEC{metrics_SYS_ADMIN}. Correction : pas de mode privilégié, retirer toutes les capacités et n'ajouter que le nécessaire, ne jamais monter le socket Docker dans un conteneur applicatif."
+   },
+   "flag_sha256": "26130fbe6fc0df47b89b254e29dce5418b2fb5c170fbc19cf978c65333c22dad",
+   "archive": "labs/cont-02.tar.gz",
+   "archive_sha256": "6e9aa9fac4133415c5b3750dadd12a478bd27a262447f5d07962267ede3e6bb8",
+   "size_kb": 0.6
+  },
+  {
+   "id": "mob-02",
+   "title": {
+    "en": "Encoded is not encrypted",
+    "fr": "Encodé n'est pas chiffré"
+   },
+   "mode": "unguided",
+   "level": 5,
+   "skills": [
+    "mobile",
+    "crypto"
+   ],
+   "tools": [],
+   "minutes": 15,
+   "domain": "mobile",
+   "concepts": [
+    "insecure_storage",
+    "encoding_vs_encryption"
+   ],
+   "objective": {
+    "en": "Find what the app stores about its user and recover the backup code.",
+    "fr": "Trouve ce que l'app stocke sur son utilisateur et récupère le code de secours."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Android apps keep settings in shared_prefs/*.xml, readable by anyone with the folder.",
+     "One value looks random but only uses letters, digits, + and /, and ends like base64.",
+     "Decode it: echo VALUE | base64 -d"
+    ],
+    "fr": [
+     "Les apps Android gardent leurs réglages dans shared_prefs/*.xml, lisibles par qui a le dossier.",
+     "Une valeur semble aléatoire mais n'utilise que des lettres, chiffres, + et / : du base64.",
+     "Décode-la : echo VALEUR | base64 -d"
+    ]
+   },
+   "solution": {
+    "en": "List data/data/com.example.notes/shared_prefs: session.xml has an auth_blob value. It is base64, an encoding anyone can reverse, not encryption. base64 -d gives a JSON object with role admin and the backup_code, which is the flag. Fix: store secrets with Android Keystore-backed encryption (EncryptedSharedPreferences) and do not keep long-lived tokens at all if possible.",
+    "fr": "Liste data/data/com.example.notes/shared_prefs : session.xml contient une valeur auth_blob. C'est du base64, un encodage que tout le monde peut inverser, pas du chiffrement. base64 -d donne un objet JSON avec le rôle admin et le backup_code, qui est le drapeau. Correction : chiffrer les secrets avec le Keystore Android (EncryptedSharedPreferences), et éviter de garder des jetons longue durée."
+   },
+   "flag_sha256": "e81d654de49f7f8ffba2dde726d11b00fee97b3d823d2e389586811afa0682e9",
+   "archive": "labs/mob-02.tar.gz",
+   "archive_sha256": "454e53fdb490e6c90fafe1599ef22c18fae84533d64a6e0f0fac22a7b4fb7b18",
+   "size_kb": 0.8
+  },
+  {
+   "id": "osint-02",
+   "title": {
+    "en": "Same person?",
+    "fr": "La même personne ?"
+   },
+   "mode": "unguided",
+   "level": 5,
+   "skills": [
+    "osint"
+   ],
+   "tools": [
+    "jq"
+   ],
+   "minutes": 12,
+   "domain": "osint",
+   "concepts": [
+    "account_correlation",
+    "source_reliability"
+   ],
+   "objective": {
+    "en": "Link the forum user night_owl_77 to one paste using evidence across the sources.",
+    "fr": "Relie l'utilisateur night_owl_77 du forum à un message en t'appuyant sur des preuves."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Three look-alike identities: night_owl_77, night_owl_7 and an email night.owl.77.",
+     "The git log ties a username to an email address.",
+     "Follow night_owl_77 → its commit email → the paste signed by that exact email."
+    ],
+    "fr": [
+     "Trois identités qui se ressemblent : night_owl_77, night_owl_7 et un e-mail night.owl.77.",
+     "Le journal git relie un nom d'utilisateur à une adresse e-mail.",
+     "Suis night_owl_77 → l'e-mail de ses commits → le message signé par exactement cet e-mail."
+    ]
+   },
+   "solution": {
+    "en": "The forum confirms night_owl_77 (active since 2024). In git_log.txt, both commits by night_owl_77 use n.owl.77@example.invalid. In pastes.txt, paste 2 is by that exact address and contains the flag. Paste 3 uses a look-alike address (night.owl.77) created recently and asks for money: a classic impersonation, not the same person. Linking accounts needs a shared identifier, not a similar name.",
+    "fr": "Le forum confirme night_owl_77 (actif depuis 2024). Dans git_log.txt, ses deux commits utilisent n.owl.77@example.invalid. Dans pastes.txt, le message 2 vient exactement de cette adresse et contient le drapeau. Le message 3 utilise une adresse qui ressemble (night.owl.77), créée récemment, et demande de l'argent : une usurpation classique, pas la même personne. Relier des comptes demande un identifiant commun, pas un nom ressemblant."
+   },
+   "flag_sha256": "99e73b1a428ef9f7fab62cfad8327573576b2f5c2d77541d5e65dc5058b73ddb",
+   "archive": "labs/osint-02.tar.gz",
+   "archive_sha256": "91d50096c85e17d3ce4a7e94f4699ffc721399f9d1349ba993050ee5995179f7",
+   "size_kb": 0.8
   },
   {
    "id": "sys-01",
@@ -1713,6 +2087,51 @@
    "archive": "labs/logs-03.tar.gz",
    "archive_sha256": "59ef171f5dbbce5e8647ff0f17f048220eb03e2f12cc845046cdc24a137f6d24",
    "size_kb": 3.8
+  },
+  {
+   "id": "mal-02",
+   "title": {
+    "en": "Trust the hash, not the name",
+    "fr": "Crois l'empreinte, pas le nom"
+   },
+   "mode": "unguided",
+   "level": 6,
+   "skills": [
+    "malware",
+    "crypto"
+   ],
+   "tools": [],
+   "minutes": 12,
+   "domain": "malware",
+   "concepts": [
+    "file_hashes",
+    "ioc_matching"
+   ],
+   "objective": {
+    "en": "Match the quarantined files against the threat feed and identify the known-bad one.",
+    "fr": "Compare les fichiers en quarantaine au flux de menaces et identifie le malveillant connu."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "A suspicious name (invoice.pdf.exe) proves nothing; a hash identifies exact content.",
+     "Compute every hash: sha256sum quarantine/*",
+     "Keep the files whose hash is in the feed: sha256sum quarantine/* > h.txt; grep -o '^[0-9a-f]\\{64\\}' iocs.txt | grep -F -f - h.txt"
+    ],
+    "fr": [
+     "Un nom suspect (invoice.pdf.exe) ne prouve rien ; une empreinte identifie un contenu exact.",
+     "Calcule toutes les empreintes : sha256sum quarantine/*",
+     "Garde les fichiers dont l'empreinte est dans le flux : sha256sum quarantine/* > h.txt; grep -o '^[0-9a-f]\\{64\\}' iocs.txt | grep -F -f - h.txt"
+    ]
+   },
+   "solution": {
+    "en": "sha256sum every file in quarantine/ and compare with the hashes in iocs.txt. Only sample_09.bin matches (LoaderDemo); invoice.pdf.exe looks scary but is not in the feed. strings sample_09.bin shows the marker line with the flag. Hash matching finds exact known files; it misses any modified variant, which is why analysts also use behaviour and fuzzy hashes.",
+    "fr": "Calcule sha256sum de chaque fichier de quarantine/ et compare aux empreintes de iocs.txt. Seul sample_09.bin correspond (LoaderDemo) ; invoice.pdf.exe fait peur mais n'est pas dans le flux. strings sample_09.bin montre la ligne marker avec le drapeau. La comparaison d'empreintes trouve les fichiers connus exacts ; elle rate toute variante modifiée, c'est pourquoi les analystes utilisent aussi le comportement et les empreintes floues."
+   },
+   "flag_sha256": "1c4b1f576afd81cf7428dd5020023788687c612fbdc7a81e34fc3f7e16369d43",
+   "archive": "labs/mal-02.tar.gz",
+   "archive_sha256": "bc8783f7ecd26e5d9e98d4e5739b14c42a5b451cacf7f94b765355e4e75256f7",
+   "size_kb": 7.3
   },
   {
    "id": "soc-01",

@@ -69,6 +69,14 @@ SOLVE = {
     "soc-01": "grep 'cmd=' access.log | head -1 | cut -d: -f2-4 | cut -d' ' -f1 | awk '{print \"MOBSEC{\" $1 \"}\"}'",
     "adv-01": "python3 -c \"\nimport re\nK=eval(re.search('K = (.*)',open('checker.py').read())[1])\nprint(''.join(chr((k-i)^0x21) for i,k in enumerate(K))[::-1])\"",
     "adv-02": "python3 -c \"\nd=open('image.ppm','rb').read().split(b'\\n',3)[3]\nbs=[int(''.join(str(b&1) for b in d[i:i+8]),2) for i in range(0,len(d),8)]\nprint(bytes(bs[:bs.index(0)]).decode())\"",
+    "mob-01": "unzip -o -q shopnotes-decoded.apk -d app && grep admin_unlock_code app/res/values/strings.xml",
+    "mob-02": "grep -o 'auth_blob\">[^<]*' data/data/com.example.notes/shared_prefs/session.xml | cut -d'>' -f2 | base64 -d",
+    "cont-01": "mkdir -p img && tar xf shopapp-1.2.tar -C img && for l in img/*/layer.tar; do tar xOf $l app/.env 2>/dev/null; done",
+    "cont-02": "echo \"MOBSEC{$(awk '/^  [a-z]+:$/{s=$1} /privileged: true/{print s}' docker-compose.yml | tr -d :)_$(grep -o 'cap_add: \\[[A-Z_]*' docker-compose.yml | cut -d[ -f2)}\"",
+    "mal-01": "grep '^P=' update.sh | cut -d\"'\" -f2 | base64 -d | gunzip | grep -o 'C2=\"[^\"]*\"' | cut -d'\"' -f2 | sed 's/.*/MOBSEC{&}/'",
+    "mal-02": "sha256sum quarantine/* > /tmp/h.txt; grep -o '^[0-9a-f]\\{64\\}' iocs.txt | grep -F -f - /tmp/h.txt | awk '{print $2}' | xargs strings | grep -o 'MOBSEC{[^}]*}'",
+    "osint-01": "set -- $(strings post_photo.png | grep -o '[0-9.]* N, [0-9.]* W' | tr -d ','); awk -F, -v la=$1 -v lo=-$3 'NR>1{d=($2-la)^2+($3-lo)^2; if(n==\"\"||d<b){b=d;n=$1}} END{print \"MOBSEC{\" n \"}\"}' gazetteer.csv",
+    "osint-02": "e=$(grep 'night_owl_77 <' git_log.txt | head -1 | grep -o '<[^>]*>' | tr -d '<>'); grep -A1 \"by $e\" pastes.txt | grep -o 'MOBSEC{[^}]*}'",
     "adv-03": "sleep 1; c=$(curl -s http://127.0.0.1:8091/old/creds.bak); curl -s -H \"Authorization: Basic $c\" -b level=admin http://127.0.0.1:8091/admin",
 }
 

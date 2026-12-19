@@ -1,3 +1,5 @@
+<p align="center"><img src="docs/logo.png" alt="MOBSEC logo" width="200"></p>
+
 # MOBSEC
 
 **Learn cybersecurity, practise on real labs and get help from an AI coach, entirely on your

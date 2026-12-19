@@ -1,5 +1,7 @@
 import 'dart:convert';
 
+import 'assessment.dart';
+
 /// The learning path: units of the curriculum (assets/mobsec/curriculum.json), each with its
 /// prerequisites, lessons and labs, and a mastery state computed from evidence only.
 ///
@@ -46,7 +48,17 @@ class Evidence {
   /// Units the placement test assessed (prerequisites satisfied, skipped by recommendations).
   /// Never mastery: [LearningPath.mastery] ignores it.
   final Set<String> assessed;
-  const Evidence({this.solvedAt = const {}, this.hints = const {}, this.wrong = const {}, this.lessons = const {}, this.assessed = const {}});
+  /// Unguided cases (lab → mixed?), the answers given after solving them (lab → question →
+  /// right?), and checkpoints of mixed cases (solved ids, wrong answers) with their counts.
+  final Map<String, bool> cases;
+  final Map<String, Map<String, bool>> reflections;
+  final Map<String, Set<String>> stageOk;
+  final Map<String, int> stageWrong, stageCount;
+  const Evidence({this.solvedAt = const {}, this.hints = const {}, this.wrong = const {}, this.lessons = const {}, this.assessed = const {},
+      this.cases = const {}, this.reflections = const {}, this.stageOk = const {}, this.stageWrong = const {}, this.stageCount = const {}});
+
+  /// A case not solved yet: nothing about it may name its unit or domain.
+  bool hidden(String lab) => cases.containsKey(lab) && !solvedAt.containsKey(lab);
 }
 
 /// The next thing to do, and why.
@@ -102,7 +114,12 @@ class LearningPath {
     return bad;
   }
 
-  bool _independent(String lab, Evidence e) => e.solvedAt.containsKey(lab) && (e.hints[lab] ?? 0) == 0 && (e.wrong[lab] ?? 0) < guessLimit;
+  /// Guided labs: solved, no hint, no guessing. Unguided cases: the full rubric
+  /// ([caseDemonstrated]); a correct flag alone is an assisted solve.
+  bool _independent(String lab, Evidence e) {
+    if (!e.cases.containsKey(lab)) return e.solvedAt.containsKey(lab) && (e.hints[lab] ?? 0) == 0 && (e.wrong[lab] ?? 0) < guessLimit;
+    return caseDemonstrated(lab, e, stages: e.stageCount[lab] ?? 0);
+  }
 
   Mastery mastery(Unit u, Evidence e, DateTime now) {
     final solved = u.labs.where(e.solvedAt.containsKey).toList();
@@ -146,7 +163,7 @@ class LearningPath {
     // 1. Struggling: a lab with repeated wrong flags and no solve → the unit's lesson, or an
     //    easier lab of the same unit.
     for (final u in units) {
-      final stuck = u.labs.where((l) => !e.solvedAt.containsKey(l) && (e.wrong[l] ?? 0) >= guessLimit).firstOrNull;
+      final stuck = u.labs.where((l) => !e.hidden(l) && !e.solvedAt.containsKey(l) && (e.wrong[l] ?? 0) >= guessLimit).firstOrNull;
       if (stuck == null) continue;
       final lesson = u.lessons.where((x) => !e.lessons.contains(x)).firstOrNull;
       if (lesson != null) {
@@ -190,13 +207,19 @@ class LearningPath {
     final u = candidates.first;
     final m = mastery(u, e, now);
     final lesson = u.lessons.where((x) => !e.lessons.contains(x)).firstOrNull;
-    if (m == Mastery.notStarted && lesson != null) {
+    if (m == Mastery.notStarted && lesson != null && !e.hidden(openLabs(u, e).first)) {
       return Step('lesson', u.id, lessonId: lesson, reason: {
         'en': u.prerequisites.isEmpty ? 'Start here: "${u.title['en']}" has no prerequisites.' : 'You have the prerequisites for "${u.title['en']}". Start with its lesson.',
         'fr': u.prerequisites.isEmpty ? 'Commence ici : « ${u.title['fr']} » n\'a pas de prérequis.' : 'Tu as les prérequis de « ${u.title['fr']} ». Commence par sa leçon.',
       });
     }
     final lab = openLabs(u, e).first;
+    if (e.hidden(lab)) {
+      return Step('lab', u.id, labId: lab, reason: const {
+        'en': 'An unguided case at your level. No category, no steps: working out what kind of problem it is, is part of the exercise.',
+        'fr': 'Un cas libre à ton niveau. Ni catégorie, ni étapes : comprendre de quel problème il s\'agit fait partie de l\'exercice.',
+      });
+    }
     final why = switch (m) {
       Mastery.assisted => {
           'en': 'You solved "${u.title['en']}" with help: solve "${title(lab)}" without hints to show it.',

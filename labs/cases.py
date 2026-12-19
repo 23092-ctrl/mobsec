@@ -1,0 +1,360 @@
+#!/usr/bin/env python3
+"""Unguided presentation ("cases") for every unguided lab in app/assets/mobsec/labs.json.
+
+An unguided lab is shown as a case: a neutral code, a scenario title and brief (artifacts,
+constraints, objective), and nothing that names its discipline or technique. It installs under
+/root/cases/<code>, not /root/labs/<id>. Its classification (domains, skills, unit) stays in the
+catalogue for tracking and recommendations; the app never shows it before the case is solved.
+
+After a solve the app asks five questions (problem, approach, tool, reasoning, explanation)
+before revealing the debrief; mastery needs them (app/lib/mobsec/cases.dart). Wrong options are
+taken from other cases of different domains, so a question never names this case's domain
+alone.
+
+Run after labs/evolution_labs.py and labs/mixed_labs.py (they rewrite their own entries):
+
+    python3 labs/cases.py
+"""
+import hashlib
+import json
+import os
+
+ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "app", "assets", "mobsec")
+
+
+def code(lab_id):
+    return "case-" + hashlib.sha256(("mobsec-case:" + lab_id).encode()).hexdigest()[:4]
+
+
+def t(en, fr):
+    return {"en": en, "fr": fr}
+
+
+# id: title, brief, domains, first (neutral) hint or None, problem, approach, tool, why,
+#     method steps (3, in order), concepts, techniques, alternatives
+CASES = {
+    "crypto-05": dict(
+        title=t("A line from an old dump", "Une ligne d'une vieille fuite"),
+        brief=t("leak.txt was posted publicly after a breach. words.txt is a list the team keeps. Recover the account's password using only these files. The flag is MOBSEC{the password}.",
+                "leak.txt a été publié après une fuite. words.txt est une liste que l'équipe garde. Retrouve le mot de passe du compte avec ces seuls fichiers. Le drapeau est MOBSEC{le mot de passe}."),
+        domains=["crypto", "passwords"], hint0=None,
+        problem=t("A password stored as a salted fast hash, chosen from a common list", "Un mot de passe stocké en empreinte rapide salée, choisi dans une liste courante"),
+        approach=t("Hash every candidate with the same salt and compare", "Hacher chaque candidat avec le même sel et comparer"),
+        tool="python3",
+        why=t("The salt is public and the hash is fast, so each guess costs one hash", "Le sel est public et l'empreinte rapide : chaque essai coûte un calcul"),
+        steps=t(["Read the salt and the hash in leak.txt", "Hash salt + each word of words.txt", "Keep the word whose hash matches"],
+                ["Lire le sel et l'empreinte dans leak.txt", "Hacher sel + chaque mot de words.txt", "Garder le mot dont l'empreinte correspond"]),
+        concepts=t(["salted hash", "dictionary attack", "fast vs slow password hashes"], ["empreinte salée", "attaque par dictionnaire", "hachage rapide ou lent"]),
+        techniques=t(["Dictionary attack: the password came from a list, so the list is the search space"], ["Attaque par dictionnaire : le mot de passe vient d'une liste, la liste est l'espace de recherche"]),
+        alternatives=t("hashcat or john with the salt format; a slow hash (bcrypt, argon2) would make each guess costly.", "hashcat ou john avec le format du sel ; une empreinte lente (bcrypt, argon2) rendrait chaque essai coûteux.")),
+    "pass-03": dict(
+        title=t("The archive nobody can open", "L'archive que personne n'ouvre"),
+        brief=t("secret.zip was found on a departed colleague's desk, next to words.txt. Get what is inside; the flag is there.",
+                "secret.zip a été trouvée sur le bureau d'un collègue parti, à côté de words.txt. Récupère son contenu ; le drapeau y est."),
+        domains=["passwords"], hint0=None,
+        problem=t("An archive protected by a weak password taken from a list", "Une archive protégée par un mot de passe faible tiré d'une liste"),
+        approach=t("Try each word of the list as the archive's password", "Essayer chaque mot de la liste comme mot de passe de l'archive"),
+        tool="unzip",
+        why=t("An archive can be tried offline, without any limit on attempts", "Une archive s'essaie hors ligne, sans limite de tentatives"),
+        steps=t(["Notice the archive asks for a password", "Loop over words.txt with unzip -P", "Read the extracted file"],
+                ["Voir que l'archive demande un mot de passe", "Boucler sur words.txt avec unzip -P", "Lire le fichier extrait"]),
+        concepts=t(["offline guessing", "archive encryption"], ["essais hors ligne", "chiffrement d'archive"]),
+        techniques=t(["Wordlist attack on the archive: no lockout offline"], ["Attaque par liste sur l'archive : aucun blocage hors ligne"]),
+        alternatives=t("zip2john + john, or fcrackzip.", "zip2john + john, ou fcrackzip.")),
+    "web-09": dict(
+        title=t("The member area on 8089", "L'espace membre sur 8089"),
+        brief=t("Start the case: a small member site answers on 127.0.0.1:8089. You are an ordinary visitor. Reach what only its administrator sees.",
+                "Démarre le cas : un petit site membre répond sur 127.0.0.1:8089. Tu es un visiteur ordinaire. Atteins ce que seul son administrateur voit."),
+        domains=["web", "crypto"], hint0=None,
+        problem=t("The server trusts a session value the client controls (encoded, not signed)", "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)"),
+        approach=t("Decode the session value, change who you are, send it back", "Décoder la valeur de session, changer d'identité, la renvoyer"),
+        tool="curl",
+        why=t("Without a signature or server-side session, whatever the client sends is believed", "Sans signature ni session côté serveur, tout ce que le client envoie est cru"),
+        steps=t(["Get a session value as a visitor", "Decode it and replace the user with admin", "Send the modified value and read the page"],
+                ["Obtenir une valeur de session en visiteur", "La décoder et remplacer l'utilisateur par admin", "Renvoyer la valeur modifiée et lire la page"]),
+        concepts=t(["encoding is not signing", "client-side trust", "session tokens"], ["encoder n'est pas signer", "confiance côté client", "jetons de session"]),
+        techniques=t(["Token tampering: the token's content decides your role"], ["Falsification de jeton : son contenu décide ton rôle"]),
+        alternatives=t("python3 with urllib; the fix is a signed token (HMAC) or a server-side session.", "python3 avec urllib ; la correction est un jeton signé (HMAC) ou une session côté serveur.")),
+    "net-01": dict(
+        title=t("Something is awake", "Quelque chose est réveillé"),
+        brief=t("Start the case. A program on this phone now waits for visitors on 127.0.0.1. Find it and get it to hand over the flag.",
+                "Démarre le cas. Un programme de ce téléphone attend maintenant des visiteurs sur 127.0.0.1. Trouve-le et obtiens de lui le drapeau."),
+        domains=["networking"], hint0=None,
+        problem=t("An unknown local service that answers a simple text command", "Un service local inconnu qui répond à une commande texte simple"),
+        approach=t("List listening ports, connect, read its greeting and answer it", "Lister les ports en écoute, se connecter, lire son accueil et y répondre"),
+        tool="nc",
+        why=t("A service tells you what it expects once you talk to it", "Un service dit ce qu'il attend dès qu'on lui parle"),
+        steps=t(["Find the listening port", "Connect to it and read the greeting", "Send the expected word and read the reply"],
+                ["Trouver le port en écoute", "S'y connecter et lire l'accueil", "Envoyer le mot attendu et lire la réponse"]),
+        concepts=t(["ports and listening sockets", "banner grabbing", "text protocols"], ["ports et sockets en écoute", "lecture de bannière", "protocoles texte"]),
+        techniques=t(["Service discovery then manual protocol interaction"], ["Découverte de service puis dialogue manuel"]),
+        alternatives=t("ss -tln or netstat to find it, python3 sockets to talk to it.", "ss -tln ou netstat pour le trouver, sockets python3 pour lui parler.")),
+    "net-06": dict(
+        title=t("A recording from the office", "Un enregistrement du bureau"),
+        brief=t("ftp.pcap was recorded on the office network last week. A secret crossed the wire during it. Recover the secret; it is the flag.",
+                "ftp.pcap a été enregistré sur le réseau du bureau la semaine dernière. Un secret y a circulé. Retrouve-le ; c'est le drapeau."),
+        domains=["networking", "forensics"], hint0=None,
+        problem=t("A clear-text login whose password was split across several packets", "Une connexion en clair dont le mot de passe est coupé en plusieurs paquets"),
+        approach=t("Read the recorded payloads in order and join the pieces", "Lire les contenus enregistrés dans l'ordre et recoller les morceaux"),
+        tool="tcpdump",
+        why=t("The protocol sends credentials unencrypted; only the packet split hides them", "Le protocole envoie les identifiants sans chiffrement ; seul le découpage les cache"),
+        steps=t(["Print the capture's payloads as text", "Find the login exchange", "Join the parts of the password"],
+                ["Afficher les contenus de la capture en texte", "Trouver l'échange de connexion", "Recoller les parties du mot de passe"]),
+        concepts=t(["clear-text protocols", "TCP segmentation", "packet captures"], ["protocoles en clair", "segmentation TCP", "captures réseau"]),
+        techniques=t(["Payload reading and stream reassembly"], ["Lecture des contenus et réassemblage du flux"]),
+        alternatives=t("tshark's follow tcp stream, or strings on the file.", "« follow tcp stream » de tshark, ou strings sur le fichier.")),
+    "cont-02": dict(
+        title=t("Review before deploy", "Relecture avant mise en ligne"),
+        brief=t("The team deploys docker-compose.yml tonight. Security asked one question: can a single service take over the machine that runs it? Answer with MOBSEC{<service name>_<what it adds>}.",
+                "L'équipe déploie docker-compose.yml ce soir. La sécurité pose une question : un seul service peut-il prendre la machine qui l'exécute ? Réponds avec MOBSEC{<nom du service>_<ce qu'il ajoute>}."),
+        domains=["containers", "privesc"],
+        hint0=t("Read the file service by service and ask, for each one, what it is allowed to do outside itself.",
+                "Lis le fichier service par service et demande-toi, pour chacun, ce qu'il a le droit de faire hors de lui-même."),
+        problem=t("A service runs privileged and adds a powerful capability, breaking isolation", "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe"),
+        approach=t("Review each service's security settings in the configuration", "Relire les réglages de sécurité de chaque service dans la configuration"),
+        tool="grep",
+        why=t("Those settings give the service nearly the host's full power", "Ces réglages donnent au service presque tout le pouvoir de l'hôte"),
+        steps=t(["List the services", "Check each one's privileged, cap_add and mounts", "Name the service and what it adds"],
+                ["Lister les services", "Vérifier privileged, cap_add et montages de chacun", "Nommer le service et ce qu'il ajoute"]),
+        concepts=t(["container isolation", "Linux capabilities", "configuration review"], ["isolation des conteneurs", "capacités Linux", "relecture de configuration"]),
+        techniques=t(["Static configuration review: no need to run anything"], ["Relecture statique de configuration : rien à exécuter"]),
+        alternatives=t("A linter or policy checker for compose files (for example rules that forbid privileged: true).", "Un linter ou vérificateur de règles pour compose (par exemple interdire privileged: true).")),
+    "mob-02": dict(
+        title=t("A copy of a phone folder", "La copie d'un dossier de téléphone"),
+        brief=t("A rooted test phone gave us a copy of an app's private folder. The developers say everything sensitive is protected. Check the claim and recover the backup code.",
+                "Un téléphone de test rooté nous a donné la copie du dossier privé d'une app. Les développeurs disent que tout ce qui est sensible est protégé. Vérifie et retrouve le code de secours."),
+        domains=["mobile", "crypto"],
+        hint0=t("List everything in the folder and open the small text files first: what does the app remember about its user?",
+                "Liste tout le dossier et ouvre d'abord les petits fichiers texte : que retient l'app de son utilisateur ?"),
+        problem=t("Secrets kept in the app's settings files, only encoded", "Des secrets gardés dans les fichiers de réglages de l'app, seulement encodés"),
+        approach=t("Read the stored settings and decode their values", "Lire les réglages stockés et décoder leurs valeurs"),
+        tool="base64",
+        why=t("Encoding has no key: anyone with the files can reverse it", "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse"),
+        steps=t(["Find the settings files in the folder", "Spot the value that looks encoded", "Decode it"],
+                ["Trouver les fichiers de réglages", "Repérer la valeur qui semble encodée", "La décoder"]),
+        concepts=t(["app private storage", "encoding is not encryption", "rooted-device threat model"], ["stockage privé des apps", "encoder n'est pas chiffrer", "menace d'un appareil rooté"]),
+        techniques=t(["Local data review of the app's folder"], ["Revue des données locales du dossier de l'app"]),
+        alternatives=t("adb backup / run-as on a debuggable app; the fix is the platform keystore and encrypted storage.", "adb backup / run-as sur une app debuggable ; la correction est le keystore et un stockage chiffré.")),
+    "osint-02": dict(
+        title=t("Night owls", "Oiseaux de nuit"),
+        brief=t("All data here is fictional. Three sources mention people called night owl. Which paste was written by the forum user night_owl_77? Its note is the flag.",
+                "Toutes les données sont fictives. Trois sources parlent de gens appelés night owl. Quel message a été écrit par l'utilisateur du forum night_owl_77 ? Sa note est le drapeau."),
+        domains=["osint"],
+        hint0=t("For each source, write down which identifiers it shows: names, addresses, dates.",
+                "Pour chaque source, note les identifiants qu'elle montre : noms, adresses, dates."),
+        problem=t("Look-alike identities; only a shared identifier links the accounts", "Des identités ressemblantes ; seul un identifiant commun relie les comptes"),
+        approach=t("Pivot from the user name to an identifier it uses, then to what that identifier signed", "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé"),
+        tool="grep",
+        why=t("A reused identifier is evidence; a similar name is not", "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas"),
+        steps=t(["Confirm the user in the forum data", "Find the address that user commits with", "Find the paste signed by exactly that address"],
+                ["Confirmer l'utilisateur dans les données du forum", "Trouver l'adresse de ses commits", "Trouver le message signé par exactement cette adresse"]),
+        concepts=t(["pivoting on identifiers", "impersonation", "evidence vs resemblance"], ["pivot sur identifiants", "usurpation", "preuve ou ressemblance"]),
+        techniques=t(["Identifier pivoting across sources"], ["Pivot d'identifiants entre sources"]),
+        alternatives=t("jq on the forum JSON, then the same pivot.", "jq sur le JSON du forum, puis le même pivot.")),
+    "forensics-01": dict(
+        title=t("Holiday photo", "Photo de vacances"),
+        brief=t("holiday.png was shared online. What does it reveal besides the picture? The flag is in it.",
+                "holiday.png a été partagée en ligne. Que révèle-t-elle à part l'image ? Le drapeau y est."),
+        domains=["forensics"], hint0=None,
+        problem=t("Readable text stored inside the image file", "Du texte lisible stocké dans le fichier image"),
+        approach=t("List the readable text inside the file", "Lister le texte lisible dans le fichier"),
+        tool="strings",
+        why=t("A file can carry text that the picture never shows", "Un fichier peut porter du texte que l'image ne montre jamais"),
+        steps=t(["Look at the file beyond the picture", "Extract its readable strings", "Find the flag among them"],
+                ["Regarder le fichier au-delà de l'image", "Extraire ses chaînes lisibles", "Y trouver le drapeau"]),
+        concepts=t(["file metadata", "embedded text"], ["métadonnées de fichier", "texte embarqué"]),
+        techniques=t(["String extraction from a binary file"], ["Extraction de chaînes d'un fichier binaire"]),
+        alternatives=t("exiftool for metadata, or xxd to read the bytes.", "exiftool pour les métadonnées, ou xxd pour lire les octets.")),
+    "forensics-02": dict(
+        title=t("The report that won't open", "Le rapport qui ne s'ouvre pas"),
+        brief=t("report.pdf will not open in any PDF reader. What is it? The flag is inside.",
+                "report.pdf ne s'ouvre dans aucun lecteur PDF. Qu'est-ce que c'est ? Le drapeau est dedans."),
+        domains=["forensics"], hint0=None,
+        problem=t("A file whose name lies about its format", "Un fichier dont le nom ment sur son format"),
+        approach=t("Identify the format from the content, then open it with the right tool", "Identifier le format par le contenu, puis l'ouvrir avec le bon outil"),
+        tool="file",
+        why=t("A name is a label; the first bytes say what a file is", "Un nom est une étiquette ; les premiers octets disent ce qu'est un fichier"),
+        steps=t(["Ask what the file really is", "Open it as that format", "Read what it contains"],
+                ["Demander ce qu'est vraiment le fichier", "L'ouvrir dans ce format", "Lire son contenu"]),
+        concepts=t(["file signatures (magic bytes)", "extension vs content"], ["signatures de fichiers", "extension ou contenu"]),
+        techniques=t(["Format identification by signature"], ["Identification du format par signature"]),
+        alternatives=t("xxd | head to read the first bytes yourself.", "xxd | head pour lire soi-même les premiers octets.")),
+    "forensics-04": dict(
+        title=t("A heavy kitten", "Un chaton bien lourd"),
+        brief=t("cat.png is much bigger than such a tiny image should be. Find out why.",
+                "cat.png est bien plus gros qu'une si petite image ne devrait l'être. Trouve pourquoi."),
+        domains=["forensics"], hint0=None,
+        problem=t("Another file glued after the end of the image", "Un autre fichier collé après la fin de l'image"),
+        approach=t("Look past the image's end for another file and extract it", "Chercher un autre fichier après la fin de l'image et l'extraire"),
+        tool="unzip",
+        why=t("Viewers stop at the image's end; the extra bytes stay invisible", "Les visionneuses s'arrêtent à la fin de l'image ; les octets en plus restent invisibles"),
+        steps=t(["Compare the size with what the image needs", "Find a second file signature in the bytes", "Extract that second file"],
+                ["Comparer la taille à ce que l'image demande", "Trouver une seconde signature dans les octets", "Extraire ce second fichier"]),
+        concepts=t(["appended data", "file signatures", "polyglot files"], ["données ajoutées", "signatures de fichiers", "fichiers polyglottes"]),
+        techniques=t(["Carving: extracting a file hidden inside another"], ["Carving : extraire un fichier caché dans un autre"]),
+        alternatives=t("binwalk, or xxd to find the second signature by hand.", "binwalk, ou xxd pour trouver la seconde signature à la main.")),
+    "mal-02": dict(
+        title=t("Fifteen files in quarantine", "Quinze fichiers en quarantaine"),
+        brief=t("15 files were quarantined this morning. iocs.txt is what partner teams already confirmed. Which file is a confirmed bad one? Its content holds the flag.",
+                "15 fichiers ont été mis en quarantaine ce matin. iocs.txt est ce que des équipes partenaires ont déjà confirmé. Quel fichier est confirmé mauvais ? Son contenu porte le drapeau."),
+        domains=["malware", "crypto"],
+        hint0=t("Look at what iocs.txt actually contains, then make the files comparable with it.",
+                "Regarde ce que contient vraiment iocs.txt, puis rends les fichiers comparables avec lui."),
+        problem=t("A known-bad file must be found by its fingerprint, despite misleading names", "Un fichier connu mauvais se trouve par son empreinte, malgré des noms trompeurs"),
+        approach=t("Compute every file's fingerprint and match it against the indicators", "Calculer l'empreinte de chaque fichier et la comparer aux indicateurs"),
+        tool="sha256sum",
+        why=t("A fingerprint depends on content only, never on the name", "Une empreinte ne dépend que du contenu, jamais du nom"),
+        steps=t(["See that the indicators are SHA-256 values", "Hash every quarantined file", "Match, then read the matching file"],
+                ["Voir que les indicateurs sont des SHA-256", "Hacher chaque fichier en quarantaine", "Faire correspondre, puis lire le fichier trouvé"]),
+        concepts=t(["indicators of compromise", "hash matching", "misleading names"], ["indicateurs de compromission", "correspondance d'empreintes", "noms trompeurs"]),
+        techniques=t(["IOC matching by hash, without executing anything"], ["Correspondance d'IOC par empreinte, sans rien exécuter"]),
+        alternatives=t("A scanner with the feed loaded (for example YARA or ClamAV signatures).", "Un scanner chargé avec le flux (par exemple des signatures YARA ou ClamAV).")),
+    "adv-01": dict(
+        title=t("One password only", "Un seul mot de passe"),
+        brief=t("checker.py accepts exactly one password, which is the flag. Find it without guessing.",
+                "checker.py n'accepte qu'un mot de passe, qui est le drapeau. Trouve-le sans deviner."),
+        domains=["reversing", "programming"], hint0=None,
+        problem=t("A reversible transformation of the password, stored in the code", "Une transformation réversible du mot de passe, stockée dans le code"),
+        approach=t("Read the code and apply each step backwards", "Lire le code et appliquer chaque étape à l'envers"),
+        tool="python3",
+        why=t("Each step has an inverse, so the stored constants lead back to the password", "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe"),
+        steps=t(["Read how the input is transformed", "Write the inverse of each step", "Apply them in reverse order to the constants"],
+                ["Lire comment l'entrée est transformée", "Écrire l'inverse de chaque étape", "Les appliquer en ordre inverse aux constantes"]),
+        concepts=t(["reverse engineering", "invertible operations"], ["rétro-ingénierie", "opérations inversibles"]),
+        techniques=t(["Static reversing of a checker"], ["Rétro-ingénierie statique d'un vérificateur"]),
+        alternatives=t("A constraint solver (z3) on the same equations.", "Un solveur de contraintes (z3) sur les mêmes équations.")),
+    "adv-02": dict(
+        title=t("A picture between two accounts", "Une image entre deux comptes"),
+        brief=t("image.ppm was exchanged between two accounts under watch. Investigators believe it carries a message. Recover it; it is the flag.",
+                "image.ppm a été échangée entre deux comptes surveillés. Les enquêteurs pensent qu'elle porte un message. Retrouve-le ; c'est le drapeau."),
+        domains=["forensics", "programming"],
+        hint0=t("Before writing any code, describe the file: its format, its header, and what the bytes after the header look like.",
+                "Avant d'écrire du code, décris le fichier : son format, son en-tête, et l'allure des octets après l'en-tête."),
+        problem=t("A message hidden in the lowest bit of each colour byte", "Un message caché dans le bit de poids faible de chaque octet de couleur"),
+        approach=t("Collect the lowest bit of each pixel byte and regroup them by 8", "Récupérer le bit faible de chaque octet de pixel et les regrouper par 8"),
+        tool="python3",
+        why=t("Changing the last bit of a colour is invisible but carries one bit", "Changer le dernier bit d'une couleur est invisible mais porte un bit"),
+        steps=t(["Skip the header to reach the pixel bytes", "Take the lowest bit of each byte", "Group the bits by 8 into characters"],
+                ["Passer l'en-tête pour atteindre les pixels", "Prendre le bit faible de chaque octet", "Grouper les bits par 8 en caractères"]),
+        concepts=t(["steganography", "least significant bit", "raw image formats"], ["stéganographie", "bit de poids faible", "formats d'image bruts"]),
+        techniques=t(["LSB extraction"], ["Extraction des bits faibles"]),
+        alternatives=t("zsteg or stegsolve for common formats.", "zsteg ou stegsolve pour les formats courants.")),
+    "adv-03": dict(
+        title=t("The ops portal", "Le portail ops"),
+        brief=t("Start the case: the operations portal answers on 127.0.0.1:8091. You have no account. Get into /admin.",
+                "Démarre le cas : le portail des opérations répond sur 127.0.0.1:8091. Tu n'as pas de compte. Entre dans /admin."),
+        domains=["web"], hint0=None,
+        problem=t("Several small mistakes that chain: an exposed backup with credentials and a trusted cookie", "Plusieurs petites erreurs qui s'enchaînent : une sauvegarde exposée avec des identifiants et un cookie cru"),
+        approach=t("Explore forgotten paths, reuse what they leak, adjust what the client controls", "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle"),
+        tool="curl",
+        why=t("Each mistake looks minor alone; chained they open the door", "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte"),
+        steps=t(["Find the forgotten backup", "Use the credentials it holds", "Set the access cookie the portal trusts"],
+                ["Trouver la sauvegarde oubliée", "Utiliser les identifiants qu'elle contient", "Poser le cookie d'accès que le portail croit"]),
+        concepts=t(["information disclosure", "credential reuse", "client-side trust", "bug chaining"], ["divulgation d'informations", "réutilisation d'identifiants", "confiance côté client", "enchaînement de failles"]),
+        techniques=t(["Recon, then chaining small weaknesses"], ["Reconnaissance, puis enchaînement de petites faiblesses"]),
+        alternatives=t("python3 requests; a directory brute-forcer to find old paths.", "python3 requests ; un outil de découverte de chemins pour trouver les anciens.")),
+    "mix-01": dict(
+        title=t("Saturday night at the shop", "Samedi soir à la boutique"),
+        brief=t("Saturday 03:12, the shop's monitoring raised an alert and went quiet. You have the shop server's access.log and its uploads/ folder, copied at 04:00. Find out what happened and what was taken; the flag is in what was taken. Work on the copies only; nothing needs a network.",
+                "Samedi 03:12, la surveillance de la boutique a lancé une alerte puis s'est tue. Tu as access.log du serveur de la boutique et son dossier uploads/, copiés à 04:00. Trouve ce qui s'est passé et ce qui a été pris ; le drapeau est dans ce qui a été pris. Travaille sur les copies ; rien ne demande de réseau."),
+        domains=["logs", "web", "forensics", "malware", "crypto"], hint0=None,
+        problem=t("An intruder uploaded a disguised archive with an encoded script; the stolen data is protected by a one-byte key", "Un intrus a envoyé une archive déguisée avec un script encodé ; les données volées sont protégées par une clé d'un octet"),
+        approach=t("Trace the visitor in the log, identify their upload's real format, decode the script without running it, apply its key", "Suivre le visiteur dans le journal, identifier le vrai format de son envoi, décoder le script sans l'exécuter, appliquer sa clé"),
+        tool="grep, file, base64, python3",
+        why=t("Each stage gives the input of the next: address → upload → script → key", "Chaque étape donne l'entrée de la suivante : adresse → envoi → script → clé"),
+        steps=t(["Find the intruder's address and their upload in the log", "Recognise the upload as an archive and open it", "Decode the script statically and apply its key to the loot"],
+                ["Trouver l'adresse de l'intrus et son envoi dans le journal", "Reconnaître l'envoi comme une archive et l'ouvrir", "Décoder le script sans l'exécuter et appliquer sa clé au butin"]),
+        concepts=t(["web log analysis", "file signatures", "static analysis", "indicators of compromise", "XOR"], ["analyse de journaux web", "signatures de fichiers", "analyse statique", "indicateurs de compromission", "XOR"]),
+        techniques=t(["Log triage: isolate the one visitor who probes, uploads, then fetches", "Signature check: the photo is an archive", "Static decoding: base64 then gzip, never executed", "XOR with the key the script names"],
+                     ["Tri des journaux : isoler le visiteur qui sonde, envoie, puis récupère", "Signature : la photo est une archive", "Décodage statique : base64 puis gzip, jamais exécuté", "XOR avec la clé que le script nomme"]),
+        alternatives=t("awk to count requests per address; xxd for signatures; CyberChef-style decoding in python3.", "awk pour compter les requêtes par adresse ; xxd pour les signatures ; décodage façon CyberChef en python3.")),
+    "mix-02": dict(
+        title=t("The gateway session", "La session de la passerelle"),
+        brief=t("Monday morning, the gateway team found a session nobody remembers opening. You have the gateway's auth.log, a copy of /home and the company's banned-password list. The flag is MOBSEC{<the password the intruder used>}. All names and addresses are fictional.",
+                "Lundi matin, l'équipe de la passerelle a trouvé une session que personne ne se souvient d'avoir ouverte. Tu as auth.log de la passerelle, une copie de /home et la liste des mots de passe interdits. Le drapeau est MOBSEC{<le mot de passe utilisé par l'intrus>}. Noms et adresses sont fictifs."),
+        domains=["logs", "forensics", "passwords", "crypto"], hint0=None,
+        problem=t("A guessed password led into one account, whose backup holds that password's salted hash", "Un mot de passe deviné a ouvert un compte, dont la sauvegarde contient l'empreinte salée de ce mot de passe"),
+        approach=t("Find the unexpected success after many failures, identify the backup's real format, test the list against the salted hash", "Trouver la réussite inattendue après de nombreux échecs, identifier le vrai format de la sauvegarde, tester la liste contre l'empreinte salée"),
+        tool="grep, file, gunzip, python3",
+        why=t("The log names the account, the file reveals the hash, the list holds the candidates", "Le journal nomme le compte, le fichier livre l'empreinte, la liste contient les candidats"),
+        steps=t(["Find the account opened after a run of failures from one address", "Recognise its backup.dat as compressed and read it", "Hash the list's words with the salt and compare"],
+                ["Trouver le compte ouvert après une série d'échecs depuis une adresse", "Reconnaître son backup.dat comme compressé et le lire", "Hacher les mots de la liste avec le sel et comparer"]),
+        concepts=t(["authentication logs", "brute force", "file signatures", "salted hashes", "dictionary attack"], ["journaux d'authentification", "force brute", "signatures de fichiers", "empreintes salées", "attaque par dictionnaire"]),
+        techniques=t(["Log triage: failures then a success from the same source", "Signature check: .dat is gzip", "Dictionary attack with the known salt"],
+                     ["Tri des journaux : échecs puis réussite depuis la même source", "Signature : .dat est du gzip", "Attaque par dictionnaire avec le sel connu"]),
+        alternatives=t("john with a custom salted format; zcat instead of gunzip.", "john avec un format salé personnalisé ; zcat au lieu de gunzip.")),
+}
+
+QUESTIONS = {
+    "problem": t("What was the actual problem in this case?", "Quel était le vrai problème de ce cas ?"),
+    "approach": t("Which approach solves it?", "Quelle approche le résout ?"),
+    "tool": t("Which tool did the key step?", "Quel outil a fait l'étape clé ?"),
+    "why": t("Why does that approach work?", "Pourquoi cette approche fonctionne-t-elle ?"),
+    "explain": t("Which order of steps explains the solve?", "Quel ordre d'étapes explique la résolution ?"),
+}
+
+
+def rank(seed, items):
+    return sorted(items, key=lambda x: hashlib.sha256((seed + "|" + json.dumps(x, ensure_ascii=False)).encode()).hexdigest())
+
+
+def mcq(lab_id, key, right, pool):
+    """Right answer + 3 wrong ones from cases sharing no domain, in a stable shuffled order."""
+    wrong = rank(lab_id + key, pool)[:3]
+    opts = rank(lab_id + key + "order", [right] + wrong)
+    return {"key": key, "q": QUESTIONS[key], "options": {"en": [o["en"] for o in opts], "fr": [o["fr"] for o in opts]},
+            "answer": opts.index(right)}
+
+
+def assess(lab_id, c):
+    others = [(i, o) for i, o in CASES.items() if i != lab_id and not set(o["domains"]) & set(c["domains"])]
+    out = []
+    for key in ("problem", "approach", "why"):
+        pool = [o[key] for _, o in others if o[key] != c[key]]
+        out.append(mcq(lab_id, key, c[key], pool))
+    tools = sorted({o["tool"] for _, o in others if o["tool"] != c["tool"]})
+    out.append(mcq(lab_id, "tool", t(c["tool"], c["tool"]), [t(x, x) for x in tools]))
+    # Explanation: the right order of this case's own three steps against three wrong orders.
+    en, fr = c["steps"]["en"], c["steps"]["fr"]
+    orders = [(0, 1, 2), (1, 0, 2), (2, 1, 0), (0, 2, 1), (1, 2, 0), (2, 0, 1)]
+    def as_text(o, s):
+        return " → ".join(s[i] for i in o)
+    right = t(as_text(orders[0], en), as_text(orders[0], fr))
+    wrong = [t(as_text(o, en), as_text(o, fr)) for o in orders[1:]]
+    out.append(mcq(lab_id, "explain", right, wrong))
+    return out
+
+
+def main():
+    path = os.path.join(ASSETS, "labs.json")
+    cat = json.load(open(path, encoding="utf-8"))
+    unguided = {m["id"] for m in cat["labs"] if m["mode"] == "unguided"}
+    missing, extra = unguided - set(CASES), set(CASES) - unguided
+    assert not missing and not extra, (missing, extra)
+    for m in cat["labs"]:
+        c = CASES.get(m["id"])
+        if not c:
+            m.pop("case", None)
+            m.pop("debrief", None)
+            m.pop("assess", None)
+            continue
+        hints = m.get("hints") or {"en": [], "fr": []}
+        if c["hint0"]:
+            # Prepend once: the neutral hint comes first, the existing ones follow.
+            base = m.get("case", {}).get("base_hints", hints)
+            m["hints"] = {lang: [c["hint0"][lang]] + base[lang] for lang in ("en", "fr")}
+        else:
+            base = m.get("case", {}).get("base_hints", hints)
+        m["case"] = {"code": code(m["id"]), "title": c["title"], "brief": c["brief"], "domains": c["domains"], "base_hints": base}
+        m["debrief"] = {"concepts": c["concepts"], "techniques": c["techniques"], "alternatives": c["alternatives"],
+                        "steps": c["steps"]}
+        m["assess"] = assess(m["id"], c)
+    codes = [m["case"]["code"] for m in cat["labs"] if "case" in m]
+    assert len(codes) == len(set(codes)), "case codes collide"
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump(cat, fh, ensure_ascii=False, indent=1)
+    print(f"{len(codes)} unguided cases: {', '.join(sorted(codes))}")
+
+
+if __name__ == "__main__":
+    main()

@@ -127,7 +127,15 @@ class PathScreen extends StatelessWidget {
                   Navigator.push(context, MaterialPageRoute(builder: (_) => LessonScreen(lesson: l)));
                 },
               ),
-          for (final id in u.labs)
+          // Unsolved cases are not named here: the unit would give away their category.
+          if (u.labs.where((id) => p.evidence.hidden(id)).length case final n when n > 0)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              leading: const Icon(Icons.help_outline, color: Ide.textMuted),
+              title: Text(tr('$n unguided case(s) also count here', '$n cas libre(s) comptent aussi ici')),
+              subtitle: Text(tr('Named after you solve them, to keep the investigation open.', 'Nommés après résolution, pour garder l\'enquête ouverte.')),
+            ),
+          for (final id in u.labs.where((id) => !p.evidence.hidden(id)))
             if (LabManager.instance.byId(id) case final lab?)
               ListTile(
                 contentPadding: EdgeInsets.zero,

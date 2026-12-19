@@ -5,7 +5,7 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mobcode/mobsec/native.dart';
 
-/// The evolution labs (mobile, containers, malware, OSINT) and the tutor that serves their hints.
+/// The evolution labs (mobile, containers, malware, OSINT, mixed investigations) and the tutor that serves their hints.
 void main() {
   final labs = (jsonDecode(File('assets/mobsec/labs.json').readAsStringSync())['labs'] as List).cast<Map<String, dynamic>>();
   final evo = labs.where((l) => l.containsKey('domain')).toList();
@@ -13,10 +13,12 @@ void main() {
 
   test('four new families, two labs each, at more than one level', () {
     final byDomain = <String, List<String>>{};
-    for (final l in evo) {
+    for (final l in evo.where((l) => l['domain'] != 'mixed')) {
       byDomain.putIfAbsent(l['domain'] as String, () => []).add(l['id'] as String);
     }
     expect(byDomain.keys.toSet(), {'mobile', 'containers', 'malware', 'osint'});
+    // The mixed investigations (mix-01, mix-02) share the field and every other check below.
+    expect(evo.where((l) => l['domain'] == 'mixed').map((l) => l['id']).toSet(), {'mix-01', 'mix-02'});
     expect(byDomain.values.every((v) => v.length >= 2), isTrue);
     expect({for (final l in evo) l['level']}.length, greaterThan(1));
   });

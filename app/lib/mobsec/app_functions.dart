@@ -2,6 +2,7 @@ import 'dart:io';
 
 import '../linuxenv/linux_env.dart';
 import 'native.dart';
+import 'labs.dart';
 import 'progress.dart';
 import 'toolbox.dart';
 
@@ -21,7 +22,7 @@ class AppFunctions {
         final lab = Progress.instance.currentLab;
         return lab == null
             ? 'lab=none'
-            : 'lab=${lab.id} title="${lab.title}" status=${lab.status} port=${lab.port} mode=${lab.mode}';
+            : 'lab=${LabManager.instance.byId(lab.id) == null ? lab.id : shownId(LabManager.instance.byId(lab.id)!)} title="${lab.title}" status=${lab.status} port=${lab.port} mode=${lab.mode}';
       case 'get_learning_progress':
         final pr = Progress.instance;
         final step = pr.nextStep();
@@ -29,8 +30,11 @@ class AppFunctions {
         if (step != null && unit != null) {
           // A lesson step still names the unit's next lab: the model's facts are about labs.
           final lab = step.labId ?? pr.path!.openLabs(unit, pr.evidence).firstOrNull ?? '';
-          final title = pr.catalogue.where((c) => c.$1 == lab).firstOrNull?.$2 ?? lab;
-          return 'solved=${pr.solvedAt.length} weakest=${unit.skill} next=$lab next_title="$title"';
+          final l = LabManager.instance.byId(lab);
+          final title = l == null ? lab : shownTitle(l, 'en');
+          // An unsolved case: neither its id nor its unit's skill may name its category.
+          final hidden = l != null && concealed(l);
+          return 'solved=${pr.solvedAt.length} weakest=${hidden ? 'unknown' : unit.skill} next=${l == null ? lab : shownId(l)} next_title="$title"';
         }
         final p = pr.summary();
         return 'solved=${p.solved} weakest=${p.weakest} next=${p.nextId} next_title="${p.nextTitle}"';

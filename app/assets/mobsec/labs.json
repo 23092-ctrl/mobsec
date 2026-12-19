@@ -635,7 +635,176 @@
    "flag_sha256": "c6725853280c63c8cfef466f9788b7d67588bff1f14d78c5bfb99a8f4116ebe6",
    "archive": "labs/crypto-05.tar.gz",
    "archive_sha256": "652c1998db4e06d99a60049db3284a50c4762ef7e23e73d18da0badacd15399c",
-   "size_kb": 0.7
+   "size_kb": 0.7,
+   "case": {
+    "code": "case-2cc3",
+    "title": {
+     "en": "A line from an old dump",
+     "fr": "Une ligne d'une vieille fuite"
+    },
+    "brief": {
+     "en": "leak.txt was posted publicly after a breach. words.txt is a list the team keeps. Recover the account's password using only these files. The flag is MOBSEC{the password}.",
+     "fr": "leak.txt a été publié après une fuite. words.txt est une liste que l'équipe garde. Retrouve le mot de passe du compte avec ces seuls fichiers. Le drapeau est MOBSEC{le mot de passe}."
+    },
+    "domains": [
+     "crypto",
+     "passwords"
+    ],
+    "base_hints": {
+     "en": [],
+     "fr": []
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "salted hash",
+      "dictionary attack",
+      "fast vs slow password hashes"
+     ],
+     "fr": [
+      "empreinte salée",
+      "attaque par dictionnaire",
+      "hachage rapide ou lent"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Dictionary attack: the password came from a list, so the list is the search space"
+     ],
+     "fr": [
+      "Attaque par dictionnaire : le mot de passe vient d'une liste, la liste est l'espace de recherche"
+     ]
+    },
+    "alternatives": {
+     "en": "hashcat or john with the salt format; a slow hash (bcrypt, argon2) would make each guess costly.",
+     "fr": "hashcat ou john avec le format du sel ; une empreinte lente (bcrypt, argon2) rendrait chaque essai coûteux."
+    },
+    "steps": {
+     "en": [
+      "Read the salt and the hash in leak.txt",
+      "Hash salt + each word of words.txt",
+      "Keep the word whose hash matches"
+     ],
+     "fr": [
+      "Lire le sel et l'empreinte dans leak.txt",
+      "Hacher sel + chaque mot de words.txt",
+      "Garder le mot dont l'empreinte correspond"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "Readable text stored inside the image file",
+       "A password stored as a salted fast hash, chosen from a common list",
+       "A file whose name lies about its format",
+       "A message hidden in the lowest bit of each colour byte"
+      ],
+      "fr": [
+       "Du texte lisible stocké dans le fichier image",
+       "Un mot de passe stocké en empreinte rapide salée, choisi dans une liste courante",
+       "Un fichier dont le nom ment sur son format",
+       "Un message caché dans le bit de poids faible de chaque octet de couleur"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Review each service's security settings in the configuration",
+       "Hash every candidate with the same salt and compare",
+       "Explore forgotten paths, reuse what they leak, adjust what the client controls",
+       "Look past the image's end for another file and extract it"
+      ],
+      "fr": [
+       "Relire les réglages de sécurité de chaque service dans la configuration",
+       "Hacher chaque candidat avec le même sel et comparer",
+       "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle",
+       "Chercher un autre fichier après la fin de l'image et l'extraire"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Those settings give the service nearly the host's full power",
+       "The salt is public and the hash is fast, so each guess costs one hash",
+       "A name is a label; the first bytes say what a file is",
+       "A file can carry text that the picture never shows"
+      ],
+      "fr": [
+       "Ces réglages donnent au service presque tout le pouvoir de l'hôte",
+       "Le sel est public et l'empreinte rapide : chaque essai coûte un calcul",
+       "Un nom est une étiquette ; les premiers octets disent ce qu'est un fichier",
+       "Un fichier peut porter du texte que l'image ne montre jamais"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "unzip",
+       "strings",
+       "tcpdump",
+       "python3"
+      ],
+      "fr": [
+       "unzip",
+       "strings",
+       "tcpdump",
+       "python3"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Read the salt and the hash in leak.txt → Hash salt + each word of words.txt → Keep the word whose hash matches",
+       "Read the salt and the hash in leak.txt → Keep the word whose hash matches → Hash salt + each word of words.txt",
+       "Hash salt + each word of words.txt → Keep the word whose hash matches → Read the salt and the hash in leak.txt",
+       "Hash salt + each word of words.txt → Read the salt and the hash in leak.txt → Keep the word whose hash matches"
+      ],
+      "fr": [
+       "Lire le sel et l'empreinte dans leak.txt → Hacher sel + chaque mot de words.txt → Garder le mot dont l'empreinte correspond",
+       "Lire le sel et l'empreinte dans leak.txt → Garder le mot dont l'empreinte correspond → Hacher sel + chaque mot de words.txt",
+       "Hacher sel + chaque mot de words.txt → Garder le mot dont l'empreinte correspond → Lire le sel et l'empreinte dans leak.txt",
+       "Hacher sel + chaque mot de words.txt → Lire le sel et l'empreinte dans leak.txt → Garder le mot dont l'empreinte correspond"
+      ]
+     },
+     "answer": 0
+    }
+   ]
   },
   {
    "id": "logs-01",
@@ -878,7 +1047,173 @@
    "flag_sha256": "98068919028355fb8c0a174cc7f332df7fbf44fa6dfd82ea107f193346d3a5b9",
    "archive": "labs/pass-03.tar.gz",
    "archive_sha256": "c4b26277714a694a325aa55d49bcbca10c7caf420dbe40aa8efcc2fbf03f3430",
-   "size_kb": 0.8
+   "size_kb": 0.8,
+   "case": {
+    "code": "case-6b0c",
+    "title": {
+     "en": "The archive nobody can open",
+     "fr": "L'archive que personne n'ouvre"
+    },
+    "brief": {
+     "en": "secret.zip was found on a departed colleague's desk, next to words.txt. Get what is inside; the flag is there.",
+     "fr": "secret.zip a été trouvée sur le bureau d'un collègue parti, à côté de words.txt. Récupère son contenu ; le drapeau y est."
+    },
+    "domains": [
+     "passwords"
+    ],
+    "base_hints": {
+     "en": [],
+     "fr": []
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "offline guessing",
+      "archive encryption"
+     ],
+     "fr": [
+      "essais hors ligne",
+      "chiffrement d'archive"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Wordlist attack on the archive: no lockout offline"
+     ],
+     "fr": [
+      "Attaque par liste sur l'archive : aucun blocage hors ligne"
+     ]
+    },
+    "alternatives": {
+     "en": "zip2john + john, or fcrackzip.",
+     "fr": "zip2john + john, ou fcrackzip."
+    },
+    "steps": {
+     "en": [
+      "Notice the archive asks for a password",
+      "Loop over words.txt with unzip -P",
+      "Read the extracted file"
+     ],
+     "fr": [
+      "Voir que l'archive demande un mot de passe",
+      "Boucler sur words.txt avec unzip -P",
+      "Lire le fichier extrait"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "Several small mistakes that chain: an exposed backup with credentials and a trusted cookie",
+       "Another file glued after the end of the image",
+       "An archive protected by a weak password taken from a list",
+       "Readable text stored inside the image file"
+      ],
+      "fr": [
+       "Plusieurs petites erreurs qui s'enchaînent : une sauvegarde exposée avec des identifiants et un cookie cru",
+       "Un autre fichier collé après la fin de l'image",
+       "Une archive protégée par un mot de passe faible tiré d'une liste",
+       "Du texte lisible stocké dans le fichier image"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Read the stored settings and decode their values",
+       "Pivot from the user name to an identifier it uses, then to what that identifier signed",
+       "Review each service's security settings in the configuration",
+       "Try each word of the list as the archive's password"
+      ],
+      "fr": [
+       "Lire les réglages stockés et décoder leurs valeurs",
+       "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé",
+       "Relire les réglages de sécurité de chaque service dans la configuration",
+       "Essayer chaque mot de la liste comme mot de passe de l'archive"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "A reused identifier is evidence; a similar name is not",
+       "Each mistake looks minor alone; chained they open the door",
+       "An archive can be tried offline, without any limit on attempts",
+       "A fingerprint depends on content only, never on the name"
+      ],
+      "fr": [
+       "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas",
+       "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte",
+       "Une archive s'essaie hors ligne, sans limite de tentatives",
+       "Une empreinte ne dépend que du contenu, jamais du nom"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "strings",
+       "tcpdump",
+       "unzip",
+       "curl"
+      ],
+      "fr": [
+       "strings",
+       "tcpdump",
+       "unzip",
+       "curl"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Read the extracted file → Notice the archive asks for a password → Loop over words.txt with unzip -P",
+       "Loop over words.txt with unzip -P → Notice the archive asks for a password → Read the extracted file",
+       "Notice the archive asks for a password → Loop over words.txt with unzip -P → Read the extracted file",
+       "Notice the archive asks for a password → Read the extracted file → Loop over words.txt with unzip -P"
+      ],
+      "fr": [
+       "Lire le fichier extrait → Voir que l'archive demande un mot de passe → Boucler sur words.txt avec unzip -P",
+       "Boucler sur words.txt avec unzip -P → Voir que l'archive demande un mot de passe → Lire le fichier extrait",
+       "Voir que l'archive demande un mot de passe → Boucler sur words.txt avec unzip -P → Lire le fichier extrait",
+       "Voir que l'archive demande un mot de passe → Lire le fichier extrait → Boucler sur words.txt avec unzip -P"
+      ]
+     },
+     "answer": 2
+    }
+   ]
   },
   {
    "id": "pass-04",
@@ -1355,7 +1690,176 @@
    "flag_sha256": "0937250b84a4be735bcec0a65472b05dcedfe5196bdb027c90630704fe6a963c",
    "archive": "labs/web-09.tar.gz",
    "archive_sha256": "fa9b72d9813c69f6e4df88ab0000f3e62bfc20b26ed4a506d001672b5815cf30",
-   "size_kb": 0.8
+   "size_kb": 0.8,
+   "case": {
+    "code": "case-5aad",
+    "title": {
+     "en": "The member area on 8089",
+     "fr": "L'espace membre sur 8089"
+    },
+    "brief": {
+     "en": "Start the case: a small member site answers on 127.0.0.1:8089. You are an ordinary visitor. Reach what only its administrator sees.",
+     "fr": "Démarre le cas : un petit site membre répond sur 127.0.0.1:8089. Tu es un visiteur ordinaire. Atteins ce que seul son administrateur voit."
+    },
+    "domains": [
+     "web",
+     "crypto"
+    ],
+    "base_hints": {
+     "en": [],
+     "fr": []
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "encoding is not signing",
+      "client-side trust",
+      "session tokens"
+     ],
+     "fr": [
+      "encoder n'est pas signer",
+      "confiance côté client",
+      "jetons de session"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Token tampering: the token's content decides your role"
+     ],
+     "fr": [
+      "Falsification de jeton : son contenu décide ton rôle"
+     ]
+    },
+    "alternatives": {
+     "en": "python3 with urllib; the fix is a signed token (HMAC) or a server-side session.",
+     "fr": "python3 avec urllib ; la correction est un jeton signé (HMAC) ou une session côté serveur."
+    },
+    "steps": {
+     "en": [
+      "Get a session value as a visitor",
+      "Decode it and replace the user with admin",
+      "Send the modified value and read the page"
+     ],
+     "fr": [
+      "Obtenir une valeur de session en visiteur",
+      "La décoder et remplacer l'utilisateur par admin",
+      "Renvoyer la valeur modifiée et lire la page"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "Another file glued after the end of the image",
+       "A service runs privileged and adds a powerful capability, breaking isolation",
+       "An archive protected by a weak password taken from a list",
+       "The server trusts a session value the client controls (encoded, not signed)"
+      ],
+      "fr": [
+       "Un autre fichier collé après la fin de l'image",
+       "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe",
+       "Une archive protégée par un mot de passe faible tiré d'une liste",
+       "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Look past the image's end for another file and extract it",
+       "Decode the session value, change who you are, send it back",
+       "Review each service's security settings in the configuration",
+       "Try each word of the list as the archive's password"
+      ],
+      "fr": [
+       "Chercher un autre fichier après la fin de l'image et l'extraire",
+       "Décoder la valeur de session, changer d'identité, la renvoyer",
+       "Relire les réglages de sécurité de chaque service dans la configuration",
+       "Essayer chaque mot de la liste comme mot de passe de l'archive"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Changing the last bit of a colour is invisible but carries one bit",
+       "Those settings give the service nearly the host's full power",
+       "Without a signature or server-side session, whatever the client sends is believed",
+       "Each step has an inverse, so the stored constants lead back to the password"
+      ],
+      "fr": [
+       "Changer le dernier bit d'une couleur est invisible mais porte un bit",
+       "Ces réglages donnent au service presque tout le pouvoir de l'hôte",
+       "Sans signature ni session côté serveur, tout ce que le client envoie est cru",
+       "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "tcpdump",
+       "python3",
+       "curl",
+       "grep"
+      ],
+      "fr": [
+       "tcpdump",
+       "python3",
+       "curl",
+       "grep"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Get a session value as a visitor → Send the modified value and read the page → Decode it and replace the user with admin",
+       "Decode it and replace the user with admin → Get a session value as a visitor → Send the modified value and read the page",
+       "Decode it and replace the user with admin → Send the modified value and read the page → Get a session value as a visitor",
+       "Get a session value as a visitor → Decode it and replace the user with admin → Send the modified value and read the page"
+      ],
+      "fr": [
+       "Obtenir une valeur de session en visiteur → Renvoyer la valeur modifiée et lire la page → La décoder et remplacer l'utilisateur par admin",
+       "La décoder et remplacer l'utilisateur par admin → Obtenir une valeur de session en visiteur → Renvoyer la valeur modifiée et lire la page",
+       "La décoder et remplacer l'utilisateur par admin → Renvoyer la valeur modifiée et lire la page → Obtenir une valeur de session en visiteur",
+       "Obtenir une valeur de session en visiteur → La décoder et remplacer l'utilisateur par admin → Renvoyer la valeur modifiée et lire la page"
+      ]
+     },
+     "answer": 3
+    }
+   ]
   },
   {
    "id": "web-10",
@@ -1539,7 +2043,175 @@
    "flag_sha256": "732b1bad2b87b2a82243e4367d1bde0e82830adc7e8c43d7562343f1dc312e07",
    "archive": "labs/net-01.tar.gz",
    "archive_sha256": "2b67df86a735641f4dd919988e9bf068e07875cf77e06fe9ac3b7d4995140114",
-   "size_kb": 0.5
+   "size_kb": 0.5,
+   "case": {
+    "code": "case-921c",
+    "title": {
+     "en": "Something is awake",
+     "fr": "Quelque chose est réveillé"
+    },
+    "brief": {
+     "en": "Start the case. A program on this phone now waits for visitors on 127.0.0.1. Find it and get it to hand over the flag.",
+     "fr": "Démarre le cas. Un programme de ce téléphone attend maintenant des visiteurs sur 127.0.0.1. Trouve-le et obtiens de lui le drapeau."
+    },
+    "domains": [
+     "networking"
+    ],
+    "base_hints": {
+     "en": [],
+     "fr": []
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "ports and listening sockets",
+      "banner grabbing",
+      "text protocols"
+     ],
+     "fr": [
+      "ports et sockets en écoute",
+      "lecture de bannière",
+      "protocoles texte"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Service discovery then manual protocol interaction"
+     ],
+     "fr": [
+      "Découverte de service puis dialogue manuel"
+     ]
+    },
+    "alternatives": {
+     "en": "ss -tln or netstat to find it, python3 sockets to talk to it.",
+     "fr": "ss -tln ou netstat pour le trouver, sockets python3 pour lui parler."
+    },
+    "steps": {
+     "en": [
+      "Find the listening port",
+      "Connect to it and read the greeting",
+      "Send the expected word and read the reply"
+     ],
+     "fr": [
+      "Trouver le port en écoute",
+      "S'y connecter et lire l'accueil",
+      "Envoyer le mot attendu et lire la réponse"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "The server trusts a session value the client controls (encoded, not signed)",
+       "An unknown local service that answers a simple text command",
+       "Look-alike identities; only a shared identifier links the accounts",
+       "A password stored as a salted fast hash, chosen from a common list"
+      ],
+      "fr": [
+       "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)",
+       "Un service local inconnu qui répond à une commande texte simple",
+       "Des identités ressemblantes ; seul un identifiant commun relie les comptes",
+       "Un mot de passe stocké en empreinte rapide salée, choisi dans une liste courante"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Find the unexpected success after many failures, identify the backup's real format, test the list against the salted hash",
+       "Trace the visitor in the log, identify their upload's real format, decode the script without running it, apply its key",
+       "List listening ports, connect, read its greeting and answer it",
+       "Look past the image's end for another file and extract it"
+      ],
+      "fr": [
+       "Trouver la réussite inattendue après de nombreux échecs, identifier le vrai format de la sauvegarde, tester la liste contre l'empreinte salée",
+       "Suivre le visiteur dans le journal, identifier le vrai format de son envoi, décoder le script sans l'exécuter, appliquer sa clé",
+       "Lister les ports en écoute, se connecter, lire son accueil et y répondre",
+       "Chercher un autre fichier après la fin de l'image et l'extraire"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Each stage gives the input of the next: address → upload → script → key",
+       "A file can carry text that the picture never shows",
+       "A service tells you what it expects once you talk to it",
+       "The salt is public and the hash is fast, so each guess costs one hash"
+      ],
+      "fr": [
+       "Chaque étape donne l'entrée de la suivante : adresse → envoi → script → clé",
+       "Un fichier peut porter du texte que l'image ne montre jamais",
+       "Un service dit ce qu'il attend dès qu'on lui parle",
+       "Le sel est public et l'empreinte rapide : chaque essai coûte un calcul"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "grep, file, base64, python3",
+       "nc",
+       "base64",
+       "grep, file, gunzip, python3"
+      ],
+      "fr": [
+       "grep, file, base64, python3",
+       "nc",
+       "base64",
+       "grep, file, gunzip, python3"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Find the listening port → Send the expected word and read the reply → Connect to it and read the greeting",
+       "Connect to it and read the greeting → Send the expected word and read the reply → Find the listening port",
+       "Send the expected word and read the reply → Find the listening port → Connect to it and read the greeting",
+       "Find the listening port → Connect to it and read the greeting → Send the expected word and read the reply"
+      ],
+      "fr": [
+       "Trouver le port en écoute → Envoyer le mot attendu et lire la réponse → S'y connecter et lire l'accueil",
+       "S'y connecter et lire l'accueil → Envoyer le mot attendu et lire la réponse → Trouver le port en écoute",
+       "Envoyer le mot attendu et lire la réponse → Trouver le port en écoute → S'y connecter et lire l'accueil",
+       "Trouver le port en écoute → S'y connecter et lire l'accueil → Envoyer le mot attendu et lire la réponse"
+      ]
+     },
+     "answer": 3
+    }
+   ]
   },
   {
    "id": "net-02",
@@ -1637,7 +2309,176 @@
    "flag_sha256": "daf57cb70c1206189bebda81b6466da8f0da63ba05a1b3f5a7138060c0281ac7",
    "archive": "labs/net-06.tar.gz",
    "archive_sha256": "1f4b43fdde1b75cf2d4b0857d9e4cd84b4584c53b6133b69f3c6f141b6cdb509",
-   "size_kb": 0.4
+   "size_kb": 0.4,
+   "case": {
+    "code": "case-4ece",
+    "title": {
+     "en": "A recording from the office",
+     "fr": "Un enregistrement du bureau"
+    },
+    "brief": {
+     "en": "ftp.pcap was recorded on the office network last week. A secret crossed the wire during it. Recover the secret; it is the flag.",
+     "fr": "ftp.pcap a été enregistré sur le réseau du bureau la semaine dernière. Un secret y a circulé. Retrouve-le ; c'est le drapeau."
+    },
+    "domains": [
+     "networking",
+     "forensics"
+    ],
+    "base_hints": {
+     "en": [],
+     "fr": []
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "clear-text protocols",
+      "TCP segmentation",
+      "packet captures"
+     ],
+     "fr": [
+      "protocoles en clair",
+      "segmentation TCP",
+      "captures réseau"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Payload reading and stream reassembly"
+     ],
+     "fr": [
+      "Lecture des contenus et réassemblage du flux"
+     ]
+    },
+    "alternatives": {
+     "en": "tshark's follow tcp stream, or strings on the file.",
+     "fr": "« follow tcp stream » de tshark, ou strings sur le fichier."
+    },
+    "steps": {
+     "en": [
+      "Print the capture's payloads as text",
+      "Find the login exchange",
+      "Join the parts of the password"
+     ],
+     "fr": [
+      "Afficher les contenus de la capture en texte",
+      "Trouver l'échange de connexion",
+      "Recoller les parties du mot de passe"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "A password stored as a salted fast hash, chosen from a common list",
+       "An archive protected by a weak password taken from a list",
+       "Look-alike identities; only a shared identifier links the accounts",
+       "A clear-text login whose password was split across several packets"
+      ],
+      "fr": [
+       "Un mot de passe stocké en empreinte rapide salée, choisi dans une liste courante",
+       "Une archive protégée par un mot de passe faible tiré d'une liste",
+       "Des identités ressemblantes ; seul un identifiant commun relie les comptes",
+       "Une connexion en clair dont le mot de passe est coupé en plusieurs paquets"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Read the recorded payloads in order and join the pieces",
+       "Read the code and apply each step backwards",
+       "Pivot from the user name to an identifier it uses, then to what that identifier signed",
+       "Review each service's security settings in the configuration"
+      ],
+      "fr": [
+       "Lire les contenus enregistrés dans l'ordre et recoller les morceaux",
+       "Lire le code et appliquer chaque étape à l'envers",
+       "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé",
+       "Relire les réglages de sécurité de chaque service dans la configuration"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Without a signature or server-side session, whatever the client sends is believed",
+       "A fingerprint depends on content only, never on the name",
+       "Those settings give the service nearly the host's full power",
+       "The protocol sends credentials unencrypted; only the packet split hides them"
+      ],
+      "fr": [
+       "Sans signature ni session côté serveur, tout ce que le client envoie est cru",
+       "Une empreinte ne dépend que du contenu, jamais du nom",
+       "Ces réglages donnent au service presque tout le pouvoir de l'hôte",
+       "Le protocole envoie les identifiants sans chiffrement ; seul le découpage les cache"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "base64",
+       "tcpdump",
+       "unzip",
+       "python3"
+      ],
+      "fr": [
+       "base64",
+       "tcpdump",
+       "unzip",
+       "python3"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Find the login exchange → Join the parts of the password → Print the capture's payloads as text",
+       "Find the login exchange → Print the capture's payloads as text → Join the parts of the password",
+       "Print the capture's payloads as text → Find the login exchange → Join the parts of the password",
+       "Join the parts of the password → Find the login exchange → Print the capture's payloads as text"
+      ],
+      "fr": [
+       "Trouver l'échange de connexion → Recoller les parties du mot de passe → Afficher les contenus de la capture en texte",
+       "Trouver l'échange de connexion → Afficher les contenus de la capture en texte → Recoller les parties du mot de passe",
+       "Afficher les contenus de la capture en texte → Trouver l'échange de connexion → Recoller les parties du mot de passe",
+       "Recoller les parties du mot de passe → Trouver l'échange de connexion → Afficher les contenus de la capture en texte"
+      ]
+     },
+     "answer": 2
+    }
+   ]
   },
   {
    "id": "cont-02",
@@ -1665,11 +2506,13 @@
    "steps": {},
    "hints": {
     "en": [
+     "Read the file service by service and ask, for each one, what it is allowed to do outside itself.",
      "Isolation breaks with privileged mode, extra capabilities, or the Docker socket mounted inside.",
      "grep -n -E 'privileged|cap_add|docker.sock' docker-compose.yml",
      "One service has all three; the flag uses its name and the capability in cap_add."
     ],
     "fr": [
+     "Lis le fichier service par service et demande-toi, pour chacun, ce qu'il a le droit de faire hors de lui-même.",
      "L'isolation casse avec le mode privilégié, des capacités en plus, ou le socket Docker monté dedans.",
      "grep -n -E 'privileged|cap_add|docker.sock' docker-compose.yml",
      "Un service a les trois ; le drapeau utilise son nom et la capacité de cap_add."
@@ -1682,7 +2525,184 @@
    "flag_sha256": "26130fbe6fc0df47b89b254e29dce5418b2fb5c170fbc19cf978c65333c22dad",
    "archive": "labs/cont-02.tar.gz",
    "archive_sha256": "6e9aa9fac4133415c5b3750dadd12a478bd27a262447f5d07962267ede3e6bb8",
-   "size_kb": 0.6
+   "size_kb": 0.6,
+   "case": {
+    "code": "case-df6e",
+    "title": {
+     "en": "Review before deploy",
+     "fr": "Relecture avant mise en ligne"
+    },
+    "brief": {
+     "en": "The team deploys docker-compose.yml tonight. Security asked one question: can a single service take over the machine that runs it? Answer with MOBSEC{<service name>_<what it adds>}.",
+     "fr": "L'équipe déploie docker-compose.yml ce soir. La sécurité pose une question : un seul service peut-il prendre la machine qui l'exécute ? Réponds avec MOBSEC{<nom du service>_<ce qu'il ajoute>}."
+    },
+    "domains": [
+     "containers",
+     "privesc"
+    ],
+    "base_hints": {
+     "en": [
+      "Isolation breaks with privileged mode, extra capabilities, or the Docker socket mounted inside.",
+      "grep -n -E 'privileged|cap_add|docker.sock' docker-compose.yml",
+      "One service has all three; the flag uses its name and the capability in cap_add."
+     ],
+     "fr": [
+      "L'isolation casse avec le mode privilégié, des capacités en plus, ou le socket Docker monté dedans.",
+      "grep -n -E 'privileged|cap_add|docker.sock' docker-compose.yml",
+      "Un service a les trois ; le drapeau utilise son nom et la capacité de cap_add."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "container isolation",
+      "Linux capabilities",
+      "configuration review"
+     ],
+     "fr": [
+      "isolation des conteneurs",
+      "capacités Linux",
+      "relecture de configuration"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Static configuration review: no need to run anything"
+     ],
+     "fr": [
+      "Relecture statique de configuration : rien à exécuter"
+     ]
+    },
+    "alternatives": {
+     "en": "A linter or policy checker for compose files (for example rules that forbid privileged: true).",
+     "fr": "Un linter ou vérificateur de règles pour compose (par exemple interdire privileged: true)."
+    },
+    "steps": {
+     "en": [
+      "List the services",
+      "Check each one's privileged, cap_add and mounts",
+      "Name the service and what it adds"
+     ],
+     "fr": [
+      "Lister les services",
+      "Vérifier privileged, cap_add et montages de chacun",
+      "Nommer le service et ce qu'il ajoute"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "An intruder uploaded a disguised archive with an encoded script; the stolen data is protected by a one-byte key",
+       "A service runs privileged and adds a powerful capability, breaking isolation",
+       "Another file glued after the end of the image",
+       "A password stored as a salted fast hash, chosen from a common list"
+      ],
+      "fr": [
+       "Un intrus a envoyé une archive déguisée avec un script encodé ; les données volées sont protégées par une clé d'un octet",
+       "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe",
+       "Un autre fichier collé après la fin de l'image",
+       "Un mot de passe stocké en empreinte rapide salée, choisi dans une liste courante"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Find the unexpected success after many failures, identify the backup's real format, test the list against the salted hash",
+       "Review each service's security settings in the configuration",
+       "Try each word of the list as the archive's password",
+       "Read the recorded payloads in order and join the pieces"
+      ],
+      "fr": [
+       "Trouver la réussite inattendue après de nombreux échecs, identifier le vrai format de la sauvegarde, tester la liste contre l'empreinte salée",
+       "Relire les réglages de sécurité de chaque service dans la configuration",
+       "Essayer chaque mot de la liste comme mot de passe de l'archive",
+       "Lire les contenus enregistrés dans l'ordre et recoller les morceaux"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Those settings give the service nearly the host's full power",
+       "Encoding has no key: anyone with the files can reverse it",
+       "Each stage gives the input of the next: address → upload → script → key",
+       "A service tells you what it expects once you talk to it"
+      ],
+      "fr": [
+       "Ces réglages donnent au service presque tout le pouvoir de l'hôte",
+       "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse",
+       "Chaque étape donne l'entrée de la suivante : adresse → envoi → script → clé",
+       "Un service dit ce qu'il attend dès qu'on lui parle"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "tcpdump",
+       "grep, file, base64, python3",
+       "unzip",
+       "grep"
+      ],
+      "fr": [
+       "tcpdump",
+       "grep, file, base64, python3",
+       "unzip",
+       "grep"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Check each one's privileged, cap_add and mounts → Name the service and what it adds → List the services",
+       "List the services → Name the service and what it adds → Check each one's privileged, cap_add and mounts",
+       "List the services → Check each one's privileged, cap_add and mounts → Name the service and what it adds",
+       "Name the service and what it adds → Check each one's privileged, cap_add and mounts → List the services"
+      ],
+      "fr": [
+       "Vérifier privileged, cap_add et montages de chacun → Nommer le service et ce qu'il ajoute → Lister les services",
+       "Lister les services → Nommer le service et ce qu'il ajoute → Vérifier privileged, cap_add et montages de chacun",
+       "Lister les services → Vérifier privileged, cap_add et montages de chacun → Nommer le service et ce qu'il ajoute",
+       "Nommer le service et ce qu'il ajoute → Vérifier privileged, cap_add et montages de chacun → Lister les services"
+      ]
+     },
+     "answer": 2
+    }
+   ]
   },
   {
    "id": "mob-02",
@@ -1710,11 +2730,13 @@
    "steps": {},
    "hints": {
     "en": [
+     "List everything in the folder and open the small text files first: what does the app remember about its user?",
      "Android apps keep settings in shared_prefs/*.xml, readable by anyone with the folder.",
      "One value looks random but only uses letters, digits, + and /, and ends like base64.",
      "Decode it: echo VALUE | base64 -d"
     ],
     "fr": [
+     "Liste tout le dossier et ouvre d'abord les petits fichiers texte : que retient l'app de son utilisateur ?",
      "Les apps Android gardent leurs réglages dans shared_prefs/*.xml, lisibles par qui a le dossier.",
      "Une valeur semble aléatoire mais n'utilise que des lettres, chiffres, + et / : du base64.",
      "Décode-la : echo VALEUR | base64 -d"
@@ -1727,7 +2749,184 @@
    "flag_sha256": "e81d654de49f7f8ffba2dde726d11b00fee97b3d823d2e389586811afa0682e9",
    "archive": "labs/mob-02.tar.gz",
    "archive_sha256": "454e53fdb490e6c90fafe1599ef22c18fae84533d64a6e0f0fac22a7b4fb7b18",
-   "size_kb": 0.8
+   "size_kb": 0.8,
+   "case": {
+    "code": "case-fe16",
+    "title": {
+     "en": "A copy of a phone folder",
+     "fr": "La copie d'un dossier de téléphone"
+    },
+    "brief": {
+     "en": "A rooted test phone gave us a copy of an app's private folder. The developers say everything sensitive is protected. Check the claim and recover the backup code.",
+     "fr": "Un téléphone de test rooté nous a donné la copie du dossier privé d'une app. Les développeurs disent que tout ce qui est sensible est protégé. Vérifie et retrouve le code de secours."
+    },
+    "domains": [
+     "mobile",
+     "crypto"
+    ],
+    "base_hints": {
+     "en": [
+      "Android apps keep settings in shared_prefs/*.xml, readable by anyone with the folder.",
+      "One value looks random but only uses letters, digits, + and /, and ends like base64.",
+      "Decode it: echo VALUE | base64 -d"
+     ],
+     "fr": [
+      "Les apps Android gardent leurs réglages dans shared_prefs/*.xml, lisibles par qui a le dossier.",
+      "Une valeur semble aléatoire mais n'utilise que des lettres, chiffres, + et / : du base64.",
+      "Décode-la : echo VALEUR | base64 -d"
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "app private storage",
+      "encoding is not encryption",
+      "rooted-device threat model"
+     ],
+     "fr": [
+      "stockage privé des apps",
+      "encoder n'est pas chiffrer",
+      "menace d'un appareil rooté"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Local data review of the app's folder"
+     ],
+     "fr": [
+      "Revue des données locales du dossier de l'app"
+     ]
+    },
+    "alternatives": {
+     "en": "adb backup / run-as on a debuggable app; the fix is the platform keystore and encrypted storage.",
+     "fr": "adb backup / run-as sur une app debuggable ; la correction est le keystore et un stockage chiffré."
+    },
+    "steps": {
+     "en": [
+      "Find the settings files in the folder",
+      "Spot the value that looks encoded",
+      "Decode it"
+     ],
+     "fr": [
+      "Trouver les fichiers de réglages",
+      "Repérer la valeur qui semble encodée",
+      "La décoder"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "An archive protected by a weak password taken from a list",
+       "A reversible transformation of the password, stored in the code",
+       "Secrets kept in the app's settings files, only encoded",
+       "A message hidden in the lowest bit of each colour byte"
+      ],
+      "fr": [
+       "Une archive protégée par un mot de passe faible tiré d'une liste",
+       "Une transformation réversible du mot de passe, stockée dans le code",
+       "Des secrets gardés dans les fichiers de réglages de l'app, seulement encodés",
+       "Un message caché dans le bit de poids faible de chaque octet de couleur"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Read the stored settings and decode their values",
+       "Review each service's security settings in the configuration",
+       "Identify the format from the content, then open it with the right tool",
+       "List the readable text inside the file"
+      ],
+      "fr": [
+       "Lire les réglages stockés et décoder leurs valeurs",
+       "Relire les réglages de sécurité de chaque service dans la configuration",
+       "Identifier le format par le contenu, puis l'ouvrir avec le bon outil",
+       "Lister le texte lisible dans le fichier"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "A reused identifier is evidence; a similar name is not",
+       "Viewers stop at the image's end; the extra bytes stay invisible",
+       "Encoding has no key: anyone with the files can reverse it",
+       "A name is a label; the first bytes say what a file is"
+      ],
+      "fr": [
+       "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas",
+       "Les visionneuses s'arrêtent à la fin de l'image ; les octets en plus restent invisibles",
+       "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse",
+       "Un nom est une étiquette ; les premiers octets disent ce qu'est un fichier"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "python3",
+       "base64",
+       "strings",
+       "grep"
+      ],
+      "fr": [
+       "python3",
+       "base64",
+       "strings",
+       "grep"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Decode it → Find the settings files in the folder → Spot the value that looks encoded",
+       "Find the settings files in the folder → Decode it → Spot the value that looks encoded",
+       "Spot the value that looks encoded → Find the settings files in the folder → Decode it",
+       "Find the settings files in the folder → Spot the value that looks encoded → Decode it"
+      ],
+      "fr": [
+       "La décoder → Trouver les fichiers de réglages → Repérer la valeur qui semble encodée",
+       "Trouver les fichiers de réglages → La décoder → Repérer la valeur qui semble encodée",
+       "Repérer la valeur qui semble encodée → Trouver les fichiers de réglages → La décoder",
+       "Trouver les fichiers de réglages → Repérer la valeur qui semble encodée → La décoder"
+      ]
+     },
+     "answer": 3
+    }
+   ]
   },
   {
    "id": "osint-02",
@@ -1756,11 +2955,13 @@
    "steps": {},
    "hints": {
     "en": [
+     "For each source, write down which identifiers it shows: names, addresses, dates.",
      "Three look-alike identities: night_owl_77, night_owl_7 and an email night.owl.77.",
      "The git log ties a username to an email address.",
      "Follow night_owl_77 → its commit email → the paste signed by that exact email."
     ],
     "fr": [
+     "Pour chaque source, note les identifiants qu'elle montre : noms, adresses, dates.",
      "Trois identités qui se ressemblent : night_owl_77, night_owl_7 et un e-mail night.owl.77.",
      "Le journal git relie un nom d'utilisateur à une adresse e-mail.",
      "Suis night_owl_77 → l'e-mail de ses commits → le message signé par exactement cet e-mail."
@@ -1773,7 +2974,183 @@
    "flag_sha256": "99e73b1a428ef9f7fab62cfad8327573576b2f5c2d77541d5e65dc5058b73ddb",
    "archive": "labs/osint-02.tar.gz",
    "archive_sha256": "91d50096c85e17d3ce4a7e94f4699ffc721399f9d1349ba993050ee5995179f7",
-   "size_kb": 0.8
+   "size_kb": 0.8,
+   "case": {
+    "code": "case-383d",
+    "title": {
+     "en": "Night owls",
+     "fr": "Oiseaux de nuit"
+    },
+    "brief": {
+     "en": "All data here is fictional. Three sources mention people called night owl. Which paste was written by the forum user night_owl_77? Its note is the flag.",
+     "fr": "Toutes les données sont fictives. Trois sources parlent de gens appelés night owl. Quel message a été écrit par l'utilisateur du forum night_owl_77 ? Sa note est le drapeau."
+    },
+    "domains": [
+     "osint"
+    ],
+    "base_hints": {
+     "en": [
+      "Three look-alike identities: night_owl_77, night_owl_7 and an email night.owl.77.",
+      "The git log ties a username to an email address.",
+      "Follow night_owl_77 → its commit email → the paste signed by that exact email."
+     ],
+     "fr": [
+      "Trois identités qui se ressemblent : night_owl_77, night_owl_7 et un e-mail night.owl.77.",
+      "Le journal git relie un nom d'utilisateur à une adresse e-mail.",
+      "Suis night_owl_77 → l'e-mail de ses commits → le message signé par exactement cet e-mail."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "pivoting on identifiers",
+      "impersonation",
+      "evidence vs resemblance"
+     ],
+     "fr": [
+      "pivot sur identifiants",
+      "usurpation",
+      "preuve ou ressemblance"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Identifier pivoting across sources"
+     ],
+     "fr": [
+      "Pivot d'identifiants entre sources"
+     ]
+    },
+    "alternatives": {
+     "en": "jq on the forum JSON, then the same pivot.",
+     "fr": "jq sur le JSON du forum, puis le même pivot."
+    },
+    "steps": {
+     "en": [
+      "Confirm the user in the forum data",
+      "Find the address that user commits with",
+      "Find the paste signed by exactly that address"
+     ],
+     "fr": [
+      "Confirmer l'utilisateur dans les données du forum",
+      "Trouver l'adresse de ses commits",
+      "Trouver le message signé par exactement cette adresse"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "Look-alike identities; only a shared identifier links the accounts",
+       "A file whose name lies about its format",
+       "A known-bad file must be found by its fingerprint, despite misleading names",
+       "Readable text stored inside the image file"
+      ],
+      "fr": [
+       "Des identités ressemblantes ; seul un identifiant commun relie les comptes",
+       "Un fichier dont le nom ment sur son format",
+       "Un fichier connu mauvais se trouve par son empreinte, malgré des noms trompeurs",
+       "Du texte lisible stocké dans le fichier image"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Collect the lowest bit of each pixel byte and regroup them by 8",
+       "Trace the visitor in the log, identify their upload's real format, decode the script without running it, apply its key",
+       "Read the stored settings and decode their values",
+       "Pivot from the user name to an identifier it uses, then to what that identifier signed"
+      ],
+      "fr": [
+       "Récupérer le bit faible de chaque octet de pixel et les regrouper par 8",
+       "Suivre le visiteur dans le journal, identifier le vrai format de son envoi, décoder le script sans l'exécuter, appliquer sa clé",
+       "Lire les réglages stockés et décoder leurs valeurs",
+       "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Changing the last bit of a colour is invisible but carries one bit",
+       "The salt is public and the hash is fast, so each guess costs one hash",
+       "A reused identifier is evidence; a similar name is not",
+       "Each step has an inverse, so the stored constants lead back to the password"
+      ],
+      "fr": [
+       "Changer le dernier bit d'une couleur est invisible mais porte un bit",
+       "Le sel est public et l'empreinte rapide : chaque essai coûte un calcul",
+       "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas",
+       "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "nc",
+       "grep",
+       "curl",
+       "sha256sum"
+      ],
+      "fr": [
+       "nc",
+       "grep",
+       "curl",
+       "sha256sum"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Confirm the user in the forum data → Find the address that user commits with → Find the paste signed by exactly that address",
+       "Confirm the user in the forum data → Find the paste signed by exactly that address → Find the address that user commits with",
+       "Find the paste signed by exactly that address → Find the address that user commits with → Confirm the user in the forum data",
+       "Find the address that user commits with → Find the paste signed by exactly that address → Confirm the user in the forum data"
+      ],
+      "fr": [
+       "Confirmer l'utilisateur dans les données du forum → Trouver l'adresse de ses commits → Trouver le message signé par exactement cette adresse",
+       "Confirmer l'utilisateur dans les données du forum → Trouver le message signé par exactement cette adresse → Trouver l'adresse de ses commits",
+       "Trouver le message signé par exactement cette adresse → Trouver l'adresse de ses commits → Confirmer l'utilisateur dans les données du forum",
+       "Trouver l'adresse de ses commits → Trouver le message signé par exactement cette adresse → Confirmer l'utilisateur dans les données du forum"
+      ]
+     },
+     "answer": 0
+    }
+   ]
   },
   {
    "id": "sys-01",
@@ -1962,7 +3339,173 @@
    "flag_sha256": "b86b732b8d6865fee3a2643e04e004de6209c0647e4c98cfbf89185764725f63",
    "archive": "labs/forensics-01.tar.gz",
    "archive_sha256": "4e09e3cd424fcd2268a126d0d85971c9d08be37411fa668df567f66d4aac8e64",
-   "size_kb": 0.4
+   "size_kb": 0.4,
+   "case": {
+    "code": "case-be4b",
+    "title": {
+     "en": "Holiday photo",
+     "fr": "Photo de vacances"
+    },
+    "brief": {
+     "en": "holiday.png was shared online. What does it reveal besides the picture? The flag is in it.",
+     "fr": "holiday.png a été partagée en ligne. Que révèle-t-elle à part l'image ? Le drapeau y est."
+    },
+    "domains": [
+     "forensics"
+    ],
+    "base_hints": {
+     "en": [],
+     "fr": []
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "file metadata",
+      "embedded text"
+     ],
+     "fr": [
+      "métadonnées de fichier",
+      "texte embarqué"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "String extraction from a binary file"
+     ],
+     "fr": [
+      "Extraction de chaînes d'un fichier binaire"
+     ]
+    },
+    "alternatives": {
+     "en": "exiftool for metadata, or xxd to read the bytes.",
+     "fr": "exiftool pour les métadonnées, ou xxd pour lire les octets."
+    },
+    "steps": {
+     "en": [
+      "Look at the file beyond the picture",
+      "Extract its readable strings",
+      "Find the flag among them"
+     ],
+     "fr": [
+      "Regarder le fichier au-delà de l'image",
+      "Extraire ses chaînes lisibles",
+      "Y trouver le drapeau"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "An unknown local service that answers a simple text command",
+       "The server trusts a session value the client controls (encoded, not signed)",
+       "Look-alike identities; only a shared identifier links the accounts",
+       "Readable text stored inside the image file"
+      ],
+      "fr": [
+       "Un service local inconnu qui répond à une commande texte simple",
+       "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)",
+       "Des identités ressemblantes ; seul un identifiant commun relie les comptes",
+       "Du texte lisible stocké dans le fichier image"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Compute every file's fingerprint and match it against the indicators",
+       "Explore forgotten paths, reuse what they leak, adjust what the client controls",
+       "List the readable text inside the file",
+       "Pivot from the user name to an identifier it uses, then to what that identifier signed"
+      ],
+      "fr": [
+       "Calculer l'empreinte de chaque fichier et la comparer aux indicateurs",
+       "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle",
+       "Lister le texte lisible dans le fichier",
+       "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "A reused identifier is evidence; a similar name is not",
+       "Each mistake looks minor alone; chained they open the door",
+       "The salt is public and the hash is fast, so each guess costs one hash",
+       "A file can carry text that the picture never shows"
+      ],
+      "fr": [
+       "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas",
+       "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte",
+       "Le sel est public et l'empreinte rapide : chaque essai coûte un calcul",
+       "Un fichier peut porter du texte que l'image ne montre jamais"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "strings",
+       "base64",
+       "sha256sum",
+       "grep"
+      ],
+      "fr": [
+       "strings",
+       "base64",
+       "sha256sum",
+       "grep"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Find the flag among them → Extract its readable strings → Look at the file beyond the picture",
+       "Find the flag among them → Look at the file beyond the picture → Extract its readable strings",
+       "Look at the file beyond the picture → Extract its readable strings → Find the flag among them",
+       "Look at the file beyond the picture → Find the flag among them → Extract its readable strings"
+      ],
+      "fr": [
+       "Y trouver le drapeau → Extraire ses chaînes lisibles → Regarder le fichier au-delà de l'image",
+       "Y trouver le drapeau → Regarder le fichier au-delà de l'image → Extraire ses chaînes lisibles",
+       "Regarder le fichier au-delà de l'image → Extraire ses chaînes lisibles → Y trouver le drapeau",
+       "Regarder le fichier au-delà de l'image → Y trouver le drapeau → Extraire ses chaînes lisibles"
+      ]
+     },
+     "answer": 2
+    }
+   ]
   },
   {
    "id": "forensics-02",
@@ -1992,7 +3535,173 @@
    "flag_sha256": "b70b6be0192a74a316a73d6a6e436802360c55bee81b1172e26b8b290b56a9fc",
    "archive": "labs/forensics-02.tar.gz",
    "archive_sha256": "75c086c9ee70d3e6bb6ad59b64b3f7c4d9bf95147e499aa37ebc5dde9a2b5cf1",
-   "size_kb": 0.3
+   "size_kb": 0.3,
+   "case": {
+    "code": "case-0b26",
+    "title": {
+     "en": "The report that won't open",
+     "fr": "Le rapport qui ne s'ouvre pas"
+    },
+    "brief": {
+     "en": "report.pdf will not open in any PDF reader. What is it? The flag is inside.",
+     "fr": "report.pdf ne s'ouvre dans aucun lecteur PDF. Qu'est-ce que c'est ? Le drapeau est dedans."
+    },
+    "domains": [
+     "forensics"
+    ],
+    "base_hints": {
+     "en": [],
+     "fr": []
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "file signatures (magic bytes)",
+      "extension vs content"
+     ],
+     "fr": [
+      "signatures de fichiers",
+      "extension ou contenu"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Format identification by signature"
+     ],
+     "fr": [
+      "Identification du format par signature"
+     ]
+    },
+    "alternatives": {
+     "en": "xxd | head to read the first bytes yourself.",
+     "fr": "xxd | head pour lire soi-même les premiers octets."
+    },
+    "steps": {
+     "en": [
+      "Ask what the file really is",
+      "Open it as that format",
+      "Read what it contains"
+     ],
+     "fr": [
+      "Demander ce qu'est vraiment le fichier",
+      "L'ouvrir dans ce format",
+      "Lire son contenu"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "Secrets kept in the app's settings files, only encoded",
+       "The server trusts a session value the client controls (encoded, not signed)",
+       "A password stored as a salted fast hash, chosen from a common list",
+       "A file whose name lies about its format"
+      ],
+      "fr": [
+       "Des secrets gardés dans les fichiers de réglages de l'app, seulement encodés",
+       "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)",
+       "Un mot de passe stocké en empreinte rapide salée, choisi dans une liste courante",
+       "Un fichier dont le nom ment sur son format"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Identify the format from the content, then open it with the right tool",
+       "List listening ports, connect, read its greeting and answer it",
+       "Hash every candidate with the same salt and compare",
+       "Decode the session value, change who you are, send it back"
+      ],
+      "fr": [
+       "Identifier le format par le contenu, puis l'ouvrir avec le bon outil",
+       "Lister les ports en écoute, se connecter, lire son accueil et y répondre",
+       "Hacher chaque candidat avec le même sel et comparer",
+       "Décoder la valeur de session, changer d'identité, la renvoyer"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "A name is a label; the first bytes say what a file is",
+       "Encoding has no key: anyone with the files can reverse it",
+       "Without a signature or server-side session, whatever the client sends is believed",
+       "A service tells you what it expects once you talk to it"
+      ],
+      "fr": [
+       "Un nom est une étiquette ; les premiers octets disent ce qu'est un fichier",
+       "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse",
+       "Sans signature ni session côté serveur, tout ce que le client envoie est cru",
+       "Un service dit ce qu'il attend dès qu'on lui parle"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "curl",
+       "file",
+       "unzip",
+       "base64"
+      ],
+      "fr": [
+       "curl",
+       "file",
+       "unzip",
+       "base64"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Open it as that format → Ask what the file really is → Read what it contains",
+       "Read what it contains → Open it as that format → Ask what the file really is",
+       "Read what it contains → Ask what the file really is → Open it as that format",
+       "Ask what the file really is → Open it as that format → Read what it contains"
+      ],
+      "fr": [
+       "L'ouvrir dans ce format → Demander ce qu'est vraiment le fichier → Lire son contenu",
+       "Lire son contenu → L'ouvrir dans ce format → Demander ce qu'est vraiment le fichier",
+       "Lire son contenu → Demander ce qu'est vraiment le fichier → L'ouvrir dans ce format",
+       "Demander ce qu'est vraiment le fichier → L'ouvrir dans ce format → Lire son contenu"
+      ]
+     },
+     "answer": 3
+    }
+   ]
   },
   {
    "id": "forensics-03",
@@ -2055,7 +3764,175 @@
    "flag_sha256": "e9914cfd95235a9c990b9ea8b8cdb0ba38634ffd979b8052a3b02215bdf8b20f",
    "archive": "labs/forensics-04.tar.gz",
    "archive_sha256": "a03ab8467c3f5dddaa0cc64e7a3afe597dedad3e86f03a99a3b7bed8ae64e2ea",
-   "size_kb": 0.4
+   "size_kb": 0.4,
+   "case": {
+    "code": "case-1fd8",
+    "title": {
+     "en": "A heavy kitten",
+     "fr": "Un chaton bien lourd"
+    },
+    "brief": {
+     "en": "cat.png is much bigger than such a tiny image should be. Find out why.",
+     "fr": "cat.png est bien plus gros qu'une si petite image ne devrait l'être. Trouve pourquoi."
+    },
+    "domains": [
+     "forensics"
+    ],
+    "base_hints": {
+     "en": [],
+     "fr": []
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "appended data",
+      "file signatures",
+      "polyglot files"
+     ],
+     "fr": [
+      "données ajoutées",
+      "signatures de fichiers",
+      "fichiers polyglottes"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Carving: extracting a file hidden inside another"
+     ],
+     "fr": [
+      "Carving : extraire un fichier caché dans un autre"
+     ]
+    },
+    "alternatives": {
+     "en": "binwalk, or xxd to find the second signature by hand.",
+     "fr": "binwalk, ou xxd pour trouver la seconde signature à la main."
+    },
+    "steps": {
+     "en": [
+      "Compare the size with what the image needs",
+      "Find a second file signature in the bytes",
+      "Extract that second file"
+     ],
+     "fr": [
+      "Comparer la taille à ce que l'image demande",
+      "Trouver une seconde signature dans les octets",
+      "Extraire ce second fichier"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "A known-bad file must be found by its fingerprint, despite misleading names",
+       "A service runs privileged and adds a powerful capability, breaking isolation",
+       "Look-alike identities; only a shared identifier links the accounts",
+       "Another file glued after the end of the image"
+      ],
+      "fr": [
+       "Un fichier connu mauvais se trouve par son empreinte, malgré des noms trompeurs",
+       "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe",
+       "Des identités ressemblantes ; seul un identifiant commun relie les comptes",
+       "Un autre fichier collé après la fin de l'image"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Read the stored settings and decode their values",
+       "Compute every file's fingerprint and match it against the indicators",
+       "Look past the image's end for another file and extract it",
+       "Try each word of the list as the archive's password"
+      ],
+      "fr": [
+       "Lire les réglages stockés et décoder leurs valeurs",
+       "Calculer l'empreinte de chaque fichier et la comparer aux indicateurs",
+       "Chercher un autre fichier après la fin de l'image et l'extraire",
+       "Essayer chaque mot de la liste comme mot de passe de l'archive"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Those settings give the service nearly the host's full power",
+       "A service tells you what it expects once you talk to it",
+       "Viewers stop at the image's end; the extra bytes stay invisible",
+       "Each step has an inverse, so the stored constants lead back to the password"
+      ],
+      "fr": [
+       "Ces réglages donnent au service presque tout le pouvoir de l'hôte",
+       "Un service dit ce qu'il attend dès qu'on lui parle",
+       "Les visionneuses s'arrêtent à la fin de l'image ; les octets en plus restent invisibles",
+       "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "base64",
+       "sha256sum",
+       "curl",
+       "unzip"
+      ],
+      "fr": [
+       "base64",
+       "sha256sum",
+       "curl",
+       "unzip"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Find a second file signature in the bytes → Extract that second file → Compare the size with what the image needs",
+       "Find a second file signature in the bytes → Compare the size with what the image needs → Extract that second file",
+       "Compare the size with what the image needs → Find a second file signature in the bytes → Extract that second file",
+       "Compare the size with what the image needs → Extract that second file → Find a second file signature in the bytes"
+      ],
+      "fr": [
+       "Trouver une seconde signature dans les octets → Extraire ce second fichier → Comparer la taille à ce que l'image demande",
+       "Trouver une seconde signature dans les octets → Comparer la taille à ce que l'image demande → Extraire ce second fichier",
+       "Comparer la taille à ce que l'image demande → Trouver une seconde signature dans les octets → Extraire ce second fichier",
+       "Comparer la taille à ce que l'image demande → Extraire ce second fichier → Trouver une seconde signature dans les octets"
+      ]
+     },
+     "answer": 2
+    }
+   ]
   },
   {
    "id": "logs-03",
@@ -2114,11 +3991,13 @@
    "steps": {},
    "hints": {
     "en": [
+     "Look at what iocs.txt actually contains, then make the files comparable with it.",
      "A suspicious name (invoice.pdf.exe) proves nothing; a hash identifies exact content.",
      "Compute every hash: sha256sum quarantine/*",
      "Keep the files whose hash is in the feed: sha256sum quarantine/* > h.txt; grep -o '^[0-9a-f]\\{64\\}' iocs.txt | grep -F -f - h.txt"
     ],
     "fr": [
+     "Regarde ce que contient vraiment iocs.txt, puis rends les fichiers comparables avec lui.",
      "Un nom suspect (invoice.pdf.exe) ne prouve rien ; une empreinte identifie un contenu exact.",
      "Calcule toutes les empreintes : sha256sum quarantine/*",
      "Garde les fichiers dont l'empreinte est dans le flux : sha256sum quarantine/* > h.txt; grep -o '^[0-9a-f]\\{64\\}' iocs.txt | grep -F -f - h.txt"
@@ -2131,7 +4010,460 @@
    "flag_sha256": "1c4b1f576afd81cf7428dd5020023788687c612fbdc7a81e34fc3f7e16369d43",
    "archive": "labs/mal-02.tar.gz",
    "archive_sha256": "bc8783f7ecd26e5d9e98d4e5739b14c42a5b451cacf7f94b765355e4e75256f7",
-   "size_kb": 7.3
+   "size_kb": 7.3,
+   "case": {
+    "code": "case-a062",
+    "title": {
+     "en": "Fifteen files in quarantine",
+     "fr": "Quinze fichiers en quarantaine"
+    },
+    "brief": {
+     "en": "15 files were quarantined this morning. iocs.txt is what partner teams already confirmed. Which file is a confirmed bad one? Its content holds the flag.",
+     "fr": "15 fichiers ont été mis en quarantaine ce matin. iocs.txt est ce que des équipes partenaires ont déjà confirmé. Quel fichier est confirmé mauvais ? Son contenu porte le drapeau."
+    },
+    "domains": [
+     "malware",
+     "crypto"
+    ],
+    "base_hints": {
+     "en": [
+      "A suspicious name (invoice.pdf.exe) proves nothing; a hash identifies exact content.",
+      "Compute every hash: sha256sum quarantine/*",
+      "Keep the files whose hash is in the feed: sha256sum quarantine/* > h.txt; grep -o '^[0-9a-f]\\{64\\}' iocs.txt | grep -F -f - h.txt"
+     ],
+     "fr": [
+      "Un nom suspect (invoice.pdf.exe) ne prouve rien ; une empreinte identifie un contenu exact.",
+      "Calcule toutes les empreintes : sha256sum quarantine/*",
+      "Garde les fichiers dont l'empreinte est dans le flux : sha256sum quarantine/* > h.txt; grep -o '^[0-9a-f]\\{64\\}' iocs.txt | grep -F -f - h.txt"
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "indicators of compromise",
+      "hash matching",
+      "misleading names"
+     ],
+     "fr": [
+      "indicateurs de compromission",
+      "correspondance d'empreintes",
+      "noms trompeurs"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "IOC matching by hash, without executing anything"
+     ],
+     "fr": [
+      "Correspondance d'IOC par empreinte, sans rien exécuter"
+     ]
+    },
+    "alternatives": {
+     "en": "A scanner with the feed loaded (for example YARA or ClamAV signatures).",
+     "fr": "Un scanner chargé avec le flux (par exemple des signatures YARA ou ClamAV)."
+    },
+    "steps": {
+     "en": [
+      "See that the indicators are SHA-256 values",
+      "Hash every quarantined file",
+      "Match, then read the matching file"
+     ],
+     "fr": [
+      "Voir que les indicateurs sont des SHA-256",
+      "Hacher chaque fichier en quarantaine",
+      "Faire correspondre, puis lire le fichier trouvé"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "A message hidden in the lowest bit of each colour byte",
+       "A known-bad file must be found by its fingerprint, despite misleading names",
+       "Readable text stored inside the image file",
+       "A clear-text login whose password was split across several packets"
+      ],
+      "fr": [
+       "Un message caché dans le bit de poids faible de chaque octet de couleur",
+       "Un fichier connu mauvais se trouve par son empreinte, malgré des noms trompeurs",
+       "Du texte lisible stocké dans le fichier image",
+       "Une connexion en clair dont le mot de passe est coupé en plusieurs paquets"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Compute every file's fingerprint and match it against the indicators",
+       "Look past the image's end for another file and extract it",
+       "Read the code and apply each step backwards",
+       "List listening ports, connect, read its greeting and answer it"
+      ],
+      "fr": [
+       "Calculer l'empreinte de chaque fichier et la comparer aux indicateurs",
+       "Chercher un autre fichier après la fin de l'image et l'extraire",
+       "Lire le code et appliquer chaque étape à l'envers",
+       "Lister les ports en écoute, se connecter, lire son accueil et y répondre"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "A reused identifier is evidence; a similar name is not",
+       "A fingerprint depends on content only, never on the name",
+       "Changing the last bit of a colour is invisible but carries one bit",
+       "A service tells you what it expects once you talk to it"
+      ],
+      "fr": [
+       "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas",
+       "Une empreinte ne dépend que du contenu, jamais du nom",
+       "Changer le dernier bit d'une couleur est invisible mais porte un bit",
+       "Un service dit ce qu'il attend dès qu'on lui parle"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "python3",
+       "sha256sum",
+       "grep",
+       "curl"
+      ],
+      "fr": [
+       "python3",
+       "sha256sum",
+       "grep",
+       "curl"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "See that the indicators are SHA-256 values → Match, then read the matching file → Hash every quarantined file",
+       "Hash every quarantined file → See that the indicators are SHA-256 values → Match, then read the matching file",
+       "See that the indicators are SHA-256 values → Hash every quarantined file → Match, then read the matching file",
+       "Match, then read the matching file → See that the indicators are SHA-256 values → Hash every quarantined file"
+      ],
+      "fr": [
+       "Voir que les indicateurs sont des SHA-256 → Faire correspondre, puis lire le fichier trouvé → Hacher chaque fichier en quarantaine",
+       "Hacher chaque fichier en quarantaine → Voir que les indicateurs sont des SHA-256 → Faire correspondre, puis lire le fichier trouvé",
+       "Voir que les indicateurs sont des SHA-256 → Hacher chaque fichier en quarantaine → Faire correspondre, puis lire le fichier trouvé",
+       "Faire correspondre, puis lire le fichier trouvé → Voir que les indicateurs sont des SHA-256 → Hacher chaque fichier en quarantaine"
+      ]
+     },
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "mix-02",
+   "title": {
+    "en": "The gateway session",
+    "fr": "La session de la passerelle"
+   },
+   "mode": "unguided",
+   "level": 6,
+   "minutes": 30,
+   "mixed": true,
+   "skills": [
+    "logs",
+    "forensics",
+    "passwords",
+    "crypto"
+   ],
+   "tools": [
+    "grep",
+    "file",
+    "gunzip",
+    "python3"
+   ],
+   "domain": "mixed",
+   "concepts": [
+    "auth_log",
+    "file_signature",
+    "salted_hash",
+    "dictionary_attack"
+   ],
+   "objective": {
+    "en": "Find the account the intruder used, read its backup, recover the password it holds.",
+    "fr": "Trouve le compte utilisé par l'intrus, lis sa sauvegarde, retrouve le mot de passe qu'elle protège."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Which session did nobody expect? Find who opened it, from where, and what happened just before.",
+     "That account's home holds a file whose name says nothing about its format. Ask the file.",
+     "The content is a salt and a hash. The company list is your candidate set: same salt, compare."
+    ],
+    "fr": [
+     "Quelle session personne n'attendait ? Trouve qui l'a ouverte, d'où, et ce qui s'est passé juste avant.",
+     "Le dossier de ce compte contient un fichier dont le nom ne dit rien de son format. Interroge le fichier.",
+     "Le contenu est un sel et une empreinte. La liste de l'entreprise est ton ensemble de candidats : même sel, compare."
+    ]
+   },
+   "solution": {
+    "en": "auth.log shows 140 failures from 203.0.113.66 (admin, root, bilal…) then 'Accepted password for bilal' from the same address: a brute force that worked. home/bilal/backup.dat starts with 1f 8b: gzip. It holds a salt and sha256(salt+password). Hashing each word of banned_passwords.txt with that salt finds sunset_over_tiris. chloe's success comes from her usual address after her own typos, and amina uses a key: both are noise.",
+    "fr": "auth.log montre 140 échecs depuis 203.0.113.66 (admin, root, bilal…) puis « Accepted password for bilal » depuis la même adresse : une force brute réussie. home/bilal/backup.dat commence par 1f 8b : du gzip. Il contient un sel et sha256(sel+mot de passe). Hacher chaque mot de banned_passwords.txt avec ce sel trouve sunset_over_tiris. La réussite de chloe vient de son adresse habituelle après ses propres fautes de frappe, et amina utilise une clé : du bruit."
+   },
+   "stages": [
+    {
+     "id": "who",
+     "q": {
+      "en": "Which account did the intruder get into?",
+      "fr": "Dans quel compte l'intrus est-il entré ?"
+     },
+     "answers_sha256": [
+      "6e7b21d1178f415c69ab23e7330355943a6ef8bb71c047bca0391643997cc760"
+     ]
+    },
+    {
+     "id": "from",
+     "q": {
+      "en": "From which address?",
+      "fr": "Depuis quelle adresse ?"
+     },
+     "answers_sha256": [
+      "a6353bfbe92ae34a8544b367820743d0175595f96dcad8b904c39583f24c3eec"
+     ]
+    },
+    {
+     "id": "what",
+     "q": {
+      "en": "What is that account's backup.dat really? Answer its true format.",
+      "fr": "Qu'est vraiment le backup.dat de ce compte ? Réponds son vrai format."
+     },
+     "answers_sha256": [
+      "2ed534af191bc3baaf1e09263808bf1bdd68db6241bd8f81e2bb014653dcbb36",
+      "a31ff91567cfca180af031a23f1dd98d7268a4b39dc654c1b5f3177d506a6f12",
+      "c8d77bf4d8b1a10dd67a283d0c82bd96c9d5609860f84d7fc77692a36ab9b4c2"
+     ]
+    }
+   ],
+   "flag_sha256": "02ad1078bd248962c8cc43972f0f07c94368f9f5fac730d4c82ec9be5d99583c",
+   "archive": "labs/mix-02.tar.gz",
+   "archive_sha256": "69b28a8d36d859d35ca6157fdc82aa424ae2c4ca6d2657f29e9fa972ff1bd9b6",
+   "size_kb": 2.7,
+   "case": {
+    "code": "case-c251",
+    "title": {
+     "en": "The gateway session",
+     "fr": "La session de la passerelle"
+    },
+    "brief": {
+     "en": "Monday morning, the gateway team found a session nobody remembers opening. You have the gateway's auth.log, a copy of /home and the company's banned-password list. The flag is MOBSEC{<the password the intruder used>}. All names and addresses are fictional.",
+     "fr": "Lundi matin, l'équipe de la passerelle a trouvé une session que personne ne se souvient d'avoir ouverte. Tu as auth.log de la passerelle, une copie de /home et la liste des mots de passe interdits. Le drapeau est MOBSEC{<le mot de passe utilisé par l'intrus>}. Noms et adresses sont fictifs."
+    },
+    "domains": [
+     "logs",
+     "forensics",
+     "passwords",
+     "crypto"
+    ],
+    "base_hints": {
+     "en": [
+      "Which session did nobody expect? Find who opened it, from where, and what happened just before.",
+      "That account's home holds a file whose name says nothing about its format. Ask the file.",
+      "The content is a salt and a hash. The company list is your candidate set: same salt, compare."
+     ],
+     "fr": [
+      "Quelle session personne n'attendait ? Trouve qui l'a ouverte, d'où, et ce qui s'est passé juste avant.",
+      "Le dossier de ce compte contient un fichier dont le nom ne dit rien de son format. Interroge le fichier.",
+      "Le contenu est un sel et une empreinte. La liste de l'entreprise est ton ensemble de candidats : même sel, compare."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "authentication logs",
+      "brute force",
+      "file signatures",
+      "salted hashes",
+      "dictionary attack"
+     ],
+     "fr": [
+      "journaux d'authentification",
+      "force brute",
+      "signatures de fichiers",
+      "empreintes salées",
+      "attaque par dictionnaire"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Log triage: failures then a success from the same source",
+      "Signature check: .dat is gzip",
+      "Dictionary attack with the known salt"
+     ],
+     "fr": [
+      "Tri des journaux : échecs puis réussite depuis la même source",
+      "Signature : .dat est du gzip",
+      "Attaque par dictionnaire avec le sel connu"
+     ]
+    },
+    "alternatives": {
+     "en": "john with a custom salted format; zcat instead of gunzip.",
+     "fr": "john avec un format salé personnalisé ; zcat au lieu de gunzip."
+    },
+    "steps": {
+     "en": [
+      "Find the account opened after a run of failures from one address",
+      "Recognise its backup.dat as compressed and read it",
+      "Hash the list's words with the salt and compare"
+     ],
+     "fr": [
+      "Trouver le compte ouvert après une série d'échecs depuis une adresse",
+      "Reconnaître son backup.dat comme compressé et le lire",
+      "Hacher les mots de la liste avec le sel et comparer"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "A service runs privileged and adds a powerful capability, breaking isolation",
+       "A guessed password led into one account, whose backup holds that password's salted hash",
+       "Several small mistakes that chain: an exposed backup with credentials and a trusted cookie",
+       "Look-alike identities; only a shared identifier links the accounts"
+      ],
+      "fr": [
+       "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe",
+       "Un mot de passe deviné a ouvert un compte, dont la sauvegarde contient l'empreinte salée de ce mot de passe",
+       "Plusieurs petites erreurs qui s'enchaînent : une sauvegarde exposée avec des identifiants et un cookie cru",
+       "Des identités ressemblantes ; seul un identifiant commun relie les comptes"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Explore forgotten paths, reuse what they leak, adjust what the client controls",
+       "List listening ports, connect, read its greeting and answer it",
+       "Review each service's security settings in the configuration",
+       "Find the unexpected success after many failures, identify the backup's real format, test the list against the salted hash"
+      ],
+      "fr": [
+       "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle",
+       "Lister les ports en écoute, se connecter, lire son accueil et y répondre",
+       "Relire les réglages de sécurité de chaque service dans la configuration",
+       "Trouver la réussite inattendue après de nombreux échecs, identifier le vrai format de la sauvegarde, tester la liste contre l'empreinte salée"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "The log names the account, the file reveals the hash, the list holds the candidates",
+       "Those settings give the service nearly the host's full power",
+       "A service tells you what it expects once you talk to it",
+       "Each step has an inverse, so the stored constants lead back to the password"
+      ],
+      "fr": [
+       "Le journal nomme le compte, le fichier livre l'empreinte, la liste contient les candidats",
+       "Ces réglages donnent au service presque tout le pouvoir de l'hôte",
+       "Un service dit ce qu'il attend dès qu'on lui parle",
+       "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "python3",
+       "nc",
+       "curl",
+       "grep, file, gunzip, python3"
+      ],
+      "fr": [
+       "python3",
+       "nc",
+       "curl",
+       "grep, file, gunzip, python3"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Find the account opened after a run of failures from one address → Hash the list's words with the salt and compare → Recognise its backup.dat as compressed and read it",
+       "Hash the list's words with the salt and compare → Recognise its backup.dat as compressed and read it → Find the account opened after a run of failures from one address",
+       "Recognise its backup.dat as compressed and read it → Hash the list's words with the salt and compare → Find the account opened after a run of failures from one address",
+       "Find the account opened after a run of failures from one address → Recognise its backup.dat as compressed and read it → Hash the list's words with the salt and compare"
+      ],
+      "fr": [
+       "Trouver le compte ouvert après une série d'échecs depuis une adresse → Hacher les mots de la liste avec le sel et comparer → Reconnaître son backup.dat comme compressé et le lire",
+       "Hacher les mots de la liste avec le sel et comparer → Reconnaître son backup.dat comme compressé et le lire → Trouver le compte ouvert après une série d'échecs depuis une adresse",
+       "Reconnaître son backup.dat comme compressé et le lire → Hacher les mots de la liste avec le sel et comparer → Trouver le compte ouvert après une série d'échecs depuis une adresse",
+       "Trouver le compte ouvert après une série d'échecs depuis une adresse → Reconnaître son backup.dat comme compressé et le lire → Hacher les mots de la liste avec le sel et comparer"
+      ]
+     },
+     "answer": 3
+    }
+   ]
   },
   {
    "id": "soc-01",
@@ -2193,7 +4525,174 @@
    "flag_sha256": "4294b3c01b9f1fe7c4f3f8b05d1cc8f9bb8f29e50037aff2dbb23bd3ee035942",
    "archive": "labs/adv-01.tar.gz",
    "archive_sha256": "f4be9604263dcfcb24e1c967844c176556a0d7fc75c6f4643b7a7259842faa04",
-   "size_kb": 0.4
+   "size_kb": 0.4,
+   "case": {
+    "code": "case-a60f",
+    "title": {
+     "en": "One password only",
+     "fr": "Un seul mot de passe"
+    },
+    "brief": {
+     "en": "checker.py accepts exactly one password, which is the flag. Find it without guessing.",
+     "fr": "checker.py n'accepte qu'un mot de passe, qui est le drapeau. Trouve-le sans deviner."
+    },
+    "domains": [
+     "reversing",
+     "programming"
+    ],
+    "base_hints": {
+     "en": [],
+     "fr": []
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "reverse engineering",
+      "invertible operations"
+     ],
+     "fr": [
+      "rétro-ingénierie",
+      "opérations inversibles"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Static reversing of a checker"
+     ],
+     "fr": [
+      "Rétro-ingénierie statique d'un vérificateur"
+     ]
+    },
+    "alternatives": {
+     "en": "A constraint solver (z3) on the same equations.",
+     "fr": "Un solveur de contraintes (z3) sur les mêmes équations."
+    },
+    "steps": {
+     "en": [
+      "Read how the input is transformed",
+      "Write the inverse of each step",
+      "Apply them in reverse order to the constants"
+     ],
+     "fr": [
+      "Lire comment l'entrée est transformée",
+      "Écrire l'inverse de chaque étape",
+      "Les appliquer en ordre inverse aux constantes"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "A service runs privileged and adds a powerful capability, breaking isolation",
+       "A known-bad file must be found by its fingerprint, despite misleading names",
+       "A reversible transformation of the password, stored in the code",
+       "Several small mistakes that chain: an exposed backup with credentials and a trusted cookie"
+      ],
+      "fr": [
+       "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe",
+       "Un fichier connu mauvais se trouve par son empreinte, malgré des noms trompeurs",
+       "Une transformation réversible du mot de passe, stockée dans le code",
+       "Plusieurs petites erreurs qui s'enchaînent : une sauvegarde exposée avec des identifiants et un cookie cru"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Look past the image's end for another file and extract it",
+       "Read the code and apply each step backwards",
+       "Trace the visitor in the log, identify their upload's real format, decode the script without running it, apply its key",
+       "Find the unexpected success after many failures, identify the backup's real format, test the list against the salted hash"
+      ],
+      "fr": [
+       "Chercher un autre fichier après la fin de l'image et l'extraire",
+       "Lire le code et appliquer chaque étape à l'envers",
+       "Suivre le visiteur dans le journal, identifier le vrai format de son envoi, décoder le script sans l'exécuter, appliquer sa clé",
+       "Trouver la réussite inattendue après de nombreux échecs, identifier le vrai format de la sauvegarde, tester la liste contre l'empreinte salée"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "The salt is public and the hash is fast, so each guess costs one hash",
+       "Each step has an inverse, so the stored constants lead back to the password",
+       "Encoding has no key: anyone with the files can reverse it",
+       "The log names the account, the file reveals the hash, the list holds the candidates"
+      ],
+      "fr": [
+       "Le sel est public et l'empreinte rapide : chaque essai coûte un calcul",
+       "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe",
+       "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse",
+       "Le journal nomme le compte, le fichier livre l'empreinte, la liste contient les candidats"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "sha256sum",
+       "grep, file, gunzip, python3",
+       "python3",
+       "curl"
+      ],
+      "fr": [
+       "sha256sum",
+       "grep, file, gunzip, python3",
+       "python3",
+       "curl"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Read how the input is transformed → Apply them in reverse order to the constants → Write the inverse of each step",
+       "Apply them in reverse order to the constants → Write the inverse of each step → Read how the input is transformed",
+       "Read how the input is transformed → Write the inverse of each step → Apply them in reverse order to the constants",
+       "Write the inverse of each step → Read how the input is transformed → Apply them in reverse order to the constants"
+      ],
+      "fr": [
+       "Lire comment l'entrée est transformée → Les appliquer en ordre inverse aux constantes → Écrire l'inverse de chaque étape",
+       "Les appliquer en ordre inverse aux constantes → Écrire l'inverse de chaque étape → Lire comment l'entrée est transformée",
+       "Lire comment l'entrée est transformée → Écrire l'inverse de chaque étape → Les appliquer en ordre inverse aux constantes",
+       "Écrire l'inverse de chaque étape → Lire comment l'entrée est transformée → Les appliquer en ordre inverse aux constantes"
+      ]
+     },
+     "answer": 2
+    }
+   ]
   },
   {
    "id": "adv-02",
@@ -2218,16 +4717,191 @@
    "steps": {},
    "hints": {
     "en": [
+     "Before writing any code, describe the file: its format, its header, and what the bytes after the header look like.",
      "The pixel bytes start after the 3-line header."
     ],
     "fr": [
+     "Avant d'écrire du code, décris le fichier : son format, son en-tête, et l'allure des octets après l'en-tête.",
      "Les octets des pixels commencent après l'en-tête de 3 lignes."
     ]
    },
    "flag_sha256": "dc28484bede19a177ff54b310b5a529404e78627239757d3be0e8e07cb083245",
    "archive": "labs/adv-02.tar.gz",
    "archive_sha256": "2d686752996fc2842fa3bcae00fc4e6618b3a1ee42c2c97c163870aae38e1b53",
-   "size_kb": 0.2
+   "size_kb": 0.2,
+   "case": {
+    "code": "case-bcd4",
+    "title": {
+     "en": "A picture between two accounts",
+     "fr": "Une image entre deux comptes"
+    },
+    "brief": {
+     "en": "image.ppm was exchanged between two accounts under watch. Investigators believe it carries a message. Recover it; it is the flag.",
+     "fr": "image.ppm a été échangée entre deux comptes surveillés. Les enquêteurs pensent qu'elle porte un message. Retrouve-le ; c'est le drapeau."
+    },
+    "domains": [
+     "forensics",
+     "programming"
+    ],
+    "base_hints": {
+     "en": [
+      "The pixel bytes start after the 3-line header."
+     ],
+     "fr": [
+      "Les octets des pixels commencent après l'en-tête de 3 lignes."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "steganography",
+      "least significant bit",
+      "raw image formats"
+     ],
+     "fr": [
+      "stéganographie",
+      "bit de poids faible",
+      "formats d'image bruts"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "LSB extraction"
+     ],
+     "fr": [
+      "Extraction des bits faibles"
+     ]
+    },
+    "alternatives": {
+     "en": "zsteg or stegsolve for common formats.",
+     "fr": "zsteg ou stegsolve pour les formats courants."
+    },
+    "steps": {
+     "en": [
+      "Skip the header to reach the pixel bytes",
+      "Take the lowest bit of each byte",
+      "Group the bits by 8 into characters"
+     ],
+     "fr": [
+      "Passer l'en-tête pour atteindre les pixels",
+      "Prendre le bit faible de chaque octet",
+      "Grouper les bits par 8 en caractères"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "A message hidden in the lowest bit of each colour byte",
+       "An archive protected by a weak password taken from a list",
+       "A service runs privileged and adds a powerful capability, breaking isolation",
+       "Secrets kept in the app's settings files, only encoded"
+      ],
+      "fr": [
+       "Un message caché dans le bit de poids faible de chaque octet de couleur",
+       "Une archive protégée par un mot de passe faible tiré d'une liste",
+       "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe",
+       "Des secrets gardés dans les fichiers de réglages de l'app, seulement encodés"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Pivot from the user name to an identifier it uses, then to what that identifier signed",
+       "Explore forgotten paths, reuse what they leak, adjust what the client controls",
+       "Decode the session value, change who you are, send it back",
+       "Collect the lowest bit of each pixel byte and regroup them by 8"
+      ],
+      "fr": [
+       "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé",
+       "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle",
+       "Décoder la valeur de session, changer d'identité, la renvoyer",
+       "Récupérer le bit faible de chaque octet de pixel et les regrouper par 8"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "The salt is public and the hash is fast, so each guess costs one hash",
+       "Changing the last bit of a colour is invisible but carries one bit",
+       "An archive can be tried offline, without any limit on attempts",
+       "Encoding has no key: anyone with the files can reverse it"
+      ],
+      "fr": [
+       "Le sel est public et l'empreinte rapide : chaque essai coûte un calcul",
+       "Changer le dernier bit d'une couleur est invisible mais porte un bit",
+       "Une archive s'essaie hors ligne, sans limite de tentatives",
+       "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "unzip",
+       "grep",
+       "sha256sum",
+       "python3"
+      ],
+      "fr": [
+       "unzip",
+       "grep",
+       "sha256sum",
+       "python3"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Skip the header to reach the pixel bytes → Take the lowest bit of each byte → Group the bits by 8 into characters",
+       "Take the lowest bit of each byte → Skip the header to reach the pixel bytes → Group the bits by 8 into characters",
+       "Group the bits by 8 into characters → Take the lowest bit of each byte → Skip the header to reach the pixel bytes",
+       "Take the lowest bit of each byte → Group the bits by 8 into characters → Skip the header to reach the pixel bytes"
+      ],
+      "fr": [
+       "Passer l'en-tête pour atteindre les pixels → Prendre le bit faible de chaque octet → Grouper les bits par 8 en caractères",
+       "Prendre le bit faible de chaque octet → Passer l'en-tête pour atteindre les pixels → Grouper les bits par 8 en caractères",
+       "Grouper les bits par 8 en caractères → Prendre le bit faible de chaque octet → Passer l'en-tête pour atteindre les pixels",
+       "Prendre le bit faible de chaque octet → Grouper les bits par 8 en caractères → Passer l'en-tête pour atteindre les pixels"
+      ]
+     },
+     "answer": 0
+    }
+   ]
   },
   {
    "id": "adv-03",
@@ -2258,7 +4932,459 @@
    "flag_sha256": "f92f133a24b6d1e614aaacdc541e03cae8923d59b81ed8ffd1758fad37207e85",
    "archive": "labs/adv-03.tar.gz",
    "archive_sha256": "5d8be680694a4b1e32cb3d8284f122e3f46981e58dffc706fb761b414d1db005",
-   "size_kb": 0.9
+   "size_kb": 0.9,
+   "case": {
+    "code": "case-493a",
+    "title": {
+     "en": "The ops portal",
+     "fr": "Le portail ops"
+    },
+    "brief": {
+     "en": "Start the case: the operations portal answers on 127.0.0.1:8091. You have no account. Get into /admin.",
+     "fr": "Démarre le cas : le portail des opérations répond sur 127.0.0.1:8091. Tu n'as pas de compte. Entre dans /admin."
+    },
+    "domains": [
+     "web"
+    ],
+    "base_hints": {
+     "en": [],
+     "fr": []
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "information disclosure",
+      "credential reuse",
+      "client-side trust",
+      "bug chaining"
+     ],
+     "fr": [
+      "divulgation d'informations",
+      "réutilisation d'identifiants",
+      "confiance côté client",
+      "enchaînement de failles"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Recon, then chaining small weaknesses"
+     ],
+     "fr": [
+      "Reconnaissance, puis enchaînement de petites faiblesses"
+     ]
+    },
+    "alternatives": {
+     "en": "python3 requests; a directory brute-forcer to find old paths.",
+     "fr": "python3 requests ; un outil de découverte de chemins pour trouver les anciens."
+    },
+    "steps": {
+     "en": [
+      "Find the forgotten backup",
+      "Use the credentials it holds",
+      "Set the access cookie the portal trusts"
+     ],
+     "fr": [
+      "Trouver la sauvegarde oubliée",
+      "Utiliser les identifiants qu'elle contient",
+      "Poser le cookie d'accès que le portail croit"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "A password stored as a salted fast hash, chosen from a common list",
+       "Several small mistakes that chain: an exposed backup with credentials and a trusted cookie",
+       "An unknown local service that answers a simple text command",
+       "A message hidden in the lowest bit of each colour byte"
+      ],
+      "fr": [
+       "Un mot de passe stocké en empreinte rapide salée, choisi dans une liste courante",
+       "Plusieurs petites erreurs qui s'enchaînent : une sauvegarde exposée avec des identifiants et un cookie cru",
+       "Un service local inconnu qui répond à une commande texte simple",
+       "Un message caché dans le bit de poids faible de chaque octet de couleur"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Pivot from the user name to an identifier it uses, then to what that identifier signed",
+       "Collect the lowest bit of each pixel byte and regroup them by 8",
+       "Explore forgotten paths, reuse what they leak, adjust what the client controls",
+       "List the readable text inside the file"
+      ],
+      "fr": [
+       "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé",
+       "Récupérer le bit faible de chaque octet de pixel et les regrouper par 8",
+       "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle",
+       "Lister le texte lisible dans le fichier"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Each mistake looks minor alone; chained they open the door",
+       "A file can carry text that the picture never shows",
+       "The log names the account, the file reveals the hash, the list holds the candidates",
+       "Changing the last bit of a colour is invisible but carries one bit"
+      ],
+      "fr": [
+       "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte",
+       "Un fichier peut porter du texte que l'image ne montre jamais",
+       "Le journal nomme le compte, le fichier livre l'empreinte, la liste contient les candidats",
+       "Changer le dernier bit d'une couleur est invisible mais porte un bit"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "curl",
+       "grep",
+       "unzip",
+       "file"
+      ],
+      "fr": [
+       "curl",
+       "grep",
+       "unzip",
+       "file"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Set the access cookie the portal trusts → Use the credentials it holds → Find the forgotten backup",
+       "Set the access cookie the portal trusts → Find the forgotten backup → Use the credentials it holds",
+       "Use the credentials it holds → Find the forgotten backup → Set the access cookie the portal trusts",
+       "Find the forgotten backup → Use the credentials it holds → Set the access cookie the portal trusts"
+      ],
+      "fr": [
+       "Poser le cookie d'accès que le portail croit → Utiliser les identifiants qu'elle contient → Trouver la sauvegarde oubliée",
+       "Poser le cookie d'accès que le portail croit → Trouver la sauvegarde oubliée → Utiliser les identifiants qu'elle contient",
+       "Utiliser les identifiants qu'elle contient → Trouver la sauvegarde oubliée → Poser le cookie d'accès que le portail croit",
+       "Trouver la sauvegarde oubliée → Utiliser les identifiants qu'elle contient → Poser le cookie d'accès que le portail croit"
+      ]
+     },
+     "answer": 3
+    }
+   ]
+  },
+  {
+   "id": "mix-01",
+   "title": {
+    "en": "Saturday night at the shop",
+    "fr": "Samedi soir à la boutique"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "minutes": 35,
+   "mixed": true,
+   "skills": [
+    "logs",
+    "web",
+    "forensics",
+    "malware",
+    "crypto"
+   ],
+   "tools": [
+    "grep",
+    "file",
+    "unzip",
+    "base64",
+    "python3"
+   ],
+   "domain": "mixed",
+   "concepts": [
+    "log_analysis",
+    "file_signature",
+    "static_analysis",
+    "ioc",
+    "xor"
+   ],
+   "objective": {
+    "en": "Trace the intruder in the web log, find their upload, decode it without running it, recover the loot.",
+    "fr": "Suis l'intrus dans le journal web, trouve son envoi, décode-le sans l'exécuter, récupère le butin."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Start with who did what, and when: one visitor behaves very differently from the others.",
+     "That visitor's upload is named like a photo. Ask the file what it really is.",
+     "Read the script inside without running it: its payload is encoded and compressed, and it names a key for the other file."
+    ],
+    "fr": [
+     "Commence par qui a fait quoi, et quand : un visiteur se comporte très différemment des autres.",
+     "L'envoi de ce visiteur porte un nom de photo. Demande au fichier ce qu'il est vraiment.",
+     "Lis le script à l'intérieur sans l'exécuter : sa charge est encodée et compressée, et elle nomme une clé pour l'autre fichier."
+    ]
+   },
+   "solution": {
+    "en": "In access.log, 198.51.100.23 (user agent night-run/2.1) probes /admin, /backup.zip, /.git/config, then POSTs to /account/avatar and fetches /uploads/avatar_5512.jpg. That upload starts with PK: a zip. It holds warm.sh, whose P variable is base64 of gzip; decoded (never run), it names the report host sync.night-run.example.invalid and KEY=90. loot.bin XOR 90 gives the stolen row and the flag.",
+    "fr": "Dans access.log, 198.51.100.23 (agent night-run/2.1) sonde /admin, /backup.zip, /.git/config, puis envoie à /account/avatar et récupère /uploads/avatar_5512.jpg. Ce fichier commence par PK : un zip. Il contient warm.sh, dont la variable P est du gzip en base64 ; décodé (jamais exécuté), il nomme l'hôte sync.night-run.example.invalid et KEY=90. loot.bin XOR 90 donne la ligne volée et le drapeau."
+   },
+   "stages": [
+    {
+     "id": "who",
+     "q": {
+      "en": "Which address did the intruder use?",
+      "fr": "Quelle adresse l'intrus a-t-il utilisée ?"
+     },
+     "answers_sha256": [
+      "bfeb4c6192985efa05e7fa0740ac45708a515e569e7edaec7fc060ff72b44a0c"
+     ]
+    },
+    {
+     "id": "what",
+     "q": {
+      "en": "Which uploaded file is theirs, and what is it really? Answer its true format.",
+      "fr": "Quel fichier envoyé est le sien, et qu'est-il vraiment ? Réponds son vrai format."
+     },
+     "answers_sha256": [
+      "04c019b7e8e43a75f216c91f129f3cb7f11fb93952b0494ef511f89fe399f618",
+      "4a70fe9aa6436e02c2dea340fbd1e352e4ef2d8ce6ca52ad25d4b95471fc8bf2",
+      "c494868f553e7cfe688ce392f20ebc70a1be0208194fe8099d6d11a736c07473"
+     ]
+    },
+    {
+     "id": "where",
+     "q": {
+      "en": "Which host would their tool report to?",
+      "fr": "À quel hôte leur outil ferait-il son rapport ?"
+     },
+     "answers_sha256": [
+      "2640d3b1d59ada84ba2647eff82cd6a160197a6e11c35564a2b89ced05146018"
+     ]
+    }
+   ],
+   "flag_sha256": "3a500e5462e3d197110e61c926608e6409f017cddefc59364593c90b4f339d50",
+   "archive": "labs/mix-01.tar.gz",
+   "archive_sha256": "8b657155ebd49436cbd13857973988645fee01760bc9340a1f67259fe8bd55ba",
+   "size_kb": 4.0,
+   "case": {
+    "code": "case-80cd",
+    "title": {
+     "en": "Saturday night at the shop",
+     "fr": "Samedi soir à la boutique"
+    },
+    "brief": {
+     "en": "Saturday 03:12, the shop's monitoring raised an alert and went quiet. You have the shop server's access.log and its uploads/ folder, copied at 04:00. Find out what happened and what was taken; the flag is in what was taken. Work on the copies only; nothing needs a network.",
+     "fr": "Samedi 03:12, la surveillance de la boutique a lancé une alerte puis s'est tue. Tu as access.log du serveur de la boutique et son dossier uploads/, copiés à 04:00. Trouve ce qui s'est passé et ce qui a été pris ; le drapeau est dans ce qui a été pris. Travaille sur les copies ; rien ne demande de réseau."
+    },
+    "domains": [
+     "logs",
+     "web",
+     "forensics",
+     "malware",
+     "crypto"
+    ],
+    "base_hints": {
+     "en": [
+      "Start with who did what, and when: one visitor behaves very differently from the others.",
+      "That visitor's upload is named like a photo. Ask the file what it really is.",
+      "Read the script inside without running it: its payload is encoded and compressed, and it names a key for the other file."
+     ],
+     "fr": [
+      "Commence par qui a fait quoi, et quand : un visiteur se comporte très différemment des autres.",
+      "L'envoi de ce visiteur porte un nom de photo. Demande au fichier ce qu'il est vraiment.",
+      "Lis le script à l'intérieur sans l'exécuter : sa charge est encodée et compressée, et elle nomme une clé pour l'autre fichier."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "web log analysis",
+      "file signatures",
+      "static analysis",
+      "indicators of compromise",
+      "XOR"
+     ],
+     "fr": [
+      "analyse de journaux web",
+      "signatures de fichiers",
+      "analyse statique",
+      "indicateurs de compromission",
+      "XOR"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Log triage: isolate the one visitor who probes, uploads, then fetches",
+      "Signature check: the photo is an archive",
+      "Static decoding: base64 then gzip, never executed",
+      "XOR with the key the script names"
+     ],
+     "fr": [
+      "Tri des journaux : isoler le visiteur qui sonde, envoie, puis récupère",
+      "Signature : la photo est une archive",
+      "Décodage statique : base64 puis gzip, jamais exécuté",
+      "XOR avec la clé que le script nomme"
+     ]
+    },
+    "alternatives": {
+     "en": "awk to count requests per address; xxd for signatures; CyberChef-style decoding in python3.",
+     "fr": "awk pour compter les requêtes par adresse ; xxd pour les signatures ; décodage façon CyberChef en python3."
+    },
+    "steps": {
+     "en": [
+      "Find the intruder's address and their upload in the log",
+      "Recognise the upload as an archive and open it",
+      "Decode the script statically and apply its key to the loot"
+     ],
+     "fr": [
+      "Trouver l'adresse de l'intrus et son envoi dans le journal",
+      "Reconnaître l'envoi comme une archive et l'ouvrir",
+      "Décoder le script sans l'exécuter et appliquer sa clé au butin"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "An intruder uploaded a disguised archive with an encoded script; the stolen data is protected by a one-byte key",
+       "An archive protected by a weak password taken from a list",
+       "A service runs privileged and adds a powerful capability, breaking isolation",
+       "Look-alike identities; only a shared identifier links the accounts"
+      ],
+      "fr": [
+       "Un intrus a envoyé une archive déguisée avec un script encodé ; les données volées sont protégées par une clé d'un octet",
+       "Une archive protégée par un mot de passe faible tiré d'une liste",
+       "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe",
+       "Des identités ressemblantes ; seul un identifiant commun relie les comptes"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Pivot from the user name to an identifier it uses, then to what that identifier signed",
+       "Read the code and apply each step backwards",
+       "Review each service's security settings in the configuration",
+       "Trace the visitor in the log, identify their upload's real format, decode the script without running it, apply its key"
+      ],
+      "fr": [
+       "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé",
+       "Lire le code et appliquer chaque étape à l'envers",
+       "Relire les réglages de sécurité de chaque service dans la configuration",
+       "Suivre le visiteur dans le journal, identifier le vrai format de son envoi, décoder le script sans l'exécuter, appliquer sa clé"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Each stage gives the input of the next: address → upload → script → key",
+       "An archive can be tried offline, without any limit on attempts",
+       "Each step has an inverse, so the stored constants lead back to the password",
+       "Those settings give the service nearly the host's full power"
+      ],
+      "fr": [
+       "Chaque étape donne l'entrée de la suivante : adresse → envoi → script → clé",
+       "Une archive s'essaie hors ligne, sans limite de tentatives",
+       "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe",
+       "Ces réglages donnent au service presque tout le pouvoir de l'hôte"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "python3",
+       "unzip",
+       "grep",
+       "grep, file, base64, python3"
+      ],
+      "fr": [
+       "python3",
+       "unzip",
+       "grep",
+       "grep, file, base64, python3"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Recognise the upload as an archive and open it → Find the intruder's address and their upload in the log → Decode the script statically and apply its key to the loot",
+       "Decode the script statically and apply its key to the loot → Find the intruder's address and their upload in the log → Recognise the upload as an archive and open it",
+       "Find the intruder's address and their upload in the log → Recognise the upload as an archive and open it → Decode the script statically and apply its key to the loot",
+       "Find the intruder's address and their upload in the log → Decode the script statically and apply its key to the loot → Recognise the upload as an archive and open it"
+      ],
+      "fr": [
+       "Reconnaître l'envoi comme une archive et l'ouvrir → Trouver l'adresse de l'intrus et son envoi dans le journal → Décoder le script sans l'exécuter et appliquer sa clé au butin",
+       "Décoder le script sans l'exécuter et appliquer sa clé au butin → Trouver l'adresse de l'intrus et son envoi dans le journal → Reconnaître l'envoi comme une archive et l'ouvrir",
+       "Trouver l'adresse de l'intrus et son envoi dans le journal → Reconnaître l'envoi comme une archive et l'ouvrir → Décoder le script sans l'exécuter et appliquer sa clé au butin",
+       "Trouver l'adresse de l'intrus et son envoi dans le journal → Décoder le script sans l'exécuter et appliquer sa clé au butin → Reconnaître l'envoi comme une archive et l'ouvrir"
+      ]
+     },
+     "answer": 2
+    }
+   ]
   }
  ]
 }

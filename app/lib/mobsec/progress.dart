@@ -82,7 +82,33 @@ class Progress extends ChangeNotifier {
 
   /// What the path reads from this progress (no extra storage: existing data works as is).
   Evidence get evidence => Evidence(solvedAt: solvedAt, hints: hints, wrong: wrong, lessons: lessons,
-      assessed: path == null ? const {} : assessedUnits(path!, placement));
+      assessed: path == null ? const {} : assessedUnits(path!, placement),
+      cases: cases, reflections: reflections, stageOk: stageOk, stageWrong: stageWrong, stageCount: stageCount);
+
+  /// Unguided cases of the catalogue (lab → mixed?) and their checkpoint counts (set by the lab manager).
+  Map<String, bool> cases = {};
+  Map<String, int> stageCount = {};
+
+  /// Answers to the questions after an unguided solve: lab → question → right? Given once,
+  /// before the debrief (a skipped set is stored as all wrong).
+  final Map<String, Map<String, bool>> reflections = {};
+  /// Checkpoints of mixed investigations: solved checkpoint ids and wrong answers per lab.
+  final Map<String, Set<String>> stageOk = {};
+  final Map<String, int> stageWrong = {};
+
+  Future<void> reflect(String lab, Map<String, bool> answers) async {
+    reflections[lab] = Map.of(answers);
+    await _save();
+  }
+
+  Future<void> checkpoint(String lab, String stage, bool ok) async {
+    if (ok) {
+      (stageOk[lab] ??= {}).add(stage);
+    } else {
+      stageWrong[lab] = (stageWrong[lab] ?? 0) + 1;
+    }
+    await _save();
+  }
 
   /// The last placement test (null if never taken). Retaking replaces it and nothing else.
   PlacementResult? placement;
@@ -93,7 +119,10 @@ class Progress extends ChangeNotifier {
   }
 
   /// The next step on the path, with its reason; null before the curriculum is loaded.
-  Step? nextStep() => path?.next(evidence, DateTime.now(), labTitle: (id) => catalogue.where((c) => c.$1 == id).firstOrNull?.$2 ?? id);
+  Step? nextStep() => path?.next(evidence, DateTime.now(), labTitle: (id) => titleOf?.call(id) ?? catalogue.where((c) => c.$1 == id).firstOrNull?.$2 ?? id);
+
+  /// How the app names a lab to the learner (a case stays neutral until solved); set by the lab manager.
+  String Function(String lab)? titleOf;
 
   late File _file;
 
@@ -115,11 +144,17 @@ class Progress extends ChangeNotifier {
       achievements.addAll((j['achievements'] as List? ?? []).cast<String>());
       installId = j['install_id'] as String? ?? '';
       placement = PlacementResult.fromJson(j['placement']);
+      (j['reflections'] as Map<String, dynamic>? ?? {}).forEach((k, v) => reflections[k] = (v as Map).cast<String, bool>());
+      (j['stage_ok'] as Map<String, dynamic>? ?? {}).forEach((k, v) => stageOk[k] = (v as List).cast<String>().toSet());
+      (j['stage_wrong'] as Map<String, dynamic>? ?? {}).forEach((k, v) => stageWrong[k] = v as int);
     } catch (_) {}
     if (!RegExp(r'^[0-9a-f]{32}$').hasMatch(installId)) {
       installId = _newInstallId();
       await _save();
     }
+    // Screens built before the file was read (the Labs list, whose case names depend on what
+    // is solved) must rebuild now.
+    notifyListeners();
   }
 
   static String _newInstallId() {
@@ -138,6 +173,9 @@ class Progress extends ChangeNotifier {
       'achievements': achievements.toList(),
       'install_id': installId,
       if (placement != null) 'placement': placement!.toJson(),
+      if (reflections.isNotEmpty) 'reflections': reflections,
+      if (stageOk.isNotEmpty) 'stage_ok': stageOk.map((k, v) => MapEntry(k, v.toList())),
+      if (stageWrong.isNotEmpty) 'stage_wrong': stageWrong,
     }));
     notifyListeners();
   }

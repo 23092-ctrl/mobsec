@@ -66,31 +66,35 @@ def main():
 
     # A pristine copy of every lab, taken from what the app installed (reset between labs).
     # Per lab: a lab installed after the first run (new catalogue entries) gets its copy too.
-    proot("mkdir -p /root/.labs-pristine && for d in /root/labs/*/; do n=$(basename $d); [ -d /root/.labs-pristine/$n ] || cp -a $d /root/.labs-pristine/$n; done")
+    # Unguided cases live in /root/cases/<code> (labs/cases.py); their copy is keyed by that code.
+    proot("mkdir -p /root/.labs-pristine && for d in /root/labs/*/ /root/cases/*/; do [ -d $d ] || continue; n=$(basename $d); "
+          "[ -d /root/.labs-pristine/$n ] || cp -a $d /root/.labs-pristine/$n; done")
     rows, ok = [], 0
     for lab in CAT:
         i = lab["id"]
         if args and i not in args:
             continue
         t0 = time.time()
-        proot(f"rm -rf /root/labs/{i} && cp -a /root/.labs-pristine/{i} /root/labs/{i}")
-        service = adb("ls", f"{RFS}/root/labs/{i}/start.sh").returncode == 0
+        name = lab["case"]["code"] if "case" in lab else i
+        home = f"/root/cases/{name}" if "case" in lab else f"/root/labs/{i}"
+        proot(f"rm -rf {home} && cp -a /root/.labs-pristine/{name} {home}")
+        service = adb("ls", f"{RFS}{home}/start.sh").returncode == 0
         if service:
-            proot(f"sh /root/labs/{i}/start.sh", kill=False, background=True)
+            proot(f"sh {home}/start.sh", kill=False, background=True)
             time.sleep(2.5)
         try:
-            r = proot(SOLVE[i], cwd=f"/root/labs/{i}/files", timeout=150)
+            r = proot(SOLVE[i], cwd=f"{home}/files", timeout=150)
             out, err = r.stdout, r.stderr
         except subprocess.TimeoutExpired:
             out, err = "", "timeout"
         if service:
-            proot(f"[ -f /root/labs/{i}/server.pid ] && kill $(cat /root/labs/{i}/server.pid) 2>/dev/null; true")
+            proot(f"[ -f {home}/server.pid ] && kill $(cat {home}/server.pid) 2>/dev/null; true")
         flags = re.findall(r"MOBSEC\{[^}]*\}", out)
         good = any(hashlib.sha256(f.encode()).hexdigest() == lab["flag_sha256"] for f in flags)
         ok += good
         secs = round(time.time() - t0, 1)
         print(f"{'PASS' if good else 'FAIL'}  {i:13} {secs:5}s  {'' if good else (err.strip()[-160:] or out.strip()[-160:])}", flush=True)
-        rows.append({"id": i, "title": lab["title"]["en"], "level": lab["level"], "mode": lab["mode"],
+        rows.append({"id": i, "dir": home, "title": lab["title"]["en"], "level": lab["level"], "mode": lab["mode"],
                      "skills": " ".join(lab["skills"]), "tools": " ".join(lab.get("tools", [])),
                      "service": "yes" if service else "no", "objective": lab["objective"]["en"],
                      "solution": SOLVE[i], "flag_matches_hash": "yes" if good else "no",

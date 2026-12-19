@@ -18,6 +18,7 @@ import '../ui/home_screen.dart';
 import '../ui/linux_env_screen.dart';
 import '../ui/theme/ide_theme.dart';
 import '../ui/workbench/bottom_panel.dart' show ideTerminalTheme;
+import 'case_ui.dart';
 import 'coach_presentation.dart';
 import 'coach_service.dart';
 import 'labs.dart';
@@ -175,7 +176,7 @@ class HomeTab extends StatelessWidget {
                     _ => tr('NEXT FOR YOU', 'POUR TOI ENSUITE'),
                   }, style: Ide.label),
                   const SizedBox(height: 6),
-                  Text(nextLesson != null ? nextLesson.title[_lang]! : next!.title(_lang), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+                  Text(nextLesson != null ? nextLesson.title[_lang]! : shownTitle(next!, _lang), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 4),
                   Text(
                       step?.reason[_lang] ??
@@ -269,7 +270,7 @@ class LearnTab extends StatelessWidget {
                   Icon(Progress.instance.solvedAt.containsKey(lab.id) ? Icons.flag : Icons.flag_outlined,
                       color: Progress.instance.solvedAt.containsKey(lab.id) ? Ms.green : Ide.textMuted),
                   const SizedBox(width: 12),
-                  Expanded(child: Text(lab.title(_lang), style: const TextStyle(fontWeight: FontWeight.w600))),
+                  Expanded(child: Text(shownTitle(lab, _lang), style: const TextStyle(fontWeight: FontWeight.w600))),
                   _chip(Ms.modeName(lab.mode), Ms.mode(lab.mode)),
                 ]),
               ),
@@ -299,7 +300,7 @@ class _LessonScreenState extends State<LessonScreen> {
   Widget build(BuildContext context) {
     final l = widget.lesson;
     final q = l.quiz[_lang]!;
-    final lab = LabManager.instance.byId(l.lab);
+    final lab = practiseLab(l.lab);
     return Scaffold(
       backgroundColor: Ide.editor,
       appBar: AppBar(title: Text(l.title[_lang]!), backgroundColor: Ide.panel),
@@ -370,13 +371,14 @@ class LabsTab extends StatelessWidget {
               onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => LabScreen(lab: lab))),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
-                  Expanded(child: Text(lab.title(_lang), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700))),
+                  Expanded(child: Text(shownTitle(lab, _lang), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700))),
                   if (Progress.instance.solvedAt.containsKey(lab.id)) const Icon(Icons.flag, color: Ms.green),
                 ]),
                 const SizedBox(height: 6),
                 Wrap(spacing: 6, runSpacing: 4, children: [
                   _chip(Ms.modeName(lab.mode), Ms.mode(lab.mode)),
                   _chip('${tr('level', 'niveau')} ${lab.level}', Ide.info),
+                  if (lab.mixed) _chip(tr('${lab.stages.length} checkpoints', '${lab.stages.length} étapes'), Ide.info),
                   _chip('~${lab.minutes} min', Ide.textMuted),
                   _chip('${lab.sizeKb} KB', Ide.textMuted),
                   if (LabManager.instance.running == lab.id) _chip(tr('running', 'en marche'), Ms.green),
@@ -423,6 +425,11 @@ class _LabScreenState extends State<LabScreen> {
       final newly = await Progress.instance.solved(lab.id, lab.skills, mode: lab.mode);
       final names = achievementNames();
       message = tr('Correct! Lab solved.', 'Correct ! Lab résolu.') + (newly.isEmpty ? '' : '  🏅 ${newly.map((a) => names[a] ?? a).join(', ')}');
+      // An unguided case: the questions come before the debrief, once.
+      if (lab.isCase && !Progress.instance.reflections.containsKey(lab.id) && mounted) {
+        setState(() {});
+        await Navigator.push(context, MaterialPageRoute(builder: (_) => ReflectionScreen(lab: lab)));
+      }
     } else {
       await Progress.instance.wrongFlag(lab.id, lab.skills);
       message = tr('Incorrect flag. Flags look like MOBSEC{...}.', 'Drapeau incorrect. Les drapeaux ont la forme MOBSEC{...}.');
@@ -437,21 +444,34 @@ class _LabScreenState extends State<LabScreen> {
     final steps = lab.steps(_lang), hints = lab.hints(_lang);
     return Scaffold(
       backgroundColor: Ide.editor,
-      appBar: AppBar(title: Text(lab.title(_lang)), backgroundColor: Ide.panel),
+      appBar: AppBar(title: Text(shownTitle(lab, _lang)), backgroundColor: Ide.panel),
       body: ListenableBuilder(
         listenable: Listenable.merge([mgr, LinuxEnv.instance]),
         builder: (context, _) => ListView(padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + MediaQuery.of(context).padding.bottom + 24), children: [
           Wrap(spacing: 6, children: [
             _chip(Ms.modeName(lab.mode), Ms.mode(lab.mode)),
-            for (final s in lab.skills) _chip(s, Ide.info),
+            // A case shows no skill, domain or tool before it is solved.
+            if (!concealed(lab)) for (final s in lab.skills) _chip(s, Ide.info),
             if (lab.port > 0) _chip('127.0.0.1:${lab.port}', Ide.textMuted),
           ]),
           const SizedBox(height: 12),
-          Text(lab.objective(_lang), style: const TextStyle(fontSize: 15, height: 1.5)),
+          Text(lab.isCase ? lab.brief(_lang) : lab.objective(_lang), style: const TextStyle(fontSize: 15, height: 1.5)),
           const SizedBox(height: 6),
-          Text(tr('Files: /root/labs/${lab.id}/files', 'Fichiers : /root/labs/${lab.id}/files'),
+          Text(tr('Files: ${lab.dir}/files', 'Fichiers : ${lab.dir}/files'),
               style: const TextStyle(fontFamily: Ide.codeFont, color: Ide.textMuted, fontSize: 12)),
-          if (lab.tools.isNotEmpty) _LabTools(lab: lab),
+          if (lab.tools.isNotEmpty && !concealed(lab)) _LabTools(lab: lab),
+          if (lab.isCase && Progress.instance.solvedAt.containsKey(lab.id))
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: FilledButton.icon(
+                onPressed: () => Navigator.push(context, MaterialPageRoute(
+                    builder: (_) => Progress.instance.reflections.containsKey(lab.id) ? DebriefScreen(lab: lab) : ReflectionScreen(lab: lab))),
+                icon: const Icon(Icons.fact_check_outlined),
+                label: Text(Progress.instance.reflections.containsKey(lab.id)
+                    ? tr('Debrief', 'Bilan')
+                    : tr('Answer 5 questions to unlock the debrief', 'Réponds à 5 questions pour débloquer le bilan')),
+              ),
+            ),
           const SizedBox(height: 12),
           if (!LinuxEnv.instance.isReady)
             Text(tr('Set up Linux from Home first.', 'Installe d\'abord Linux depuis l\'accueil.'), style: const TextStyle(color: Ide.warning))
@@ -500,11 +520,17 @@ class _LabScreenState extends State<LabScreen> {
                 child: Text(tr('Show a hint', 'Voir un indice')),
               ),
           ],
+          if (lab.mixed) CheckpointsCard(lab: lab),
           if (lab.mode == 'unguided')
             Padding(
               padding: const EdgeInsets.only(top: 12),
-              child: Text(tr('Unguided: no steps, no hints. The coach answers only what you ask.',
-                  'Libre : ni étapes, ni indices. Le coach répond seulement à ce que tu demandes.'), style: const TextStyle(color: Ide.textMuted)),
+              child: Text(
+                  hints.isEmpty
+                      ? tr('Unguided case: no category, no steps, no hints. Working out what the problem is, is the exercise.',
+                          'Cas libre : ni catégorie, ni étapes, ni indices. Comprendre quel est le problème fait partie de l\'exercice.')
+                      : tr('Unguided case: no category, no steps. Hints only if you ask; the first ones stay general.',
+                          'Cas libre : ni catégorie, ni étapes. Des indices seulement si tu les demandes ; les premiers restent généraux.'),
+                  style: const TextStyle(color: Ide.textMuted)),
             ),
           const SizedBox(height: 20),
           Text(tr('SUBMIT THE FLAG', 'SOUMETS LE DRAPEAU'), style: Ide.label),
@@ -664,8 +690,8 @@ class _LabTerminalState extends State<LabTerminal> {
   @override
   void initState() {
     super.initState();
-    session = TerminalSession(widget.lab.id);
-    final dir = p.join(LinuxEnv.instance.rootfs, 'root', 'labs', widget.lab.id, 'files');
+    session = TerminalSession(widget.lab.code);
+    final dir = p.join(LinuxEnv.instance.rootfs, widget.lab.dir.substring(1), 'files');
     try {
       session.attach(LocalProcess.start(cwd: dir));
     } catch (e) {
@@ -893,13 +919,13 @@ class _CoachTabState extends State<CoachTab> {
               label: Text(m.lang == 'fr' ? 'Ouvrir la leçon : ${v.lesson!.title['fr']}' : 'Open the lesson: ${v.lesson!.title['en']}'),
             ),
           // The concept, then practice: the lab that lesson leads to.
-          if (!m.user && v.lesson != null && LabManager.instance.byId(v.lesson!.lab) != null)
+          if (!m.user && v.lesson != null && practiseLab(v.lesson!.lab) != null)
             TextButton.icon(
-              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => LabScreen(lab: LabManager.instance.byId(v.lesson!.lab)!))),
+              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => LabScreen(lab: practiseLab(v.lesson!.lab)!))),
               icon: const Icon(Icons.flag_outlined, size: 18),
               label: Text(m.lang == 'fr'
-                  ? 'S\'entraîner : ${LabManager.instance.byId(v.lesson!.lab)!.title('fr')}'
-                  : 'Practise: ${LabManager.instance.byId(v.lesson!.lab)!.title('en')}'),
+                  ? 'S\'entraîner : ${practiseLab(v.lesson!.lab)!.title('fr')}'
+                  : 'Practise: ${practiseLab(v.lesson!.lab)!.title('en')}'),
             ),
           if (m.propose != null) ...[
             const SizedBox(height: 8),

@@ -20,6 +20,15 @@ CAT = json.load(open(os.path.join(HERE, "..", "app", "assets", "mobsec", "labs.j
 
 # Each solver runs in the lab's files/ folder and prints something containing the flag.
 SOLVE = {
+    "mix-01": "ip=$(grep 'night-run' access.log | awk '{print $1}' | head -1); "
+              "f=$(grep \"^$ip \" access.log | grep -o 'GET /uploads/[^ ]*[.]jpg' | cut -d/ -f3); "
+              "mkdir -p /tmp/m1 && unzip -o -q uploads/$f -d /tmp/m1 && "
+              "k=$(grep \"^P=\" /tmp/m1/warm.sh | cut -d\"'\" -f2 | base64 -d | gunzip | grep -o 'KEY=[0-9]*' | cut -d= -f2); "
+              "python3 -c \"import sys;k=int(sys.argv[1]);print(bytes(b^k for b in open('/tmp/m1/loot.bin','rb').read()).decode())\" $k",
+    "mix-02": "u=$(grep 'Accepted password' auth.log | head -1 | awk '{print $9}'); "
+              "python3 -c \"\nimport gzip,hashlib,re,sys\nt=gzip.open('home/'+sys.argv[1]+'/backup.dat').read().decode()\n"
+              "s=re.search('salt: (.*)',t)[1];h=re.search('password\\): (.*)',t)[1]\n"
+              "for w in open('banned_passwords.txt').read().split():\n  if hashlib.sha256((s+w).encode()).hexdigest()==h: print('MOBSEC{'+w+'}')\" $u",
     "linux-01": "find . -name '.*' -type f -exec cat {} +",
     "linux-02": "chmod 000 flag.txt && (cat flag.txt 2>/dev/null || true) && chmod u+r flag.txt && cat flag.txt",
     "linux-03": "grep -rh MOBSEC notes/ | grep -o 'MOBSEC{[^}]*}'",

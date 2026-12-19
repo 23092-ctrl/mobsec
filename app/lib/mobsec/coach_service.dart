@@ -88,7 +88,7 @@ class CoachService extends ChangeNotifier {
         final step = Progress.instance.nextStep();
         if (step != null && step.kind != 'done') {
           final title = step.labId != null
-              ? (LabManager.instance.byId(step.labId!)?.title(lang) ?? step.labId!)
+              ? (LabManager.instance.byId(step.labId!) == null ? step.labId! : shownTitle(LabManager.instance.byId(step.labId!)!, lang))
               : (lessons.where((l) => l.id == step.lessonId).firstOrNull?.title[lang] ?? step.lessonId ?? '');
           final head = lang == 'fr' ? 'Ensuite : $title' : 'Next: $title';
           messages.add(CoachMessage(user: false, text: '$head\n${step.reason[lang] ?? ''}', source: 'path', lang: lang));
@@ -146,7 +146,10 @@ class CoachService extends ChangeNotifier {
     if (l == null) return false;
     final p = Progress.instance;
     final used = p.hints[labId] ?? 0, solved = p.solvedAt.containsKey(labId);
-    final hints = l.hints(lang), solution = l.solution(lang), objective = l.objective(lang);
+    // An unsolved case: its brief, never its classified objective, and no method before the
+    // solve (the debrief explains it afterwards).
+    final hidden = concealed(l);
+    final hints = l.hints(lang), solution = hidden ? '' : l.solution(lang), objective = l.isCase ? l.brief(lang) : l.objective(lang);
     final first = l.steps(lang).firstOrNull ?? '';
     final t = await Isolate.run(() => MobsecNative.open().tutor(lang, q,
         hints: hints, solution: solution, objective: objective, firstStep: first, used: used, solved: solved));

@@ -570,6 +570,31 @@
     "adv-03"
    ],
    "skill": "web"
+  },
+  {
+   "id": "investigations",
+   "domain": "mixed",
+   "stage": "expert",
+   "skill": "forensics",
+   "title": {
+    "en": "Investigations",
+    "fr": "Enquêtes"
+   },
+   "objective": {
+    "en": "Connect findings from several disciplines in one realistic case, with no category given.",
+    "fr": "Relier des constats de plusieurs disciplines dans un cas réaliste, sans catégorie donnée."
+   },
+   "prerequisites": [
+    "logs-analysis",
+    "forensics-files",
+    "passwords",
+    "malware"
+   ],
+   "lessons": [],
+   "labs": [
+    "mix-02",
+    "mix-01"
+   ]
   }
  ]
 }

@@ -1,0 +1,15 @@
+PASS  c                run file
+PASS  c                clangd parses <stdio.h>
+      (81s)
+PASS  python           run file
+PASS  python           pytest via venv prepare
+PASS  python           venv created
+      (25s)
+PASS  node-express     npm start (prepare: npm install)
+PASS  node-express     deps not reinstalled
+      (21s)
+PASS  rust             cargo run
+PASS  rust             cargo test
+      (8s)
+
+0 échec(s)

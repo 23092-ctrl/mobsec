@@ -1,6 +1,6 @@
 # demo
 
-Serveur MCP. `npm run build` puis ajoutez-le à Claude Code :
+MCP server. `npm run build`, then add it to Claude Code:
 
 ```sh
 claude mcp add demo -- node build/index.js

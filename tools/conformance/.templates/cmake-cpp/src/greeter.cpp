@@ -1,5 +1,5 @@
 #include "greeter.hpp"
 
 namespace app {
-std::string greet(const std::string& name) { return "Bonjour, " + name + " !"; }
+std::string greet(const std::string& name) { return "Hello, " + name + "!"; }
 }  // namespace app

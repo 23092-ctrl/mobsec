@@ -7,6 +7,6 @@ final class Greeter
 {
     public function greet(string $name): string
     {
-        return sprintf('Bonjour, %s !', $name);
+        return sprintf('Hello, %s!', $name);
     }
 }

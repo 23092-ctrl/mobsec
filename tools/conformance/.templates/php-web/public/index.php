@@ -9,7 +9,7 @@ $name = trim($_GET['name'] ?? '');
 $greeter = new Greeter();
 ?>
 <!doctype html>
-<html lang="fr">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -20,10 +20,10 @@ $greeter = new Greeter();
   </style>
 </head>
 <body>
-  <h1><?= htmlspecialchars($greeter->greet($name ?: 'monde')) ?></h1>
+  <h1><?= htmlspecialchars($greeter->greet($name ?: 'world')) ?></h1>
   <form>
-    <input name="name" placeholder="Votre nom" value="<?= htmlspecialchars($name) ?>">
-    <button>Saluer</button>
+    <input name="name" placeholder="Your name" value="<?= htmlspecialchars($name) ?>">
+    <button>Greet</button>
   </form>
   <p>PHP <?= PHP_VERSION ?></p>
 </body>

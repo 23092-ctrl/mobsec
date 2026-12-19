@@ -1,6 +1,6 @@
 # demo
 
-Bienvenue ! Lancez **mkdocs serve** puis ouvrez l'aperçu.
+Welcome! Run **mkdocs serve**, then open the preview.
 
-!!! tip "Astuce"
-    Chaque fichier de `docs/` devient une page.
+!!! tip "Tip"
+    Every file in `docs/` becomes a page.

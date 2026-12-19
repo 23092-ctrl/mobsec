@@ -1,3 +1,4 @@
+import '../workspace/git_env.dart';
 import '../app_services.dart';
 import '../plugins/activation.dart';
 import '../settings/global_env.dart';
@@ -187,11 +188,13 @@ class TaskLauncher {
           store: AppServices.instance.ssh,
           profile: profile,
           remotePath: task.cwd,
-          command: '$exports ${task.command}',
+          command: '$exports ${task.pluginId == 'git' ? excludeProjectEnv : ''}${task.command}',
         );
         session.attach(proc, banner: '[${profile.label}] \$ ${task.command}');
       } else {
-        final proc = LocalProcess.start(command: task.command, cwd: task.cwd, env: env);
+        // The git plugin's commit task runs `git add -A`: never stage .mobcode/env.
+        final command = task.pluginId == 'git' ? '$excludeProjectEnv${task.command}' : task.command;
+        final proc = LocalProcess.start(command: command, cwd: task.cwd, env: env);
         session.attach(proc, banner: '[${proc.where}] \$ ${task.command}');
       }
     } catch (e) {

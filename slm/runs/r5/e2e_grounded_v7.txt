@@ -1,0 +1,9 @@
+model loaded in 27.423766ms (8 layers, d 256, ctx 384)
+phone: n=8 call_ok=1.000 shown_f1=0.583 shown_exact=0.500 documented_fallback=0.000 avg_secs=1.32 model_shown=1.000 model_shown_wrong=0.500
+test_entity: n=300 call_ok=0.850 shown_f1=0.568 shown_exact=0.260 documented_fallback=0.317 avg_secs=1.33 model_shown=0.683 model_shown_wrong=0.330
+test_template: n=300 call_ok=0.703 shown_f1=0.662 shown_exact=0.570 documented_fallback=0.200 avg_secs=1.30 model_shown=0.800 model_shown_wrong=0.223
+grounded (what the app shows now):
+phone: n=8 shown_f1=0.553 shown_exact=0.375 model_shown=0.750 model_shown_correct=0.375 model_shown_wrong=0.375 documented=0.250 facts=0.000 unknown=0.000
+test_entity: n=300 shown_f1=0.743 shown_exact=0.373 model_shown=0.217 model_shown_correct=0.143 model_shown_wrong=0.073 documented=0.717 facts=0.063 unknown=0.003
+test_template: n=300 shown_f1=0.725 shown_exact=0.497 model_shown=0.600 model_shown_correct=0.497 model_shown_wrong=0.103 documented=0.387 facts=0.007 unknown=0.007
+~25 answer tokens/s on this CPU (rough: 4 chars per token)

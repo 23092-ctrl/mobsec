@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Android 11 and below: same exclusions as data_extraction_rules.xml. -->
+<full-backup-content>
+    <exclude domain="file" path="global.env" />
+    <exclude domain="file" path="linux/" />
+    <exclude domain="sharedpref" path="FlutterSecureStorage.xml" />
+</full-backup-content>

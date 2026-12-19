@@ -82,7 +82,13 @@ class LabManager extends ChangeNotifier {
       notifyListeners();
       return '';
     }
-    final r = await LinuxEnv.instance.run('sh /root/labs/${l.id}/start.sh; sleep 1; cat /root/labs/${l.id}/server.log');
+    // A service outlives the app's call (see below): stop the previous one first, or a second
+    // Start would overwrite server.pid and leave the first server running, unreachable by stop.
+    await LinuxEnv.instance.run('[ -f /root/labs/${l.id}/server.pid ] && kill \$(cat /root/labs/${l.id}/server.pid) 2>/dev/null; rm -f /root/labs/${l.id}/server.pid; true');
+    // spawn, not run: run's proot kills the background server as soon as start.sh returns.
+    await LinuxEnv.instance.spawn('sh /root/labs/${l.id}/start.sh');
+    await Future<void>.delayed(const Duration(milliseconds: 1500));
+    final r = await LinuxEnv.instance.run('cat /root/labs/${l.id}/server.log');
     running = l.id;
     notifyListeners();
     return '${r.stdout}${r.stderr}';

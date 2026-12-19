@@ -6,7 +6,7 @@
 //! Each answer is scored twice on the same model output: with the original check (`check`)
 //! and with the grounding layer the app uses (`grounding::decide`).
 use slm_runtime::coach::{Shown, Turn, check, reply};
-use slm_runtime::grounding::{Evidence, Verdict, decide};
+use slm_runtime::grounding::{Evidence, Verdict, decide, reject_reason};
 use slm_runtime::retrieve::{Doc, Index, fill_error};
 use slm_runtime::{Model, State};
 use std::time::Instant;
@@ -106,6 +106,11 @@ fn main() {
             Verdict::Unknown => (String::new(), 3),
         };
         let gf1 = f1(&gtext, &reference_plain);
+        // E2E_REASONS: which rule rejected the model's answer, and whether that answer was good.
+        if std::env::var("E2E_REASONS").is_ok() && kind != 0 {
+            let why = reject_reason(&r, &ev, &user, &|n: &str| known.contains(&n.to_lowercase())).unwrap_or("general_check");
+            println!("REASON\t{split}\t{why}\t{:.2}\t{}", f1(&r.answer, &reference_plain), user.replace('\n', " "));
+        }
         let g = gstats.entry(split.to_string()).or_default();
         g[0] += 1.0;
         g[1] += gf1;

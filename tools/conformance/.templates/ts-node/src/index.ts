@@ -1,5 +1,5 @@
 export function greet(name: string): string {
-  return `Bonjour, ${name} !`;
+  return `Hello, ${name}!`;
 }
 
 console.log(greet('demo'));

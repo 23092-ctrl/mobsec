@@ -29,9 +29,16 @@ class LinuxEnv extends ChangeNotifier {
   static final instance = LinuxEnv._();
 
   static const alpineVersion = '3.24.2';
-  static const _rootfsUrl =
-      'https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/aarch64/alpine-minirootfs-$alpineVersion-aarch64.tar.gz';
-  static const _rootfsSha256 = '9bf70a7f18ea44094cbb5f70c58f9af129c8214745743db0e68e5502cc2ce773';
+  /// Alpine's minirootfs per Android ABI, with the SHA-256 published by Alpine. x86_64 serves
+  /// emulators and x86_64 devices; phones are arm64.
+  static const _rootfs = {
+    'arm64-v8a': ('aarch64', '9bf70a7f18ea44094cbb5f70c58f9af129c8214745743db0e68e5502cc2ce773'),
+    'x86_64': ('x86_64', 'c5ca053cfe1d85c5b96dff8b9bc57045f7f184a30ffb6b65776409ca90388677'),
+  };
+  String _arch = 'aarch64';
+  String _rootfsSha256 = '';
+  String get _rootfsUrl =>
+      'https://dl-cdn.alpinelinux.org/alpine/v3.24/releases/$_arch/alpine-minirootfs-$alpineVersion-$_arch.tar.gz';
 
   static const _channel = MethodChannel('mobcode/platform');
 
@@ -66,11 +73,14 @@ class LinuxEnv extends ChangeNotifier {
       final env = (await _channel.invokeMapMethod<String, Object?>('environment'))!;
       _nativeLibDir = env['nativeLibraryDir'] as String;
       final abi = env['abi'] as String;
-      if (abi != 'arm64-v8a') {
+      final rootfs = _rootfs[abi];
+      if (rootfs == null) {
         state = LinuxEnvState.unsupported;
-        error = tr('Architecture $abi not supported (arm64 required)', 'Architecture $abi non prise en charge (arm64 requis)');
+        error = tr('Architecture $abi not supported (arm64 or x86_64 required)', 'Architecture $abi non prise en charge (arm64 ou x86_64 requis)');
         return;
       }
+      _arch = rootfs.$1;
+      _rootfsSha256 = rootfs.$2;
       if (!File(p.join(_nativeLibDir, 'libproot.so')).existsSync()) {
         state = LinuxEnvState.unsupported;
         error = tr('proot runtime missing from this app build', 'Runtime proot absent de cette version de l\'app');
@@ -78,12 +88,27 @@ class LinuxEnv extends ChangeNotifier {
       }
       _base = p.join((await getApplicationSupportDirectory()).path, 'linux');
       state = File(_marker).existsSync() ? LinuxEnvState.ready : LinuxEnvState.notInstalled;
+      // A shell of 0 bytes means the files were lost (power cut during setup): offer the
+      // install again instead of failing every command with an obscure proot error.
+      if (state == LinuxEnvState.ready && !_shellIntact()) {
+        state = LinuxEnvState.notInstalled;
+        error = tr('Linux files were damaged (for example by a power cut during setup). Install Linux again.',
+            'Les fichiers de Linux sont endommagés (par exemple après une coupure pendant l\'installation). Réinstalle Linux.');
+      }
       if (state == LinuxEnvState.ready && _installedConfigVersion() < configVersion) await _configure();
     } catch (e) {
       state = LinuxEnvState.unsupported;
       error = '$e';
     }
     notifyListeners();
+  }
+
+  bool _shellIntact() {
+    try {
+      return File(p.join(rootfs, 'bin', 'busybox')).lengthSync() > 0;
+    } catch (_) {
+      return false;
+    }
   }
 
   void _set(LinuxEnvState s, {String? stepText, double? prog, String? err}) {
@@ -125,7 +150,11 @@ class LinuxEnv extends ChangeNotifier {
       if (probe.exitCode != 0) {
         throw StateError(tr('Linux failed to start: ${probe.stderr}${probe.stdout}', 'Le lancement de Linux a échoué : ${probe.stderr}${probe.stdout}').trim());
       }
-      await File(_marker).writeAsString(alpineVersion);
+      // Flush the extracted files to storage before declaring Linux ready: after a power cut,
+      // unflushed files come back empty while the marker would say "ready" (seen on the
+      // emulator: 84 of 141 files empty, every command failing).
+      await Process.run('/system/bin/sync', const []);
+      await File(_marker).writeAsString(alpineVersion, flush: true);
       _set(LinuxEnvState.ready, stepText: tr('Alpine ${(probe.stdout as String).split('\n').first.trim()} ready', 'Alpine ${(probe.stdout as String).split('\n').first.trim()} prêt'));
     } catch (e) {
       _set(LinuxEnvState.failed, err: '$e');
@@ -230,12 +259,14 @@ CompileFlags:
   }
 
   /// proot invocation running [command] with `sh -lc` in [cwd].
-  WrappedCommand wrap(String? command, {required String cwd, Map<String, String> env = const {}}) {
+  /// [killOnExit] (the default) ends every process the command started when it returns;
+  /// [spawn] turns it off so a lab's background service outlives its start script.
+  WrappedCommand wrap(String? command, {required String cwd, Map<String, String> env = const {}, bool killOnExit = true}) {
     // A directory inside the rootfs has a different path inside Linux
     // (<rootfs>/root/labs/x → /root/labs/x).
     if (p.isWithin(rootfs, cwd)) cwd = '/${p.relative(cwd, from: rootfs)}';
     final args = <String>[
-      '--kill-on-exit',
+      if (killOnExit) '--kill-on-exit',
       '--link2symlink',
       '-0',
       '-r', rootfs,
@@ -269,6 +300,15 @@ CompileFlags:
   Future<ProcessResult> run(String command, {String? cwd}) {
     final w = wrap(command, cwd: cwd ?? '/root');
     return Process.run(w.executable, w.arguments, environment: w.environment, includeParentEnvironment: false);
+  }
+
+  /// Starts [command] inside Linux without waiting, for services that must keep running after
+  /// the command returns (a lab's start.sh backgrounds its server). Without --kill-on-exit, this
+  /// proot lives as long as the processes it started; stop them with [run] (`kill <pid>`).
+  Future<void> spawn(String command, {String? cwd}) async {
+    final w = wrap(command, cwd: cwd ?? '/root', killOnExit: false);
+    await Process.start(w.executable, w.arguments,
+        environment: w.environment, includeParentEnvironment: false, mode: ProcessStartMode.detached);
   }
 
   /// Names of all installed Alpine packages (one call for the whole store).

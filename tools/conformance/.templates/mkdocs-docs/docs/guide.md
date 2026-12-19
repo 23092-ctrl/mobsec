@@ -6,7 +6,7 @@
 pip install demo
 ```
 
-## Tâches
+## Tasks
 
-- [x] Écrire l'accueil
-- [ ] Documenter l'API
+- [x] Write the home page
+- [ ] Document the API

@@ -1,5 +1,5 @@
 extends CharacterBody2D
-## Joueur contrôlé au clavier (flèches) ou au doigt (touchez l'écran).
+## Player driven by the keyboard (arrows) or by touch (tap the screen).
 
 @export var speed := 420.0
 

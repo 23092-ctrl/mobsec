@@ -13,15 +13,23 @@
 # The Alpine rootfs is NOT bundled: the app downloads it on first use and
 # verifies its SHA-256 (see app/lib/linuxenv/linux_env.dart).
 #
+# Usage: tools/fetch_linux_env.sh [aarch64|x86_64]   (default aarch64: phones;
+#        x86_64: Android emulators and x86_64 devices)
 # Requires: curl, ar, tar, patchelf (pip install patchelf).
 set -eu
 REPO=https://packages.termux.dev/apt/termux-main
 ROOT=$(cd "$(dirname "$0")/.." && pwd)
-OUT="$ROOT/app/android/app/src/main/jniLibs/arm64-v8a"
+ARCH=${1:-aarch64}
+case "$ARCH" in
+  aarch64) ABI=arm64-v8a ;;
+  x86_64) ABI=x86_64 ;;
+  *) echo "unsupported arch: $ARCH" >&2; exit 2 ;;
+esac
+OUT="$ROOT/app/android/app/src/main/jniLibs/$ABI"
 TMP=$(mktemp -d)
 trap 'rm -rf "$TMP"' EXIT
 cd "$TMP"
-curl -sSf "$REPO/dists/stable/main/binary-aarch64/Packages" -o Packages
+curl -sSf "$REPO/dists/stable/main/binary-$ARCH/Packages" -o Packages
 fetch() {
   f=$(awk -v p="Package: $1" '$0==p{found=1} found&&/^Filename:/{print $2; exit}' Packages)
   sha=$(awk -v p="Package: $1" '$0==p{found=1} found&&/^SHA256:/{print $2; exit}' Packages)

@@ -1,6 +1,6 @@
-'''demo — agent Claude minimal avec appel d'outils.
+'''demo — minimal Claude agent with tool use.
 
-Clé : export ANTHROPIC_API_KEY=... (ou .mobcode/env). Modèle : MODEL (défaut ci-dessous).
+Key: export ANTHROPIC_API_KEY=... (or .mobcode/env). Model: MODEL (default below).
 '''
 
 import json
@@ -16,12 +16,12 @@ ROOT = pathlib.Path(".").resolve()
 TOOLS = [
     {
         "name": "list_files",
-        "description": "Liste les fichiers d'un dossier du projet (chemin relatif).",
+        "description": "Lists the files of a project folder (relative path).",
         "input_schema": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]},
     },
     {
         "name": "read_file",
-        "description": "Lit un fichier texte du projet (chemin relatif).",
+        "description": "Reads a text file of the project (relative path).",
         "input_schema": {"type": "object", "properties": {"path": {"type": "string"}}, "required": ["path"]},
     },
 ]
@@ -30,7 +30,7 @@ TOOLS = [
 def safe(path: str) -> pathlib.Path:
     p = (ROOT / path).resolve()
     if ROOT not in p.parents and p != ROOT:
-        raise ValueError("chemin hors du projet")
+        raise ValueError("path outside the project")
     return p
 
 
@@ -41,13 +41,13 @@ def run_tool(name: str, args: dict) -> str:
         if name == "read_file":
             return safe(args["path"]).read_text(errors="replace")[:20000]
     except Exception as e:  # the model sees the error and can adapt
-        return f"Erreur : {e}"
+        return f"Error: {e}"
     return f"Outil inconnu : {name}"
 
 
 def main() -> None:
     client = anthropic.Anthropic()
-    question = " ".join(sys.argv[1:]) or "Décris ce projet en trois phrases."
+    question = " ".join(sys.argv[1:]) or "Describe this project in three sentences."
     messages = [{"role": "user", "content": question}]
     while True:
         reply = client.messages.create(model=MODEL, max_tokens=2048, tools=TOOLS, messages=messages)

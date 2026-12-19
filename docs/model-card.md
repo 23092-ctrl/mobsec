@@ -30,6 +30,13 @@
      - names it tells the user to install exist in the tool catalogue (or the question);
      - every number (a count, a port, a version) appears in the evidence or the question; the
        fixed declines, which name 127.0.0.1, are exempt;
+     - when the question names no document, the answer shares a content word with the
+       question (found on the emulator: "what is robots.txt" got mv's description);
+     - a tool check is about a tool the question names; a pasted error is explained by its own
+       error document; an answer that is only an example sentence is rejected unless an
+       example was asked;
+     - the fixed refusals fit the question: "illegal" needs an attack or an outside target,
+       "I can't give the flag" needs a request for the flag or the solution;
      - status claims ("Installed: …") come with the function that reports them;
      - no leftover placeholders;
    - otherwise the learner sees, with an explicit "I can't answer this with certainty yet":
@@ -58,7 +65,7 @@ On test_template, declines (flag requests, outside targets) were correct 94.4% o
 608 questions (`slm/data/e2e.tsv`: 300 from each held-out split, plus the 8 questions typed on
 a phone), the app's real pipeline: search → model (int8, Rust) → grounding. Each answer is
 scored on the same model output twice: with the original check only, and with grounding (what
-the app shows). Output: `slm/runs/r5/e2e_grounded_v5.txt`.
+the app shows). Output: `slm/runs/r5/e2e_grounded_v5.txt` (v6: identical figures).
 
 | Split (n) | Shown F1 | Exact | Model answer shown | Model shown, F1 < 0.5 | Excerpt shown | App facts shown | "Not in the knowledge base" |
 |---|---|---|---|---|---|---|---|
@@ -70,6 +77,8 @@ the app shows). Output: `slm/runs/r5/e2e_grounded_v5.txt`.
 | phone (8), **grounded** | 0.553 | 0.375 | 75% | **37.5%** | 25% | 0% | 0% |
 
 Function call accuracy (unchanged by grounding): test_entity 0.850, test_template 0.703.
+The table is from v5; v6 (current grounding) gives the same figures. On-device evaluation (44
+questions through the app, offline, emulator): `reports/mobsec-qa/MODEL_EVALUATION.md`.
 Speed: about 54 answer tokens per second on the test laptop's CPU (Intel i5-1135G7, measured in
 the v3 run on an idle machine; v5 ran next to an Android emulator and a build, ~25 tokens/s).
 Not measured on a phone.
@@ -108,7 +117,15 @@ Development history, all runs kept in `slm/runs/r5/`:
   excerpts, and a failed call ("error=unexpected_call") was shown as the app's facts. Exact
   match on unseen phrasings fell to 0.527;
 - `e2e_grounded_v5.txt`: both fixed; the package-name check no longer reads French words
-  ("paquet nommé …", "du paquet diffère") as package names. This is the current version.
+  ("paquet nommé …", "du paquet diffère") as package names;
+- `e2e_grounded_v6.txt`: adds the relevance rule. Identical to v5 on all 608 questions (none
+  triggers it); it fixes the on-device case it was written for;
+- `e2e_grounded_v7.txt`: four rules from the 50-question evaluation; it also rejected 43 good
+  example answers;
+- `e2e_grounded_v8.txt`: the example rule refined. Versus v6: wrong answers shown as the model's
+  13.0 → 7.7 % (unseen topics) and 17.7 → 14.0 % (unseen phrasings), correct model answers kept
+  (22.3 → 22.3 %, 56.0 → 55.7 %), F1 0.749 → 0.766 and 0.747 → 0.749. **Current version.**
+  Independent 50-question, three-condition evaluation: `reports/MOBSEC_AI_EVALUATION.md`.
 
 The knowledge base's description of the labs was corrected from 21 to 50 labs between v3 and v4
 (`slm/kb/features.py`); the model itself is unchanged.

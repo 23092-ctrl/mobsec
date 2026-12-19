@@ -1,0 +1,1 @@
+{"id": "M01", "category": "lowmem", "question": "what is a salt", "label": "MOBSEC-SLM", "answer": "MOBSEC-SLM\nA salt is a random value added to each password before hashing, so two equal passwords get different hashes and precomputed tables stop working.", "seconds": 3.8}

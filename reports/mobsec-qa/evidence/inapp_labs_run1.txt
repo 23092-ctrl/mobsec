@@ -1,0 +1,51 @@
+PASS  linux-01        0.2s  
+PASS  linux-02        0.2s  
+PASS  linux-03        0.4s  
+PASS  linux-04        0.2s  
+FAIL  linux-05        0.2s  /bin/sh: unzip: not found
+PASS  linux-06        3.9s  
+PASS  crypto-01       0.2s  
+PASS  crypto-02       0.3s  
+PASS  linux-07        0.2s  
+PASS  linux-08        0.2s  
+PASS  linux-09        0.4s  
+PASS  net-03          3.9s  
+PASS  net-04          4.0s  
+PASS  crypto-03       0.3s  
+PASS  crypto-04       0.3s  
+PASS  crypto-05       0.3s  
+PASS  logs-01         0.2s  
+PASS  logs-02         0.2s  
+FAIL  pass-01         0.2s  Sorry, AVX2 is required for this build
+PASS  pass-02         7.7s  
+FAIL  pass-03         0.4s  cat: can't open 'flag.txt': No such file or directory
+FAIL  pass-04         0.2s  Sorry, AVX2 is required for this build
+PASS  prog-01         4.0s  
+PASS  web-01          3.9s  
+PASS  web-02          7.0s  
+PASS  web-03          3.9s  
+PASS  web-04          3.9s  
+PASS  web-05          3.8s  
+PASS  web-06          3.8s  
+PASS  web-07          3.8s  
+PASS  web-08          3.9s  
+PASS  web-09          3.9s  
+PASS  web-10          3.9s  
+PASS  net-01          3.8s  
+PASS  net-02          0.8s  
+PASS  net-05          0.2s  
+PASS  net-06          0.8s  
+PASS  sys-01          0.2s  
+PASS  sys-02          0.2s  
+PASS  sys-03          0.3s  
+PASS  sys-04          0.2s  
+PASS  forensics-01    0.2s  
+FAIL  forensics-02    0.2s  /bin/sh: unzip: not found
+FAIL  forensics-03    0.2s  /bin/sh: unzip: not found
+FAIL  forensics-04    0.2s  cat: can't open 'plans.txt': No such file or directory
+PASS  logs-03         0.2s  
+PASS  soc-01          0.2s  
+PASS  adv-01          0.3s  
+PASS  adv-02          0.2s  
+PASS  adv-03          3.9s  
+43/50 labs solved inside the app's Linux

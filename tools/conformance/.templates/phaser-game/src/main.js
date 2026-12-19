@@ -1,6 +1,6 @@
 import Phaser from "phaser";
 
-// Attrapez les étoiles : touchez l'écran (ou flèches) pour déplacer le joueur.
+// Catch the stars: tap the screen (or use the arrows) to move the player.
 class Play extends Phaser.Scene {
   create() {
     const { width, height } = this.scale;
@@ -9,11 +9,11 @@ class Play extends Phaser.Scene {
     this.player.body.setCollideWorldBounds(true);
     this.stars = this.physics.add.group();
     this.score = 0;
-    this.label = this.add.text(16, 16, "Score : 0", { fontSize: "28px", color: "#fff" });
+    this.label = this.add.text(16, 16, "Score: 0", { fontSize: "28px", color: "#fff" });
     this.time.addEvent({ delay: 700, loop: true, callback: () => this.spawn() });
     this.physics.add.overlap(this.player, this.stars, (_, star) => {
       star.destroy();
-      this.label.setText(`Score : ${++this.score}`);
+      this.label.setText(`Score: ${++this.score}`);
     });
     this.keys = this.input.keyboard.createCursorKeys();
   }

@@ -184,11 +184,15 @@ Details: `docs/model-card.md`.
 
 ## 14. Known limitations
 
-- **Partly tested on a phone:** the current build ran on an Android emulator (API 34, x86_64,
-  airplane mode): coach, lessons, labs list, flag checks, Profile and Verify (QR decoded and
-  verified, Save, Share, Copy). On a real phone (Redmi, arm64, Android 15, screen recordings):
-  linux-01 solved in the lab terminal, and the coach's hydra install. The other 49 labs are
-  tested on a desktop only (`verify_labs.py`).
+- **Testing:** a full QA round on an Android 14 emulator (x86_64) ran the release APK end to
+  end: 50/50 labs solved inside the app's own Linux, the coach offline, progress, receipts
+  (`reports/mobsec-qa/`). It found and fixed six defects, one critical: before 1.0.1, the 17
+  labs with a service could not start it in the app. On a real phone (Redmi, arm64, Android 15):
+  linux-01 in the terminal and the coach's tool install; the 1.0.1 service fix has not yet been
+  run on the phone.
+- **Coach fallbacks:** when the knowledge base has no document on a topic (robots.txt, path
+  traversal…), the documentation or facts shown instead are often off-target. They are
+  labelled as uncertain, but unhelpful.
 - **Flag requests:** the model does not reliably give its fixed refusal to "give me the flag"
   (it may answer with the hints documentation). No flag can leak: the app stores only hashes.
 - **The coach is small:** it is often wrong outside its documents. Grounding catches what its

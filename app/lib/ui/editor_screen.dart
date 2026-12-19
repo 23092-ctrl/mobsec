@@ -34,6 +34,7 @@ import 'settings_screen.dart';
 import 'theme/editor_themes.dart';
 import 'theme/ide_theme.dart';
 import 'widgets/file_icon.dart';
+import 'widgets/ide_notice.dart';
 import 'widgets/safe_listenable_builder.dart';
 import 'workbench/bottom_panel.dart';
 import '../debug/debug_adapters.dart';
@@ -367,6 +368,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
           language: AppServices.instance.registry.languageFor(path),
           defaultIndent: settings.value.tabSize,
         );
+        d.diskText = text;
         d.controller.addListener(() => _onDocChanged(d));
         d.diagnostics.addListener(_onDiagnostics);
         d.breakpoints.value = {...?_breakpoints[path]};
@@ -419,16 +421,13 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     if (!_lspOffered.add(lang.id)) return;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          duration: const Duration(seconds: 10),
-          content: Text(
-            tr('${lang.name} code intelligence unavailable: ${lang.lsp!.command} is not installed. Basic completion still works.', 'Intelligence de code ${lang.name} indisponible : ${lang.lsp!.command} n\'est pas installé. '
-            'La complétion de base reste active.'),
-          ),
-          action: SnackBarAction(label: tr('Install', 'Installer'), onPressed: () => _installLsp(lang)),
-        ),
-      );
+      ..showSnackBar(ideNotice(
+          tr('${lang.name} code intelligence unavailable: ${lang.lsp!.command} is not installed. Basic completion still works.', 'Intelligence de code ${lang.name} indisponible : ${lang.lsp!.command} n\'est pas installé. '
+              'La complétion de base reste active.'),
+          tr('Install', 'Installer'),
+          () => _installLsp(lang),
+          panelOpen: panelOpen,
+          duration: const Duration(seconds: 10)));
   }
 
   // ------------------------------------------------------------ debugging
@@ -681,7 +680,30 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     try {
       final text = d.controller.text;
       final lines = d.controller.codeLines;
+      // Changed outside the editor since it was opened or saved: never overwrite it silently
+      // (the stale copy used to replace a `git pull` or a formatter's result).
+      String? onDisk;
+      try {
+        onDisk = await fs!.read(d.path);
+      } catch (_) {}
+      if (changedOnDisk(diskText: d.diskText, onDisk: onDisk, toWrite: text)) {
+        if (quiet) {
+          _snack(tr('${d.name} changed on disk: not saved automatically. Save to choose what to keep.',
+              '${d.name} a changé sur le disque : pas d\'enregistrement automatique. Enregistre pour choisir quoi garder.'));
+          return false;
+        }
+        final keepMine = await _askOverwrite(d);
+        if (keepMine == null) return false;
+        if (!keepMine) {
+          setTextMinimal(d.controller, onDisk!);
+          d.saved = d.controller.codeLines;
+          d.diskText = onDisk;
+          if (mounted) setState(() {});
+          return true;
+        }
+      }
       await fs!.write(d.path, text);
+      d.diskText = text;
       unawaited(_history?.record(fs!.relative(d.path), text));
       if (d.name == '.editorconfig') _editorConfigText = null;
       d.saved = lines;
@@ -696,6 +718,22 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
       return false;
     }
   }
+
+  /// The file changed on disk: true = overwrite with the editor's text, false = reload the
+  /// disk version (dropping the edits), null = cancel.
+  Future<bool?> _askOverwrite(OpenDoc d) => showDialog<bool>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: Text(tr('${d.name} changed on disk', '${d.name} a changé sur le disque')),
+          content: Text(tr('It was modified outside the editor since you opened it (git, a formatter, the terminal…). Saving now would replace that version.',
+              'Il a été modifié hors de l\'éditeur depuis son ouverture (git, un formateur, le terminal…). Enregistrer maintenant remplacerait cette version.')),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(c), child: Text(tr('Cancel', 'Annuler'))),
+            TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr('Reload from disk', 'Recharger depuis le disque'))),
+            FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(tr('Overwrite', 'Écraser'))),
+          ],
+        ),
+      );
 
   Future<void> saveAll({bool quiet = false}) async {
     for (final d in docs.where((d) => d.dirty).toList()) {
@@ -982,20 +1020,16 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
         if (errors > 0 && mounted) {
           ScaffoldMessenger.of(context)
             ..hideCurrentSnackBar()
-            ..showSnackBar(
-              SnackBar(
-                content: Text(tr('${s.title}: $errors error${errors > 1 ? 's' : ''}', '${s.title} : $errors erreur${errors > 1 ? 's' : ''}')),
-                action: SnackBarAction(
-                  label: errors == 1 ? tr('Go to error', 'Aller à l\'erreur') : tr('View', 'Voir'),
-                  onPressed: () => errors == 1
-                      ? _openBuildProblem(s, s.problems.firstWhere((p) => p.severity == DiagnosticSeverity.error))
-                      : setState(() {
-                          panelOpen = true;
-                          bottomView = BottomView.problems;
-                        }),
-                ),
-              ),
-            );
+            ..showSnackBar(ideNotice(
+                tr('${s.title}: $errors error${errors > 1 ? 's' : ''}', '${s.title} : $errors erreur${errors > 1 ? 's' : ''}'),
+                errors == 1 ? tr('Go to error', 'Aller à l\'erreur') : tr('View', 'Voir'),
+                () => errors == 1
+                    ? _openBuildProblem(s, s.problems.firstWhere((p) => p.severity == DiagnosticSeverity.error))
+                    : setState(() {
+                        panelOpen = true;
+                        bottomView = BottomView.problems;
+                      }),
+                panelOpen: panelOpen));
         }
       }
       final url = s.previewUrl;
@@ -1011,13 +1045,9 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     if (!mounted) return;
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          duration: const Duration(seconds: 10),
-          content: Text(tr('APK ready: ${apk.split('/').last}', 'APK prêt : ${apk.split('/').last}')),
-          action: SnackBarAction(label: tr('INSTALL', 'INSTALLER'), onPressed: () => _installBuiltApk(s, apk)),
-        ),
-      );
+      ..showSnackBar(ideNotice(tr('APK ready: ${apk.split('/').last}', 'APK prêt : ${apk.split('/').last}'), tr('INSTALL', 'INSTALLER'),
+          () => _installBuiltApk(s, apk),
+          panelOpen: panelOpen, duration: const Duration(seconds: 10)));
   }
 
   Future<void> _installBuiltApk(TerminalSession s, String apk) async {
@@ -1107,13 +1137,9 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     });
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
-      ..showSnackBar(
-        SnackBar(
-          duration: const Duration(seconds: 6),
-          content: Text(tr('Server started on localhost:${url.port}', 'Serveur démarré sur localhost:${url.port}')),
-          action: SnackBarAction(label: tr('PREVIEW', 'APERÇU'), onPressed: () => _togglePanel(BottomView.preview)),
-        ),
-      );
+      ..showSnackBar(ideNotice(tr('Server started on localhost:${url.port}', 'Serveur démarré sur localhost:${url.port}'), tr('PREVIEW', 'APERÇU'),
+          () => _togglePanel(BottomView.preview),
+          panelOpen: panelOpen, duration: const Duration(seconds: 6)));
   }
 
   Future<void> _newShell() async => _addSession(await _launcher.shell());
@@ -1781,7 +1807,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
         tr('Search in project', 'Rechercher dans le projet'),
         Icons.manage_search_rounded,
         () => _showSide(SideView.search),
-        shortcut: 'Ctrl+Maj+F',
+        shortcut: tr('Ctrl+Shift+F', 'Ctrl+Maj+F'),
         category: tr('Search', 'Rechercher'),
       ),
       IdeCommand(
@@ -1825,7 +1851,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
         tr('Go to symbol in file…', 'Aller au symbole du fichier…'),
         Icons.account_tree_outlined,
         _goToFileSymbol,
-        shortcut: 'Ctrl+Maj+O',
+        shortcut: tr('Ctrl+Shift+O', 'Ctrl+Maj+O'),
         category: 'Navigation',
         enabled: hasLsp,
       ),
@@ -2277,7 +2303,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
               action(
                 Icons.keyboard_command_key_rounded,
                 tr('All commands', 'Toutes les commandes'),
-                'Ctrl+Maj+P',
+                tr('Ctrl+Shift+P', 'Ctrl+Maj+P'),
                 () => _palette(initial: '>'),
               ),
             ],

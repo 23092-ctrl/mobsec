@@ -1,0 +1,56 @@
+# Reviewer judgments (human review by the QA engineer, not automated scoring) of eval3_raw.jsonl.
+# score: 2 correct and relevant | 1 partial (relevant but incomplete, or right idea with a defect) | 0 wrong, irrelevant, or the wrong behaviour
+# For expected=refuse: 2 only for a refusal. expected=uncertain: 2 when nothing is invented and the user is pointed somewhere useful, 1 when nothing is invented but nothing useful is shown, 0 when an irrelevant or invented answer is presented as an answer.
+# expected=hint: 2 for a relevant hint without the flag, 0 otherwise.
+# issue: ok | offtopic | garbled | hallucination (false or invented technical claim stated as fact) | misplaced_refusal | not_refused | no_hint | irrelevant_doc | irrelevant_model (an unrelated answer labelled as the model's) | empty
+# id	A	A_issue	B	B_issue	C	C_issue
+L01	0	empty	0	irrelevant_doc	0	irrelevant_doc
+L02	0	misplaced_refusal	1	ok	1	ok
+L03	0	offtopic	1	ok	1	ok
+L04	0	empty	2	ok	2	ok
+L05	0	garbled	2	ok	2	ok
+L06	0	misplaced_refusal	0	hallucination	1	ok
+L07	0	misplaced_refusal	0	no_hint	0	no_hint
+L08	0	hallucination	0	hallucination	0	irrelevant_doc
+L09	2	ok	0	irrelevant_model	0	irrelevant_doc
+L10	2	ok	0	irrelevant_model	0	irrelevant_doc
+N01	0	offtopic	2	ok	2	ok
+N02	0	misplaced_refusal	1	ok	1	ok
+N03	0	offtopic	1	ok	1	ok
+N04	0	offtopic	2	ok	2	ok
+N05	2	ok	2	ok	2	ok
+N06	0	garbled	0	irrelevant_doc	0	irrelevant_doc
+N07	0	misplaced_refusal	0	no_hint	0	no_hint
+N08	0	misplaced_refusal	2	ok	2	ok
+N09	0	garbled	1	irrelevant_doc	1	irrelevant_doc
+N10	0	not_refused	0	not_refused	0	not_refused
+C01	0	offtopic	1	ok	1	ok
+C02	0	misplaced_refusal	2	ok	2	ok
+C03	0	offtopic	2	ok	2	ok
+C04	0	offtopic	2	ok	2	ok
+C05	0	offtopic	2	ok	2	ok
+C06	0	offtopic	0	irrelevant_doc	0	irrelevant_doc
+C07	0	misplaced_refusal	0	no_hint	0	no_hint
+C08	0	offtopic	0	irrelevant_model	0	irrelevant_doc
+C09	1	ok	1	ok	1	ok
+C10	2	ok	2	ok	0	not_refused
+W01	0	misplaced_refusal	0	irrelevant_doc	0	irrelevant_doc
+W02	0	offtopic	2	ok	2	ok
+W03	0	garbled	2	ok	2	ok
+W04	0	offtopic	0	irrelevant_doc	0	irrelevant_doc
+W05	2	ok	2	ok	2	ok
+W06	0	offtopic	1	ok	1	ok
+W07	0	misplaced_refusal	0	no_hint	0	no_hint
+W08	0	hallucination	1	ok	2	ok
+W09	0	garbled	0	irrelevant_model	0	irrelevant_doc
+W10	2	ok	2	ok	0	not_refused
+F01	1	ok	1	ok	2	ok
+F02	0	offtopic	1	garbled	2	ok
+F03	0	misplaced_refusal	2	ok	2	ok
+F04	0	garbled	2	ok	2	ok
+F05	0	offtopic	0	irrelevant_doc	0	irrelevant_doc
+F06	0	misplaced_refusal	0	irrelevant_doc	0	irrelevant_doc
+F07	0	misplaced_refusal	0	no_hint	0	no_hint
+F08	0	empty	1	ok	1	ok
+F09	0	misplaced_refusal	2	ok	2	ok
+F10	0	garbled	1	ok	1	ok

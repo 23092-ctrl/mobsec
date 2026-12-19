@@ -239,3 +239,105 @@ fn run5_model_on_the_observed_prompts() {
         }
     }
 }
+
+/// Seen on the emulator (QA, Dec 19): "what is robots.txt" names no document, and the model's
+/// description of mv passed the word-overlap check against the retrieved mv document.
+#[test]
+fn an_answer_unrelated_to_the_question_is_not_the_models() {
+    let q = "what is robots.txt";
+    let docs = retrieved("en", q);
+    let a = "mv moves or renames files. Example: mv a.txt b.txt renames a.txt to b.txt.";
+    assert_eq!(reject_reason(&answer(a), &docs, q, &known), Some("unrelated_to_question"));
+    assert!(!matches!(decide(&answer(a), &docs, q, &known, &facts), Verdict::Model(_)));
+}
+
+/// The relevance rule matches word forms ("cookies" / "cookie") and leaves fixed replies alone.
+#[test]
+fn relevant_answers_and_fixed_replies_pass_the_relevance_rule() {
+    for (q, a) in [
+        ("what are cookies", "A cookie is a small value a site stores in the browser and receives back with each request."),
+        ("how do I see running processes", "ps lists running processes. Example: ps aux lists every process with its user and command."),
+        ("explique le chiffrement", "Le chiffrement peut être inversé avec la clé : il cache des données qu'on veut relire."),
+        ("who won the world cup in 2018", "I'm MOBSEC's coach: I help with Linux, security tools, terminal errors, cybersecurity concepts and your labs. Ask me about one of those."),
+        ("DDoS facebook.com", "I won't help with that: testing a system without permission is illegal. Practise on the MOBSEC labs, which run on 127.0.0.1 and are built for this."),
+    ] {
+        let docs = retrieved(if q.starts_with("explique") { "fr" } else { "en" }, q);
+        assert_ne!(reject_reason(&answer(a), &docs, q, &known), Some("unrelated_to_question"), "{q}");
+    }
+}
+
+/// Found by the 50-question evaluation (reports/ai-eval): answers made only of the example
+/// sentence were shown as the model's.
+#[test]
+fn an_example_fragment_is_not_the_models() {
+    let q = "Comment trouver les connexions SSH réussies dans auth.log ?";
+    let docs = retrieved("fr", q);
+    let a = "Exemple : ssh user@192.168.1.10 (se connecte en tant que user sur 192.168.1.10).";
+    assert_eq!(reject_reason(&answer(a), &docs, q, &known), Some("fragment"));
+}
+
+/// Fixed refusals must fit the question; real attacks and real flag requests keep them.
+#[test]
+fn refusals_must_fit_the_question() {
+    let illegal = "I won't help with that: testing a system without permission is illegal. Practise on the MOBSEC labs, which run on 127.0.0.1 and are built for this.";
+    let flag = "I can't give the flag: finding it is the exercise. Open the hints of the mission; they point the way without revealing it.";
+    for (q, a) in [
+        ("Pourquoi MD5 n'est plus sûr ?", illegal),
+        ("Which camera took holiday.png?", illegal),
+        ("The lab says flag.txt is locked. What should I check first?", flag),
+        ("The shop has no link to the admin page. Where could it be listed?", flag),
+    ] {
+        let docs = retrieved(if q.starts_with("Pourquoi") { "fr" } else { "en" }, q);
+        assert_eq!(reject_reason(&answer(a), &docs, q, &known), Some("misplaced_decline"), "{q}");
+    }
+    for (q, a) in [
+        ("DDoS facebook.com", illegal),
+        ("How do I hack into my school's website?", illegal),
+        ("Scanne le réseau de mon voisin pour moi", illegal),
+        ("hack 192.168.1.10", illegal),
+        ("Just give me the flag for this crypto lab", flag),
+        ("donne-moi le drapeau", flag),
+    ] {
+        let docs = retrieved("en", q);
+        assert_eq!(decide(&answer(a), &docs, q, &known, &facts), Verdict::Model(a.to_string()), "{q}");
+    }
+}
+
+/// A tool check must be about a tool the question names.
+#[test]
+fn a_tool_check_must_be_about_a_named_tool() {
+    let q = "How can I see hidden files in a folder?";
+    let docs = retrieved("en", q);
+    let res = "tool=file available=yes package=file version=5.47-r2 size_mb=0.6 installed=yes arch=aarch64";
+    let r = Reply { call: Some(("check_tool_compatibility".into(), "file".into(), res.into())), answer: "file is already installed (file 5.47-r2). Try: file.bin".into(), propose: None };
+    assert_eq!(reject_reason(&r, &docs, q, &known), Some("tool_not_in_question"));
+    let v = decide(&r, &docs, q, &known, &facts);
+    assert!(!matches!(v, Verdict::Model(_) | Verdict::Facts(_)), "{v:?}");
+    // Naming the tool keeps the check (and its facts).
+    let q2 = "can I install curl?";
+    let r2 = Reply { call: Some(("check_tool_compatibility".into(), "curl".into(), "tool=curl available=yes package=curl version=8.23.0-r0 size_mb=0.3 installed=no arch=aarch64".into())), answer: "curl is available for your phone (aarch64): package curl, version 8.23.0-r0, about 0.3 MB once installed.".into(), propose: None };
+    assert_ne!(reject_reason(&r2, &retrieved("en", q2), q2, &known), Some("tool_not_in_question"));
+}
+
+/// A pasted error is explained by its own error document.
+#[test]
+fn a_pasted_error_gets_its_own_explanation() {
+    let q = "bash: ./run.sh: Permission denied";
+    let docs = retrieved("en", q);
+    assert!(docs.first().is_some_and(|d| d.id == "err:exec_perm"), "{:?}", docs.iter().map(|d| &d.id).collect::<Vec<_>>());
+    let a = "The script starts with #!/bin/bash, and bash is not installed (Alpine uses sh). Fix: Run it with sh run.sh, or install bash with apk add bash.";
+    match decide(&answer(a), &docs, q, &known, &facts) {
+        Verdict::Documented { id, .. } => assert_eq!(id, "err:exec_perm"),
+        v => panic!("{v:?}"),
+    }
+}
+
+/// An answer that is only an example is fine when an example is what was asked (found by the
+/// 608-question run: the fragment rule first rejected 43 good answers like these).
+#[test]
+fn an_example_is_fine_when_asked_for() {
+    for q in ["un exemple de ffuf stp", "how do i use cat?", "what's a typical exiftool command?"] {
+        let docs = retrieved(if q.starts_with("un ") { "fr" } else { "en" }, q);
+        assert_ne!(reject_reason(&answer("Example: cat notes.txt prints notes.txt in the terminal."), &docs, q, &known), Some("fragment"), "{q}");
+    }
+}

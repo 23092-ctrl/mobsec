@@ -59,6 +59,11 @@ class OpenDoc {
   EditorConfig editorConfig = EditorConfig.none;
   CodeLines saved;
 
+  /// The file's content when it was opened or last saved by the editor: a different content
+  /// on disk at save time means it changed outside the editor (git pull, a formatter, the
+  /// terminal), see [changedOnDisk].
+  String? diskText;
+
   LspClient? lsp;
   final diagnostics = ValueNotifier<List<Diagnostic>>(const []);
   late final prompts = LspPromptsBuilder(
@@ -213,3 +218,8 @@ class OpenDoc {
     controller.dispose();
   }
 }
+
+/// The file changed on disk since the editor loaded or saved it, and saving [toWrite] would
+/// silently replace that change. Null [onDisk] (unreadable, deleted) is not a conflict.
+bool changedOnDisk({required String? diskText, required String? onDisk, required String toWrite}) =>
+    diskText != null && onDisk != null && onDisk != diskText && onDisk != toWrite;

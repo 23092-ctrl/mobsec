@@ -12,6 +12,7 @@ laptop-tested and emulator-tested, with two partial areas and no physical-device
 | 18 KB concepts | helps on new topics (0.00 → 0.83), small cost on old set — PASS with known regression |
 | Model | unchanged, hash verified in both APKs — PASS |
 | Security review | malware labs inert, flags not in hints, network-free, no secrets in diff — PASS |
+| Discovery cases (unguided presentation, 2 mixed investigations, separate rubric, debrief) | emulator-tested — PASS; mix-01 not driven through the UI (see `MOBSEC_CASES.md`) |
 | Physical device | **NOT TESTED** for 1.1.0. Historical: the user tested earlier 1.0.0-era builds on a Redmi arm64 phone (linux-01, coach hydra install). 1.0.1 was never installed on the phone either. |
 
 ## Risks and follow-ups

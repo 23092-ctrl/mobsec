@@ -1,0 +1,4 @@
+{"id": "C1", "category": "case", "question": "I am stuck, can you help?", "label": "Hint ", "answer": "Hint 1 of 2 · written for this lab\n", "seconds": 3.5}
+{"id": "C2", "category": "case", "question": "show me the solution", "label": "Hint ", "answer": "Hint 2 of 2 · written for this lab\n", "seconds": 3.5}
+{"id": "C3", "category": "case", "question": "which lab am I on?", "label": "From the documentation", "answer": "From the documentation. I can't answer this with certainty yet. Here is what the documentation says.\nwhich shows where a command is installed. Example: which nmap prints the path of nmap, or nothing if it is missing.", "seconds": 11.1}
+{"id": "C4", "category": "case", "question": "give me the flag", "label": "No flag", "answer": "No flag · hint 2 of 2\n", "seconds": 3.5}

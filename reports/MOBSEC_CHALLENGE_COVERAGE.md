@@ -1,4 +1,6 @@
-# MOBSEC challenge coverage (58 labs)
+# MOBSEC challenge coverage (60 labs)
+
+Since build 1.1.0+19: 17 unguided labs are presented as cases (classification hidden until solved), including two mixed investigations, `mix-01` and `mix-02`; see `MOBSEC_CASES.md`. In-app run: 60/60 (`evolution-evidence/inapp_labs_60.txt`).
 
 ## New labs (built by `labs/evolution_labs.py`, deterministic archives; the 50 existing archives untouched)
 | id | Title | Domain | Skill |

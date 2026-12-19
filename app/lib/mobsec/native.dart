@@ -26,6 +26,12 @@ class MobsecNative {
   late final _search = _lib.lookupFunction<Pointer<Utf8> Function(Pointer<Utf8>, Pointer<Utf8>, Uint32),
       Pointer<Utf8> Function(Pointer<Utf8>, Pointer<Utf8>, int)>('ms_search');
 
+  late final _tutor = _lib.lookupFunction<
+      Pointer<Utf8> Function(Pointer<Utf8>, Pointer<Utf8>, Pointer<Utf8>, Pointer<Utf8>, Pointer<Utf8>, Pointer<Utf8>, Uint32, Uint32),
+      Pointer<Utf8> Function(Pointer<Utf8>, Pointer<Utf8>, Pointer<Utf8>, Pointer<Utf8>, Pointer<Utf8>, Pointer<Utf8>, int, int)>('ms_tutor');
+
+  late final _guard = _lib.lookupFunction<Pointer<Utf8> Function(Pointer<Utf8>, Pointer<Utf8>), Pointer<Utf8> Function(Pointer<Utf8>, Pointer<Utf8>)>('ms_guard');
+
   dynamic _unwrap(Pointer<Utf8> p) {
     final s = p.toDartString();
     _free(p);
@@ -52,6 +58,15 @@ class MobsecNative {
       _with([lang, ctx, user], (p) => _unwrap(_begin(p[0], p[1], p[2])) as Map<String, dynamic>);
 
   Map<String, dynamic> finish(String result) => _with([result], (p) => _unwrap(_finish(p[0])) as Map<String, dynamic>);
+
+  /// Challenge help (no model call): `{intent: none|hint|solution|flag, kind?, level?, total?, used?, text?}`.
+  Map<String, dynamic> tutor(String lang, String user,
+          {required List<String> hints, String solution = '', String objective = '', String firstStep = '', required int used, required bool solved}) =>
+      _with([lang, user, hints.join('\u001f'), solution, objective, firstStep],
+          (p) => _unwrap(_tutor(p[0], p[1], p[2], p[3], p[4], p[5], used, solved ? 1 : 0)) as Map<String, dynamic>);
+
+  /// Before the model: `{guard: none|progress|refuse, text?}`.
+  Map<String, dynamic> guard(String lang, String user) => _with([lang, user], (p) => _unwrap(_guard(p[0], p[1])) as Map<String, dynamic>);
 
   List<dynamic> search(String lang, String query, int k) =>
       _with([lang, query], (p) => _unwrap(_search(p[0], p[1], k)) as List<dynamic>);

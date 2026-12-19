@@ -22,6 +22,7 @@ import 'coach_presentation.dart';
 import 'coach_service.dart';
 import 'labs.dart';
 import 'lessons.dart';
+import 'path_ui.dart';
 import 'progress.dart';
 import 'receipt.dart';
 import 'toolbox.dart';
@@ -118,7 +119,9 @@ class HomeTab extends StatelessWidget {
       listenable: Listenable.merge([Progress.instance, LinuxEnv.instance, LabManager.instance]),
       builder: (context, _) {
         final s = Progress.instance.summary();
-        final next = LabManager.instance.byId(s.nextId);
+        final step = Progress.instance.nextStep();
+        final next = LabManager.instance.byId(step?.labId ?? (step == null ? s.nextId : ''));
+        final nextLesson = step?.lessonId == null ? null : lessons.where((l) => l.id == step!.lessonId).firstOrNull;
         final env = LinuxEnv.instance;
         return ListView(
           padding: const EdgeInsets.symmetric(vertical: 12),
@@ -149,18 +152,23 @@ class HomeTab extends StatelessWidget {
                           'Installe ton Linux (Alpine, environ 4 Mo, une fois). Les labs tournent dedans.'))),
                 ]),
               ),
-            if (next != null)
+            if (next != null || nextLesson != null)
               _card(
                 border: Ms.green,
-                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => LabScreen(lab: next))),
+                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => nextLesson != null ? LessonScreen(lesson: nextLesson) : LabScreen(lab: next!))),
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(tr('NEXT FOR YOU', 'POUR TOI ENSUITE'), style: Ide.label),
+                  Text(switch (step?.kind) {
+                    'review' => tr('NEXT FOR YOU · REVIEW', 'POUR TOI ENSUITE · RÉVISION'),
+                    'remedial' => tr('NEXT FOR YOU · BACK TO BASICS', 'POUR TOI ENSUITE · RETOUR AUX BASES'),
+                    _ => tr('NEXT FOR YOU', 'POUR TOI ENSUITE'),
+                  }, style: Ide.label),
                   const SizedBox(height: 6),
-                  Text(next.title(_lang), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+                  Text(nextLesson != null ? nextLesson.title[_lang]! : next!.title(_lang), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
                   const SizedBox(height: 4),
                   Text(
-                      tr('Chosen from your skills: ${s.weakest} needs the most practice.',
-                          'Choisi d\'après tes compétences : ${s.weakest} demande le plus d\'entraînement.'),
+                      step?.reason[_lang] ??
+                          tr('Chosen from your skills: ${s.weakest} needs the most practice.',
+                              'Choisi d\'après tes compétences : ${s.weakest} demande le plus d\'entraînement.'),
                       style: const TextStyle(color: Ide.textMuted)),
                 ]),
               ),
@@ -216,6 +224,16 @@ class LearnTab extends StatelessWidget {
       builder: (context, _) => ListView(
         padding: const EdgeInsets.symmetric(vertical: 12),
         children: [
+          _card(
+            border: Ms.green,
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PathScreen())),
+            child: Row(children: [
+              const Icon(Icons.route_outlined, color: Ms.green),
+              const SizedBox(width: 12),
+              Expanded(child: Text(tr('Your path: what you know, what to do next, and why', 'Ton parcours : ce que tu sais, la suite, et pourquoi'))),
+              const Icon(Icons.chevron_right),
+            ]),
+          ),
           for (var lv = 0; lv < _levels.length; lv++) ...[
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 14, 16, 4),
@@ -814,6 +832,9 @@ class _CoachTabState extends State<CoachTab> {
     final (label, color) = (v.label, switch (v.kind) {
       'model' => Ms.green,
       'documented' => Ide.info,
+      'tutor' => Ide.accent,
+      'path' => Ms.green,
+      'guard' => Ide.warning,
       'none' => Ide.textMuted,
       _ => Ide.warning,
     });
@@ -858,6 +879,15 @@ class _CoachTabState extends State<CoachTab> {
               icon: const Icon(Icons.menu_book_outlined, size: 18),
               // In the answer's language, like the notice above it.
               label: Text(m.lang == 'fr' ? 'Ouvrir la leçon : ${v.lesson!.title['fr']}' : 'Open the lesson: ${v.lesson!.title['en']}'),
+            ),
+          // The concept, then practice: the lab that lesson leads to.
+          if (!m.user && v.lesson != null && LabManager.instance.byId(v.lesson!.lab) != null)
+            TextButton.icon(
+              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => LabScreen(lab: LabManager.instance.byId(v.lesson!.lab)!))),
+              icon: const Icon(Icons.flag_outlined, size: 18),
+              label: Text(m.lang == 'fr'
+                  ? 'S\'entraîner : ${LabManager.instance.byId(v.lesson!.lab)!.title('fr')}'
+                  : 'Practise: ${LabManager.instance.byId(v.lesson!.lab)!.title('en')}'),
             ),
           if (m.propose != null) ...[
             const SizedBox(height: 8),

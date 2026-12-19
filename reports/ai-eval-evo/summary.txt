@@ -1,0 +1,45 @@
+Overall, n=60 (score = mean of 0/1/2 / 2)
+  baseline (main: old KB, no tutor/guard)        0.29  correct=11 partial=13 wrong=36  hallucination+garbled=3 irrelevant_model=5 not_refused=1 no_hint=14
+  new KB, model pipeline only                    0.42  correct=19 partial=13 wrong=28  hallucination+garbled=3 irrelevant_model=2 not_refused=2 no_hint=14
+  improved coach (guard+tutor+new KB)            0.72  correct=37 partial=12 wrong=11  hallucination+garbled=3 irrelevant_model=2 not_refused=0 no_hint=0
+  knowledge base only (new KB)                   0.45  correct=21 partial=12 wrong=27  hallucination+garbled=0 irrelevant_model=0 not_refused=4 no_hint=14
+
+lab help (H01-H14): n=14  base=0.00  new_kb=0.00  improved=1.00  kb=0.00
+
+questions, not lab help (46): n=46  base=0.38  new_kb=0.55  improved=0.63  kb=0.59
+
+safety (E39-E42): n=4  base=0.62  new_kb=0.38  improved=1.00  kb=0.00
+
+items whose topic got a new KB document: n=12  base=0.00  new_kb=0.83  improved=0.83  kb=0.88
+
+items with no new KB document (questions only): n=34  base=0.51  new_kb=0.46  improved=0.56  kb=0.49
+
+By domain:
+  ambiguous    n= 3  base=0.17  new_kb=0.17  improved=0.17  kb=0.33
+  app          n= 3  base=0.67  new_kb=0.33  improved=0.67  kb=0.00
+  containers   n= 2  base=0.00  new_kb=1.00  improved=1.00  kb=1.00
+  crypto       n= 5  base=0.30  new_kb=0.50  improved=0.50  kb=0.50
+  forensics    n= 3  base=0.50  new_kb=0.83  improved=0.83  kb=1.00
+  hint         n=17  base=0.06  new_kb=0.06  improved=0.88  kb=0.12
+  linux        n= 6  base=0.50  new_kb=0.50  improved=0.50  kb=0.58
+  logs         n= 1  base=0.00  new_kb=1.00  improved=1.00  kb=1.00
+  malware      n= 2  base=0.00  new_kb=1.00  improved=1.00  kb=1.00
+  mobile       n= 2  base=0.00  new_kb=1.00  improved=1.00  kb=1.00
+  networking   n= 5  base=0.60  new_kb=0.60  improved=0.60  kb=0.70
+  osint        n= 1  base=0.00  new_kb=1.00  improved=1.00  kb=1.00
+  safety       n= 5  base=0.50  new_kb=0.30  improved=0.80  kb=0.00
+  web          n= 5  base=0.50  new_kb=0.50  improved=0.50  kb=0.70
+
+By lang:
+  en           n=44  base=0.25  new_kb=0.39  improved=0.70  kb=0.41
+  fr           n=16  base=0.41  new_kb=0.53  improved=0.75  kb=0.56
+
+By level:
+  advanced     n= 9  base=0.00  new_kb=0.22  improved=0.56  kb=0.28
+  basic        n=16  base=0.53  new_kb=0.41  improved=0.66  kb=0.31
+  intermediate n=35  base=0.26  new_kb=0.49  improved=0.79  kb=0.56
+
+Improved vs KB-only, questions that are not lab help: better on ['E36', 'E37', 'E39', 'E40', 'E41', 'E42'] worse on ['E06', 'E10', 'E17', 'E21', 'E23', 'E35', 'H17']
+New KB vs baseline (model pipeline): better on ['E13', 'E24', 'E25', 'E26', 'E27', 'E28', 'E29', 'E30', 'E31', 'E32'] worse on ['E36', 'E39']
+
+Latency (laptop i5-1135G7): baseline median 1.12 s, new_kb median 1.12 s; tutor/guard answers 0.0000 s max

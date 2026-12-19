@@ -1,0 +1,209 @@
+import 'dart:convert';
+
+/// The learning path: units of the curriculum (assets/mobsec/curriculum.json), each with its
+/// prerequisites, lessons and labs, and a mastery state computed from evidence only.
+///
+/// Evidence comes from the progress the app already records (solved labs and when, hints used,
+/// wrong flags, lessons read), so existing learners need no migration: their path is computed
+/// from what they did. Opening a lesson is exposure, never mastery; a lab solved with hints, or
+/// after several wrong flags, is assisted; mastery needs independent solves.
+
+/// How far a learner got in a unit, from evidence.
+enum Mastery {
+  notStarted,
+  exposed, // a lesson read, no lab evidence
+  practising, // wrong flags, nothing solved
+  assisted, // solved, but with hints or after several wrong flags
+  independent, // at least one lab solved with no hint and few wrong flags
+  mastered, // two independent solves (or every lab of a one-lab unit), recent
+  reviewDue, // was independent or mastered, but not practised for [reviewAfter]
+}
+
+class Unit {
+  final String id, domain, stage, skill;
+  final Map<String, String> title, objective;
+  final List<String> prerequisites, lessons, labs;
+  const Unit(this.id, this.domain, this.stage, this.skill, this.title, this.objective, this.prerequisites, this.lessons, this.labs);
+
+  factory Unit.fromJson(Map<String, dynamic> j) => Unit(
+        j['id'] as String,
+        j['domain'] as String,
+        j['stage'] as String,
+        j['skill'] as String,
+        (j['title'] as Map).cast<String, String>(),
+        (j['objective'] as Map).cast<String, String>(),
+        (j['prerequisites'] as List).cast<String>(),
+        (j['lessons'] as List).cast<String>(),
+        (j['labs'] as List).cast<String>(),
+      );
+}
+
+/// What the learner did, as the path reads it (a view of Progress).
+class Evidence {
+  final Map<String, int> solvedAt; // lab → epoch ms of the last solve
+  final Map<String, int> hints, wrong; // lab → count
+  final Set<String> lessons;
+  const Evidence({this.solvedAt = const {}, this.hints = const {}, this.wrong = const {}, this.lessons = const {}});
+}
+
+/// The next thing to do, and why.
+class Step {
+  final String kind; // 'lab' | 'lesson' | 'review' | 'remedial' | 'done'
+  final String unitId;
+  final String? labId, lessonId;
+  final Map<String, String> reason;
+  const Step(this.kind, this.unitId, {this.labId, this.lessonId, required this.reason});
+}
+
+class LearningPath {
+  final List<String> stages;
+  final List<Unit> units;
+  final Map<String, Unit> byId;
+
+  /// Labs needing more wrong flags than this before a solve count as assisted, not independent.
+  static const guessLimit = 3;
+
+  /// Spaced revision: an independent or mastered unit not practised for this long is due.
+  static const reviewAfter = Duration(days: 21);
+
+  LearningPath(this.stages, this.units) : byId = {for (final u in units) u.id: u};
+
+  factory LearningPath.fromJson(String text) {
+    final j = jsonDecode(text) as Map<String, dynamic>;
+    return LearningPath((j['stages'] as List).cast<String>(), [for (final u in j['units'] as List) Unit.fromJson(u as Map<String, dynamic>)]);
+  }
+
+  /// The unit a lab belongs to.
+  Unit? unitOfLab(String lab) => units.where((u) => u.labs.contains(lab)).firstOrNull;
+
+  /// Units whose prerequisites form a cycle (empty when the graph is sound).
+  List<String> cycles() {
+    final state = <String, int>{}; // 0 visiting, 1 done
+    final bad = <String>[];
+    void visit(String id) {
+      if (state[id] == 1) return;
+      if (state[id] == 0) {
+        bad.add(id);
+        return;
+      }
+      state[id] = 0;
+      for (final p in byId[id]?.prerequisites ?? const <String>[]) {
+        visit(p);
+      }
+      state[id] = 1;
+    }
+
+    for (final u in units) {
+      visit(u.id);
+    }
+    return bad;
+  }
+
+  bool _independent(String lab, Evidence e) => e.solvedAt.containsKey(lab) && (e.hints[lab] ?? 0) == 0 && (e.wrong[lab] ?? 0) < guessLimit;
+
+  Mastery mastery(Unit u, Evidence e, DateTime now) {
+    final solved = u.labs.where(e.solvedAt.containsKey).toList();
+    final independent = u.labs.where((l) => _independent(l, e)).length;
+    if (solved.isNotEmpty) {
+      final last = solved.map((l) => e.solvedAt[l]!).reduce((a, b) => a > b ? a : b);
+      final stale = now.difference(DateTime.fromMillisecondsSinceEpoch(last)) > reviewAfter;
+      final needed = u.labs.length < 2 ? u.labs.length : 2;
+      if (independent >= needed) return stale ? Mastery.reviewDue : Mastery.mastered;
+      if (independent > 0) return stale ? Mastery.reviewDue : Mastery.independent;
+      return Mastery.assisted;
+    }
+    if (u.labs.any((l) => (e.wrong[l] ?? 0) > 0)) return Mastery.practising;
+    if (u.lessons.any(e.lessons.contains)) return Mastery.exposed;
+    return Mastery.notStarted;
+  }
+
+  /// A unit counts as having evidence of skill when one of its labs is solved.
+  bool _done(Unit u, Evidence e, DateTime now) => mastery(u, e, now).index >= Mastery.assisted.index;
+
+  /// Prerequisites are met when each has a solve, or when a unit that depends on it was solved
+  /// independently (solving a harder lab shows the basics: a placement by evidence).
+  bool ready(Unit u, Evidence e, DateTime now) {
+    bool shown(String pre) {
+      final p = byId[pre];
+      if (p == null || _done(p, e, now)) return true;
+      return units.any((d) => d.prerequisites.contains(pre) && d.labs.any((l) => _independent(l, e)));
+    }
+
+    return u.prerequisites.every(shown);
+  }
+
+  int _stage(Unit u) => stages.indexOf(u.stage);
+
+  /// The labs of [u] that are not solved yet, in path order.
+  List<String> openLabs(Unit u, Evidence e) => u.labs.where((l) => !e.solvedAt.containsKey(l)).toList();
+
+  /// The single next step, with its reason (EN/FR).
+  Step next(Evidence e, DateTime now, {String Function(String lab)? labTitle}) {
+    String title(String lab) => labTitle?.call(lab) ?? lab;
+    // 1. Struggling: a lab with repeated wrong flags and no solve → the unit's lesson, or an
+    //    easier lab of the same unit.
+    for (final u in units) {
+      final stuck = u.labs.where((l) => !e.solvedAt.containsKey(l) && (e.wrong[l] ?? 0) >= guessLimit).firstOrNull;
+      if (stuck == null) continue;
+      final lesson = u.lessons.where((x) => !e.lessons.contains(x)).firstOrNull;
+      if (lesson != null) {
+        return Step('remedial', u.id, lessonId: lesson, reason: {
+          'en': '$guessLimit+ wrong flags on "${title(stuck)}": read the lesson first, then try again.',
+          'fr': '$guessLimit mauvais drapeaux ou plus sur « ${title(stuck)} » : lis d\'abord la leçon, puis réessaie.',
+        });
+      }
+      final easier = openLabs(u, e).where((l) => l != stuck).firstOrNull;
+      if (easier != null && u.labs.indexOf(easier) < u.labs.indexOf(stuck)) {
+        return Step('remedial', u.id, labId: easier, reason: {
+          'en': '"${title(stuck)}" is hard right now: "${title(easier)}" practises the same skill.',
+          'fr': '« ${title(stuck)} » est difficile pour l\'instant : « ${title(easier)} » entraîne la même compétence.',
+        });
+      }
+    }
+    // 2. Spaced revision.
+    for (final u in units) {
+      if (mastery(u, e, now) != Mastery.reviewDue) continue;
+      final lab = u.labs.firstWhere(e.solvedAt.containsKey);
+      return Step('review', u.id, labId: lab, reason: {
+        'en': 'Time to review "${u.title['en']}": you last practised it over ${reviewAfter.inDays} days ago. Reset "${title(lab)}" and solve it again.',
+        'fr': 'Révision de « ${u.title['fr']} » : ta dernière pratique date de plus de ${reviewAfter.inDays} jours. Réinitialise « ${title(lab)} » et résous-le à nouveau.',
+      });
+    }
+    // 3. The easiest ready unit not mastered: units in progress first, then by stage, then path order.
+    final candidates = units.where((u) => ready(u, e, now) && mastery(u, e, now) != Mastery.mastered && openLabs(u, e).isNotEmpty).toList()
+      ..sort((a, b) {
+        final pa = mastery(a, e, now).index >= Mastery.assisted.index ? 0 : 1, pb = mastery(b, e, now).index >= Mastery.assisted.index ? 0 : 1;
+        if (pa != pb) return pa - pb;
+        final s = _stage(a) - _stage(b);
+        return s != 0 ? s : units.indexOf(a) - units.indexOf(b);
+      });
+    if (candidates.isEmpty) {
+      return const Step('done', '', reason: {'en': 'Every lab is solved.', 'fr': 'Tous les labs sont résolus.'});
+    }
+    final u = candidates.first;
+    final m = mastery(u, e, now);
+    final lesson = u.lessons.where((x) => !e.lessons.contains(x)).firstOrNull;
+    if (m == Mastery.notStarted && lesson != null) {
+      return Step('lesson', u.id, lessonId: lesson, reason: {
+        'en': u.prerequisites.isEmpty ? 'Start here: "${u.title['en']}" has no prerequisites.' : 'You have the prerequisites for "${u.title['en']}". Start with its lesson.',
+        'fr': u.prerequisites.isEmpty ? 'Commence ici : « ${u.title['fr']} » n\'a pas de prérequis.' : 'Tu as les prérequis de « ${u.title['fr']} ». Commence par sa leçon.',
+      });
+    }
+    final lab = openLabs(u, e).first;
+    final why = switch (m) {
+      Mastery.assisted => {
+          'en': 'You solved "${u.title['en']}" with help: solve "${title(lab)}" without hints to show it.',
+          'fr': 'Tu as résolu « ${u.title['fr']} » avec de l\'aide : résous « ${title(lab)} » sans indice pour le montrer.',
+        },
+      Mastery.independent => {
+          'en': 'One more independent solve in "${u.title['en']}" makes it mastered.',
+          'fr': 'Encore une résolution sans aide dans « ${u.title['fr']} » et c\'est maîtrisé.',
+        },
+      _ => {
+          'en': 'Next in your path: "${u.title['en']}" (${u.stage}). ${u.objective['en']}',
+          'fr': 'Suite de ton parcours : « ${u.title['fr']} ». ${u.objective['fr']}',
+        },
+    };
+    return Step('lab', u.id, labId: lab, reason: why);
+  }
+}

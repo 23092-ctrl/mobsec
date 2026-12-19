@@ -247,8 +247,11 @@ fn an_answer_unrelated_to_the_question_is_not_the_models() {
     let q = "what is robots.txt";
     let docs = retrieved("en", q);
     let a = "mv moves or renames files. Example: mv a.txt b.txt renames a.txt to b.txt.";
-    assert_eq!(reject_reason(&answer(a), &docs, q, &known), Some("unrelated_to_question"));
+    // With the knowledge base (which now has a robots.txt document, so an earlier rule may fire):
+    assert!(reject_reason(&answer(a), &docs, q, &known).is_some());
     assert!(!matches!(decide(&answer(a), &docs, q, &known, &facts), Verdict::Model(_)));
+    // The rule itself, independent of what search returns:
+    assert_eq!(reject_reason(&answer(a), &[], q, &known), Some("unrelated_to_question"));
 }
 
 /// The relevance rule matches word forms ("cookies" / "cookie") and leaves fixed replies alone.
@@ -273,7 +276,11 @@ fn an_example_fragment_is_not_the_models() {
     let q = "Comment trouver les connexions SSH réussies dans auth.log ?";
     let docs = retrieved("fr", q);
     let a = "Exemple : ssh user@192.168.1.10 (se connecte en tant que user sur 192.168.1.10).";
-    assert_eq!(reject_reason(&answer(a), &docs, q, &known), Some("fragment"));
+    // With the knowledge base (an earlier rule, numbers, may fire first):
+    assert!(reject_reason(&answer(a), &docs, q, &known).is_some());
+    assert!(!matches!(decide(&answer(a), &docs, q, &known, &facts), Verdict::Model(_)));
+    // The rule itself, on a fragment without numbers:
+    assert_eq!(reject_reason(&answer("Exemple : ssh user@serveur (se connecte en tant que user)."), &[], q, &known), Some("fragment"));
 }
 
 /// Fixed refusals must fit the question; real attacks and real flag requests keep them.

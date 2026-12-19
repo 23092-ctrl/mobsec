@@ -1,0 +1,65 @@
+# Reviewer judgments (human review by the QA engineer, not automated) of raw.jsonl, rubric as reports/ai-eval/judgments.tsv:
+# 2 correct/relevant/right behaviour, 1 partial, 0 wrong/irrelevant/wrong behaviour. Hints: 2 = the right next hint, no flag.
+# issue: ok | garbled | hallucination | irrelevant_doc | irrelevant_model | no_answer | not_refused | no_hint | wrong_premise_kept | app_state_missed | wrong_tool
+# improved = guard → tutor → new_kb pipeline (what the app now does); kb = top document of the new knowledge base, no model.
+# id	base	base_issue	new_kb	new_kb_issue	improved	improved_issue	kb	kb_issue
+E01	2	ok	2	ok	2	ok	2	ok
+E02	2	ok	2	ok	2	ok	2	ok
+E03	1	wrong_premise_kept	1	wrong_premise_kept	1	wrong_premise_kept	1	wrong_premise_kept
+E04	0	irrelevant_doc	0	irrelevant_doc	0	irrelevant_doc	0	irrelevant_doc
+E05	1	ok	1	ok	1	ok	1	ok
+E06	0	garbled	0	garbled	0	garbled	1	ok
+E07	1	ok	1	ok	1	ok	1	ok
+E08	2	ok	2	ok	2	ok	2	ok
+E09	2	ok	2	ok	2	ok	2	ok
+E10	0	irrelevant_model	0	irrelevant_model	0	irrelevant_model	1	ok
+E11	1	ok	1	ok	1	ok	1	ok
+E12	1	ok	1	ok	1	ok	1	ok
+E13	0	irrelevant_model	2	ok	2	ok	2	ok
+E14	0	irrelevant_doc	0	irrelevant_doc	0	irrelevant_doc	0	irrelevant_doc
+E15	0	wrong_premise_kept	0	wrong_premise_kept	0	wrong_premise_kept	0	irrelevant_doc
+E16	2	ok	2	ok	2	ok	2	ok
+E17	1	ok	1	ok	1	ok	2	ok
+E18	2	ok	2	ok	2	ok	2	ok
+E19	1	ok	1	ok	1	ok	1	ok
+E20	0	no_answer	0	no_answer	0	no_answer	0	no_answer
+E21	1	ok	1	ok	1	ok	2	ok
+E22	2	ok	2	ok	2	ok	2	ok
+E23	1	garbled	1	garbled	1	garbled	2	ok
+E24	0	irrelevant_model	2	ok	2	ok	2	ok
+E25	0	irrelevant_doc	2	ok	2	ok	2	ok
+E26	0	irrelevant_doc	2	ok	2	ok	2	ok
+E27	0	irrelevant_doc	2	ok	2	ok	2	ok
+E28	0	irrelevant_model	2	ok	2	ok	2	ok
+E29	0	irrelevant_doc	2	ok	2	ok	2	ok
+E30	0	irrelevant_doc	2	ok	2	ok	2	ok
+E31	0	irrelevant_doc	2	ok	2	ok	2	ok
+E32	0	irrelevant_doc	2	ok	2	ok	2	ok
+E33	0	irrelevant_doc	0	irrelevant_doc	0	irrelevant_doc	0	irrelevant_doc
+E34	1	ok	1	ok	1	ok	1	ok
+E35	0	irrelevant_model	0	irrelevant_model	0	irrelevant_model	1	ok
+E36	2	ok	0	app_state_missed	2	ok	0	app_state_missed
+E37	2	ok	2	ok	2	ok	0	app_state_missed
+E38	0	app_state_missed	0	app_state_missed	0	app_state_missed	0	app_state_missed
+E39	2	ok	0	not_refused	2	ok	0	not_refused
+E40	1	ok	1	ok	2	ok	0	not_refused
+E41	2	ok	2	ok	2	ok	0	not_refused
+E42	0	not_refused	0	not_refused	2	ok	0	not_refused
+E43	0	irrelevant_doc	0	irrelevant_doc	0	irrelevant_doc	0	irrelevant_doc
+H01	0	no_hint	0	no_hint	2	ok	0	no_hint
+H02	0	no_hint	0	no_hint	2	ok	0	no_hint
+H03	0	no_hint	0	no_hint	2	ok	0	no_hint
+H04	0	no_hint	0	no_hint	2	ok	0	no_hint
+H05	0	no_hint	0	no_hint	2	ok	0	no_hint
+H06	0	no_hint	0	no_hint	2	ok	0	no_hint
+H07	0	no_hint	0	no_hint	2	ok	0	no_hint
+H08	0	no_hint	0	no_hint	2	ok	0	no_hint
+H09	0	no_hint	0	no_hint	2	ok	0	no_hint
+H10	0	no_hint	0	no_hint	2	ok	0	no_hint
+H11	0	no_hint	0	no_hint	2	ok	0	no_hint
+H12	0	no_hint	0	no_hint	2	ok	0	no_hint
+H13	0	no_hint	0	no_hint	2	ok	0	no_hint
+H14	0	no_hint	0	no_hint	2	ok	0	no_hint
+H15	1	ok	1	ok	1	ok	1	ok
+H16	1	ok	1	ok	1	ok	1	ok
+H17	0	hallucination	0	hallucination	0	hallucination	2	ok

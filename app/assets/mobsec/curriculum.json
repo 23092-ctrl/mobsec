@@ -1,0 +1,575 @@
+{
+ "version": 1,
+ "stages": [
+  "beginner",
+  "foundational",
+  "intermediate",
+  "advanced",
+  "expert"
+ ],
+ "units": [
+  {
+   "id": "linux-basics",
+   "domain": "linux",
+   "stage": "beginner",
+   "title": {
+    "en": "Linux basics",
+    "fr": "Les bases de Linux"
+   },
+   "objective": {
+    "en": "Move around, list, read and search files from the terminal.",
+    "fr": "Te déplacer, lister, lire et chercher des fichiers depuis le terminal."
+   },
+   "prerequisites": [],
+   "lessons": [
+    "l0-what",
+    "l0-terminal",
+    "l0-pipes",
+    "l0-archives"
+   ],
+   "labs": [
+    "linux-01",
+    "linux-03",
+    "linux-04",
+    "linux-05"
+   ],
+   "skill": "linux"
+  },
+  {
+   "id": "linux-permissions",
+   "domain": "linux",
+   "stage": "beginner",
+   "title": {
+    "en": "Permissions and accounts",
+    "fr": "Permissions et comptes"
+   },
+   "objective": {
+    "en": "Read and change file permissions; recognise privileged accounts.",
+    "fr": "Lire et changer les permissions ; reconnaître les comptes privilégiés."
+   },
+   "prerequisites": [
+    "linux-basics"
+   ],
+   "lessons": [
+    "l0-permissions"
+   ],
+   "labs": [
+    "linux-02",
+    "linux-07"
+   ],
+   "skill": "permissions"
+  },
+  {
+   "id": "linux-processes",
+   "domain": "linux",
+   "stage": "foundational",
+   "title": {
+    "en": "Processes and environment",
+    "fr": "Processus et environnement"
+   },
+   "objective": {
+    "en": "Inspect running processes, environment variables and file properties.",
+    "fr": "Examiner les processus, les variables d'environnement et les propriétés des fichiers."
+   },
+   "prerequisites": [
+    "linux-basics"
+   ],
+   "lessons": [
+    "l0-processes"
+   ],
+   "labs": [
+    "linux-06",
+    "linux-08",
+    "linux-09"
+   ],
+   "skill": "linux"
+  },
+  {
+   "id": "net-basics",
+   "domain": "networking",
+   "stage": "foundational",
+   "title": {
+    "en": "Ports and services",
+    "fr": "Ports et services"
+   },
+   "objective": {
+    "en": "Find services listening on a machine and talk to them.",
+    "fr": "Trouver les services qui écoutent sur une machine et leur parler."
+   },
+   "prerequisites": [
+    "linux-basics"
+   ],
+   "lessons": [
+    "l1-ports",
+    "l1-dns"
+   ],
+   "labs": [
+    "net-03",
+    "net-04",
+    "net-01"
+   ],
+   "skill": "networking"
+  },
+  {
+   "id": "crypto-encoding",
+   "domain": "crypto",
+   "stage": "foundational",
+   "title": {
+    "en": "Encoding is not encryption",
+    "fr": "Encoder n'est pas chiffrer"
+   },
+   "objective": {
+    "en": "Recognise and reverse encodings; know what they do not protect.",
+    "fr": "Reconnaître et inverser les encodages ; savoir ce qu'ils ne protègent pas."
+   },
+   "prerequisites": [
+    "linux-basics"
+   ],
+   "lessons": [
+    "l1-encoding"
+   ],
+   "labs": [
+    "crypto-01"
+   ],
+   "skill": "crypto"
+  },
+  {
+   "id": "crypto-hashes",
+   "domain": "crypto",
+   "stage": "foundational",
+   "title": {
+    "en": "Hashes and integrity",
+    "fr": "Empreintes et intégrité"
+   },
+   "objective": {
+    "en": "Use hashes to identify and verify files.",
+    "fr": "Utiliser les empreintes pour identifier et vérifier des fichiers."
+   },
+   "prerequisites": [
+    "crypto-encoding"
+   ],
+   "lessons": [
+    "l1-hashes"
+   ],
+   "labs": [
+    "crypto-02"
+   ],
+   "skill": "crypto"
+  },
+  {
+   "id": "logs-analysis",
+   "domain": "logs",
+   "stage": "foundational",
+   "title": {
+    "en": "Reading logs",
+    "fr": "Lire des journaux"
+   },
+   "objective": {
+    "en": "Filter and count log lines to answer questions about events.",
+    "fr": "Filtrer et compter des lignes de journaux pour répondre à des questions sur des événements."
+   },
+   "prerequisites": [
+    "linux-basics"
+   ],
+   "lessons": [
+    "l2-logs"
+   ],
+   "labs": [
+    "logs-01",
+    "logs-03"
+   ],
+   "skill": "logs"
+  },
+  {
+   "id": "osint",
+   "domain": "osint",
+   "stage": "foundational",
+   "title": {
+    "en": "Open sources and metadata",
+    "fr": "Sources ouvertes et métadonnées"
+   },
+   "objective": {
+    "en": "Extract metadata and correlate public (fictional) sources with evidence.",
+    "fr": "Extraire des métadonnées et recouper des sources publiques (fictives) avec des preuves."
+   },
+   "prerequisites": [
+    "linux-basics"
+   ],
+   "lessons": [
+    "l2-osint-metadata"
+   ],
+   "labs": [
+    "osint-01",
+    "osint-02"
+   ],
+   "skill": "osint"
+  },
+  {
+   "id": "crypto-ciphers",
+   "domain": "crypto",
+   "stage": "intermediate",
+   "title": {
+    "en": "Classical ciphers and XOR",
+    "fr": "Chiffrements classiques et XOR"
+   },
+   "objective": {
+    "en": "Break Caesar and single-byte XOR by reasoning and small scripts.",
+    "fr": "Casser César et le XOR sur un octet par le raisonnement et de petits scripts."
+   },
+   "prerequisites": [
+    "crypto-encoding"
+   ],
+   "lessons": [],
+   "labs": [
+    "crypto-03",
+    "crypto-04"
+   ],
+   "skill": "crypto"
+  },
+  {
+   "id": "passwords",
+   "domain": "crypto",
+   "stage": "intermediate",
+   "title": {
+    "en": "Password security",
+    "fr": "Sécurité des mots de passe"
+   },
+   "objective": {
+    "en": "Crack weak hashes with wordlists and explain why salts and slow hashes matter.",
+    "fr": "Casser des empreintes faibles avec des listes de mots et expliquer l'utilité des sels et des hachages lents."
+   },
+   "prerequisites": [
+    "crypto-hashes"
+   ],
+   "lessons": [
+    "l2-passwords",
+    "l2-bruteforce"
+   ],
+   "labs": [
+    "pass-01",
+    "pass-03",
+    "pass-04",
+    "crypto-05",
+    "pass-02"
+   ],
+   "skill": "passwords"
+  },
+  {
+   "id": "net-programming",
+   "domain": "networking",
+   "stage": "intermediate",
+   "title": {
+    "en": "Scripting a protocol",
+    "fr": "Scripter un protocole"
+   },
+   "objective": {
+    "en": "Automate a network conversation with a short script.",
+    "fr": "Automatiser un échange réseau avec un court script."
+   },
+   "prerequisites": [
+    "net-basics"
+   ],
+   "lessons": [],
+   "labs": [
+    "prog-01"
+   ],
+   "skill": "programming"
+  },
+  {
+   "id": "net-traffic",
+   "domain": "networking",
+   "stage": "intermediate",
+   "title": {
+    "en": "Reading network traffic",
+    "fr": "Lire le trafic réseau"
+   },
+   "objective": {
+    "en": "Read packet captures to find credentials and scanners.",
+    "fr": "Lire des captures réseau pour trouver des identifiants et des scanners."
+   },
+   "prerequisites": [
+    "net-basics"
+   ],
+   "lessons": [
+    "l4-traffic"
+   ],
+   "labs": [
+    "net-02",
+    "net-05",
+    "net-06"
+   ],
+   "skill": "networking"
+  },
+  {
+   "id": "web-http",
+   "domain": "web",
+   "stage": "intermediate",
+   "title": {
+    "en": "HTTP and discovery",
+    "fr": "HTTP et découverte"
+   },
+   "objective": {
+    "en": "Use HTTP requests, headers and hidden paths to explore a site.",
+    "fr": "Utiliser requêtes HTTP, en-têtes et chemins cachés pour explorer un site."
+   },
+   "prerequisites": [
+    "net-basics"
+   ],
+   "lessons": [
+    "l3-http",
+    "l3-enum"
+   ],
+   "labs": [
+    "web-01",
+    "web-03",
+    "web-05",
+    "web-02"
+   ],
+   "skill": "web"
+  },
+  {
+   "id": "web-auth",
+   "domain": "web",
+   "stage": "intermediate",
+   "title": {
+    "en": "Sessions and access control",
+    "fr": "Sessions et contrôle d'accès"
+   },
+   "objective": {
+    "en": "Spot trust in cookies, tokens and identifiers that the server should check.",
+    "fr": "Repérer la confiance mal placée dans les cookies, jetons et identifiants."
+   },
+   "prerequisites": [
+    "web-http"
+   ],
+   "lessons": [
+    "l3-cookies"
+   ],
+   "labs": [
+    "web-04",
+    "web-06",
+    "web-09"
+   ],
+   "skill": "web"
+  },
+  {
+   "id": "web-injection",
+   "domain": "web",
+   "stage": "intermediate",
+   "title": {
+    "en": "Injections and traversal",
+    "fr": "Injections et traversée"
+   },
+   "objective": {
+    "en": "Recognise and exploit SQL injection, command injection and path traversal in the labs.",
+    "fr": "Reconnaître et exploiter injection SQL, injection de commandes et traversée de chemin dans les labs."
+   },
+   "prerequisites": [
+    "web-http"
+   ],
+   "lessons": [
+    "l2-sqli"
+   ],
+   "labs": [
+    "logs-02",
+    "web-07",
+    "web-08",
+    "web-10"
+   ],
+   "skill": "sqli"
+  },
+  {
+   "id": "mobile",
+   "domain": "mobile",
+   "stage": "intermediate",
+   "title": {
+    "en": "Android app security",
+    "fr": "Sécurité des apps Android"
+   },
+   "objective": {
+    "en": "Read a manifest and an app's private data to find exposed components and stored secrets.",
+    "fr": "Lire un manifeste et les données privées d'une app pour trouver composants exposés et secrets stockés."
+   },
+   "prerequisites": [
+    "linux-basics",
+    "crypto-encoding"
+   ],
+   "lessons": [
+    "l3-mobile"
+   ],
+   "labs": [
+    "mob-01",
+    "mob-02"
+   ],
+   "skill": "mobile"
+  },
+  {
+   "id": "containers",
+   "domain": "containers",
+   "stage": "intermediate",
+   "title": {
+    "en": "Container security",
+    "fr": "Sécurité des conteneurs"
+   },
+   "objective": {
+    "en": "Find secrets in image layers and settings that break isolation.",
+    "fr": "Trouver des secrets dans les couches d'image et les réglages qui cassent l'isolation."
+   },
+   "prerequisites": [
+    "linux-permissions",
+    "linux-processes"
+   ],
+   "lessons": [
+    "l4-containers"
+   ],
+   "labs": [
+    "cont-01",
+    "cont-02"
+   ],
+   "skill": "containers"
+  },
+  {
+   "id": "malware",
+   "domain": "malware",
+   "stage": "advanced",
+   "title": {
+    "en": "Malware triage",
+    "fr": "Tri de malware"
+   },
+   "objective": {
+    "en": "Analyse suspicious files statically and extract indicators of compromise.",
+    "fr": "Analyser des fichiers suspects de façon statique et extraire des indicateurs de compromission."
+   },
+   "prerequisites": [
+    "crypto-encoding",
+    "crypto-hashes"
+   ],
+   "lessons": [
+    "l4-malware-triage"
+   ],
+   "labs": [
+    "mal-01",
+    "mal-02"
+   ],
+   "skill": "malware"
+  },
+  {
+   "id": "linux-privesc",
+   "domain": "linux",
+   "stage": "advanced",
+   "title": {
+    "en": "Privilege escalation",
+    "fr": "Élévation de privilèges"
+   },
+   "objective": {
+    "en": "Find misconfigurations that let a user act as root.",
+    "fr": "Trouver les mauvaises configurations qui permettent d'agir en root."
+   },
+   "prerequisites": [
+    "linux-permissions",
+    "linux-processes"
+   ],
+   "lessons": [],
+   "labs": [
+    "sys-02",
+    "sys-03",
+    "sys-01",
+    "sys-04"
+   ],
+   "skill": "privesc"
+  },
+  {
+   "id": "forensics-files",
+   "domain": "forensics",
+   "stage": "advanced",
+   "title": {
+    "en": "File forensics",
+    "fr": "Forensique des fichiers"
+   },
+   "objective": {
+    "en": "Identify real file types and recover data hidden inside files.",
+    "fr": "Identifier le vrai type des fichiers et récupérer des données cachées dedans."
+   },
+   "prerequisites": [
+    "linux-basics"
+   ],
+   "lessons": [
+    "l6-files"
+   ],
+   "labs": [
+    "forensics-01",
+    "forensics-02",
+    "forensics-03",
+    "forensics-04"
+   ],
+   "skill": "forensics"
+  },
+  {
+   "id": "incident-response",
+   "domain": "logs",
+   "stage": "advanced",
+   "title": {
+    "en": "Incident timeline",
+    "fr": "Chronologie d'incident"
+   },
+   "objective": {
+    "en": "Correlate logs into a timeline of an attack.",
+    "fr": "Corréler des journaux en une chronologie d'attaque."
+   },
+   "prerequisites": [
+    "logs-analysis",
+    "web-injection"
+   ],
+   "lessons": [],
+   "labs": [
+    "soc-01"
+   ],
+   "skill": "logs"
+  },
+  {
+   "id": "reversing",
+   "domain": "forensics",
+   "stage": "expert",
+   "title": {
+    "en": "Reversing and steganography",
+    "fr": "Rétro-ingénierie et stéganographie"
+   },
+   "objective": {
+    "en": "Read a checker's logic and extract data from pixels.",
+    "fr": "Lire la logique d'un vérificateur et extraire des données de pixels."
+   },
+   "prerequisites": [
+    "forensics-files",
+    "crypto-ciphers"
+   ],
+   "lessons": [],
+   "labs": [
+    "adv-01",
+    "adv-02"
+   ],
+   "skill": "reversing"
+  },
+  {
+   "id": "web-chains",
+   "domain": "web",
+   "stage": "expert",
+   "title": {
+    "en": "Chaining web bugs",
+    "fr": "Enchaîner des failles web"
+   },
+   "objective": {
+    "en": "Combine several small web flaws into one attack.",
+    "fr": "Combiner plusieurs petites failles web en une attaque."
+   },
+   "prerequisites": [
+    "web-auth",
+    "web-injection"
+   ],
+   "lessons": [],
+   "labs": [
+    "adv-03"
+   ],
+   "skill": "web"
+  }
+ ]
+}

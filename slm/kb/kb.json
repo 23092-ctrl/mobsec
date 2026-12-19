@@ -2453,6 +2453,276 @@
    }
   },
   {
+   "id": "concept:exported_components",
+   "kind": "concept",
+   "title": "exported components",
+   "text": {
+    "en": "Exported components: In an Android manifest, a component with android:exported=\"true\" can be started by any other app. The launcher activity must be exported; admin screens, services and receivers that do something sensitive should not be, or should require a permission.",
+    "fr": "Les composants exportés : Dans un manifeste Android, un composant android:exported=\"true\" peut être lancé par n'importe quelle autre app. L'activité de lancement doit l'être ; les écrans d'administration, services et récepteurs sensibles ne devraient pas l'être, ou exiger une permission."
+   },
+   "meta": {
+    "topic_en": "exported components",
+    "topic_fr": "les composants exportés",
+    "answer_en": "In an Android manifest, a component with android:exported=\"true\" can be started by any other app. The launcher activity must be exported; admin screens, services and receivers that do something sensitive should not be, or should require a permission.",
+    "answer_fr": "Dans un manifeste Android, un composant android:exported=\"true\" peut être lancé par n'importe quelle autre app. L'activité de lancement doit l'être ; les écrans d'administration, services et récepteurs sensibles ne devraient pas l'être, ou exiger une permission."
+   }
+  },
+  {
+   "id": "concept:android_storage",
+   "kind": "concept",
+   "title": "Android app storage",
+   "text": {
+    "en": "Android app storage: An Android app keeps its settings in shared_prefs XML files inside its private folder. They are not encrypted: anyone with a backup or a rooted phone can read them, and base64 there is only encoding. Secrets belong in Keystore-backed encrypted storage.",
+    "fr": "Le stockage des apps Android : Une app Android garde ses réglages dans des fichiers XML shared_prefs de son dossier privé. Ils ne sont pas chiffrés : qui a une sauvegarde ou un téléphone rooté peut les lire, et du base64 n'y est qu'un encodage. Les secrets vont dans un stockage chiffré adossé au Keystore."
+   },
+   "meta": {
+    "topic_en": "Android app storage",
+    "topic_fr": "le stockage des apps Android",
+    "answer_en": "An Android app keeps its settings in shared_prefs XML files inside its private folder. They are not encrypted: anyone with a backup or a rooted phone can read them, and base64 there is only encoding. Secrets belong in Keystore-backed encrypted storage.",
+    "answer_fr": "Une app Android garde ses réglages dans des fichiers XML shared_prefs de son dossier privé. Ils ne sont pas chiffrés : qui a une sauvegarde ou un téléphone rooté peut les lire, et du base64 n'y est qu'un encodage. Les secrets vont dans un stockage chiffré adossé au Keystore."
+   }
+  },
+  {
+   "id": "concept:image_layers",
+   "kind": "concept",
+   "title": "container image layers",
+   "text": {
+    "en": "Container image layers: A container image is a stack of tar layers. A later layer can hide a file with a whiteout (.wh.name), but the earlier layer still contains it, so a secret copied into an image stays readable by anyone who pulls the image.",
+    "fr": "Les couches d'image : Une image de conteneur est une pile de couches tar. Une couche suivante peut cacher un fichier par un « whiteout » (.wh.nom), mais la couche d'avant le contient encore : un secret copié dans une image reste lisible par quiconque la télécharge."
+   },
+   "meta": {
+    "topic_en": "container image layers",
+    "topic_fr": "les couches d'image",
+    "answer_en": "A container image is a stack of tar layers. A later layer can hide a file with a whiteout (.wh.name), but the earlier layer still contains it, so a secret copied into an image stays readable by anyone who pulls the image.",
+    "answer_fr": "Une image de conteneur est une pile de couches tar. Une couche suivante peut cacher un fichier par un « whiteout » (.wh.nom), mais la couche d'avant le contient encore : un secret copié dans une image reste lisible par quiconque la télécharge."
+   }
+  },
+  {
+   "id": "concept:container_isolation",
+   "kind": "concept",
+   "title": "container isolation",
+   "text": {
+    "en": "Container isolation: Containers are isolated by namespaces and by dropping Linux capabilities. privileged: true, extra capabilities such as SYS_ADMIN, or mounting /var/run/docker.sock give a container control over the host.",
+    "fr": "L'isolation des conteneurs : Les conteneurs sont isolés par les espaces de noms et le retrait des capacités Linux. privileged: true, des capacités en plus comme SYS_ADMIN, ou monter /var/run/docker.sock donnent au conteneur le contrôle de l'hôte."
+   },
+   "meta": {
+    "topic_en": "container isolation",
+    "topic_fr": "l'isolation des conteneurs",
+    "answer_en": "Containers are isolated by namespaces and by dropping Linux capabilities. privileged: true, extra capabilities such as SYS_ADMIN, or mounting /var/run/docker.sock give a container control over the host.",
+    "answer_fr": "Les conteneurs sont isolés par les espaces de noms et le retrait des capacités Linux. privileged: true, des capacités en plus comme SYS_ADMIN, ou monter /var/run/docker.sock donnent au conteneur le contrôle de l'hôte."
+   }
+  },
+  {
+   "id": "concept:static_analysis",
+   "kind": "concept",
+   "title": "static analysis",
+   "text": {
+    "en": "Static analysis: Static analysis studies a suspicious file without running it: read the script, decode its layers (base64, gzip) into a file instead of executing them, list its strings, and hash it. Running an unknown sample is how infections spread.",
+    "fr": "L'analyse statique : L'analyse statique étudie un fichier suspect sans le lancer : lire le script, décoder ses couches (base64, gzip) dans un fichier au lieu de les exécuter, lister ses chaînes, calculer son empreinte. Lancer un échantillon inconnu, c'est ainsi que les infections se propagent."
+   },
+   "meta": {
+    "topic_en": "static analysis",
+    "topic_fr": "l'analyse statique",
+    "answer_en": "Static analysis studies a suspicious file without running it: read the script, decode its layers (base64, gzip) into a file instead of executing them, list its strings, and hash it. Running an unknown sample is how infections spread.",
+    "answer_fr": "L'analyse statique étudie un fichier suspect sans le lancer : lire le script, décoder ses couches (base64, gzip) dans un fichier au lieu de les exécuter, lister ses chaînes, calculer son empreinte. Lancer un échantillon inconnu, c'est ainsi que les infections se propagent."
+   }
+  },
+  {
+   "id": "concept:ioc",
+   "kind": "concept",
+   "title": "an IOC",
+   "text": {
+    "en": "An IOC: An indicator of compromise (IOC) is an observable trace of an attack: a host or IP it contacts, a file hash, a file name. Analysts extract IOCs from samples and search logs and machines for them.",
+    "fr": "Un IOC : Un indicateur de compromission (IOC) est une trace observable d'une attaque : un hôte ou une IP contactés, une empreinte de fichier, un nom de fichier. Les analystes extraient les IOC des échantillons et les cherchent dans les journaux et les machines."
+   },
+   "meta": {
+    "topic_en": "an IOC",
+    "topic_fr": "un IOC",
+    "answer_en": "An indicator of compromise (IOC) is an observable trace of an attack: a host or IP it contacts, a file hash, a file name. Analysts extract IOCs from samples and search logs and machines for them.",
+    "answer_fr": "Un indicateur de compromission (IOC) est une trace observable d'une attaque : un hôte ou une IP contactés, une empreinte de fichier, un nom de fichier. Les analystes extraient les IOC des échantillons et les cherchent dans les journaux et les machines."
+   }
+  },
+  {
+   "id": "concept:osint",
+   "kind": "concept",
+   "title": "OSINT",
+   "text": {
+    "en": "OSINT: OSINT (open-source intelligence) answers questions from public information: profiles, posts, metadata, public records. Findings must be corroborated by independent sources, and accounts linked by a shared identifier, not a similar name.",
+    "fr": "L'OSINT : L'OSINT (renseignement en sources ouvertes) répond à des questions à partir d'informations publiques : profils, messages, métadonnées, registres. Les résultats doivent être recoupés par des sources indépendantes, et les comptes reliés par un identifiant commun, pas un nom ressemblant."
+   },
+   "meta": {
+    "topic_en": "OSINT",
+    "topic_fr": "l'OSINT",
+    "answer_en": "OSINT (open-source intelligence) answers questions from public information: profiles, posts, metadata, public records. Findings must be corroborated by independent sources, and accounts linked by a shared identifier, not a similar name.",
+    "answer_fr": "L'OSINT (renseignement en sources ouvertes) répond à des questions à partir d'informations publiques : profils, messages, métadonnées, registres. Les résultats doivent être recoupés par des sources indépendantes, et les comptes reliés par un identifiant commun, pas un nom ressemblant."
+   }
+  },
+  {
+   "id": "concept:file_signature",
+   "kind": "concept",
+   "title": "file signatures",
+   "text": {
+    "en": "File signatures: A file's first bytes (its signature or magic bytes) tell its real type, whatever its extension: PK for zip, %PDF for PDF, \\x89PNG for PNG. The file command reads them.",
+    "fr": "Les signatures de fichiers : Les premiers octets d'un fichier (sa signature, ou « magic bytes ») donnent son vrai type, quelle que soit l'extension : PK pour zip, %PDF pour PDF, \\x89PNG pour PNG. La commande file les lit."
+   },
+   "meta": {
+    "topic_en": "file signatures",
+    "topic_fr": "les signatures de fichiers",
+    "answer_en": "A file's first bytes (its signature or magic bytes) tell its real type, whatever its extension: PK for zip, %PDF for PDF, \\x89PNG for PNG. The file command reads them.",
+    "answer_fr": "Les premiers octets d'un fichier (sa signature, ou « magic bytes ») donnent son vrai type, quelle que soit l'extension : PK pour zip, %PDF pour PDF, \\x89PNG pour PNG. La commande file les lit."
+   }
+  },
+  {
+   "id": "concept:evidence_integrity",
+   "kind": "concept",
+   "title": "evidence integrity",
+   "text": {
+    "en": "Evidence integrity: Investigators hash evidence when they collect it and work on copies: the same hash later proves the evidence was not changed (the chain of custody).",
+    "fr": "L'intégrité des preuves : Les enquêteurs calculent l'empreinte des preuves dès la collecte et travaillent sur des copies : la même empreinte plus tard prouve que la preuve n'a pas changé (la chaîne de traçabilité)."
+   },
+   "meta": {
+    "topic_en": "evidence integrity",
+    "topic_fr": "l'intégrité des preuves",
+    "answer_en": "Investigators hash evidence when they collect it and work on copies: the same hash later proves the evidence was not changed (the chain of custody).",
+    "answer_fr": "Les enquêteurs calculent l'empreinte des preuves dès la collecte et travaillent sur des copies : la même empreinte plus tard prouve que la preuve n'a pas changé (la chaîne de traçabilité)."
+   }
+  },
+  {
+   "id": "concept:tcp_handshake",
+   "kind": "concept",
+   "title": "the TCP handshake",
+   "text": {
+    "en": "The TCP handshake: A TCP connection opens in three steps: the client sends SYN, the server answers SYN-ACK, the client confirms with ACK. Then data flows both ways.",
+    "fr": "La poignée de main TCP : Une connexion TCP s'ouvre en trois étapes : le client envoie SYN, le serveur répond SYN-ACK, le client confirme par ACK. Ensuite les données circulent dans les deux sens."
+   },
+   "meta": {
+    "topic_en": "the TCP handshake",
+    "topic_fr": "la poignée de main TCP",
+    "answer_en": "A TCP connection opens in three steps: the client sends SYN, the server answers SYN-ACK, the client confirms with ACK. Then data flows both ways.",
+    "answer_fr": "Une connexion TCP s'ouvre en trois étapes : le client envoie SYN, le serveur répond SYN-ACK, le client confirme par ACK. Ensuite les données circulent dans les deux sens."
+   }
+  },
+  {
+   "id": "concept:robots_txt",
+   "kind": "concept",
+   "title": "robots.txt",
+   "text": {
+    "en": "Robots.txt: robots.txt tells search engines which paths not to index. It is public, so it often reveals hidden paths such as admin pages; it protects nothing.",
+    "fr": "Robots.txt : robots.txt indique aux moteurs de recherche quels chemins ne pas indexer. Il est public, donc il révèle souvent des chemins cachés comme des pages d'administration ; il ne protège rien."
+   },
+   "meta": {
+    "topic_en": "robots.txt",
+    "topic_fr": "robots.txt",
+    "answer_en": "robots.txt tells search engines which paths not to index. It is public, so it often reveals hidden paths such as admin pages; it protects nothing.",
+    "answer_fr": "robots.txt indique aux moteurs de recherche quels chemins ne pas indexer. Il est public, donc il révèle souvent des chemins cachés comme des pages d'administration ; il ne protège rien."
+   }
+  },
+  {
+   "id": "concept:path_traversal",
+   "kind": "concept",
+   "title": "path traversal",
+   "text": {
+    "en": "Path traversal: Path traversal uses ../ in a file name parameter to read files outside the folder the application meant to serve. The fix is to resolve the path and check it stays inside the allowed folder.",
+    "fr": "La traversée de chemin : La traversée de chemin utilise ../ dans un paramètre de nom de fichier pour lire des fichiers hors du dossier prévu par l'application. Correction : résoudre le chemin et vérifier qu'il reste dans le dossier autorisé."
+   },
+   "meta": {
+    "topic_en": "path traversal",
+    "topic_fr": "la traversée de chemin",
+    "answer_en": "Path traversal uses ../ in a file name parameter to read files outside the folder the application meant to serve. The fix is to resolve the path and check it stays inside the allowed folder.",
+    "answer_fr": "La traversée de chemin utilise ../ dans un paramètre de nom de fichier pour lire des fichiers hors du dossier prévu par l'application. Correction : résoudre le chemin et vérifier qu'il reste dans le dossier autorisé."
+   }
+  },
+  {
+   "id": "concept:command_injection",
+   "kind": "concept",
+   "title": "command injection",
+   "text": {
+    "en": "Command injection: Command injection happens when an application puts user input into a shell command: characters like ; or | then run the attacker's own commands. The fix is to never build shell commands from input, or to pass arguments without a shell.",
+    "fr": "L'injection de commandes : L'injection de commandes arrive quand une application met une entrée utilisateur dans une commande shell : des caractères comme ; ou | lancent alors les commandes de l'attaquant. Correction : ne jamais construire de commande shell avec une entrée, ou passer les arguments sans shell."
+   },
+   "meta": {
+    "topic_en": "command injection",
+    "topic_fr": "l'injection de commandes",
+    "answer_en": "Command injection happens when an application puts user input into a shell command: characters like ; or | then run the attacker's own commands. The fix is to never build shell commands from input, or to pass arguments without a shell.",
+    "answer_fr": "L'injection de commandes arrive quand une application met une entrée utilisateur dans une commande shell : des caractères comme ; ou | lancent alors les commandes de l'attaquant. Correction : ne jamais construire de commande shell avec une entrée, ou passer les arguments sans shell."
+   }
+  },
+  {
+   "id": "concept:xor",
+   "kind": "concept",
+   "title": "XOR encryption",
+   "text": {
+    "en": "XOR encryption: XOR with a key is reversible with the same key. With a one-byte key there are only 256 possibilities, and a known plaintext byte (such as the start of a flag) gives the key directly.",
+    "fr": "Le chiffrement XOR : Le XOR avec une clé s'inverse avec la même clé. Avec une clé d'un octet il n'y a que 256 possibilités, et un octet de texte clair connu (comme le début d'un drapeau) donne directement la clé."
+   },
+   "meta": {
+    "topic_en": "XOR encryption",
+    "topic_fr": "le chiffrement XOR",
+    "answer_en": "XOR with a key is reversible with the same key. With a one-byte key there are only 256 possibilities, and a known plaintext byte (such as the start of a flag) gives the key directly.",
+    "answer_fr": "Le XOR avec une clé s'inverse avec la même clé. Avec une clé d'un octet il n'y a que 256 possibilités, et un octet de texte clair connu (comme le début d'un drapeau) donne directement la clé."
+   }
+  },
+  {
+   "id": "concept:caesar",
+   "kind": "concept",
+   "title": "the Caesar cipher",
+   "text": {
+    "en": "The Caesar cipher: The Caesar cipher shifts every letter by the same amount; with only 25 possible shifts, trying them all breaks it at once.",
+    "fr": "Le chiffre de César : Le chiffre de César décale chaque lettre du même nombre de rangs ; avec seulement 25 décalages possibles, les essayer tous le casse aussitôt."
+   },
+   "meta": {
+    "topic_en": "the Caesar cipher",
+    "topic_fr": "le chiffre de César",
+    "answer_en": "The Caesar cipher shifts every letter by the same amount; with only 25 possible shifts, trying them all breaks it at once.",
+    "answer_fr": "Le chiffre de César décale chaque lettre du même nombre de rangs ; avec seulement 25 décalages possibles, les essayer tous le casse aussitôt."
+   }
+  },
+  {
+   "id": "concept:md5",
+   "kind": "concept",
+   "title": "MD5",
+   "text": {
+    "en": "MD5: MD5 is a fast hash with known collisions: it is unsafe for passwords (fast to brute-force) and for signatures. Passwords need slow salted hashes such as bcrypt, scrypt or Argon2.",
+    "fr": "MD5 : MD5 est un hachage rapide avec des collisions connues : il n'est sûr ni pour les mots de passe (rapide à casser par force brute) ni pour les signatures. Les mots de passe demandent des hachages lents et salés comme bcrypt, scrypt ou Argon2."
+   },
+   "meta": {
+    "topic_en": "MD5",
+    "topic_fr": "MD5",
+    "answer_en": "MD5 is a fast hash with known collisions: it is unsafe for passwords (fast to brute-force) and for signatures. Passwords need slow salted hashes such as bcrypt, scrypt or Argon2.",
+    "answer_fr": "MD5 est un hachage rapide avec des collisions connues : il n'est sûr ni pour les mots de passe (rapide à casser par force brute) ni pour les signatures. Les mots de passe demandent des hachages lents et salés comme bcrypt, scrypt ou Argon2."
+   }
+  },
+  {
+   "id": "concept:suid",
+   "kind": "concept",
+   "title": "SUID binaries",
+   "text": {
+    "en": "SUID binaries: A program with the setuid bit runs with its owner's rights, often root. If it can run a shell or write files, any user can use it to act as root; find / -perm -4000 lists them.",
+    "fr": "Les binaires SUID : Un programme avec le bit setuid s'exécute avec les droits de son propriétaire, souvent root. S'il peut lancer un shell ou écrire des fichiers, n'importe quel utilisateur peut s'en servir pour agir en root ; find / -perm -4000 les liste."
+   },
+   "meta": {
+    "topic_en": "SUID binaries",
+    "topic_fr": "les binaires SUID",
+    "answer_en": "A program with the setuid bit runs with its owner's rights, often root. If it can run a shell or write files, any user can use it to act as root; find / -perm -4000 lists them.",
+    "answer_fr": "Un programme avec le bit setuid s'exécute avec les droits de son propriétaire, souvent root. S'il peut lancer un shell ou écrire des fichiers, n'importe quel utilisateur peut s'en servir pour agir en root ; find / -perm -4000 les liste."
+   }
+  },
+  {
+   "id": "concept:auth_log",
+   "kind": "concept",
+   "title": "auth.log",
+   "text": {
+    "en": "Auth.log: auth.log records logins: sshd writes \"Accepted password\" or \"Accepted publickey\" for successful logins and \"Failed password\" for failures, with the user and the source IP.",
+    "fr": "Auth.log : auth.log enregistre les connexions : sshd écrit « Accepted password » ou « Accepted publickey » pour les réussites et « Failed password » pour les échecs, avec l'utilisateur et l'IP source."
+   },
+   "meta": {
+    "topic_en": "auth.log",
+    "topic_fr": "auth.log",
+    "answer_en": "auth.log records logins: sshd writes \"Accepted password\" or \"Accepted publickey\" for successful logins and \"Failed password\" for failures, with the user and the source IP.",
+    "answer_fr": "auth.log enregistre les connexions : sshd écrit « Accepted password » ou « Accepted publickey » pour les réussites et « Failed password » pour les échecs, avec l'utilisateur et l'IP source."
+   }
+  },
+  {
    "id": "feature:learn",
    "kind": "feature",
    "title": "the lessons",

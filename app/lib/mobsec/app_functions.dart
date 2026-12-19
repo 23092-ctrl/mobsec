@@ -23,7 +23,16 @@ class AppFunctions {
             ? 'lab=none'
             : 'lab=${lab.id} title="${lab.title}" status=${lab.status} port=${lab.port} mode=${lab.mode}';
       case 'get_learning_progress':
-        final p = Progress.instance.summary();
+        final pr = Progress.instance;
+        final step = pr.nextStep();
+        final unit = step == null ? null : pr.path!.byId[step.unitId];
+        if (step != null && unit != null) {
+          // A lesson step still names the unit's next lab: the model's facts are about labs.
+          final lab = step.labId ?? pr.path!.openLabs(unit, pr.evidence).firstOrNull ?? '';
+          final title = pr.catalogue.where((c) => c.$1 == lab).firstOrNull?.$2 ?? lab;
+          return 'solved=${pr.solvedAt.length} weakest=${unit.skill} next=$lab next_title="$title"';
+        }
+        final p = pr.summary();
         return 'solved=${p.solved} weakest=${p.weakest} next=${p.nextId} next_title="${p.nextTitle}"';
       case 'search_documentation':
         final hits = MobsecNative.open().search(lang, arg, 5);

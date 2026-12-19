@@ -7,6 +7,7 @@
 
 pub mod coach;
 pub mod grounding;
+pub mod tutor;
 pub mod retrieve;
 
 use std::fmt;

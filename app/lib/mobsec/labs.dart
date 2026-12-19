@@ -1,3 +1,4 @@
+import 'learning_path.dart';
 import 'dart:convert';
 import 'dart:io';
 
@@ -18,6 +19,8 @@ class Lab {
   String objective(String lang) => (j['objective'] as Map)[lang] as String? ?? '';
   List<String> steps(String lang) => ((j['steps'] as Map?)?[lang] as List? ?? const []).cast<String>();
   List<String> hints(String lang) => ((j['hints'] as Map?)?[lang] as List? ?? const []).cast<String>();
+  /// The complete explanation (labs added from the evolution work have one), or ''.
+  String solution(String lang) => (j['solution'] as Map?)?[lang] as String? ?? '';
   String get mode => j['mode'] as String;
   int get level => j['level'] as int;
   int get port => (j['port'] as int?) ?? 0;
@@ -42,6 +45,7 @@ class LabManager extends ChangeNotifier {
     final j = jsonDecode(await rootBundle.loadString('assets/mobsec/labs.json')) as Map<String, dynamic>;
     labs = [for (final l in j['labs'] as List) Lab(l as Map<String, dynamic>)];
     Progress.instance.catalogue = [for (final l in labs) (l.id, l.title('en'), l.skills, l.level)];
+    Progress.instance.path = LearningPath.fromJson(await rootBundle.loadString('assets/mobsec/curriculum.json'));
     // The Labs tab may already be on screen, empty: it rebuilds only when told.
     notifyListeners();
     Progress.instance.notifyListeners();

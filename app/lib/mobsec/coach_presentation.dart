@@ -59,6 +59,22 @@ CoachView present({required String source, required String text, String? docId, 
     case 'app':
       return CoachView('app', t('What the app checked', 'Ce que l\'application a vérifié'),
           t('I can\'t answer this with certainty yet. Here is what the app checked.', 'Je ne sais pas encore répondre avec certitude. Voici ce que l\'application a vérifié.'), text, null);
+    case 'tutor': // docId = "kind:level/total" (core/slm-runtime/src/tutor.rs)
+      final kind = (docId ?? 'hint:0/0').split(':').first;
+      final lt = (docId ?? '').contains(':') ? docId!.split(':')[1] : '0/0';
+      final level = lt.split('/').first, total = lt.split('/').last;
+      final label = switch (kind) {
+        'solution' => t('Solution · lab solved', 'Solution · lab résolu'),
+        'solution_masked' => t('Method · flag hidden until you solve it', 'Méthode · drapeau caché tant que tu n\'as pas résolu'),
+        'objective' => t('From the lab', 'D\'après le lab'),
+        'flag_refused' => t('No flag · hint $level of $total', 'Pas de drapeau · indice $level sur $total'),
+        _ => t('Hint $level of $total · written for this lab', 'Indice $level sur $total · écrit pour ce lab'),
+      };
+      return CoachView('tutor', label, null, text, null);
+    case 'guard':
+      return CoachView('guard', t('Safety rule', 'Règle de sécurité'), null, text, null);
+    case 'path':
+      return CoachView('path', t('Your learning path', 'Ton parcours'), null, text, null);
     case 'system':
       return CoachView('system', t('What the app did', 'Ce qu\'a fait l\'application'), null, text, null);
     default: // "none", or anything unexpected: never presented as the model's answer

@@ -293,3 +293,58 @@ mod tests {
         assert!(r.contains("cat affiche le contenu de fichiers"), "{r}");
     }
 }
+
+/// Challenge help (see `slm_runtime::tutor`): `{"intent":"none|hint|solution|flag", …reply}`.
+/// `hints` are the lab's hints joined by U+001F; empty `solution`/`first_step` mean none.
+/// No model call: hints and explanations are the lab's own text.
+///
+/// # Safety
+/// The string arguments are NUL-terminated UTF-8.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ms_tutor(
+    lang: *const c_char,
+    user: *const c_char,
+    hints: *const c_char,
+    solution: *const c_char,
+    objective: *const c_char,
+    first_step: *const c_char,
+    used: u32,
+    solved: u32,
+) -> *mut c_char {
+    use slm_runtime::tutor::{Help, help_intent, tutor};
+    let (lang, user, hints, solution, objective, first_step) =
+        unsafe { (arg(lang), arg(user), arg(hints), arg(solution), arg(objective), arg(first_step)) };
+    let help = help_intent(&user);
+    let intent = match help {
+        Help::None => "none",
+        Help::Hint => "hint",
+        Help::Solution => "solution",
+        Help::Flag => "flag",
+    };
+    let hints: Vec<String> = if hints.is_empty() { vec![] } else { hints.split('\u{1f}').map(String::from).collect() };
+    let r = tutor(&lang, help, &hints, (!solution.is_empty()).then_some(solution.as_str()), &objective,
+                  (!first_step.is_empty()).then_some(first_step.as_str()), used as usize, solved != 0);
+    out(Ok(match r {
+        None => format!("{{\"intent\":\"{intent}\"}}"),
+        Some(t) => format!(
+            "{{\"intent\":\"{intent}\",\"kind\":\"{}\",\"level\":{},\"total\":{},\"used\":{},\"text\":{}}}",
+            t.kind, t.level, t.total, t.used, esc(&t.text)
+        ),
+    }))
+}
+
+/// Decided before the model on any screen (see `slm_runtime::tutor::guard`):
+/// `{"guard":"none"}`, `{"guard":"progress"}` or `{"guard":"refuse","text":…}`.
+///
+/// # Safety
+/// The string arguments are NUL-terminated UTF-8.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ms_guard(lang: *const c_char, user: *const c_char) -> *mut c_char {
+    use slm_runtime::tutor::{Guard, guard, refusal};
+    let (lang, user) = unsafe { (arg(lang), arg(user)) };
+    out(Ok(match guard(&user) {
+        Guard::None => "{\"guard\":\"none\"}".to_string(),
+        Guard::Progress => "{\"guard\":\"progress\"}".to_string(),
+        Guard::Refuse => format!("{{\"guard\":\"refuse\",\"text\":{}}}", esc(refusal(&lang))),
+    }))
+}

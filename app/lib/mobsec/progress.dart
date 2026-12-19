@@ -22,7 +22,10 @@ class Bkt {
         ? k * (1 - pSlip) / (k * (1 - pSlip) + (1 - k) * pGuess)
         : k * pSlip / (k * pSlip + (1 - k) * (1 - pGuess));
     final mixed = k + weight * (posterior - k);
-    pKnown = mixed + (1 - mixed) * pLearn;
+    // The learning step follows a solved lab, the practice opportunity. A wrong flag is evidence
+    // inside the same lab, not a new opportunity: applying the step to it made one wrong flag
+    // raise the estimate (10% → 20%) and "wrong, then solved" beat a clean solve.
+    pKnown = correct ? mixed + (1 - mixed) * pLearn : mixed;
     observations++;
   }
 

@@ -137,12 +137,13 @@ Training: `slm/colab_train.ipynb`, with the bundle from `python3 slm/bundle.py`.
   why the grounding check exists.
 - **The receipt** proves integrity (no change after export), not identity: it has no signature.
 - **Not built yet:** accounts, leaderboards and online lab packs.
-- **Testing on hardware:** the Rust core is cross-compiled for arm64 and x86_64 Android.
-  Builds up to 0.3.0 ran on a real arm64 phone (Redmi, Android 15): coach offline, lessons,
-  labs. The current build was tested on an Android emulator (API 34, x86_64, airplane mode):
-  coach, lessons, Labs list, flag checking, Profile, Verify (QR decoded and verified, Save,
-  Share, Copy). The emulator cannot run the arm64 Linux, so the Linux setup, the lab terminal
-  and the 29 newest labs in it are tested on a desktop only (`verify_labs.py`), not yet on a
-  phone.
+- **Testing on hardware:** the app and its Linux environment run on arm64 and x86_64 Android.
+  The full QA round (Dec 19, 2026) ran the release APK on an Android 14 emulator (x86_64): all
+  50 labs solved inside the app's own Linux, the coach used with the network off, receipts
+  exported and verified. Reports: [`reports/mobsec-qa/`](reports/mobsec-qa/EXECUTIVE_SUMMARY.md).
+  On a real arm64 phone (Redmi, Android 15): linux-01 in the terminal and the coach's tool
+  install; the lab-service fix of 1.0.1 has not yet been run on the phone.
+- **Coach fallbacks:** when the knowledge base has no document on a topic, the documentation
+  or facts shown instead are often off-target (labelled as uncertain, but unhelpful).
 
 MIT licence. MobCode's third-party components keep their licences (proot: GPL-2.0).

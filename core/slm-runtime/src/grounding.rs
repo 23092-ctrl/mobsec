@@ -9,6 +9,8 @@
 //! - **known names.** A package or tool the answer tells the user to install must exist in the
 //!   tool catalogue or in the evidence;
 //! - **numbers** (counts, ports, versions) must appear in the evidence or the question;
+//! - **relevance**: when the question names no document, the answer must share a content word
+//!   with the question;
 //! - **status claims** ("Installed: …") need the function that reports them;
 //! - **leftover placeholders** (`{x}`, `<…>`).
 //!
@@ -158,6 +160,30 @@ fn install_names(answer: &str) -> Vec<String> {
     out
 }
 
+/// Question words that say nothing about the topic (EN and FR).
+const FILLER: &[&str] = &[
+    "what", "which", "who", "how", "why", "when", "where", "does", "do", "is", "are", "was", "the", "a", "an", "of", "to",
+    "in", "on", "for", "and", "or", "my", "me", "i", "you", "can", "could", "should", "would", "use", "using", "with",
+    "about", "explain", "tell", "give", "show", "help", "it", "this", "that", "work", "works", "mean", "means", "get",
+    "que", "quoi", "qu", "quest", "est", "ce", "c", "le", "la", "les", "l", "un", "une", "des", "de", "du", "d", "en",
+    "et", "ou", "pour", "sur", "avec", "comment", "pourquoi", "fait", "faire", "sert", "explique", "aide", "moi", "je",
+    "j", "mon", "ma", "mes", "il", "elle", "on", "a", "à", "au", "aux", "dans", "veut", "dire",
+    // File extensions and domain suffixes name no topic ("robots.txt" vs "mv a.txt b.txt").
+    "txt", "log", "json", "html", "pdf", "png", "jpg", "zip", "gz", "tar", "com", "org", "net",
+];
+
+/// The answer shares a content word with the question: the same word, or, for words of 5
+/// letters or more, the same first 5 letters ("cookies" / "cookie", "chiffrement" / "chiffrer").
+/// A question with no content word at all ("hello") is not checked.
+fn shares_content_word(answer: &str, user: &str) -> bool {
+    let q: Vec<String> = words(user).into_iter().filter(|w| !FILLER.contains(&w.as_str())).collect();
+    if q.is_empty() {
+        return true;
+    }
+    let stem = |w: &str| w.chars().take(5).collect::<String>();
+    words(answer).iter().any(|a| q.iter().any(|w| a == w || (a.chars().count() >= 5 && w.chars().count() >= 5 && stem(a) == stem(w))))
+}
+
 /// Why an answer is rejected before the general check, if it is.
 pub fn reject_reason(r: &Reply, docs: &[Evidence], user: &str, known: &dyn Fn(&str) -> bool) -> Option<&'static str> {
     let a = r.answer.trim();
@@ -207,6 +233,11 @@ pub fn reject_reason(r: &Reply, docs: &[Evidence], user: &str, known: &dyn Fn(&s
     // that document's subject (run 5 sometimes calls an unrelated status function).
     if r.call.is_some() && !about.is_empty() && !about.iter().any(|d| subjects(d).iter().any(|s| mentions(a, s))) {
         return Some("not_about_the_named_document");
+    }
+    // A question that names no document: the answer must at least be about the question, i.e.
+    // share a content word with it ("what is robots.txt" answered with mv's description).
+    if r.call.is_none() && about.is_empty() && !fixed && !shares_content_word(a, user) {
+        return Some("unrelated_to_question");
     }
     if r.call.is_none() && !FIRM_DECLINES.iter().any(|d| a.starts_with(d)) {
         if !about.is_empty() {

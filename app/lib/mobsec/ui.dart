@@ -514,16 +514,19 @@ class _InstallAllLabs extends StatefulWidget {
 class _InstallAllLabsState extends State<_InstallAllLabs> {
   int? done;
 
-  // Labs load after the first build: rebuild when they arrive (this widget is const).
+  // Labs load after the first build, and Linux may be installed while this tab is open:
+  // rebuild on both (this widget is const, so its parent's rebuilds don't reach it).
   @override
   void initState() {
     super.initState();
     LabManager.instance.addListener(_changed);
+    LinuxEnv.instance.addListener(_changed);
   }
 
   @override
   void dispose() {
     LabManager.instance.removeListener(_changed);
+    LinuxEnv.instance.removeListener(_changed);
     super.dispose();
   }
 
@@ -814,7 +817,14 @@ class _CoachTabState extends State<CoachTab> {
       'none' => Ide.textMuted,
       _ => Ide.warning,
     });
-    return Align(
+    // One accessibility node per answer, named by its source: a screen reader announces
+    // "MOBSEC-SLM" or "From the documentation" before the text, as the chip shows it.
+    // explicitChildNodes: otherwise the selectable answer text absorbs the label.
+    return Semantics(
+      container: true,
+      explicitChildNodes: true,
+      label: m.user ? null : [label, if (v.notice != null) v.notice!].join('. '),
+      child: Align(
       alignment: m.user ? Alignment.centerRight : Alignment.centerLeft,
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 4),
@@ -862,6 +872,7 @@ class _CoachTabState extends State<CoachTab> {
             ]),
           ],
         ]),
+      ),
       ),
     );
   }

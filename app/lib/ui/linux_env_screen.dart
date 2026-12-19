@@ -215,7 +215,7 @@ class _StatusCard extends StatelessWidget {
         Icons.terminal_rounded,
         Ide.accent,
         tr('Linux is not installed yet', 'Linux n\'est pas encore installé'),
-        tr('Run Python, Node.js, git, gcc, Go, Rust… right on the phone, no root needed. Alpine Linux (3.8 MB) is downloaded once and verified (SHA-256).', 'Exécutez Python, Node.js, git, gcc, Go, Rust… directement sur le téléphone, sans root. '
+        env.error ?? tr('Run Python, Node.js, git, gcc, Go, Rust… right on the phone, no root needed. Alpine Linux (3.8 MB) is downloaded once and verified (SHA-256).', 'Exécutez Python, Node.js, git, gcc, Go, Rust… directement sur le téléphone, sans root. '
             'Alpine Linux (3,8 Mo) est téléchargé une fois puis vérifié (SHA-256).'),
       ),
     };

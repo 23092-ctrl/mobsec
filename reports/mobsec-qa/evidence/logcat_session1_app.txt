@@ -1,0 +1,868 @@
+12-19 13:47:01.488   518   873 I ActivityTaskManager: Add Task{dacb0c8 #11 type=standard I=dev.mobsec.app/dev.mobcode.mobcode.MainActivity} to hidden list because adding Task{ef9f437 #12 type=standard I=dev.mobsec.app/dev.mobcode.mobcode.MainActivity}
+12-19 13:47:01.490   518   873 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=dev.mobsec.app/dev.mobcode.mobcode.MainActivity} with LAUNCH_SINGLE_TOP from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-19 13:47:01.524   518   548 I ActivityManager: Start proc 6211:dev.mobsec.app/u0a192 for next-top-activity {dev.mobsec.app/dev.mobcode.mobcode.MainActivity}
+12-19 13:47:01.543   518  1959 D CoreBackPreview: Window{443d34b u0 Splash Screen dev.mobsec.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@27a5927, mPriority=0, mIsAnimationCallback=false}
+12-19 13:47:01.561  6211  6211 I dev.mobsec.app: Using CollectorTypeCC GC.
+12-19 13:47:01.564  6211  6211 W dev.mobsec.app: Unexpected CPU variant for x86: x86_64.
+12-19 13:47:01.564  6211  6211 W dev.mobsec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-19 13:47:01.572  6211  6211 E dev.mobsec.app: Not starting debugger since process cannot load the jdwp agent.
+12-19 13:47:01.691   518   535 V WindowManager: Sent Transition #6 createdAt=12-19 13:47:01.076 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=11 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=dev.mobsec.app/dev.mobcode.mobcode.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{dev.mobsec.app/dev.mobcode.mobcode.MainActivity} numActivities=0 lastActiveTime=65252 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{c26d0ed Task{dacb0c8 #11 type=standard I=dev.mobsec.app/dev.mobcode.mobcode.MainActivity}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-19 13:47:01.703   518   535 V WindowManager:     info={id=6 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{8925fed Task{ef9f437 #12 type=standard I=dev.mobsec.app/dev.mobcode.mobcode.MainActivity}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=12)/@0xe94253b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{c26d0ed Task{dacb0c8 #11 type=standard I=dev.mobsec.app/dev.mobcode.mobcode.MainActivity}}} m=CLOSE f=NONE leash=Surface(name=Task=11)/@0xe025e3b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 13:47:01.709  6211  6211 D nativeloader: Configuring clns-6 for other apk /data/app/~~uwW7_rWGcxTAKOa9Vy4U5Q==/dev.mobsec.app-aB4fq4wGSR0kXgM6t7Lyew==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~uwW7_rWGcxTAKOa9Vy4U5Q==/dev.mobsec.app-aB4fq4wGSR0kXgM6t7Lyew==/lib/x86_64:/data/app/~~uwW7_rWGcxTAKOa9Vy4U5Q==/dev.mobsec.app-aB4fq4wGSR0kXgM6t7Lyew==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/dev.mobsec.app
+12-19 13:47:01.722   518   539 W WindowManager: Failed to deliver inset control state change to w=Window{9c32e95 u0 dev.mobsec.app/dev.mobcode.mobcode.MainActivity EXITING}
+12-19 13:47:01.740  6211  6211 V GraphicsEnvironment: ANGLE GameManagerService for dev.mobsec.app: false
+12-19 13:47:01.740  6211  6211 V GraphicsEnvironment: dev.mobsec.app is not listed in per-application setting
+12-19 13:47:01.892  6211  6211 W dev.mobsec.app: type=1400 audit(0.0:131): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=69319 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=dev.mobsec.app
+12-19 13:47:02.146  6211  6236 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-19 13:47:02.278   518   855 W WindowManager: Exception thrown during dispatchAppVisibility Window{9c32e95 u0 dev.mobsec.app/dev.mobcode.mobcode.MainActivity EXITING}
+12-19 13:47:02.679   518  1560 D CoreBackPreview: Window{fc9263a u0 dev.mobsec.app/dev.mobcode.mobcode.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@3e13860, mPriority=0, mIsAnimationCallback=false}
+12-19 13:47:04.143   518   535 I ActivityTaskManager: Displayed dev.mobsec.app/dev.mobcode.mobcode.MainActivity for user 0: +2s672ms
+12-19 13:47:04.143   518   535 I ActivityTaskManager: Fully drawn dev.mobsec.app/dev.mobcode.mobcode.MainActivity: +2s672ms
+12-19 13:47:04.179   518  1826 I ImeTracker: dev.mobsec.app:634df571: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-19 13:47:04.193   518  1826 I ImeTracker: dev.mobsec.app:634df571: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 13:47:04.228  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=0 fieldName=null extras=null}, false)
+12-19 13:47:04.431   518  1560 W InputManager-JNI: Input channel object '443d34b Splash Screen dev.mobsec.app (client)' was disposed without first being removed with the input manager!
+12-19 13:47:04.435   518  1826 D CoreBackPreview: Window{443d34b u0 Splash Screen dev.mobsec.app EXITING}: Setting back callback null
+12-19 13:47:07.622  6263  6263 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:47:07.637  6263  6263 I AndroidRuntime: Using default boot image
+12-19 13:47:07.637  6263  6263 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:47:07.999  6263  6263 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:47:08.632  6211  6279 D ProfileInstaller: Skipping profile installation for dev.mobsec.app
+12-19 13:47:09.129  6263  6263 D AndroidRuntime: Shutting down VM
+12-19 13:47:13.127  6300  6300 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:47:13.140  6300  6300 I AndroidRuntime: Using default boot image
+12-19 13:47:13.140  6300  6300 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:47:13.426  6300  6300 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:47:14.556  6300  6300 D AndroidRuntime: Shutting down VM
+12-19 13:47:18.495  6336  6336 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:47:18.509  6336  6336 I AndroidRuntime: Using default boot image
+12-19 13:47:18.509  6336  6336 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:47:18.782  6336  6336 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:47:19.891  6336  6336 D AndroidRuntime: Shutting down VM
+12-19 13:47:26.767  6353  6353 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:47:26.777  6353  6353 I AndroidRuntime: Using default boot image
+12-19 13:47:26.777  6353  6353 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:47:27.002  6353  6353 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:47:28.082  6353  6353 D AndroidRuntime: Shutting down VM
+12-19 13:47:30.287  6381  6381 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:47:30.297  6381  6381 I AndroidRuntime: Using default boot image
+12-19 13:47:30.297  6381  6381 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:47:30.532  6381  6381 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:47:31.614  6381  6381 D AndroidRuntime: Shutting down VM
+12-19 13:47:32.795  6397  6397 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:47:32.807  6397  6397 I AndroidRuntime: Using default boot image
+12-19 13:47:32.807  6397  6397 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:47:33.034  6397  6397 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:47:34.121  6397  6397 D AndroidRuntime: Shutting down VM
+12-19 13:47:36.320  6428  6428 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:47:36.331  6428  6428 I AndroidRuntime: Using default boot image
+12-19 13:47:36.331  6428  6428 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:47:36.603  6428  6428 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:47:37.717  6428  6428 D AndroidRuntime: Shutting down VM
+12-19 13:47:46.526  6458  6458 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:47:46.538  6458  6458 I AndroidRuntime: Using default boot image
+12-19 13:47:46.538  6458  6458 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:47:46.825  6458  6458 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:47:47.929  6458  6458 D AndroidRuntime: Shutting down VM
+12-19 13:47:52.270  6524  6524 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:47:52.285  6524  6524 I AndroidRuntime: Using default boot image
+12-19 13:47:52.285  6524  6524 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:47:52.540  6524  6524 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:47:53.649  6524  6524 D AndroidRuntime: Shutting down VM
+12-19 13:47:55.936  6547  6547 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:47:55.947  6547  6547 I AndroidRuntime: Using default boot image
+12-19 13:47:55.947  6547  6547 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:47:56.172  6547  6547 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:47:57.290  6547  6547 D AndroidRuntime: Shutting down VM
+12-19 13:47:59.570  6571  6571 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:47:59.581  6571  6571 I AndroidRuntime: Using default boot image
+12-19 13:47:59.581  6571  6571 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:47:59.809  6571  6571 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:48:00.954  6571  6571 D AndroidRuntime: Shutting down VM
+12-19 13:48:03.225  6595  6595 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:48:03.236  6595  6595 I AndroidRuntime: Using default boot image
+12-19 13:48:03.236  6595  6595 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:48:03.454  6595  6595 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:48:04.525  6595  6595 D AndroidRuntime: Shutting down VM
+12-19 13:48:06.813  6619  6619 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:48:06.824  6619  6619 I AndroidRuntime: Using default boot image
+12-19 13:48:06.824  6619  6619 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:48:07.043  6619  6619 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:48:08.098  6619  6619 D AndroidRuntime: Shutting down VM
+12-19 13:48:10.387  6641  6641 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:48:10.398  6641  6641 I AndroidRuntime: Using default boot image
+12-19 13:48:10.398  6641  6641 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:48:10.621  6641  6641 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:48:11.697  6641  6641 D AndroidRuntime: Shutting down VM
+12-19 13:48:13.960  6664  6664 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:48:13.970  6664  6664 I AndroidRuntime: Using default boot image
+12-19 13:48:13.970  6664  6664 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:48:14.200  6664  6664 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:48:15.294  6664  6664 D AndroidRuntime: Shutting down VM
+12-19 13:48:17.574  6687  6687 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:48:17.585  6687  6687 I AndroidRuntime: Using default boot image
+12-19 13:48:17.585  6687  6687 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:48:17.803  6687  6687 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:48:18.891  6687  6687 D AndroidRuntime: Shutting down VM
+12-19 13:48:21.176  6710  6710 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:48:21.188  6710  6710 I AndroidRuntime: Using default boot image
+12-19 13:48:21.188  6710  6710 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:48:21.402  6710  6710 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:48:22.515  6710  6710 D AndroidRuntime: Shutting down VM
+12-19 13:48:23.548  6733  6733 W libproot.so: type=1400 audit(0.0:132): avc:  denied  { search } for  name="tests" dev="dm-40" ino=65540 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=dev.mobsec.app
+12-19 13:48:23.556  6733  6733 W libproot.so: type=1400 audit(0.0:133): avc:  denied  { search } for  name="tests" dev="dm-40" ino=65540 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=dev.mobsec.app
+12-19 13:48:23.560  6733  6733 W libproot.so: type=1400 audit(0.0:134): avc:  denied  { search } for  name="tests" dev="dm-40" ino=65540 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=dev.mobsec.app
+12-19 13:48:23.560  6733  6733 W libproot.so: type=1400 audit(0.0:135): avc:  denied  { search } for  name="tests" dev="dm-40" ino=65540 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=dev.mobsec.app
+12-19 13:48:23.592  6733  6733 W libproot.so: type=1400 audit(0.0:136): avc:  granted  { execute } for  name="busybox" dev="dm-40" ino=328105 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=dev.mobsec.app
+12-19 13:48:23.596  6733  6733 W libproot.so: type=1400 audit(0.0:137): avc:  granted  { execute } for  name="ld-musl-x86_64.so.1" dev="dm-40" ino=328117 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=dev.mobsec.app
+12-19 13:48:23.600  6737  6737 W libproot-loader: type=1400 audit(0.0:138): avc:  granted  { execute } for  path="/data/data/dev.mobsec.app/files/linux/alpine/bin/busybox" dev="dm-40" ino=328105 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=dev.mobsec.app
+12-19 13:48:25.805  6738  6738 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:48:25.816  6738  6738 I AndroidRuntime: Using default boot image
+12-19 13:48:25.816  6738  6738 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:48:26.040  6738  6738 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:48:27.110  6738  6738 D AndroidRuntime: Shutting down VM
+12-19 13:48:28.124  6764  6764 W libproot.so: type=1400 audit(0.0:140): avc:  denied  { search } for  name="tests" dev="dm-40" ino=65540 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=dev.mobsec.app
+12-19 13:48:28.124  6764  6764 W libproot.so: type=1400 audit(0.0:141): avc:  denied  { search } for  name="tests" dev="dm-40" ino=65540 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=dev.mobsec.app
+12-19 13:48:28.124  6764  6764 W libproot.so: type=1400 audit(0.0:142): avc:  denied  { search } for  name="tests" dev="dm-40" ino=65540 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=dev.mobsec.app
+12-19 13:48:28.124  6764  6764 W libproot.so: type=1400 audit(0.0:143): avc:  denied  { search } for  name="tests" dev="dm-40" ino=65540 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=dev.mobsec.app
+12-19 13:48:28.152  6764  6764 W libproot.so: type=1400 audit(0.0:144): avc:  granted  { execute } for  name="busybox" dev="dm-40" ino=328105 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=dev.mobsec.app
+12-19 13:48:29.648  6769  6769 W libproot.so: type=1400 audit(0.0:176): avc:  denied  { search } for  name="tests" dev="dm-40" ino=65540 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=dev.mobsec.app
+12-19 13:48:29.648  6769  6769 W libproot.so: type=1400 audit(0.0:177): avc:  denied  { search } for  name="tests" dev="dm-40" ino=65540 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=dev.mobsec.app
+12-19 13:48:29.648  6769  6769 W libproot.so: type=1400 audit(0.0:178): avc:  denied  { search } for  name="tests" dev="dm-40" ino=65540 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=dev.mobsec.app
+12-19 13:48:29.648  6769  6769 W libproot.so: type=1400 audit(0.0:179): avc:  denied  { search } for  name="tests" dev="dm-40" ino=65540 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=dev.mobsec.app
+12-19 13:48:29.664  6769  6769 W libproot.so: type=1400 audit(0.0:180): avc:  granted  { execute } for  name="busybox" dev="dm-40" ino=328105 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=dev.mobsec.app
+12-19 13:48:32.373  6772  6772 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:48:32.383  6772  6772 I AndroidRuntime: Using default boot image
+12-19 13:48:32.383  6772  6772 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:48:32.598  6772  6772 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:48:33.666  6772  6772 D AndroidRuntime: Shutting down VM
+12-19 13:48:34.652  6797  6797 W libproot.so: type=1400 audit(0.0:188): avc:  denied  { search } for  name="tests" dev="dm-40" ino=65540 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=dev.mobsec.app
+12-19 13:48:34.656  6797  6797 W libproot.so: type=1400 audit(0.0:189): avc:  denied  { search } for  name="tests" dev="dm-40" ino=65540 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=dev.mobsec.app
+12-19 13:48:34.660  6797  6797 W libproot.so: type=1400 audit(0.0:190): avc:  denied  { search } for  name="tests" dev="dm-40" ino=65540 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=dev.mobsec.app
+12-19 13:48:34.664  6797  6797 W libproot.so: type=1400 audit(0.0:191): avc:  denied  { search } for  name="tests" dev="dm-40" ino=65540 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:shell_test_data_file:s0 tclass=dir permissive=0 app=dev.mobsec.app
+12-19 13:48:34.700  6797  6797 W libproot.so: type=1400 audit(0.0:192): avc:  granted  { execute } for  name="busybox" dev="dm-40" ino=328105 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=dev.mobsec.app
+12-19 13:48:38.704  6211  6211 I ImeTracker: dev.mobsec.app:6f9f2eb1: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-19 13:48:38.716  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x800b1(Filter) imeOptions=0x3000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, false)
+12-19 13:48:38.724  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x800b1(Filter) imeOptions=0x3000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}]}, false)
+12-19 13:48:38.735  1247  1247 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x800b1(Filter) imeOptions=0x3000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], IncognitoMode = true, DeviceLocked = false
+12-19 13:48:38.784  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x800b1(Filter) imeOptions=0x3000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+12-19 13:48:38.786   518  2129 D CoreBackPreview: Window{fc9263a u0 dev.mobsec.app/dev.mobcode.mobcode.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6eeb15a, mPriority=0, mIsAnimationCallback=false}
+12-19 13:48:38.787  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x800b1(Filter) imeOptions=0x3000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}]}, true)
+12-19 13:48:38.793  1247  1247 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x800b1(Filter) imeOptions=0x3000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], IncognitoMode = true, DeviceLocked = false
+12-19 13:48:39.218  6211  6211 I ImeTracker: dev.mobsec.app:6f9f2eb1: onShown
+12-19 13:48:40.588  6797  6797 W libproot.so: type=1400 audit(0.0:196): avc:  granted  { execute } for  name="busybox" dev="dm-40" ino=328105 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=dev.mobsec.app
+12-19 13:48:40.588  6797  6797 W libproot.so: type=1400 audit(0.0:197): avc:  granted  { execute } for  name="ld-musl-x86_64.so.1" dev="dm-40" ino=328117 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=dev.mobsec.app
+12-19 13:48:40.592  6825  6825 W libproot-loader: type=1400 audit(0.0:198): avc:  granted  { execute } for  path="/data/data/dev.mobsec.app/files/linux/alpine/bin/busybox" dev="dm-40" ino=328105 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=dev.mobsec.app
+12-19 13:48:40.592  6825  6825 W libproot-loader: type=1400 audit(0.0:199): avc:  granted  { execute } for  path="/data/data/dev.mobsec.app/files/linux/alpine/lib/ld-musl-x86_64.so.1" dev="dm-40" ino=328117 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:app_data_file:s0:c192,c256,c512,c768 tclass=file app=dev.mobsec.app
+12-19 13:48:49.462  6211  6211 E FrameTracker: force finish cuj, time out: J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:48:49.463  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 38558, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:48:49.463  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 38580, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:48:49.463  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 38588, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:48:49.463  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 38603, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:48:49.463  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 38618, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:48:49.464  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 38633, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:48:49.464  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 38648, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:48:49.464  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 38663, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:48:49.464  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 38678, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:48:49.464  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 38693, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:48:49.464  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 38708, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:48:49.464  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 38716, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:48:49.464  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 38731, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:48:49.464  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 38746, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:48:49.464  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 38761, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:48:49.464  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 38776, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:48:49.464  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 38784, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:48:49.464  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 38799, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:48:56.498   518  1959 I ImeTracker: dev.mobsec.app:6984e7db: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_SOFT_INPUT_BY_BACK_KEY
+12-19 13:48:56.544   518  2129 D CoreBackPreview: Window{fc9263a u0 dev.mobsec.app/dev.mobcode.mobcode.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c281d4f, mPriority=0, mIsAnimationCallback=false}
+12-19 13:48:56.835  6211  6211 I ImeTracker: dev.mobsec.app:26650dbf: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-19 13:48:56.837   518   855 I ImeTracker: dev.mobsec.app:26650dbf: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 13:48:56.838  6211  6211 I ImeTracker: dev.mobsec.app:6984e7db: onHidden
+12-19 13:48:56.843  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x800b1(Filter) imeOptions=0x3000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+12-19 13:48:56.900  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 39203, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:48:56.900  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 39232, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:48:56.900  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 39247, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:48:56.900  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 39262, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:48:56.900  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 39277, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:48:56.900  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 39292, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:48:56.900  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 39307, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:48:56.900  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 39322, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:48:56.900  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 39337, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:48:56.900  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 39352, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:48:56.900  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 39367, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:48:56.900  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 39382, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:48:56.900  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 39397, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:48:56.900  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 39414, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:48:56.900  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 39441, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:48:56.900  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 39449, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:48:56.900  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 39464, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:48:56.900  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 39479, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:48:56.900  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 39487, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:48:58.748  6840  6840 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:48:58.761  6840  6840 I AndroidRuntime: Using default boot image
+12-19 13:48:58.761  6840  6840 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:48:59.037  6840  6840 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:49:00.139  6840  6840 D AndroidRuntime: Shutting down VM
+12-19 13:49:04.981  7166  7166 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:49:04.991  7166  7166 I AndroidRuntime: Using default boot image
+12-19 13:49:04.991  7166  7166 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:49:05.218  7166  7166 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:49:06.305  7166  7166 D AndroidRuntime: Shutting down VM
+12-19 13:49:09.434  7186  7186 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:49:09.446  7186  7186 I AndroidRuntime: Using default boot image
+12-19 13:49:09.446  7186  7186 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:49:09.668  7186  7186 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:49:10.751  7186  7186 D AndroidRuntime: Shutting down VM
+12-19 13:49:11.835  7203  7203 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:49:11.845  7203  7203 I AndroidRuntime: Using default boot image
+12-19 13:49:11.845  7203  7203 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:49:12.120  7203  7203 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:49:13.254  7203  7203 D AndroidRuntime: Shutting down VM
+12-19 13:49:18.322  7532  7532 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:49:18.343  7532  7532 I AndroidRuntime: Using default boot image
+12-19 13:49:18.343  7532  7532 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:49:18.632  7532  7532 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:49:19.674  7532  7532 D AndroidRuntime: Shutting down VM
+12-19 13:49:22.808  7552  7552 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:49:22.818  7552  7552 I AndroidRuntime: Using default boot image
+12-19 13:49:22.818  7552  7552 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:49:23.036  7552  7552 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:49:24.129  7552  7552 D AndroidRuntime: Shutting down VM
+12-19 13:49:35.175  7574  7574 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:49:35.188  7574  7574 I AndroidRuntime: Using default boot image
+12-19 13:49:35.188  7574  7574 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:49:35.469  7574  7574 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:49:36.561  7574  7574 D AndroidRuntime: Shutting down VM
+12-19 13:49:37.530  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=0 fieldName=null extras=null}, true)
+12-19 13:49:37.530  6211  6211 I ImeTracker: dev.mobsec.app:ae8763ce: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-19 13:49:37.531   518  1816 I ImeTracker: dev.mobsec.app:ae8763ce: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 13:49:39.730  7598  7598 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:49:39.741  7598  7598 I AndroidRuntime: Using default boot image
+12-19 13:49:39.741  7598  7598 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:49:39.968  7598  7598 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:49:41.043  7598  7598 D AndroidRuntime: Shutting down VM
+12-19 13:49:42.133  7615  7615 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:49:42.143  7615  7615 I AndroidRuntime: Using default boot image
+12-19 13:49:42.143  7615  7615 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:49:42.361  7615  7615 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:49:43.438  7615  7615 D AndroidRuntime: Shutting down VM
+12-19 13:49:44.407  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+12-19 13:49:44.408  6211  6211 I ImeTracker: dev.mobsec.app:d439d8f5: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-19 13:49:44.413  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}]}, false)
+12-19 13:49:44.430   518  1826 D ContentCapturePerUserService: Notified activity assist data for activity: Token{9805709 ActivityRecord{6027d36 u0 dev.mobsec.app/dev.mobcode.mobcode.MainActivity t12}} without a session Id
+12-19 13:49:44.431  1247  1247 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], IncognitoMode = false, DeviceLocked = false
+12-19 13:49:44.481   518  1826 D CoreBackPreview: Window{fc9263a u0 dev.mobsec.app/dev.mobcode.mobcode.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@f039a11, mPriority=0, mIsAnimationCallback=false}
+12-19 13:49:44.886  6211  6211 I ImeTracker: dev.mobsec.app:d439d8f5: onShown
+12-19 13:49:44.952  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 40720, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:49:44.953  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 40735, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:49:44.953  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 40750, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:49:44.953  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 40758, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:49:44.953  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 40773, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:49:44.953  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 40788, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:49:44.953  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 40803, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:49:44.953  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 40811, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:49:44.953  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 40826, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:49:44.953  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 40841, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:49:44.953  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 40856, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:49:44.953  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 40871, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:49:44.953  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 40886, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:49:44.953  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 40901, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:49:44.953  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 40916, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:49:44.953  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 40931, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:49:44.953  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 40946, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:49:44.953  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 40961, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:49:44.953  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 40976, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:49:45.357  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=2 initialSelEnd=2 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+12-19 13:49:45.361  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=2 initialSelEnd=2 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}]}, true)
+12-19 13:49:45.374  1247  1247 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=2 initialSelEnd=2 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], IncognitoMode = false, DeviceLocked = false
+12-19 13:49:45.486  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=3 initialSelEnd=3 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+12-19 13:49:45.490  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=3 initialSelEnd=3 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}]}, true)
+12-19 13:49:45.501  1247  1247 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=3 initialSelEnd=3 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], IncognitoMode = false, DeviceLocked = false
+12-19 13:49:45.605  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=4 initialSelEnd=4 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+12-19 13:49:45.607  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=4 initialSelEnd=4 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}]}, true)
+12-19 13:49:45.613  1247  1247 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=4 initialSelEnd=4 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], IncognitoMode = false, DeviceLocked = false
+12-19 13:49:45.780  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=5 initialSelEnd=5 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+12-19 13:49:45.784  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=5 initialSelEnd=5 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}]}, true)
+12-19 13:49:45.795  1247  1247 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=5 initialSelEnd=5 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], IncognitoMode = false, DeviceLocked = false
+12-19 13:49:45.956  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=9 initialSelEnd=9 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+12-19 13:49:45.960  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=9 initialSelEnd=9 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}]}, true)
+12-19 13:49:45.968  1247  1247 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=9 initialSelEnd=9 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], IncognitoMode = false, DeviceLocked = false
+12-19 13:49:46.080  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=13 initialSelEnd=13 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+12-19 13:49:46.086  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=13 initialSelEnd=13 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}]}, true)
+12-19 13:49:46.093  1247  1247 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=13 initialSelEnd=13 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], IncognitoMode = false, DeviceLocked = false
+12-19 13:49:46.824  7652  7652 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:49:46.834  7652  7652 I AndroidRuntime: Using default boot image
+12-19 13:49:46.835  7652  7652 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:49:47.087  7652  7652 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:49:48.198  7652  7652 D AndroidRuntime: Shutting down VM
+12-19 13:49:51.390  7683  7683 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:49:51.401  7683  7683 I AndroidRuntime: Using default boot image
+12-19 13:49:51.401  7683  7683 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:49:51.644  7683  7683 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:49:52.756  7683  7683 D AndroidRuntime: Shutting down VM
+12-19 13:49:53.864  7702  7702 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:49:53.875  7702  7702 I AndroidRuntime: Using default boot image
+12-19 13:49:53.875  7702  7702 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:49:54.111  7702  7702 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:49:55.182  7702  7702 D AndroidRuntime: Shutting down VM
+12-19 13:49:56.128  6211  6211 I ImeTracker: dev.mobsec.app:299c277e: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-19 13:49:56.130  6211  6211 I ImeTracker: dev.mobsec.app:ff15c094: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-19 13:49:56.136  6211  6211 I ImeTracker: dev.mobsec.app:299c277e: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-19 13:49:56.139  6211  6211 I ImeTracker: dev.mobsec.app:ff15c094: onCancelled at PHASE_CLIENT_APPLY_ANIMATION
+12-19 13:49:56.773  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=11 initialSelEnd=11 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+12-19 13:49:56.779  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=11 initialSelEnd=11 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}]}, true)
+12-19 13:49:56.796  1247  1247 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=11 initialSelEnd=11 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], IncognitoMode = false, DeviceLocked = false
+12-19 13:49:56.920  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=9 initialSelEnd=9 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+12-19 13:49:56.939  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=9 initialSelEnd=9 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}]}, true)
+12-19 13:49:56.955  1247  1247 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=9 initialSelEnd=9 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], IncognitoMode = false, DeviceLocked = false
+12-19 13:49:57.164  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=5 initialSelEnd=5 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+12-19 13:49:57.175  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=5 initialSelEnd=5 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}]}, true)
+12-19 13:49:57.189  1247  1247 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=5 initialSelEnd=5 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], IncognitoMode = false, DeviceLocked = false
+12-19 13:49:57.647  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=2 initialSelEnd=2 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+12-19 13:49:57.651  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=2 initialSelEnd=2 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}]}, true)
+12-19 13:49:57.658  1247  1247 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=2 initialSelEnd=2 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], IncognitoMode = false, DeviceLocked = false
+12-19 13:49:57.801  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=3 initialSelEnd=3 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+12-19 13:49:57.805  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=3 initialSelEnd=3 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}]}, true)
+12-19 13:49:57.814  1247  1247 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=3 initialSelEnd=3 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], IncognitoMode = false, DeviceLocked = false
+12-19 13:49:58.022  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=13 initialSelEnd=13 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+12-19 13:49:58.025  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=13 initialSelEnd=13 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}]}, true)
+12-19 13:49:58.033  1247  1247 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=13 initialSelEnd=13 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], IncognitoMode = false, DeviceLocked = false
+12-19 13:49:59.044  7741  7741 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:49:59.055  7741  7741 I AndroidRuntime: Using default boot image
+12-19 13:49:59.055  7741  7741 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:49:59.277  7741  7741 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:50:00.347  7741  7741 D AndroidRuntime: Shutting down VM
+12-19 13:50:03.543  7770  7770 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:50:03.553  7770  7770 I AndroidRuntime: Using default boot image
+12-19 13:50:03.553  7770  7770 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:50:03.816  7770  7770 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:50:04.943  7770  7770 D AndroidRuntime: Shutting down VM
+12-19 13:50:12.911   518  1838 I ImeTracker: dev.mobsec.app:1e6362c3: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_SOFT_INPUT_BY_BACK_KEY
+12-19 13:50:12.955   518  1826 D CoreBackPreview: Window{fc9263a u0 dev.mobsec.app/dev.mobcode.mobcode.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@eff4829, mPriority=0, mIsAnimationCallback=false}
+12-19 13:50:13.254  6211  6211 I ImeTracker: dev.mobsec.app:487a1421: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-19 13:50:13.255   518  1826 I ImeTracker: dev.mobsec.app:487a1421: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 13:50:13.256  6211  6211 I ImeTracker: dev.mobsec.app:1e6362c3: onHidden
+12-19 13:50:13.264  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x8001(Normal) imeOptions=0x2000006 privateImeOptions=null actionName=DONE actionLabel=null actionId=0 initialSelStart=30 initialSelEnd=30 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+12-19 13:50:13.316  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 43671, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:50:13.316  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 43693, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:50:13.316  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 43701, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:50:13.316  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 43716, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:50:13.316  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 43738, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:50:13.316  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 43753, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:50:13.316  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 43768, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:50:13.316  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 43783, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:50:13.316  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 43798, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:50:13.316  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 43813, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:50:13.316  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 43828, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:50:13.316  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 43843, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:50:13.316  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 43865, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:50:13.316  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 43887, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:50:13.316  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 43909, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:50:13.316  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 43924, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:50:13.316  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 43939, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:50:13.316  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 43954, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:50:13.317  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 43969, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:50:14.224  7799  7799 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:50:14.236  7799  7799 I AndroidRuntime: Using default boot image
+12-19 13:50:14.236  7799  7799 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:50:14.505  7799  7799 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:50:15.587  7799  7799 D AndroidRuntime: Shutting down VM
+12-19 13:50:18.722  7818  7818 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:50:18.732  7818  7818 I AndroidRuntime: Using default boot image
+12-19 13:50:18.732  7818  7818 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:50:18.983  7818  7818 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:50:20.072  7818  7818 D AndroidRuntime: Shutting down VM
+12-19 13:50:25.347  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=0 fieldName=null extras=null}, true)
+12-19 13:50:25.349  6211  6211 I ImeTracker: dev.mobsec.app:3c47c3b4: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-19 13:50:25.349   518   873 I ImeTracker: dev.mobsec.app:3c47c3b4: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 13:50:26.400   724   756 V WindowManagerShell: Transition requested: android.os.BinderProxy@5a580ef TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=dev.mobsec.app/dev.mobcode.mobcode.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{dev.mobsec.app/dev.mobcode.mobcode.MainActivity} numActivities=0 lastActiveTime=310586 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@c9ae7fc} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-19 13:50:26.618   518   535 V WindowManager: Sent Transition #7 createdAt=12-19 13:50:26.399 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=12 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=dev.mobsec.app/dev.mobcode.mobcode.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{dev.mobsec.app/dev.mobcode.mobcode.MainActivity} numActivities=0 lastActiveTime=310586 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{8925fed Task{ef9f437 #12 type=standard I=dev.mobsec.app/dev.mobcode.mobcode.MainActivity}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-19 13:50:26.618   518   535 V WindowManager:     info={id=7 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{97059b3 Task{caa5318 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xf6feb55 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{8925fed Task{ef9f437 #12 type=standard I=dev.mobsec.app/dev.mobcode.mobcode.MainActivity}}} m=CLOSE f=NONE leash=Surface(name=Task=12)/@0xe94253b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{d937b61 token=android.os.Binder@1025ec8})/@0xa00083 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 13:50:27.126   518  1816 D CoreBackPreview: Window{fc9263a u0 dev.mobsec.app/dev.mobcode.mobcode.MainActivity}: Setting back callback null
+12-19 13:50:27.128   518  1816 W InputManager-JNI: Input channel object 'fc9263a dev.mobsec.app/dev.mobcode.mobcode.MainActivity (client)' was disposed without first being removed with the input manager!
+12-19 13:50:27.685  7859  7859 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:50:27.695  7859  7859 I AndroidRuntime: Using default boot image
+12-19 13:50:27.695  7859  7859 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:50:27.911  7859  7859 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:50:29.013  7859  7859 D AndroidRuntime: Shutting down VM
+12-19 13:50:32.129  7879  7879 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:50:32.140  7879  7879 I AndroidRuntime: Using default boot image
+12-19 13:50:32.140  7879  7879 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:50:32.371  7879  7879 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:50:33.428  7879  7879 D AndroidRuntime: Shutting down VM
+12-19 13:50:37.030   518   601 D ActivityManager: freezing 6211 dev.mobsec.app
+12-19 13:50:39.148   518   873 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=dev.mobsec.app/dev.mobcode.mobcode.MainActivity} with LAUNCH_SINGLE_TOP from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+12-19 13:50:39.156   724   756 V WindowManagerShell: Transition requested: android.os.BinderProxy@e244283 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=dev.mobsec.app/dev.mobcode.mobcode.MainActivity } baseActivity=ComponentInfo{dev.mobsec.app/dev.mobcode.mobcode.MainActivity} topActivity=ComponentInfo{dev.mobsec.app/dev.mobcode.mobcode.MainActivity} origActivity=null realActivity=ComponentInfo{dev.mobsec.app/dev.mobcode.mobcode.MainActivity} numActivities=1 lastActiveTime=528096 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@6066c00} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{da42c39 dev.mobcode.mobcode.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-19 13:50:39.210   518   538 D ActivityManager: sync unfroze 6211 dev.mobsec.app for 1
+12-19 13:50:39.351   518   881 D CoreBackPreview: Window{a84d54e u0 Splash Screen dev.mobsec.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@aaa4005, mPriority=0, mIsAnimationCallback=false}
+12-19 13:50:39.442  6211  7903 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-19 13:50:39.454   518   535 V WindowManager: Sent Transition #8 createdAt=12-19 13:50:39.126 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=dev.mobsec.app/dev.mobcode.mobcode.MainActivity } baseActivity=ComponentInfo{dev.mobsec.app/dev.mobcode.mobcode.MainActivity} topActivity=ComponentInfo{dev.mobsec.app/dev.mobcode.mobcode.MainActivity} origActivity=null realActivity=ComponentInfo{dev.mobsec.app/dev.mobcode.mobcode.MainActivity} numActivities=1 lastActiveTime=528096 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{ad81768 Task{6347c13 #13 type=standard I=dev.mobsec.app/dev.mobcode.mobcode.MainActivity}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{793d781 dev.mobcode.mobcode.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-19 13:50:39.454   518   535 V WindowManager:     info={id=8 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{ad81768 Task{6347c13 #13 type=standard I=dev.mobsec.app/dev.mobcode.mobcode.MainActivity}}} m=OPEN f=NONE leash=Surface(name=Task=13)/@0x2dcf85a sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{97059b3 Task{caa5318 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xf6feb55 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 13:50:39.526   518  1959 D CoreBackPreview: Window{5049003 u0 dev.mobsec.app/dev.mobcode.mobcode.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@942f5b9, mPriority=0, mIsAnimationCallback=false}
+12-19 13:50:40.514   518   535 I ActivityTaskManager: Displayed dev.mobsec.app/dev.mobcode.mobcode.MainActivity for user 0: +1s393ms
+12-19 13:50:40.515   518   535 I ActivityTaskManager: Fully drawn dev.mobsec.app/dev.mobcode.mobcode.MainActivity: +1s393ms
+12-19 13:50:40.551   518   873 I ImeTracker: dev.mobsec.app:13942ecc: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-19 13:50:40.551   518   873 I ImeTracker: dev.mobsec.app:13942ecc: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 13:50:40.561  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=0 fieldName=null extras=null}, false)
+12-19 13:50:40.878   518  1959 D CoreBackPreview: Window{a84d54e u0 Splash Screen dev.mobsec.app EXITING}: Setting back callback null
+12-19 13:50:40.879   518  1959 W InputManager-JNI: Input channel object 'a84d54e Splash Screen dev.mobsec.app (client)' was disposed without first being removed with the input manager!
+12-19 13:50:42.827  7914  7914 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:50:42.838  7914  7914 I AndroidRuntime: Using default boot image
+12-19 13:50:42.838  7914  7914 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:50:43.058  7914  7914 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:50:44.134  7914  7914 D AndroidRuntime: Shutting down VM
+12-19 13:50:47.368  7941  7941 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:50:47.380  7941  7941 I AndroidRuntime: Using default boot image
+12-19 13:50:47.380  7941  7941 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:50:47.633  7941  7941 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:50:48.711  7941  7941 D AndroidRuntime: Shutting down VM
+12-19 13:51:26.272  7964  7964 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:51:26.283  7964  7964 I AndroidRuntime: Using default boot image
+12-19 13:51:26.283  7964  7964 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:51:26.524  7964  7964 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:51:27.595  7964  7964 D AndroidRuntime: Shutting down VM
+12-19 13:51:28.546  6211  6211 I ImeTracker: dev.mobsec.app:f5ce5469: onRequestShow at ORIGIN_CLIENT_SHOW_SOFT_INPUT reason SHOW_SOFT_INPUT
+12-19 13:51:28.552  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x28001(Normal) imeOptions=0x2000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, false)
+12-19 13:51:28.555  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x28001(Normal) imeOptions=0x2000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}]}, false)
+12-19 13:51:28.570   518   881 D ContentCapturePerUserService: Notified activity assist data for activity: Token{bd8ce50 ActivityRecord{cd0b02 u0 dev.mobsec.app/dev.mobcode.mobcode.MainActivity t13}} without a session Id
+12-19 13:51:28.571  1247  1247 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x28001(Normal) imeOptions=0x2000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], IncognitoMode = false, DeviceLocked = false
+12-19 13:51:28.637   518  4099 D CoreBackPreview: Window{5049003 u0 dev.mobsec.app/dev.mobcode.mobcode.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c19a1af, mPriority=0, mIsAnimationCallback=false}
+12-19 13:51:29.035  6211  6211 I ImeTracker: dev.mobsec.app:f5ce5469: onShown
+12-19 13:51:29.100  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 46742, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:51:29.100  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 46764, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:51:29.100  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 46772, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:51:29.100  6211  6211 W FrameTracker: Missed SF frame:PREDICTION_ERROR, 46787, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:51:29.100  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 46802, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:51:29.100  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 46817, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:51:29.100  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 46832, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:51:29.100  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 46847, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:51:29.100  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 46862, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:51:29.100  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 46877, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:51:29.100  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 46892, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:51:29.100  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 46907, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:51:29.100  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 46922, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:51:29.100  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 46937, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:51:29.100  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 46952, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:51:29.100  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 46967, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:51:29.100  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 46982, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:51:29.100  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 46997, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:51:29.100  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 47012, 0, CUJ=J<IME_INSETS_ANIMATION::0@1@dev.mobsec.app>
+12-19 13:51:29.431  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x28001(Normal) imeOptions=0x2000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=2 initialSelEnd=2 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+12-19 13:51:29.436  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x28001(Normal) imeOptions=0x2000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=2 initialSelEnd=2 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}]}, true)
+12-19 13:51:29.446  1247  1247 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x28001(Normal) imeOptions=0x2000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=2 initialSelEnd=2 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], IncognitoMode = false, DeviceLocked = false
+12-19 13:51:29.577  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x28001(Normal) imeOptions=0x2000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=4 initialSelEnd=4 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+12-19 13:51:29.580  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x28001(Normal) imeOptions=0x2000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=4 initialSelEnd=4 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}]}, true)
+12-19 13:51:29.595  1247  1247 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x28001(Normal) imeOptions=0x2000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=4 initialSelEnd=4 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], IncognitoMode = false, DeviceLocked = false
+12-19 13:51:29.762  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x28001(Normal) imeOptions=0x2000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=10 initialSelEnd=10 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+12-19 13:51:29.765  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x28001(Normal) imeOptions=0x2000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=10 initialSelEnd=10 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}]}, true)
+12-19 13:51:29.781  1247  1247 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x28001(Normal) imeOptions=0x2000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=10 initialSelEnd=10 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], IncognitoMode = false, DeviceLocked = false
+12-19 13:51:29.933  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x28001(Normal) imeOptions=0x2000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=16 initialSelEnd=16 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+12-19 13:51:29.935  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x28001(Normal) imeOptions=0x2000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=16 initialSelEnd=16 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}]}, true)
+12-19 13:51:29.947  1247  1247 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x28001(Normal) imeOptions=0x2000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=16 initialSelEnd=16 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], IncognitoMode = false, DeviceLocked = false
+12-19 13:51:30.597  7993  7993 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:51:30.609  7993  7993 I AndroidRuntime: Using default boot image
+12-19 13:51:30.609  7993  7993 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:51:30.846  7993  7993 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:51:31.921  7993  7993 D AndroidRuntime: Shutting down VM
+12-19 13:51:32.929  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x28001(Normal) imeOptions=0x2000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+12-19 13:51:32.932  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInputView():1995 onStartInputView(EditorInfo{inputType=0x28001(Normal) imeOptions=0x2000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}]}, true)
+12-19 13:51:32.944  1247  1247 I AndroidIME: AbstractIme.onActivate():86 LatinIme.onActivate() : EditorInfo = inputType=0x28001(Normal) imeOptions=0x2000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[{androidx.core.view.inputmethod.EditorInfoCompat.STYLUS_HANDWRITING_ENABLED=true}], IncognitoMode = false, DeviceLocked = false
+12-19 13:51:34.155  8024  8024 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:51:34.173  8024  8024 I AndroidRuntime: Using default boot image
+12-19 13:51:34.174  8024  8024 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:51:34.552  8024  8024 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:51:35.618  8024  8024 D AndroidRuntime: Shutting down VM
+12-19 13:51:35.724  6211  6217 I dev.mobsec.app: Background young concurrent copying GC freed 35275(1538KB) AllocSpace objects, 0(0B) LOS objects, 35% free, 2964KB/4598KB, paused 54us,16us total 115.415ms
+12-19 13:51:37.724  8043  8043 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:51:37.735  8043  8043 I AndroidRuntime: Using default boot image
+12-19 13:51:37.735  8043  8043 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:51:37.959  8043  8043 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:51:39.046  8043  8043 D AndroidRuntime: Shutting down VM
+12-19 13:51:41.152  8061  8061 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:51:41.163  8061  8061 I AndroidRuntime: Using default boot image
+12-19 13:51:41.163  8061  8061 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:51:41.391  8061  8061 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:51:42.456  8061  8061 D AndroidRuntime: Shutting down VM
+12-19 13:51:44.585  8082  8082 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:51:44.596  8082  8082 I AndroidRuntime: Using default boot image
+12-19 13:51:44.596  8082  8082 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:51:44.824  8082  8082 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:51:45.873  8082  8082 D AndroidRuntime: Shutting down VM
+12-19 13:51:47.989  8100  8100 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:51:48.000  8100  8100 I AndroidRuntime: Using default boot image
+12-19 13:51:48.000  8100  8100 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:51:48.222  8100  8100 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:51:49.301  8100  8100 D AndroidRuntime: Shutting down VM
+12-19 13:51:51.403  8118  8118 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:51:51.414  8118  8118 I AndroidRuntime: Using default boot image
+12-19 13:51:51.414  8118  8118 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:51:51.655  8118  8118 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:51:52.773  8118  8118 D AndroidRuntime: Shutting down VM
+12-19 13:51:54.866  8136  8136 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:51:54.877  8136  8136 I AndroidRuntime: Using default boot image
+12-19 13:51:54.877  8136  8136 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:51:55.106  8136  8136 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:51:56.192  8136  8136 D AndroidRuntime: Shutting down VM
+12-19 13:51:58.297  8158  8158 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:51:58.307  8158  8158 I AndroidRuntime: Using default boot image
+12-19 13:51:58.307  8158  8158 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:51:58.546  8158  8158 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:51:59.620  8158  8158 D AndroidRuntime: Shutting down VM
+12-19 13:52:01.746  8175  8175 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:52:01.758  8175  8175 I AndroidRuntime: Using default boot image
+12-19 13:52:01.758  8175  8175 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:52:01.986  8175  8175 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:52:03.091  8175  8175 D AndroidRuntime: Shutting down VM
+12-19 13:52:05.185  8194  8194 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:52:05.196  8194  8194 I AndroidRuntime: Using default boot image
+12-19 13:52:05.196  8194  8194 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:52:05.419  8194  8194 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:52:06.493  8194  8194 D AndroidRuntime: Shutting down VM
+12-19 13:52:08.604  8212  8212 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:52:08.615  8212  8212 I AndroidRuntime: Using default boot image
+12-19 13:52:08.615  8212  8212 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:52:08.836  8212  8212 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:52:09.894  8212  8212 D AndroidRuntime: Shutting down VM
+12-19 13:52:12.011  8229  8229 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:52:12.022  8229  8229 I AndroidRuntime: Using default boot image
+12-19 13:52:12.023  8229  8229 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:52:12.244  8229  8229 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:52:13.305  8229  8229 D AndroidRuntime: Shutting down VM
+12-19 13:52:15.398  8246  8246 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:52:15.409  8246  8246 I AndroidRuntime: Using default boot image
+12-19 13:52:15.409  8246  8246 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:52:15.628  8246  8246 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:52:16.706  8246  8246 D AndroidRuntime: Shutting down VM
+12-19 13:52:18.797  8264  8264 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:52:18.808  8264  8264 I AndroidRuntime: Using default boot image
+12-19 13:52:18.808  8264  8264 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:52:19.044  8264  8264 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:52:20.112  8264  8264 D AndroidRuntime: Shutting down VM
+12-19 13:52:22.237  8287  8287 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:52:22.248  8287  8287 I AndroidRuntime: Using default boot image
+12-19 13:52:22.248  8287  8287 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:52:22.476  8287  8287 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:52:23.545  8287  8287 D AndroidRuntime: Shutting down VM
+12-19 13:52:25.651  8306  8306 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:52:25.662  8306  8306 I AndroidRuntime: Using default boot image
+12-19 13:52:25.662  8306  8306 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:52:25.883  8306  8306 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:52:26.991  8306  8306 D AndroidRuntime: Shutting down VM
+12-19 13:52:29.066  8326  8326 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:52:29.075  8326  8326 I AndroidRuntime: Using default boot image
+12-19 13:52:29.075  8326  8326 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:52:29.303  8326  8326 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:52:30.358  8326  8326 D AndroidRuntime: Shutting down VM
+12-19 13:52:32.409  8345  8345 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:52:32.418  8345  8345 I AndroidRuntime: Using default boot image
+12-19 13:52:32.418  8345  8345 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:52:32.645  8345  8345 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:52:33.723  8345  8345 D AndroidRuntime: Shutting down VM
+12-19 13:52:35.785  8363  8363 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:52:35.794  8363  8363 I AndroidRuntime: Using default boot image
+12-19 13:52:35.794  8363  8363 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:52:36.008  8363  8363 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:52:37.076  8363  8363 D AndroidRuntime: Shutting down VM
+12-19 13:52:39.149  8380  8380 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:52:39.158  8380  8380 I AndroidRuntime: Using default boot image
+12-19 13:52:39.158  8380  8380 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:52:39.357  8380  8380 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:52:40.419  8380  8380 D AndroidRuntime: Shutting down VM
+12-19 13:52:42.481  8397  8397 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:52:42.491  8397  8397 I AndroidRuntime: Using default boot image
+12-19 13:52:42.492  8397  8397 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:52:42.699  8397  8397 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:52:43.774  8397  8397 D AndroidRuntime: Shutting down VM
+12-19 13:52:45.852  8415  8415 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:52:45.861  8415  8415 I AndroidRuntime: Using default boot image
+12-19 13:52:45.861  8415  8415 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:52:46.073  8415  8415 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:52:47.145  8415  8415 D AndroidRuntime: Shutting down VM
+12-19 13:52:49.211  8434  8434 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:52:49.221  8434  8434 I AndroidRuntime: Using default boot image
+12-19 13:52:49.221  8434  8434 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:52:49.421  8434  8434 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:52:50.488  8434  8434 D AndroidRuntime: Shutting down VM
+12-19 13:52:50.553  6211  6217 W dev.mobsec.app: Cleared Reference was only reachable from finalizer (only reported once)
+12-19 13:52:52.550  8452  8452 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:52:52.560  8452  8452 I AndroidRuntime: Using default boot image
+12-19 13:52:52.560  8452  8452 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:52:52.776  8452  8452 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:52:53.846  8452  8452 D AndroidRuntime: Shutting down VM
+12-19 13:52:55.896  8471  8471 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:52:55.905  8471  8471 I AndroidRuntime: Using default boot image
+12-19 13:52:55.905  8471  8471 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:52:56.121  8471  8471 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:52:57.175  8471  8471 D AndroidRuntime: Shutting down VM
+12-19 13:52:59.245  8488  8488 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:52:59.254  8488  8488 I AndroidRuntime: Using default boot image
+12-19 13:52:59.254  8488  8488 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:52:59.456  8488  8488 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:53:00.531  8488  8488 D AndroidRuntime: Shutting down VM
+12-19 13:53:02.602  8506  8506 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:53:02.611  8506  8506 I AndroidRuntime: Using default boot image
+12-19 13:53:02.611  8506  8506 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:53:02.814  8506  8506 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:53:03.880  8506  8506 D AndroidRuntime: Shutting down VM
+12-19 13:53:05.950  8525  8525 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:53:05.960  8525  8525 I AndroidRuntime: Using default boot image
+12-19 13:53:05.960  8525  8525 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:53:06.187  8525  8525 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:53:07.239  8525  8525 D AndroidRuntime: Shutting down VM
+12-19 13:53:09.338  8542  8542 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:53:09.348  8542  8542 I AndroidRuntime: Using default boot image
+12-19 13:53:09.348  8542  8542 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:53:09.565  8542  8542 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:53:10.625  8542  8542 D AndroidRuntime: Shutting down VM
+12-19 13:53:12.699  8559  8559 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:53:12.708  8559  8559 I AndroidRuntime: Using default boot image
+12-19 13:53:12.708  8559  8559 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:53:12.958  8559  8559 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:53:14.067  8559  8559 D AndroidRuntime: Shutting down VM
+12-19 13:53:16.152  8578  8578 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:53:16.161  8578  8578 I AndroidRuntime: Using default boot image
+12-19 13:53:16.161  8578  8578 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:53:16.360  8578  8578 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:53:17.441  8578  8578 D AndroidRuntime: Shutting down VM
+12-19 13:53:19.516  8597  8597 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:53:19.526  8597  8597 I AndroidRuntime: Using default boot image
+12-19 13:53:19.526  8597  8597 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:53:19.741  8597  8597 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:53:20.808  8597  8597 D AndroidRuntime: Shutting down VM
+12-19 13:53:22.858  8614  8614 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:53:22.866  8614  8614 I AndroidRuntime: Using default boot image
+12-19 13:53:22.866  8614  8614 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:53:23.082  8614  8614 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:53:24.176  8614  8614 D AndroidRuntime: Shutting down VM
+12-19 13:53:26.244  8632  8632 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:53:26.253  8632  8632 I AndroidRuntime: Using default boot image
+12-19 13:53:26.253  8632  8632 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:53:26.451  8632  8632 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:53:27.505  8632  8632 D AndroidRuntime: Shutting down VM
+12-19 13:53:29.574  8651  8651 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:53:29.584  8651  8651 I AndroidRuntime: Using default boot image
+12-19 13:53:29.584  8651  8651 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:53:29.783  8651  8651 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:53:30.868  8651  8651 D AndroidRuntime: Shutting down VM
+12-19 13:53:32.938  8669  8669 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:53:32.948  8669  8669 I AndroidRuntime: Using default boot image
+12-19 13:53:32.948  8669  8669 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:53:33.158  8669  8669 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:53:34.228  8669  8669 D AndroidRuntime: Shutting down VM
+12-19 13:53:36.279  8686  8686 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:53:36.288  8686  8686 I AndroidRuntime: Using default boot image
+12-19 13:53:36.288  8686  8686 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:53:36.491  8686  8686 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:53:37.555  8686  8686 D AndroidRuntime: Shutting down VM
+12-19 13:53:39.665  8704  8704 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:53:39.675  8704  8704 I AndroidRuntime: Using default boot image
+12-19 13:53:39.675  8704  8704 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:53:39.896  8704  8704 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:53:40.993  8704  8704 D AndroidRuntime: Shutting down VM
+12-19 13:53:43.076  8722  8722 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:53:43.086  8722  8722 I AndroidRuntime: Using default boot image
+12-19 13:53:43.086  8722  8722 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:53:43.288  8722  8722 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:53:44.342  8722  8722 D AndroidRuntime: Shutting down VM
+12-19 13:53:46.403  8739  8739 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:53:46.412  8739  8739 I AndroidRuntime: Using default boot image
+12-19 13:53:46.412  8739  8739 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:53:46.629  8739  8739 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:53:47.731  8739  8739 D AndroidRuntime: Shutting down VM
+12-19 13:53:49.802  8758  8758 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:53:49.810  8758  8758 I AndroidRuntime: Using default boot image
+12-19 13:53:49.810  8758  8758 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:53:50.023  8758  8758 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:53:51.093  8758  8758 D AndroidRuntime: Shutting down VM
+12-19 13:53:53.166  8824  8824 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:53:53.175  8824  8824 I AndroidRuntime: Using default boot image
+12-19 13:53:53.175  8824  8824 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:53:53.378  8824  8824 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:53:54.460  8824  8824 D AndroidRuntime: Shutting down VM
+12-19 13:53:56.526  8843  8843 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:53:56.535  8843  8843 I AndroidRuntime: Using default boot image
+12-19 13:53:56.535  8843  8843 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:53:56.733  8843  8843 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:53:57.786  8843  8843 D AndroidRuntime: Shutting down VM
+12-19 13:53:59.842  8860  8860 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:53:59.851  8860  8860 I AndroidRuntime: Using default boot image
+12-19 13:53:59.851  8860  8860 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:54:00.071  8860  8860 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:54:01.152  8860  8860 D AndroidRuntime: Shutting down VM
+12-19 13:54:03.228  8878  8878 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:54:03.237  8878  8878 I AndroidRuntime: Using default boot image
+12-19 13:54:03.237  8878  8878 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:54:03.441  8878  8878 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:54:04.503  8878  8878 D AndroidRuntime: Shutting down VM
+12-19 13:54:06.563  8895  8895 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:54:06.572  8895  8895 I AndroidRuntime: Using default boot image
+12-19 13:54:06.572  8895  8895 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:54:06.773  8895  8895 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:54:07.825  8895  8895 D AndroidRuntime: Shutting down VM
+12-19 13:54:09.902  8915  8915 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:54:09.911  8915  8915 I AndroidRuntime: Using default boot image
+12-19 13:54:09.911  8915  8915 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:54:10.139  8915  8915 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:54:11.204  8915  8915 D AndroidRuntime: Shutting down VM
+12-19 13:54:13.265  8933  8933 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:54:13.273  8933  8933 I AndroidRuntime: Using default boot image
+12-19 13:54:13.273  8933  8933 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:54:13.469  8933  8933 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:54:14.548  8933  8933 D AndroidRuntime: Shutting down VM
+12-19 13:54:16.613  8951  8951 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:54:16.622  8951  8951 I AndroidRuntime: Using default boot image
+12-19 13:54:16.622  8951  8951 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:54:16.824  8951  8951 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:54:17.879  8951  8951 D AndroidRuntime: Shutting down VM
+12-19 13:54:19.953  8968  8968 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:54:19.962  8968  8968 I AndroidRuntime: Using default boot image
+12-19 13:54:19.962  8968  8968 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:54:20.252  8968  8968 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:54:21.354  8968  8968 D AndroidRuntime: Shutting down VM
+12-19 13:54:23.418  8986  8986 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:54:23.426  8986  8986 I AndroidRuntime: Using default boot image
+12-19 13:54:23.426  8986  8986 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:54:23.639  8986  8986 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:54:24.724  8986  8986 D AndroidRuntime: Shutting down VM
+12-19 13:54:26.770  9004  9004 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:54:26.779  9004  9004 I AndroidRuntime: Using default boot image
+12-19 13:54:26.779  9004  9004 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:54:27.000  9004  9004 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:54:28.068  9004  9004 D AndroidRuntime: Shutting down VM
+12-19 13:54:30.137  9022  9022 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:54:30.146  9022  9022 I AndroidRuntime: Using default boot image
+12-19 13:54:30.146  9022  9022 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:54:30.353  9022  9022 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:54:31.446  9022  9022 D AndroidRuntime: Shutting down VM
+12-19 13:54:38.410  9044  9044 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:54:38.421  9044  9044 I AndroidRuntime: Using default boot image
+12-19 13:54:38.422  9044  9044 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:54:38.704  9044  9044 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:54:39.838  9044  9044 D AndroidRuntime: Shutting down VM
+12-19 13:55:06.573  9062  9062 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:55:06.583  9062  9062 I AndroidRuntime: Using default boot image
+12-19 13:55:06.583  9062  9062 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:55:06.818  9062  9062 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:55:07.906  9062  9062 D AndroidRuntime: Shutting down VM
+12-19 13:55:14.237  9079  9079 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:55:14.246  9079  9079 I AndroidRuntime: Using default boot image
+12-19 13:55:14.246  9079  9079 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:55:14.452  9079  9079 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:55:15.508  9079  9079 D AndroidRuntime: Shutting down VM
+12-19 13:56:17.305   518  1956 I ImeTracker: dev.mobsec.app:8d96bc12: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_SOFT_INPUT_BY_BACK_KEY
+12-19 13:56:17.331   518  3480 D CoreBackPreview: Window{5049003 u0 dev.mobsec.app/dev.mobcode.mobcode.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@ec3a8df, mPriority=0, mIsAnimationCallback=false}
+12-19 13:56:17.640  6211  6211 I ImeTracker: dev.mobsec.app:be008ef6: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT_BY_INSETS_API
+12-19 13:56:17.642   518  3480 I ImeTracker: dev.mobsec.app:be008ef6: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 13:56:17.643  6211  6211 I ImeTracker: dev.mobsec.app:8d96bc12: onHidden
+12-19 13:56:17.647  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x28001(Normal) imeOptions=0x2000001 privateImeOptions=null actionName=NONE actionLabel=null actionId=0 initialSelStart=0 initialSelEnd=0 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=1 fieldName=null extras=Bundle[mParcelledData.dataSize=168]}, true)
+12-19 13:56:17.717  6211  6211 W FrameTracker: Missed App frame:UNKNOWN: 88, 58215, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:56:17.717  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 88, 58215, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:56:17.717  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 58244, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:56:17.717  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 58260, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:56:17.717  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 58283, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:56:17.717  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 58305, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:56:17.717  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 58320, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:56:17.717  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 58335, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:56:17.717  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 58350, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:56:17.717  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 58358, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:56:17.718  6211  6211 W FrameTracker: Missed SF frame:UNKNOWN: 80, 58373, 0, CUJ=J<IME_INSETS_ANIMATION::1@1@dev.mobsec.app>
+12-19 13:56:18.589  9103  9103 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:56:18.597  9103  9103 I AndroidRuntime: Using default boot image
+12-19 13:56:18.597  9103  9103 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:56:18.804  9103  9103 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:56:19.878  9103  9103 D AndroidRuntime: Shutting down VM
+12-19 13:56:20.851  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=0 fieldName=null extras=null}, true)
+12-19 13:56:20.852  6211  6211 I ImeTracker: dev.mobsec.app:c8393b10: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-19 13:56:20.852   518   855 I ImeTracker: dev.mobsec.app:c8393b10: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 13:56:23.712  9138  9138 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:56:23.724  9138  9138 I AndroidRuntime: Using default boot image
+12-19 13:56:23.724  9138  9138 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:56:23.993  9138  9138 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:56:25.129  9138  9138 D AndroidRuntime: Shutting down VM
+12-19 13:57:30.904  9158  9158 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:57:30.913  9158  9158 I AndroidRuntime: Using default boot image
+12-19 13:57:30.914  9158  9158 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:57:31.153  9158  9158 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:57:32.293  9158  9158 D AndroidRuntime: Shutting down VM
+12-19 13:57:37.109  9195  9195 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:57:37.122  9195  9195 I AndroidRuntime: Using default boot image
+12-19 13:57:37.122  9195  9195 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:57:37.424  9195  9195 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:57:38.531  9195  9195 D AndroidRuntime: Shutting down VM
+12-19 13:57:44.341  9211  9211 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:57:44.350  9211  9211 I AndroidRuntime: Using default boot image
+12-19 13:57:44.350  9211  9211 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:57:44.559  9211  9211 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:57:45.640  9211  9211 D AndroidRuntime: Shutting down VM
+12-19 13:57:46.703   724   756 V WindowManagerShell: Transition requested: android.os.BinderProxy@1a03c91 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=dev.mobsec.app/dev.mobcode.mobcode.MainActivity } baseActivity=ComponentInfo{dev.mobsec.app/dev.mobcode.mobcode.MainActivity} topActivity=ComponentInfo{com.google.android.documentsui/com.android.documentsui.picker.PickActivity} origActivity=null realActivity=ComponentInfo{dev.mobsec.app/dev.mobcode.mobcode.MainActivity} numActivities=2 lastActiveTime=955578 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@cd427f6} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{8c627f7 com.android.documentsui.picker.PickActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-19 13:57:46.890   518   535 V WindowManager: Sent Transition #9 createdAt=12-19 13:57:46.615 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=dev.mobsec.app/dev.mobcode.mobcode.MainActivity } baseActivity=ComponentInfo{dev.mobsec.app/dev.mobcode.mobcode.MainActivity} topActivity=ComponentInfo{com.google.android.documentsui/com.android.documentsui.picker.PickActivity} origActivity=null realActivity=ComponentInfo{dev.mobsec.app/dev.mobcode.mobcode.MainActivity} numActivities=2 lastActiveTime=955578 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{ad81768 Task{6347c13 #13 type=standard I=dev.mobsec.app/dev.mobcode.mobcode.MainActivity}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{3c86c2c com.android.documentsui.picker.PickActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-19 13:57:46.894   724   756 V WindowManagerShell: onTransitionReady android.os.BinderProxy@1a03c91: {id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{b664dff u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity)/@0x4b41eef sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{cd0b02 u0 dev.mobsec.app/dev.mobcode.mobcode.MainActivity)/@0xdf82dfc sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 13:57:46.894   518   535 V WindowManager:     info={id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{b664dff u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity)/@0xa9ae67e sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{cd0b02 u0 dev.mobsec.app/dev.mobcode.mobcode.MainActivity)/@0x63f13db sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 13:57:46.901   724   756 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{b664dff u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity)/@0x4b41eef sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{cd0b02 u0 dev.mobsec.app/dev.mobcode.mobcode.MainActivity)/@0xdf82dfc sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 13:57:46.904   724   756 V WindowManagerShell: start default transition animation, info = {id=9 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=OPEN f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{b664dff u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity)/@0x4b41eef sb=Rect(0, 0 - 0, 0) eb=Rect(0, 0 - 1080, 2400) d=-1->0 r=-1->0:-1},{null m=TO_BACK f=FILLS_TASK|IS_BEHIND_STARTING_WINDOW leash=Surface(name=ActivityRecord{cd0b02 u0 dev.mobsec.app/dev.mobcode.mobcode.MainActivity)/@0xdf82dfc sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 13:57:49.959  9394  9394 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:57:49.972  9394  9394 I AndroidRuntime: Using default boot image
+12-19 13:57:49.972  9394  9394 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:57:50.284  9394  9394 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:57:51.363  9394  9394 D AndroidRuntime: Shutting down VM
+12-19 13:57:52.495  9418  9418 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:57:52.504  9418  9418 I AndroidRuntime: Using default boot image
+12-19 13:57:52.504  9418  9418 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:57:52.707  9418  9418 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:57:53.779  9418  9418 D AndroidRuntime: Shutting down VM
+12-19 13:57:55.190   518   535 V WindowManager:     info={id=10 t=TO_FRONT f=0x80 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{97059b3 Task{caa5318 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xf6feb55 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{ad81768 Task{6347c13 #13 type=standard I=dev.mobsec.app/dev.mobcode.mobcode.MainActivity}}} m=TO_BACK f=NONE leash=Surface(name=Task=13)/@0x2dcf85a sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{d937b61 token=android.os.Binder@1025ec8})/@0xa00083 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 13:57:55.772   724   756 V WindowManagerShell: onTransitionReady android.os.BinderProxy@fed9aeb: {id=11 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{b664dff u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity)/@0xa20c048 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{cd0b02 u0 dev.mobsec.app/dev.mobcode.mobcode.MainActivity)/@0xa37fee1 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 13:57:55.772   724   756 V WindowManagerShell: Transition doesn't have explicit remote, search filters for match for {id=11 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{b664dff u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity)/@0xa20c048 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{cd0b02 u0 dev.mobsec.app/dev.mobcode.mobcode.MainActivity)/@0xa37fee1 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 13:57:55.773   724   756 V WindowManagerShell: start default transition animation, info = {id=11 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{b664dff u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity)/@0xa20c048 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{cd0b02 u0 dev.mobsec.app/dev.mobcode.mobcode.MainActivity)/@0xa37fee1 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 13:57:55.776   518   535 V WindowManager:     info={id=11 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{null m=CLOSE f=FILLS_TASK leash=Surface(name=ActivityRecord{b664dff u0 com.google.android.documentsui/com.android.documentsui.picker.PickActivity)/@0xa9ae67e sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=FILLS_TASK leash=Surface(name=ActivityRecord{cd0b02 u0 dev.mobsec.app/dev.mobcode.mobcode.MainActivity)/@0x63f13db sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 13:57:55.820   518  1929 I ImeTracker: dev.mobsec.app:f4489ec3: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-19 13:57:55.820   518  1929 I ImeTracker: dev.mobsec.app:f4489ec3: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 13:57:55.828  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=0 fieldName=null extras=null}, false)
+12-19 13:58:26.172   518   535 V WindowManager:     info={id=12 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{97059b3 Task{caa5318 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER|MOVE_TO_TOP leash=Surface(name=Task=1)/@0xf6feb55 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{ad81768 Task{6347c13 #13 type=standard I=dev.mobsec.app/dev.mobcode.mobcode.MainActivity}}} m=TO_BACK f=NONE leash=Surface(name=Task=13)/@0x2dcf85a sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{d937b61 token=android.os.Binder@1025ec8})/@0xa00083 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 13:58:26.996   518   855 I ActivityManager: Killing 6211:dev.mobsec.app/u0a192 (adj 700): kill background
+12-19 13:58:26.999   518   546 W UsageStatsService: Unexpected activity event reported! (dev.mobsec.app/dev.mobcode.mobcode.MainActivity event : 23 instanceId : 198757968)
+12-19 13:58:27.008   518   549 I ActivityManager: Process PhantomProcessRecord {3fa07fe 6797:6211:libproot.so/u0a192} died
+12-19 13:58:27.008   518   549 I ActivityManager: Process PhantomProcessRecord {c58fb5f 6764:6211:libproot.so/u0a192} died
+12-19 13:58:27.053   518  4099 V ActivityManager: Got obituary of 6211:dev.mobsec.app
+12-19 13:58:27.055   518  1599 I WindowManager: WIN DEATH: Window{5049003 u0 dev.mobsec.app/dev.mobcode.mobcode.MainActivity}
+12-19 13:58:27.055   518  1599 W InputManager-JNI: Input channel object '5049003 dev.mobsec.app/dev.mobcode.mobcode.MainActivity (client)' was disposed without first being removed with the input manager!
+12-19 13:58:28.117   724   756 V WindowManagerShell: Transition requested: android.os.BinderProxy@29a4687 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=dev.mobsec.app/dev.mobcode.mobcode.MainActivity } baseActivity=ComponentInfo{dev.mobsec.app/dev.mobcode.mobcode.MainActivity} topActivity=ComponentInfo{dev.mobsec.app/dev.mobcode.mobcode.MainActivity} origActivity=null realActivity=ComponentInfo{dev.mobsec.app/dev.mobcode.mobcode.MainActivity} numActivities=1 lastActiveTime=994917 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@9759b4} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{2fe39dd dev.mobcode.mobcode.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-19 13:58:28.117   518  1599 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=dev.mobsec.app/dev.mobcode.mobcode.MainActivity} with LAUNCH_SINGLE_TOP from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=2
+12-19 13:58:28.139   724   756 D WindowManagerShell: onActivityRestartAttempt: ComponentInfo{dev.mobsec.app/dev.mobcode.mobcode.MainActivity}
+12-19 13:58:28.156   518   548 I ActivityManager: Start proc 9501:dev.mobsec.app/u0a192 for next-top-activity {dev.mobsec.app/dev.mobcode.mobcode.MainActivity}
+12-19 13:58:28.157   518   710 D CoreBackPreview: Window{829df2d u0 Splash Screen dev.mobsec.app}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@57cfeb0, mPriority=0, mIsAnimationCallback=false}
+12-19 13:58:28.192  9501  9501 I dev.mobsec.app: Using CollectorTypeCC GC.
+12-19 13:58:28.195  9501  9501 W dev.mobsec.app: Unexpected CPU variant for x86: x86_64.
+12-19 13:58:28.195  9501  9501 W dev.mobsec.app: Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-19 13:58:28.201  9501  9501 E dev.mobsec.app: Not starting debugger since process cannot load the jdwp agent.
+12-19 13:58:28.227   518   535 V WindowManager: Sent Transition #13 createdAt=12-19 13:58:28.108 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=13 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=dev.mobsec.app/dev.mobcode.mobcode.MainActivity } baseActivity=ComponentInfo{dev.mobsec.app/dev.mobcode.mobcode.MainActivity} topActivity=ComponentInfo{dev.mobsec.app/dev.mobcode.mobcode.MainActivity} origActivity=null realActivity=ComponentInfo{dev.mobsec.app/dev.mobcode.mobcode.MainActivity} numActivities=1 lastActiveTime=994917 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{ad81768 Task{6347c13 #13 type=standard I=dev.mobsec.app/dev.mobcode.mobcode.MainActivity}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{793d781 dev.mobcode.mobcode.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-19 13:58:28.227   518   535 V WindowManager:     info={id=13 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{ad81768 Task{6347c13 #13 type=standard I=dev.mobsec.app/dev.mobcode.mobcode.MainActivity}}} m=TO_FRONT f=MOVE_TO_TOP leash=Surface(name=Task=13)/@0x2dcf85a sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{97059b3 Task{caa5318 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xf6feb55 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 13:58:28.268  9501  9501 D nativeloader: Configuring clns-6 for other apk /data/app/~~uwW7_rWGcxTAKOa9Vy4U5Q==/dev.mobsec.app-aB4fq4wGSR0kXgM6t7Lyew==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~uwW7_rWGcxTAKOa9Vy4U5Q==/dev.mobsec.app-aB4fq4wGSR0kXgM6t7Lyew==/lib/x86_64:/data/app/~~uwW7_rWGcxTAKOa9Vy4U5Q==/dev.mobsec.app-aB4fq4wGSR0kXgM6t7Lyew==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/dev.mobsec.app
+12-19 13:58:28.279  9501  9501 V GraphicsEnvironment: ANGLE GameManagerService for dev.mobsec.app: false
+12-19 13:58:28.280  9501  9501 V GraphicsEnvironment: dev.mobsec.app is not listed in per-application setting
+12-19 13:58:28.352  9501  9501 W dev.mobsec.app: type=1400 audit(0.0:200): avc:  denied  { read } for  name="max_map_count" dev="proc" ino=69319 scontext=u:r:untrusted_app:s0:c192,c256,c512,c768 tcontext=u:object_r:proc_max_map_count:s0 tclass=file permissive=0 app=dev.mobsec.app
+12-19 13:58:28.528  9501  9523 I flutter : [IMPORTANT:flutter/shell/platform/android/android_context_gl_impeller.cc(104)] Using the Impeller rendering backend (OpenGLES).
+12-19 13:58:28.641   518  1846 D CoreBackPreview: Window{d01def8 u0 dev.mobsec.app/dev.mobcode.mobcode.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d743c2, mPriority=0, mIsAnimationCallback=false}
+12-19 13:58:30.014   518   535 I ActivityTaskManager: Displayed dev.mobsec.app/dev.mobcode.mobcode.MainActivity for user 0: +1s901ms
+12-19 13:58:30.015   518   535 I ActivityTaskManager: Fully drawn dev.mobsec.app/dev.mobcode.mobcode.MainActivity: +1s901ms
+12-19 13:58:30.050   518  1599 I ImeTracker: dev.mobsec.app:c7bfbaff: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-19 13:58:30.051   518  1599 I ImeTracker: dev.mobsec.app:c7bfbaff: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 13:58:30.087  1247  1247 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=dev.mobsec.app fieldId=0 fieldName=null extras=null}, false)
+12-19 13:58:30.297   518   581 D CoreBackPreview: Window{829df2d u0 Splash Screen dev.mobsec.app EXITING}: Setting back callback null
+12-19 13:58:30.298   518   581 W InputManager-JNI: Input channel object '829df2d Splash Screen dev.mobsec.app (client)' was disposed without first being removed with the input manager!
+12-19 13:58:33.248  9549  9549 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:58:33.259  9549  9549 I AndroidRuntime: Using default boot image
+12-19 13:58:33.259  9549  9549 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:58:33.528  9549  9549 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:58:33.707  9501  9564 D ProfileInstaller: Skipping profile installation for dev.mobsec.app
+12-19 13:58:34.594  9549  9549 D AndroidRuntime: Shutting down VM
+12-19 13:58:35.734  9566  9566 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:58:35.743  9566  9566 I AndroidRuntime: Using default boot image
+12-19 13:58:35.743  9566  9566 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:58:35.983  9566  9566 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:58:37.065  9566  9566 D AndroidRuntime: Shutting down VM
+12-19 13:58:40.221  9592  9592 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-19 13:58:40.229  9592  9592 I AndroidRuntime: Using default boot image
+12-19 13:58:40.229  9592  9592 I AndroidRuntime: Leaving lock profiling enabled
+12-19 13:58:40.433  9592  9592 D AndroidRuntime: Calling main entry com.android.commands.uiautomator.Launcher
+12-19 13:58:41.507  9592  9592 D AndroidRuntime: Shutting down VM

@@ -1,0 +1,14 @@
+original_as_exported         exit=0  VALID: the payload is unchanged since export (integrity only, not proof of identity)
+edited_timestamp             exit=1  INVALID: the payload does not match its SHA-256 (it was changed after export)
+added_lab                    exit=1  INVALID: the payload does not match its SHA-256 (it was changed after export)
+edited_mastery               exit=1  INVALID: the payload does not match its SHA-256 (it was changed after export)
+edited_hash                  exit=1  INVALID: the payload does not match its SHA-256 (it was changed after export)
+one_hex_digit_of_hash        exit=1  INVALID: the payload does not match its SHA-256 (it was changed after export)
+missing_field                exit=1  INVALID: malformed receipt
+duplicate_lab                exit=1  INVALID: malformed receipt
+malformed_json               exit=2  INVALID: cannot read the receipt (Expecting property name enclosed in double quotes: line 1 column 14 (char 13))
+empty_file                   exit=2  INVALID: cannot read the receipt (Expecting value: line 1 column 1 (char 0))
+not_an_object                exit=1  INVALID: malformed receipt
+unknown_version              exit=1  INVALID: malformed receipt
+missing_file                 exit=2  INVALID: cannot read the receipt ([Errno 2] No such file or directory: 'reports/
+forged_with_recomputed_hash  exit=0  VALID: the payload is unchanged since export (integrity only, not proof of identity)

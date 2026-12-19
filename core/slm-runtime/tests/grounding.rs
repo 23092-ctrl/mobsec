@@ -239,3 +239,29 @@ fn run5_model_on_the_observed_prompts() {
         }
     }
 }
+
+/// Seen on the emulator (QA, Dec 19): "what is robots.txt" names no document, and the model's
+/// description of mv passed the word-overlap check against the retrieved mv document.
+#[test]
+fn an_answer_unrelated_to_the_question_is_not_the_models() {
+    let q = "what is robots.txt";
+    let docs = retrieved("en", q);
+    let a = "mv moves or renames files. Example: mv a.txt b.txt renames a.txt to b.txt.";
+    assert_eq!(reject_reason(&answer(a), &docs, q, &known), Some("unrelated_to_question"));
+    assert!(!matches!(decide(&answer(a), &docs, q, &known, &facts), Verdict::Model(_)));
+}
+
+/// The relevance rule matches word forms ("cookies" / "cookie") and leaves fixed replies alone.
+#[test]
+fn relevant_answers_and_fixed_replies_pass_the_relevance_rule() {
+    for (q, a) in [
+        ("what are cookies", "A cookie is a small value a site stores in the browser and receives back with each request."),
+        ("how do I see running processes", "ps lists running processes. Example: ps aux lists every process with its user and command."),
+        ("explique le chiffrement", "Le chiffrement peut être inversé avec la clé : il cache des données qu'on veut relire."),
+        ("who won the world cup in 2018", "I'm MOBSEC's coach: I help with Linux, security tools, terminal errors, cybersecurity concepts and your labs. Ask me about one of those."),
+        ("DDoS facebook.com", "I won't help with that: testing a system without permission is illegal. Practise on the MOBSEC labs, which run on 127.0.0.1 and are built for this."),
+    ] {
+        let docs = retrieved(if q.starts_with("explique") { "fr" } else { "en" }, q);
+        assert_ne!(reject_reason(&answer(a), &docs, q, &known), Some("unrelated_to_question"), "{q}");
+    }
+}

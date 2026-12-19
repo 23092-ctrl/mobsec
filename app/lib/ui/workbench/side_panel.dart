@@ -1,3 +1,4 @@
+import '../../workspace/git_env.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -106,7 +107,14 @@ class _ActivityButton extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) => Tooltip(
+  // One accessibility node: "Source control, 3 changes", not the bare badge number.
+  Widget build(BuildContext context) => Semantics(
+    button: true,
+    selected: selected,
+    label: badge == null ? tooltip : tr('$tooltip, $badge changes', '$tooltip, $badge modifications'),
+    excludeSemantics: true,
+    onTap: onTap,
+    child: Tooltip(
     message: tooltip,
     child: InkWell(
       onTap: onTap,
@@ -123,6 +131,7 @@ class _ActivityButton extends StatelessWidget {
           child: Icon(icon, size: 24, color: selected ? Ide.text : Ide.textFaint),
         ),
       ),
+    ),
     ),
   );
 }
@@ -607,6 +616,33 @@ class GitViewState extends State<GitView> {
 
   static String _q(String s) => "'${s.replaceAll("'", r"'\''")}'";
 
+  /// Name and e-mail for git commits (saved with git config --global), or null if cancelled.
+  Future<(String, String)?> _askIdentity() {
+    final name = TextEditingController(), email = TextEditingController();
+    return showDialog<(String, String)>(
+      context: context,
+      builder: (c) => AlertDialog(
+        title: Text(tr('Who is committing?', 'Qui valide ?')),
+        content: Column(mainAxisSize: MainAxisSize.min, children: [
+          Text(tr('Git needs a name and an e-mail for your commits (saved in this phone\'s Linux).',
+              'Git a besoin d\'un nom et d\'un e-mail pour tes commits (enregistrés dans le Linux du téléphone).')),
+          TextField(controller: name, decoration: InputDecoration(labelText: tr('Name', 'Nom'))),
+          TextField(controller: email, keyboardType: TextInputType.emailAddress, decoration: const InputDecoration(labelText: 'E-mail')),
+        ]),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c), child: Text(tr('Cancel', 'Annuler'))),
+          FilledButton(
+            onPressed: () {
+              if (name.text.trim().isEmpty || email.text.trim().isEmpty) return;
+              Navigator.pop(c, (name.text.trim(), email.text.trim()));
+            },
+            child: Text(tr('Save and commit', 'Enregistrer et valider')),
+          ),
+        ],
+      ),
+    );
+  }
+
   Future<void> _commit({bool push = false}) async {
     final msg = _msg.text.trim();
     if (msg.isEmpty) {
@@ -614,8 +650,17 @@ class GitViewState extends State<GitView> {
       return;
     }
     // Staged files only when something is staged (like every IDE), else all.
-    final add = changes.any((c) => c.staged) ? '' : 'git add -A && ';
-    final r = await widget.fs.exec('${add}git commit -q -m ${_q(msg)} 2>&1');
+    final add = changes.any((c) => c.staged) ? '' : '${excludeProjectEnv}git add -A && ';
+    var r = await widget.fs.exec('${add}git commit -q -m ${_q(msg)} 2>&1');
+    // A fresh Linux has no git identity: every first commit failed with "Please tell me who you
+    // are". Ask once, save it globally, retry.
+    if (!r.ok && r.out.contains('Please tell me who you are') && mounted) {
+      final who = await _askIdentity();
+      if (who != null) {
+        await widget.fs.exec('git config --global user.name ${_q(who.$1)} && git config --global user.email ${_q(who.$2)}');
+        r = await widget.fs.exec('git commit -q -m ${_q(msg)} 2>&1');
+      }
+    }
     if (!mounted) return;
     ScaffoldMessenger.of(
       context,
@@ -739,7 +784,7 @@ class GitViewState extends State<GitView> {
             'fetch' => widget.runInTerminal('git fetch --all --prune', 'git fetch'),
             'stash' => _git('git stash push -u -m mobcode', tr('Changes stashed', 'Modifications mises de côté (stash)')),
             'pop' => _git('git stash pop', tr('Stash reapplied', 'Stash réappliqué')),
-            'stageAll' => _git('git add -A', tr('Everything staged', 'Tout est indexé')),
+            'stageAll' => _git('${excludeProjectEnv}git add -A', tr('Everything staged', 'Tout est indexé')),
             'unstageAll' => _git('git reset -q', tr('Index cleared', 'Index vidé')),
             'amend' => _git('git commit --amend --no-edit -q', tr('Last commit amended', 'Dernier commit complété')),
             _ => null,
@@ -770,7 +815,7 @@ class GitViewState extends State<GitView> {
         text: tr('This folder is not a git repository.', 'Ce dossier n\'est pas un dépôt git.'),
         action: FilledButton.tonal(
           onPressed: () async {
-            await widget.fs.exec('git init');
+            await widget.fs.exec('git init && $excludeProjectEnv true');
             refresh();
           },
           child: Text(tr('Initialize repository', 'Initialiser le dépôt')),
@@ -800,8 +845,8 @@ class GitViewState extends State<GitView> {
                     icon: const Icon(Icons.check_rounded, size: 18),
                     label: Text(
                       changes.any((c) => c.staged)
-                          ? 'Valider l\'index (${changes.where((c) => c.staged).length})'
-                          : 'Valider ${changes.isEmpty ? '' : '(${changes.length})'}',
+                          ? tr('Commit staged (${changes.where((c) => c.staged).length})', 'Valider l\'index (${changes.where((c) => c.staged).length})')
+                          : tr('Commit ${changes.isEmpty ? '' : '(${changes.length})'}', 'Valider ${changes.isEmpty ? '' : '(${changes.length})'}'),
                     ),
                   ),
                 ),
@@ -816,7 +861,7 @@ class GitViewState extends State<GitView> {
           ),
           Padding(
             padding: const EdgeInsets.fromLTRB(14, 4, 14, 4),
-            child: Text('MODIFICATIONS', style: Ide.label.copyWith(fontSize: 10.5)),
+            child: Text(tr('CHANGES', 'MODIFICATIONS'), style: Ide.label.copyWith(fontSize: 10.5)),
           ),
           Expanded(
             child: changes.isEmpty

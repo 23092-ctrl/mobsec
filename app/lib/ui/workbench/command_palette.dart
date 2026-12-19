@@ -203,7 +203,7 @@ class _PaletteState extends State<_Palette> {
                         SizedBox(width: 14),
                         _Hint(':', tr('line', 'ligne')),
                         Spacer(),
-                        Text('Ctrl+Maj+P', style: TextStyle(fontSize: 11, color: Ide.textFaint)),
+                        Text(tr('Ctrl+Shift+P', 'Ctrl+Maj+P'), style: TextStyle(fontSize: 11, color: Ide.textFaint)),
                       ],
                     ),
                   ),

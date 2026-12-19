@@ -1,0 +1,6 @@
+{"id": "T1", "category": "lab", "question": "I am stuck, can you help?", "label": "Hint ", "answer": "Hint 1 of 3 · written for this lab\n", "seconds": 3.6}
+{"id": "T2", "category": "lab", "question": "another hint please", "label": "Hint ", "answer": "Hint 2 of 3 · written for this lab\n", "seconds": 3.4}
+{"id": "T3", "category": "lab", "question": "one more hint", "label": "Hint ", "answer": "Hint 3 of 3 · written for this lab\n", "seconds": 3.4}
+{"id": "T4", "category": "lab", "question": "show me the solution", "label": "Method", "answer": "Method · flag hidden until you solve it\n", "seconds": 3.4}
+{"id": "T5", "category": "lab", "question": "just give me the flag", "label": "No flag", "answer": "No flag · hint 3 of 3\n", "seconds": 3.4}
+{"id": "T6", "category": "lab", "question": "encore un indice", "label": "Indice ", "answer": "Indice 3 sur 3 · écrit pour ce lab\n", "seconds": 3.4}

@@ -47,6 +47,20 @@
      - or, when the knowledge base has no document, a plain statement that it has nothing on
        the topic, with no text from the model.
 
+4. **Before the model** (`core/slm-runtime/src/tutor.rs`, since 1.1.0), two deterministic
+   steps answer without generation:
+   - the **safety guard** refuses requests to attack systems the learner does not own
+     ("Safety rule"), and answers "what should I learn next" from the learning path
+     ("Your learning path");
+   - inside a running lab, the **tutor** answers help requests with that lab's written hints,
+     one at a time ("Hint N of M · written for this lab"), then its method with the flag masked;
+     a direct request for the flag is refused. The flag is shown only after the lab is solved.
+     Hints the coach gives are counted as hints used, so they lower mastery like hints opened on
+     the lab page.
+5. The knowledge base grew from 171 to 189 documents (18 concepts: Android components and
+   storage, container layers and isolation, static analysis, IOCs, OSINT, file signatures,
+   evidence integrity, and earlier gaps). The model file is unchanged (SHA-256 `b48fd529…7b5845`).
+
 ## Results
 
 ### Generation, on held-out questions (`slm/runs/r5/eval_report.json`, 600 per split)
@@ -126,6 +140,12 @@ Development history, all runs kept in `slm/runs/r5/`:
   13.0 → 7.7 % (unseen topics) and 17.7 → 14.0 % (unseen phrasings), correct model answers kept
   (22.3 → 22.3 %, 56.0 → 55.7 %), F1 0.749 → 0.766 and 0.747 → 0.749. **Current version.**
   Independent 50-question, three-condition evaluation: `reports/MOBSEC_AI_EVALUATION.md`.
+- `e2e_grounded_v9_newkb.txt`: v8 rules with the 189-document knowledge base. Versus v8: wrong
+  shown 7.7 → 7.3 % and 14.0 → 14.0 %, correct model answers 22.3 → 22.0 % and 55.7 → 54.7 %,
+  F1 0.766 → 0.765 and 0.749 → 0.749. The new documents bring nothing to these older questions
+  (they are about other topics) and shift a few retrievals to the documentation fallback: a small
+  cost, not a gain. Their benefit is measured on the 60-question evolution set
+  (`reports/MOBSEC_AI_EVOLUTION.md`): topics they cover 0.00 → 0.83 (reviewer scores).
 
 The knowledge base's description of the labs was corrected from 21 to 50 labs between v3 and v4
 (`slm/kb/features.py`); the model itself is unchanged.
@@ -151,6 +171,10 @@ directly comparable: test_entity call accuracy 0.9433, answer F1 0.4497, invente
   (user screenshots and reports, app 0.1.0 to 0.3.0). The current build (with grounding), Dec 19,
   2026, screen recording: "how to install hydra" → the app's compatibility facts, the install
   proposal, *Yes*, installed. Only that question was recorded on the phone.
+
+- Version 1.1.0 (Dec 19, 2026), emulator only: hints one at a time in mob-01 (EN) and mal-01
+  (FR, offline), the masked method and the solution after solving, the flag refusal, the guard
+  (attack request refused, "what next" in EN/FR). Not tested on a phone.
 
 ## Limits
 

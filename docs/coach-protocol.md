@@ -18,6 +18,16 @@ nmap is available for your phone … <propose>install nmap</propose><eos>   ← 
 
 `<doc>` blocks come from the app's local retrieval (BM25 over `kb.json`), not from the model.
 
+### Before the model (1.1.0)
+
+`coach_service.dart` calls `ms_guard(lang, question)` first: `refuse` → fixed refusal
+(source `guard`), `progress` → the learning path's next step (source `path`). Otherwise, when a
+lab is running, `ms_tutor(lang, question, hints, solution, objective, first_step, used, solved)`
+classifies the request (hint / solution / flag / none) and returns the next written hint, the
+method with flags masked (`mask_flags`) until the lab is solved, or a refusal for the flag
+(source `tutor`). Only `none` reaches the model and grounding below. All of it is deterministic
+Rust; nothing leaves the device.
+
 ## Functions
 
 | Function | Argument | Result (key=value) |

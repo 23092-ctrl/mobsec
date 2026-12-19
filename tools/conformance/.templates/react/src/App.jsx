@@ -5,7 +5,7 @@ export default function App() {
   return (
     <main>
       <h1>demo</h1>
-      <button onClick={() => setCount((c) => c + 1)}>Compteur : {count}</button>
+      <button onClick={() => setCount((c) => c + 1)}>Counter: {count}</button>
     </main>
   );
 }

@@ -1,3 +1,3 @@
 # demo
 
-Jeu Godot 4. Run → Godot : gdlint/gdformat sur le téléphone ; import, export Web (jouable dans l'aperçu) et APK sur l'hôte où Godot est installé.
+Godot 4 game. Run → Godot: gdlint/gdformat on the phone; import, Web export (playable in the preview) and APK on the host where Godot is installed.

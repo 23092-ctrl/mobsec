@@ -5,7 +5,7 @@ app = FastAPI(title="demo")
 
 @app.get("/")
 def root():
-    return {"message": "Bonjour depuis demo"}
+    return {"message": "Hello from demo"}
 
 
 @app.get("/items/{item_id}")

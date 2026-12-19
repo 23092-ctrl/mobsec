@@ -5,6 +5,7 @@ ready-checks, same /etc/profile.d environment), inside clean containers.
 
     python3 app/test/... (dump templates first, see README in this folder)
     python3 tools/conformance/run.py [scenario ...]
+    CONF_BACKEND=device python3 tools/conformance/run.py [scenario ...]   # in the app, via adb
 
 Each scenario installs the packages the plugins declare, then runs task
 commands and checks their output. A failure means a user on the phone would
@@ -126,15 +127,15 @@ SCENARIOS = [
       steps=[("configure+build (prepare)", task_cmd("cmake", "build"), None),
              ("compile_commands for clangd", "ls compile_commands.json", "compile_commands.json"),
              ("ctest", task_cmd("cmake", "test"), "100% tests passed"),
-             ("run binary", "./build/demo", "Bonjour, demo !"),
+             ("run binary", "./build/demo", "Hello, demo!"),
              ("clangd with compile db", "apk add --no-cache cmd:clangd >/dev/null && clangd --check=src/main.cpp --check-locations=false 2>&1 | tail -3", "All checks completed, 0 errors"),
              ("cppcheck", task_cmd("cpp-quality", "cppcheck"), None)]),
     S("python", packages("python"), template="python",
-      steps=[("run file", task_cmd("python", "run", "/w/main.py"), "Bonjour, demo !"),
+      steps=[("run file", task_cmd("python", "run", "/w/main.py"), "Hello, demo!"),
              ("pytest via venv prepare", task_cmd("python", "test"), "passed"),
              ("venv created", "ls .venv/bin/python && cat .venv/.mobcode-deps >/dev/null && echo venv-ok", "venv-ok")]),
     S("node-express", packages("express"), template="node",
-      steps=[("npm start (prepare: npm install)", task_cmd("express", "start").replace("npm start", "") + SERVER.format(cmd="npm start", port=3000), "Bonjour depuis demo"),
+      steps=[("npm start (prepare: npm install)", task_cmd("express", "start").replace("npm start", "") + SERVER.format(cmd="npm start", port=3000), "Hello from demo"),
              ("deps not reinstalled", task_cmd("javascript", "run", "/w/index.js").replace("node '/w/index.js'", "echo SKIP-OK"), "SKIP-OK")]),
     S("ts-node", packages("typescript", "eslint", "vitest"), template="ts-node",
       steps=[("vitest (prepare: npm install)", task_cmd("vitest", "test"), "passed"),
@@ -147,7 +148,7 @@ SCENARIOS = [
     S("java-maven", packages("maven"), template="java-maven",
       steps=[("mvn test", task_cmd("maven", "test"), "BUILD SUCCESS")]),
     S("rust", packages("rust"), template="rust",
-      steps=[("cargo run", task_cmd("rust", "run"), "Bonjour depuis demo"), ("cargo test", task_cmd("rust", "test"), "test result: ok")]),
+      steps=[("cargo run", task_cmd("rust", "run"), "Hello from demo"), ("cargo test", task_cmd("rust", "test"), "test result: ok")]),
     S("go", packages("go"), template="go", steps=[("go build", task_cmd("go", "build"), None), ("go vet", task_cmd("go-quality", "vet"), None)]),
     S("php", packages("php"), {"i.php": '<?php echo "Bonjour PHP " . PHP_MAJOR_VERSION . "\\n";'},
       steps=[("run file", task_cmd("php", "run", "/w/i.php"), "Bonjour PHP 8")]),
@@ -294,13 +295,61 @@ def run(scenario, keep=False):
             shutil.rmtree(work, ignore_errors=True)
 
 
+def run_device(scenario):
+    """The same scenario inside the MobCode/MOBSEC app's own Linux on an Android device or
+    emulator (adb root): the app's proot binary and arguments (--kill-on-exit, as an IDE run),
+    the app's rootfs and its /etc/profile.d and Node shim (written by the app, not copied), run
+    as the app's UID. Needs /data/local/tmp/inapp.sh (see tools/qa/README.md)."""
+    pkg = "dev.mobsec.app"
+    adb = lambda *a, **k: subprocess.run(["adb", "shell", *a], capture_output=True, text=True, **k)
+    uid = adb("stat", "-c", "%u", f"/data/user/0/{pkg}").stdout.strip()
+    rfs = f"/data/data/{pkg}/files/linux/alpine"
+    ctx = adb("ls", "-Zd", f"/data/data/{pkg}/files").stdout.split()[0]
+    work = tempfile.mkdtemp(prefix="mobcode-conf-")
+    try:
+        if scenario["template"]:
+            shutil.copytree(os.path.join(TEMPLATES, scenario["template"]), work, dirs_exist_ok=True)
+        for rel, content in scenario["files"].items():
+            os.makedirs(os.path.dirname(os.path.join(work, rel)), exist_ok=True)
+            open(os.path.join(work, rel), "w").write(content)
+        script = ["set -u", "cd /w",
+                  f"apk add --no-cache {' '.join(scenario['packages'])} >/tmp/apk.log 2>&1 || {{ echo '###APK FAILED'; tail -5 /tmp/apk.log; exit 1; }}"]
+        for label, cmd, _ in scenario["steps"]:
+            script.append(f"echo '###STEP {label}'")
+            script.append(f"( cd /w && sh -lc {q(cmd)} ) 2>&1 | tail -40; echo \"###EXIT $?\"")
+        open(os.path.join(work, ".run.sh"), "w").write("\n".join(script) + "\n")
+        subprocess.run(["adb", "push", work, "/data/local/tmp/conf-w"], capture_output=True)
+        adb(f"rm -rf {rfs}/w && cp -a /data/local/tmp/conf-w {rfs}/w && rm -rf /data/local/tmp/conf-w && chown -R {uid}:{uid} {rfs}/w && chcon -hR {ctx} {rfs}/w")
+        t0 = time.time()
+        p = adb(f"su {uid} /data/local/tmp/inapp.sh -k 'sh /w/.run.sh' /w", timeout=3600)
+        out = p.stdout + p.stderr
+        dt = time.time() - t0
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+        # Files written through adb lack the app's SELinux categories: relabel the whole tree.
+        adb(f"rm -rf {rfs}/w; chcon -hR {ctx} /data/data/{pkg}/files/linux")
+    if "###APK FAILED" in out:
+        return [("apk add " + " ".join(scenario["packages"]), False, out[out.index("###APK FAILED"):][:600])], dt
+    chunks = out.split("###STEP ")[1:]
+    if len(chunks) < len(scenario["steps"]):
+        return [("device run", False, out[-1500:])], dt
+    results = []
+    for (label, _, expect), chunk in zip(scenario["steps"], chunks):
+        body = chunk.split("\n", 1)[1] if "\n" in chunk else ""
+        m = re.search(r"###EXIT (\d+)", body)
+        code = int(m.group(1)) if m else -1
+        results.append((label, code == 0 and (expect is None or expect in body), body[-900:]))
+    return results, dt
+
+
 def main():
     wanted = sys.argv[1:]
+    device = os.environ.get("CONF_BACKEND") == "device"
     failures = 0
     for sc in SCENARIOS:
         if wanted and sc["name"] not in wanted:
             continue
-        results, dt = run(sc)
+        results, dt = run_device(sc) if device else run(sc)
         for label, ok, body in results:
             print(f"{'PASS' if ok else 'FAIL'}  {sc['name']:<16} {label}")
             if not ok:

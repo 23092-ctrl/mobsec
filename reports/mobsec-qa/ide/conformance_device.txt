@@ -1,0 +1,68 @@
+FAIL  c                apk add build-base gdb
+      ###APK FAILED
+      (20/22) Installing libdebuginfod (0.195-r0)
+      (21/22) Installing gdb (16.3-r4)
+      (22/22) Installing gcc-gdb (15.2.0-r5)
+      Executing busybox-1.37.0-r31.trigger
+      2 errors; 492.9 MiB in 178 packages
+      (89s)
+FAIL  python           run file
+      e 1))
+        Using cached packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+      Collecting pluggy<2,>=1.6 (from pytest>=8->-r requirements.txt (line 1))
+        Using cached pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+      Collecting pygments>=2.15 (from pytest>=8->-r requirements.txt (line 1))
+        Using cached pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+      Using cached pytest-9.2.0-py3-none-any.whl (411 kB)
+      Using cached pluggy-1.7.0-py3-none-any.whl (27 kB)
+      Using cached iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+      Using cached packaging-26.4-py3-none-any.whl (140 kB)
+      Using cached pygments-2.21.0-py3-none-any.whl (1.3 MB)
+      Installing collected packages: pygments, pluggy, packaging, iniconfig, pytest
+      
+      Successfully installed iniconfig-2.3.1 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-9.2.0
+      Hello, demo!
+      ###EXIT 0
+PASS  python           pytest via venv prepare
+PASS  python           venv created
+      (75s)
+FAIL  node-express     npm start (prepare: npm install)
+      [36m▶ Install dependencies (node_modules)[0m
+      
+      added 68 packages in 17s
+      {"message":"Hello from demo"}
+      
+      > demo@1.0.0 start
+      > node index.js
+      
+      Server ready on http://localhost:3000
+      ###EXIT 0
+PASS  node-express     deps not reinstalled
+      (47s)
+PASS  ts-node          vitest (prepare: npm install)
+PASS  ts-node          tsc --noEmit
+PASS  ts-node          eslint
+      (117s)
+PASS  java-single      run file
+      (179s)
+FAIL  rust             cargo run
+      Compiling demo v0.1.0 (/w)
+          Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.87s
+           Running `target/debug/demo`
+      Hello from demo!
+      ###EXIT 0
+PASS  rust             cargo test
+      (158s)
+PASS  go               go build
+PASS  go               go vet
+      (143s)
+PASS  php              run file
+      (38s)
+PASS  ruby             run file
+      (14s)
+PASS  lua              run file
+      (4s)
+PASS  shell            run file
+      (4s)
+
+4 échec(s)

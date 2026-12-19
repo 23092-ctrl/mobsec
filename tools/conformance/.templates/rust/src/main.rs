@@ -1,5 +1,5 @@
 fn main() {
-    println!("Bonjour depuis demo !");
+    println!("Hello from demo!");
 }
 
 #[cfg(test)]

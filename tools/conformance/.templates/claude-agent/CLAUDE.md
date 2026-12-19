@@ -1,4 +1,4 @@
 # demo
 
-Agent Python (SDK `anthropic`). Lancer : `python main.py "question"`. Tests : `pytest`.
-Les outils ne doivent jamais lire hors du dossier du projet.
+Python agent (`anthropic` SDK). Run: `python main.py "question"`. Tests: `pytest`.
+Tools must never read outside the project folder.

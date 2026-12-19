@@ -4,11 +4,11 @@ import { z } from "zod";
 
 const server = new McpServer({ name: "demo", version: "0.1.0" });
 
-// Un outil = un nom, un schéma d'entrée, une fonction. L'agent décide quand l'appeler.
+// A tool = a name, an input schema, a function. The agent decides when to call it.
 server.tool(
   "word_count",
-  "Compte les mots et les lignes d'un texte",
-  { text: z.string().describe("Texte à analyser") },
+  "Counts the words and lines of a text",
+  { text: z.string().describe("Text to analyze") },
   async ({ text }) => {
     const words = text.trim().split(/\s+/).filter(Boolean).length;
     const lines = text.split("\n").length;

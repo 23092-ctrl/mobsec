@@ -4,7 +4,7 @@
 #include "greeter.hpp"
 
 int main() {
-  assert(app::greet("Ada") == "Bonjour, Ada !");
+  assert(app::greet("Ada") == "Hello, Ada!");
   std::cout << "ok\n";
   return 0;
 }

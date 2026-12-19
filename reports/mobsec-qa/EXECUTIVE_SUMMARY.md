@@ -1,5 +1,8 @@
 # Executive summary: MOBSEC QA round (Dec 19, 2026)
 
+> **Round 2 (same day, later):** IDE, security, a 50-question three-way model evaluation and
+> eight more fixes — see `reports/MOBSEC_*.md` (six reports). This file records round 1 as it was.
+
 **Overall: READY WITH LIMITATIONS**, after the fixes made in this round. Before them, MOBSEC
 was **not ready**: 17 of its 50 labs could not work in the app at all.
 

@@ -11,7 +11,7 @@ questions.tsv: id<TAB>category<TAB>question
 import json, re, subprocess, sys, time
 
 LABELS = ["MOBSEC-SLM", "From the documentation", "D'après la documentation", "What the app checked",
-          "Ce que l'app a vérifié", "Not in the local knowledge base", "Pas dans la base locale"]
+          "Ce que l'application a vérifié", "Ce que l'app a vérifié", "Not in the local knowledge base", "Pas dans la base locale"]
 
 
 def sh(*a):

@@ -7,6 +7,6 @@ import org.junit.jupiter.api.Test;
 class AppTest {
   @Test
   void greets() {
-    assertEquals("Bonjour, Ada !", App.greet("Ada"));
+    assertEquals("Hello, Ada!", App.greet("Ada"));
   }
 }

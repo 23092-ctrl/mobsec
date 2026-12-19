@@ -1,6 +1,13 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:path/path.dart' as p;
+import 'package:path_provider/path_provider.dart';
+import 'package:qr_flutter/qr_flutter.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:xterm/xterm.dart';
 
 import '../l10n.dart';
@@ -11,10 +18,12 @@ import '../ui/home_screen.dart';
 import '../ui/linux_env_screen.dart';
 import '../ui/theme/ide_theme.dart';
 import '../ui/workbench/bottom_panel.dart' show ideTerminalTheme;
+import 'coach_presentation.dart';
 import 'coach_service.dart';
 import 'labs.dart';
 import 'lessons.dart';
 import 'progress.dart';
+import 'receipt.dart';
 import 'toolbox.dart';
 
 String get _lang => appLanguage.value == 'fr' ? 'fr' : 'en';
@@ -375,9 +384,15 @@ class _LabScreenState extends State<LabScreen> {
 
   Future<void> _check() async {
     final lab = widget.lab;
+    // An empty box is not an attempt: it must not count as a wrong flag.
+    if (flag.text.trim().isEmpty) {
+      setState(() => message = tr('Paste the flag first.', 'Colle d\'abord le drapeau.'));
+      return;
+    }
     if (LabManager.instance.checkFlag(lab, flag.text)) {
       final newly = await Progress.instance.solved(lab.id, lab.skills, mode: lab.mode);
-      message = tr('Correct! Lab solved.', 'Correct ! Lab résolu.') + (newly.isEmpty ? '' : '  🏅 ${newly.join(', ')}');
+      final names = achievementNames();
+      message = tr('Correct! Lab solved.', 'Correct ! Lab résolu.') + (newly.isEmpty ? '' : '  🏅 ${newly.map((a) => names[a] ?? a).join(', ')}');
     } else {
       await Progress.instance.wrongFlag(lab.id, lab.skills);
       message = tr('Incorrect flag. Flags look like MOBSEC{...}.', 'Drapeau incorrect. Les drapeaux ont la forme MOBSEC{...}.');
@@ -499,9 +514,27 @@ class _InstallAllLabs extends StatefulWidget {
 class _InstallAllLabsState extends State<_InstallAllLabs> {
   int? done;
 
+  // Labs load after the first build: rebuild when they arrive (this widget is const).
+  @override
+  void initState() {
+    super.initState();
+    LabManager.instance.addListener(_changed);
+  }
+
+  @override
+  void dispose() {
+    LabManager.instance.removeListener(_changed);
+    super.dispose();
+  }
+
+  void _changed() {
+    if (mounted) setState(() {});
+  }
+
   @override
   Widget build(BuildContext context) {
     final m = LabManager.instance;
+    if (m.labs.isEmpty) return const SizedBox.shrink();
     final ready = LinuxEnv.instance.isReady;
     final missing = ready ? m.labs.where((l) => !m.installed(l)).toList() : m.labs;
     return Padding(
@@ -774,11 +807,13 @@ class _CoachTabState extends State<CoachTab> {
 
   Widget _bubble(CoachMessage m) {
     final c = CoachService.instance;
-    final (label, color) = switch (m.source) {
-      'documented' => (tr('From the documentation', 'D\'après la documentation'), Ide.info),
-      'system' => (tr('What the app did', 'Ce qu\'a fait l\'application'), Ide.warning),
-      _ => ('MOBSEC-SLM', Ms.green),
-    };
+    final v = present(source: m.source, text: m.text, docId: m.docId, lang: m.lang);
+    final (label, color) = (v.label, switch (v.kind) {
+      'model' => Ms.green,
+      'documented' => Ide.info,
+      'none' => Ide.textMuted,
+      _ => Ide.warning,
+    });
     return Align(
       alignment: m.user ? Alignment.centerRight : Alignment.centerLeft,
       child: Container(
@@ -792,12 +827,28 @@ class _CoachTabState extends State<CoachTab> {
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           if (!m.user) Padding(padding: const EdgeInsets.only(bottom: 4), child: _chip(label, color)),
-          if (m.call != null)
+          // A rejected answer's function call was not about the question: showing it would only confuse.
+          if (m.call != null && v.kind != 'documented')
             Padding(
               padding: const EdgeInsets.only(bottom: 6),
               child: Text('⚙ ${m.call}', style: const TextStyle(fontFamily: Ide.codeFont, fontSize: 11, color: Ide.textFaint)),
             ),
-          SelectableText(m.text, style: const TextStyle(height: 1.4)),
+          if (m.user) SelectableText(m.text, style: const TextStyle(height: 1.4)),
+          if (!m.user && v.notice != null)
+            Padding(padding: const EdgeInsets.only(bottom: 6), child: Text(v.notice!, style: const TextStyle(fontStyle: FontStyle.italic, color: Ide.textMuted))),
+          if (!m.user && v.text.isNotEmpty)
+            Container(
+              padding: v.kind == 'documented' ? const EdgeInsets.only(left: 8) : EdgeInsets.zero,
+              decoration: v.kind == 'documented' ? const BoxDecoration(border: Border(left: BorderSide(color: Ide.info, width: 2))) : null,
+              child: SelectableText(v.text, style: const TextStyle(height: 1.4)),
+            ),
+          if (!m.user && v.lesson != null)
+            TextButton.icon(
+              onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => LessonScreen(lesson: v.lesson!))),
+              icon: const Icon(Icons.menu_book_outlined, size: 18),
+              // In the answer's language, like the notice above it.
+              label: Text(m.lang == 'fr' ? 'Ouvrir la leçon : ${v.lesson!.title['fr']}' : 'Open the lesson: ${v.lesson!.title['en']}'),
+            ),
           if (m.propose != null) ...[
             const SizedBox(height: 8),
             Row(children: [
@@ -818,18 +869,21 @@ class _CoachTabState extends State<CoachTab> {
 
 // ---- Profile and toolbox ---------------------------------------------------------------------------
 
-class ProfileTab extends StatelessWidget {
-  const ProfileTab({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    final names = {
+/// Achievement ids as the learner reads them.
+Map<String, String> achievementNames() => {
       'first_lesson': tr('First lesson', 'Première leçon'),
       'first_lab': tr('First lab solved', 'Premier lab résolu'),
       'first_unguided': tr('First unguided challenge', 'Premier défi libre'),
       'five_labs': tr('Five labs', 'Cinq labs'),
       'clean_solve': tr('Solved with no hint and no wrong flag', 'Résolu sans indice ni erreur'),
     };
+
+class ProfileTab extends StatelessWidget {
+  const ProfileTab({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final names = achievementNames();
     return ListenableBuilder(
       listenable: Progress.instance,
       builder: (context, _) => ListView(padding: EdgeInsets.only(top: 12, bottom: 12 + MediaQuery.of(context).padding.bottom + 24), children: [
@@ -876,6 +930,15 @@ class ProfileTab extends StatelessWidget {
           Padding(padding: const EdgeInsets.symmetric(horizontal: 16), child: Text(tr('None yet.', 'Aucun pour l\'instant.'), style: const TextStyle(color: Ide.textFaint))),
         for (final a in Progress.instance.achievements) ListTile(leading: const Text('🏅', style: TextStyle(fontSize: 20)), title: Text(names[a] ?? a)),
         _card(
+          onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const VerifyScreen())),
+          child: Row(children: [
+            const Icon(Icons.verified_outlined, color: Ms.green),
+            const SizedBox(width: 12),
+            Expanded(child: Text(tr('Verify: export a learning receipt', 'Vérifier : exporter un reçu d\'apprentissage'))),
+            const Icon(Icons.chevron_right),
+          ]),
+        ),
+        _card(
           onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const ToolboxScreen())),
           child: Row(children: [
             const Icon(Icons.handyman_outlined, color: Ms.green),
@@ -884,6 +947,101 @@ class ProfileTab extends StatelessWidget {
             const Icon(Icons.chevron_right),
           ]),
         ),
+      ]),
+    );
+  }
+}
+
+/// The learning receipt: what was solved, with a SHA-256 over the canonical payload, verifiable
+/// offline by tools/verify_receipt.py. An integrity check, not proof of identity (see receipt.dart).
+class VerifyScreen extends StatefulWidget {
+  const VerifyScreen({super.key});
+  @override
+  State<VerifyScreen> createState() => _VerifyScreenState();
+}
+
+class _VerifyScreenState extends State<VerifyScreen> {
+  /// qr_flutter's largest code (version 40, low correction) holds 2953 bytes.
+  static const qrMaxBytes = 2953;
+  String? status;
+
+  Receipt _receipt() {
+    final pr = Progress.instance;
+    return Receipt.build(
+      device: pr.installId,
+      solvedAt: pr.solvedAt,
+      skills: {for (final e in pr.skill.entries) e.key: (e.value.pKnown, e.value.observations)},
+      hints: pr.hints,
+      wrong: pr.wrong,
+    );
+  }
+
+  String get _fileName => 'mobsec-receipt-${DateTime.now().toUtc().toIso8601String().substring(0, 10)}.json';
+
+  Future<void> _save(Receipt r) async {
+    try {
+      final uri = await FilePicker.saveFile(fileName: _fileName, bytes: Uint8List.fromList(utf8.encode(r.fileJson)), mimeType: 'application/json');
+      setState(() => status = uri == null ? tr('Not saved.', 'Non enregistré.') : tr('Saved.', 'Enregistré.'));
+    } catch (e) {
+      setState(() => status = '$e');
+    }
+  }
+
+  Future<void> _share(Receipt r) async {
+    final f = File(p.join((await getTemporaryDirectory()).path, _fileName));
+    await f.writeAsString(r.fileJson);
+    await SharePlus.instance.share(ShareParams(files: [XFile(f.path, mimeType: 'application/json')], subject: 'MOBSEC receipt'));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final r = _receipt();
+    final bytes = utf8.encode(r.fileJson).length;
+    return Scaffold(
+      backgroundColor: Ide.editor,
+      appBar: AppBar(title: Text(tr('Learning receipt', 'Reçu d\'apprentissage')), backgroundColor: Ide.panel),
+      body: ListView(padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + MediaQuery.of(context).padding.bottom + 24), children: [
+        Text(tr('${r.solvedCount} ${r.solvedCount == 1 ? 'lab' : 'labs'} solved, exported with a SHA-256 of the canonical record. Anyone can check it offline with tools/verify_receipt.py.',
+            '${r.solvedCount} ${r.solvedCount == 1 ? 'lab résolu, exporté' : 'labs résolus, exportés'} avec un SHA-256 de l\'enregistrement canonique. N\'importe qui peut le vérifier hors ligne avec tools/verify_receipt.py.')),
+        const SizedBox(height: 8),
+        Text(
+            tr('It detects any change made after export. It does not prove who made it: without a secret key, someone who edits the receipt can also recompute the hash.',
+                'Il détecte toute modification faite après l\'export. Il ne prouve pas qui l\'a fait : sans clé secrète, qui modifie le reçu peut aussi recalculer l\'empreinte.'),
+            style: const TextStyle(color: Ide.textMuted, fontSize: 12)),
+        const SizedBox(height: 12),
+        Text(tr('SOLVED', 'RÉSOLUS'), style: Ide.label),
+        for (final s in (r.payload['solved'] as List).cast<Map<String, Object>>())
+          Text('${s['id']}  ·  ${DateTime.fromMillisecondsSinceEpoch(s['ts'] as int, isUtc: true).toIso8601String().substring(0, 16)} UTC',
+              style: const TextStyle(fontFamily: Ide.codeFont, fontSize: 12)),
+        if (r.solvedCount == 0) Text(tr('Nothing solved yet.', 'Rien de résolu pour l\'instant.'), style: const TextStyle(color: Ide.textFaint)),
+        const SizedBox(height: 12),
+        Text('SHA-256', style: Ide.label),
+        SelectableText(r.sha256Hex, style: const TextStyle(fontFamily: Ide.codeFont, fontSize: 12)),
+        const SizedBox(height: 16),
+        if (bytes <= qrMaxBytes)
+          Center(child: QrImageView(data: r.fileJson, size: 260, backgroundColor: Colors.white, errorCorrectionLevel: QrErrorCorrectLevel.L))
+        else
+          Text(tr('The receipt ($bytes bytes) is too large for one QR code: save or share the file instead.',
+              'Le reçu ($bytes octets) est trop grand pour un QR code : enregistre ou partage le fichier.'), style: const TextStyle(color: Ide.warning)),
+        const SizedBox(height: 16),
+        Wrap(spacing: 8, runSpacing: 8, children: [
+          FilledButton.icon(
+            style: FilledButton.styleFrom(backgroundColor: Ms.green, foregroundColor: Colors.black),
+            onPressed: () => _save(r),
+            icon: const Icon(Icons.save_alt),
+            label: Text(tr('Save the receipt', 'Enregistrer le reçu')),
+          ),
+          OutlinedButton.icon(onPressed: () => _share(r), icon: const Icon(Icons.share), label: Text(tr('Share', 'Partager'))),
+          OutlinedButton.icon(
+            onPressed: () async {
+              await Clipboard.setData(ClipboardData(text: r.fileJson));
+              setState(() => status = tr('Copied.', 'Copié.'));
+            },
+            icon: const Icon(Icons.copy),
+            label: Text(tr('Copy', 'Copier')),
+          ),
+        ]),
+        if (status != null) Padding(padding: const EdgeInsets.only(top: 8), child: Text(status!, style: const TextStyle(color: Ide.textMuted))),
       ]),
     );
   }

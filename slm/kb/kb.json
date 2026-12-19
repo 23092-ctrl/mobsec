@@ -2474,14 +2474,14 @@
    "kind": "feature",
    "title": "labs",
    "text": {
-    "en": "Labs: Labs lists 21 practice challenges: Linux, crypto, passwords, logs, web, networking and forensics. Open a lab, read its objective, install the tools it lists with one tap, press Start if it has a service, then Open terminal and look for the flag MOBSEC{...}. Everything runs offline on your phone, on 127.0.0.1.",
-    "fr": "Les labs : Labs liste 21 défis d'entraînement : Linux, crypto, mots de passe, journaux, web, réseau et forensique. Ouvre un lab, lis son objectif, installe en un geste les outils qu'il liste, appuie sur Démarrer s'il a un service, puis Ouvrir le terminal et cherche le drapeau MOBSEC{...}. Tout tourne hors ligne sur ton téléphone, sur 127.0.0.1."
+    "en": "Labs: Labs lists 50 practice labs, from level 0 to level 7: Linux, crypto, passwords, logs, web, networking, system security, forensics and reversing. Open a lab, read its objective, install the tools it lists with one tap, press Start if it has a service, then Open terminal and look for the flag MOBSEC{...}. Everything runs offline on your phone, on 127.0.0.1.",
+    "fr": "Les labs : Labs liste 50 labs d'entraînement, du niveau 0 au niveau 7 : Linux, crypto, mots de passe, journaux, web, réseau, sécurité système, forensique et rétro-ingénierie. Ouvre un lab, lis son objectif, installe en un geste les outils qu'il liste, appuie sur Démarrer s'il a un service, puis Ouvrir le terminal et cherche le drapeau MOBSEC{...}. Tout tourne hors ligne sur ton téléphone, sur 127.0.0.1."
    },
    "meta": {
     "topic_en": "labs",
     "topic_fr": "les labs",
-    "answer_en": "Labs lists 21 practice challenges: Linux, crypto, passwords, logs, web, networking and forensics. Open a lab, read its objective, install the tools it lists with one tap, press Start if it has a service, then Open terminal and look for the flag MOBSEC{...}. Everything runs offline on your phone, on 127.0.0.1.",
-    "answer_fr": "Labs liste 21 défis d'entraînement : Linux, crypto, mots de passe, journaux, web, réseau et forensique. Ouvre un lab, lis son objectif, installe en un geste les outils qu'il liste, appuie sur Démarrer s'il a un service, puis Ouvrir le terminal et cherche le drapeau MOBSEC{...}. Tout tourne hors ligne sur ton téléphone, sur 127.0.0.1.",
+    "answer_en": "Labs lists 50 practice labs, from level 0 to level 7: Linux, crypto, passwords, logs, web, networking, system security, forensics and reversing. Open a lab, read its objective, install the tools it lists with one tap, press Start if it has a service, then Open terminal and look for the flag MOBSEC{...}. Everything runs offline on your phone, on 127.0.0.1.",
+    "answer_fr": "Labs liste 50 labs d'entraînement, du niveau 0 au niveau 7 : Linux, crypto, mots de passe, journaux, web, réseau, sécurité système, forensique et rétro-ingénierie. Ouvre un lab, lis son objectif, installe en un geste les outils qu'il liste, appuie sur Démarrer s'il a un service, puis Ouvrir le terminal et cherche le drapeau MOBSEC{...}. Tout tourne hors ligne sur ton téléphone, sur 127.0.0.1.",
     "name_en": "labs",
     "name_fr": "les labs"
    }

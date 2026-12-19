@@ -8,7 +8,13 @@ MOBSEC turns an Android phone into a cybersecurity training station:
 - **Labs:** real hands-on labs that run inside a real Linux (Alpine) on the phone, with
   services on 127.0.0.1, and flags checked offline.
 - **Coach:** **MOBSEC-SLM**, our own small language model, trained from scratch and run on the
-  phone. It explains commands, errors and concepts, and checks your environment.
+  phone. It explains commands, errors and concepts, and checks your environment. Its answers
+  are shown as its own only when the local documentation supports them; otherwise it says it
+  doesn't know and shows the document.
+- **Verify:** a learning receipt (solved labs, skills) with a SHA-256 of a canonical record,
+  which anyone can check offline with `tools/verify_receipt.py`.
+
+How it fits together, what is reused and what was measured: [docs/submission.md](docs/submission.md).
 
 ## What is new, and what is reused
 
@@ -16,25 +22,32 @@ MOBSEC turns an Android phone into a cybersecurity training station:
 |---|---|
 | Linux environment (Alpine under proot), terminal, code editor, workstation | **Reused** from my earlier project [MobCode](https://github.com/23092-ctrl/mobcode) (base written Oct 18–20, 2026), imported unchanged in commit `c0ba6f2` |
 | Model runtime (int8 transformer in Rust) | **Adapted** from my earlier project MajorBacAI |
-| MOBSEC app (Home, Learn, Labs, Coach, Profile, Toolbox), labs, lab manager, flag checking, skill model, coach bridge, MOBSEC-SLM (data, tokenizer, training, evaluation), knowledge base | **New** for SLAY HACKS (Dec 16 onwards) |
+| MOBSEC app (Home, Learn, Labs, Coach, Profile, Toolbox, Verify), labs, lab manager, flag checking, skill model, coach bridge, MOBSEC-SLM (data, tokenizer, training, evaluation), knowledge base, grounding layer, learning receipt and its verifier | **New** for SLAY HACKS (Dec 16 onwards) |
 
 ## MOBSEC-SLM, the coach
 
 - **Architecture:** a decoder-only transformer with **7.47M parameters**, trained from random
   weights on Google Colab (T4). Own 4,096-token vocabulary, context of 384 tokens, int8 on the
-  phone (7.4 MB). [Model card](docs/model-card.md).
+  phone (7.7 MB). The app embeds **run 5** (SHA-256 `b48fd529…7b5845`). [Model card](docs/model-card.md).
 - **What it does:** it reads the documents found by local search
-  ([kb.json](slm/kb/kb.json): 167 documents on tools, commands, errors, concepts and features,
+  ([kb.json](slm/kb/kb.json): 171 documents on tools, commands, errors, concepts and features,
   in English and French). Then it either answers, or asks the app for one of six **read-only**
   functions ([protocol](docs/coach-protocol.md)): tool compatibility, environment status,
   installed tools, current lab, learning progress, documentation search.
 - **The app, not the model, acts.** It runs the function. An installation is only *proposed*;
   it runs through Alpine's package manager after the user confirms, and the app then verifies
   that the command exists.
-- **Grounding check:** before an answer is shown, the app checks that every version, size and
-  package it contains appears in the function result or the documents, and that the answer
-  matches a document. Otherwise the documented facts are shown, labelled "From the
-  documentation". Every answer shows its source.
+- **Grounding** ([grounding.rs](core/slm-runtime/src/grounding.rs)): the model's answer is
+  shown, labelled MOBSEC-SLM, only if:
+  - its versions, sizes and packages appear in the function result or the documents;
+  - a question naming a documented tool, command or concept gets an answer that names it and is
+    supported by *that* document;
+  - install names exist in the tool catalogue;
+  - it has no leftover placeholders.
+
+  Otherwise the learner sees "I can't answer this with certainty yet", followed by the facts
+  the app checked, a verbatim excerpt of the right document with its lesson, or a plain "the
+  local knowledge base has nothing on this". Every message shows its source.
 - **Real facts:** tool availability, versions and sizes come from Alpine 3.24 aarch64's
   official package index. sqlmap, binwalk, hashcat and foremost are not available there, and
   the coach says so.
@@ -47,15 +60,30 @@ end-to-end test):
 - **Run 1** memorised its topics: on unseen ones, its loss rose while the training loss reached 0.
 - **Run 2** added thousands of synthetic entities (real descriptions under invented names), so
   the model has to read the document. Unseen-entity loss went from 8.7 to 0.63.
-- **Run 4** trains on exactly the documents the app's search retrieves. On held-out entities:
-  - correct function call: 94%;
-  - invented package names: 4.7%, caught by the grounding check before display.
+- **Run 4** trained on exactly the documents the app's search retrieves (historical: on its own
+  held-out entities, correct function call 94%, invented package names 4.7%).
+- **Run 5**, the model in the app, adds greetings, plain-language questions about the app and
+  the real lab catalogue. On held-out entities (`slm/runs/r5/eval_report.json`, raw output):
+  - correct function call: 87.2%;
+  - answer F1: 0.475;
+  - invented package names: 7.3%.
+
+  Run 4 and run 5 were evaluated on different held-out sets, so these numbers are not a
+  like-for-like comparison.
+- **What the learner sees**, end to end, with grounding (`slm/runs/r5/e2e_grounded_v5.txt`): on
+  unseen topics, wrong-looking answers shown as the model's fall from 33.0% to 13.0% and shown
+  F1 rises from 0.568 to 0.749; on unseen phrasings, from 22.3% to 17.7% and 0.662 to 0.747,
+  with exact match slightly down (0.570 → 0.557) ([details](docs/model-card.md)).
 
 ## Labs
 
-21 labs, each a `.tar.gz` with its SHA-256 in `app/assets/mobsec/labs.json`. Only the **hash**
-of each flag is stored, never the flag. `labs/verify_labs.py` solves every lab with the real
-tools, the way a student would, and checks the flag: **21/21 solved**.
+50 labs, levels 0 to 7, each a `.tar.gz` with its SHA-256 in `app/assets/mobsec/labs.json`.
+Only the **hash** of each flag is stored, never the flag. `labs/verify_labs.py` solves every lab
+with the real tools, the way a student would, and checks the flag: **50/50 solved**. The table
+lists the first 21; the other 29 (`labs/hero_labs.py`) add Linux users and environment, port
+scanning, Caesar/XOR/salted hashes, a scripting race, SQL and command injection, path
+traversal, forged tokens, scans and split passwords in packet captures, system security (cron,
+history, configs, sudo), incident timelines and three advanced chains.
 
 | Track | Labs | Tools practised |
 |---|---|---|
@@ -89,7 +117,9 @@ python3 slm/build_kb.py                 # knowledge base (needs slm/fetch_apkind
 python3 labs/build_labs.py              # lab archives
 ./tools/build_mobsec_android.sh         # libmobsec_core.so (Rust → Android, NDK)
 cd app && flutter build apk --release --target-platform android-arm64
-cd core && cargo test --workspace       # Rust tests (coach, search, parity, grounding)
+(cd core && cargo test -p slm-runtime -p mobsec-ffi)   # coach, search, parity, grounding, FFI
+(cd core/slm-runtime && cargo test --release --test grounding -- --ignored)   # with the real model
+python3 tools/verify_receipt.py RECEIPT.json            # check an exported learning receipt
 python3 labs/verify_labs.py             # solves all labs with the real tools
 ```
 
@@ -103,7 +133,14 @@ Training: `slm/colab_train.ipynb`, with the bundle from `python3 slm/bundle.py`.
   1024. The labs and the coach take this into account.
 - **The model** is small and domain-specific. Outside its documents it can be wrong, which is
   why the grounding check exists.
+- **The receipt** proves integrity (no change after export), not identity: it has no signature.
 - **Not built yet:** accounts, leaderboards and online lab packs.
-- **Testing:** on-device testing on a real arm64 phone is still to be done.
+- **Testing on hardware:** the Rust core is cross-compiled for arm64 and x86_64 Android.
+  Builds up to 0.3.0 ran on a real arm64 phone (Redmi, Android 15): coach offline, lessons,
+  labs. The current build was tested on an Android emulator (API 34, x86_64, airplane mode):
+  coach, lessons, Labs list, flag checking, Profile, Verify (QR decoded and verified, Save,
+  Share, Copy). The emulator cannot run the arm64 Linux, so the Linux setup, the lab terminal
+  and the 29 newest labs in it are tested on a desktop only (`verify_labs.py`), not yet on a
+  phone.
 
 MIT licence. MobCode's third-party components keep their licences (proot: GPL-2.0).

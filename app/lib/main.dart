@@ -18,11 +18,11 @@ Future<void> main() async {
   );
   await loadLanguage();
   await AppServices.init();
-  runApp(const MobCodeApp());
+  runApp(const MobsecApp());
 }
 
-class MobCodeApp extends StatelessWidget {
-  const MobCodeApp({super.key});
+class MobsecApp extends StatelessWidget {
+  const MobsecApp({super.key});
 
   @override
   Widget build(BuildContext context) {

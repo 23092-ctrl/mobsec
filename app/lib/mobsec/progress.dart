@@ -51,7 +51,11 @@ class Progress extends ChangeNotifier {
   Progress._();
   static final instance = Progress._();
 
-  static const skills = ['linux', 'permissions', 'crypto', 'logs', 'web', 'http', 'networking', 'forensics'];
+  /// Every skill a lab trains (labs.json); one missing here would never be tracked.
+  static const skills = [
+    'linux', 'permissions', 'crypto', 'passwords', 'logs', 'web', 'http', 'sqli', 'networking', 'forensics',
+    'privesc', 'programming', 'reversing',
+  ];
 
   final Map<String, Bkt> skill = {for (final s in skills) s: Bkt()};
   final Map<String, int> solvedAt = {}; // lab id → epoch ms
@@ -61,6 +65,10 @@ class Progress extends ChangeNotifier {
   final Set<String> achievements = {};
   CurrentLab? currentLab;
 
+  /// A random identifier made on first use for this install (never a hardware or account id),
+  /// written into learning receipts so two receipts from the same install can be matched.
+  String installId = '';
+
   /// Labs in catalogue order (set by the lab manager): id, title, skills, level.
   List<(String, String, List<String>, int)> catalogue = [];
 
@@ -69,7 +77,11 @@ class Progress extends ChangeNotifier {
   Future<void> load() async {
     final dir = await getApplicationSupportDirectory();
     _file = File(p.join(dir.path, 'mobsec', 'progress.json'));
-    if (!await _file.exists()) return;
+    if (!await _file.exists()) {
+      installId = _newInstallId();
+      await _save();
+      return;
+    }
     try {
       final j = jsonDecode(await _file.readAsString()) as Map<String, dynamic>;
       (j['skills'] as Map<String, dynamic>? ?? {}).forEach((k, v) => skill[k] = Bkt.fromJson(v as Map<String, dynamic>));
@@ -78,7 +90,17 @@ class Progress extends ChangeNotifier {
       (j['hints'] as Map<String, dynamic>? ?? {}).forEach((k, v) => hints[k] = v as int);
       lessons.addAll((j['lessons'] as List? ?? []).cast<String>());
       achievements.addAll((j['achievements'] as List? ?? []).cast<String>());
+      installId = j['install_id'] as String? ?? '';
     } catch (_) {}
+    if (!RegExp(r'^[0-9a-f]{32}$').hasMatch(installId)) {
+      installId = _newInstallId();
+      await _save();
+    }
+  }
+
+  static String _newInstallId() {
+    final r = Random.secure();
+    return List.generate(16, (_) => r.nextInt(256).toRadixString(16).padLeft(2, '0')).join();
   }
 
   Future<void> _save() async {
@@ -90,6 +112,7 @@ class Progress extends ChangeNotifier {
       'hints': hints,
       'lessons': lessons.toList(),
       'achievements': achievements.toList(),
+      'install_id': installId,
     }));
     notifyListeners();
   }
@@ -140,11 +163,29 @@ class Progress extends ChangeNotifier {
   /// The weakest skill (lowest mastery among skills with labs left), and the next unsolved lab
   /// that trains it, easiest first.
   ProgressSummary summary() {
-    final open = catalogue.where((c) => !solvedAt.containsKey(c.$1)).toList()..sort((a, b) => a.$4.compareTo(b.$4));
-    if (open.isEmpty) return ProgressSummary(solvedAt.length, 'none', 'none', 'All labs solved');
-    final candidates = {for (final c in open) ...c.$3};
-    final weakest = (candidates.toList()..sort((a, b) => (skill[a]?.pKnown ?? 0).compareTo(skill[b]?.pKnown ?? 0))).first;
-    final next = open.firstWhere((c) => c.$3.contains(weakest));
+    if (catalogue.every((c) => solvedAt.containsKey(c.$1))) return ProgressSummary(solvedAt.length, 'none', 'none', 'All labs solved');
+    // Ties (a new learner has the same prior everywhere) go to the skill with the easiest open
+    // lab, so a beginner starts at level 0, not at an arbitrary skill.
+    // Remaining ties: catalogue order, so the choice never depends on the sort's stability.
+    final easiest = <String, (int, int)>{};
+    for (final (i, c) in catalogue.indexed) {
+      if (solvedAt.containsKey(c.$1)) continue;
+      for (final s in c.$3) {
+        final e = easiest[s];
+        if (e == null || c.$4 < e.$1) easiest[s] = (c.$4, i);
+      }
+    }
+    final weakest = (easiest.keys.toList()
+          ..sort((a, b) {
+            final byMastery = (skill[a]?.pKnown ?? Bkt.pInit).compareTo(skill[b]?.pKnown ?? Bkt.pInit);
+            if (byMastery != 0) return byMastery;
+            final (la, ia) = easiest[a]!;
+            final (lb, ib) = easiest[b]!;
+            return la != lb ? la.compareTo(lb) : ia.compareTo(ib);
+          }))
+        .first;
+    // The easiest open lab for that skill, first in catalogue order among equals.
+    final next = catalogue[easiest[weakest]!.$2];
     return ProgressSummary(solvedAt.length, weakest, next.$1, next.$2);
   }
 }

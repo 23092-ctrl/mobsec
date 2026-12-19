@@ -42,6 +42,9 @@ class LabManager extends ChangeNotifier {
     final j = jsonDecode(await rootBundle.loadString('assets/mobsec/labs.json')) as Map<String, dynamic>;
     labs = [for (final l in j['labs'] as List) Lab(l as Map<String, dynamic>)];
     Progress.instance.catalogue = [for (final l in labs) (l.id, l.title('en'), l.skills, l.level)];
+    // The Labs tab may already be on screen, empty: it rebuilds only when told.
+    notifyListeners();
+    Progress.instance.notifyListeners();
   }
 
   Lab? byId(String id) => labs.where((l) => l.id == id).firstOrNull;

@@ -231,6 +231,9 @@ CompileFlags:
 
   /// proot invocation running [command] with `sh -lc` in [cwd].
   WrappedCommand wrap(String? command, {required String cwd, Map<String, String> env = const {}}) {
+    // A directory inside the rootfs has a different path inside Linux
+    // (<rootfs>/root/labs/x → /root/labs/x).
+    if (p.isWithin(rootfs, cwd)) cwd = '/${p.relative(cwd, from: rootfs)}';
     final args = <String>[
       '--kill-on-exit',
       '--link2symlink',

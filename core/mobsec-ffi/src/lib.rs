@@ -6,7 +6,8 @@
 //! `ms_coach_begin` returns either the answer or the function to run; the app runs it and
 //! passes its `key=value` result to `ms_coach_finish`.
 
-use slm_runtime::coach::{self, Begin, Reply, Shown, Turn};
+use slm_runtime::coach::{self, Begin, Reply, Turn};
+use slm_runtime::grounding::{Evidence, Verdict, decide};
 use slm_runtime::retrieve::{Doc, Index, fill_error};
 use slm_runtime::{Model, State};
 use std::ffi::{CStr, CString, c_char};
@@ -16,7 +17,10 @@ struct Coach {
     model: Model,
     state: State,
     kb: Vec<(String, Index, Vec<(String, String)>)>, // lang, index, (id, error template)
-    pending: Option<(String, String, Vec<u32>, Vec<String>, String)>, // name, arg, ids, docs, lang
+    pending: Option<(String, String, Vec<u32>, Vec<Evidence>, String, String)>, // name, arg, ids, docs, lang, user
+    /// Tool and package names of the catalogue (tools.tsv) and the knowledge base's titles:
+    /// the only names an answer may tell the user to install.
+    known: std::collections::HashSet<String>,
 }
 
 static COACH: Mutex<Option<Coach>> = Mutex::new(None);
@@ -112,12 +116,18 @@ pub fn facts(result: &str, lang: &str) -> String {
     result.to_string()
 }
 
-fn reply_json(r: &Reply, docs: &[String], lang: &str) -> String {
-    let shown = coach::check(r, docs, &|res: &str| facts(res, lang));
-    let (text, source) = match shown {
-        Shown::Model(t) => (t, "model"),
-        Shown::Documented(t) => (t, "documented"),
+/// The answer envelope. `source`: "model" (the model's answer passed every check),
+/// "app" (facts from the function the app ran), "documented" (a verbatim excerpt of `doc_id`),
+/// "none" (nothing reliable: the knowledge base has no document for this; `text` is empty).
+fn reply_json(r: &Reply, docs: &[Evidence], user: &str, lang: &str, known: &std::collections::HashSet<String>) -> String {
+    let verdict = decide(r, docs, user, &|n: &str| known.contains(&n.to_lowercase()), &|res: &str| facts(res, lang));
+    let (text, source, doc_id) = match verdict {
+        Verdict::Model(t) => (t, "model", None),
+        Verdict::Facts(t) => (t, "app", None),
+        Verdict::Documented { id, excerpt } => (excerpt, "documented", Some(id)),
+        Verdict::Unknown => (String::new(), "none", None),
     };
+    let doc_id = doc_id.map(|d| esc(&d)).unwrap_or_else(|| "null".into());
     let call = match &r.call {
         Some((n, a, res)) => format!("{{\"name\":{},\"arg\":{},\"result\":{}}}", esc(n), esc(a), esc(res)),
         None => "null".into(),
@@ -127,9 +137,9 @@ fn reply_json(r: &Reply, docs: &[String], lang: &str) -> String {
         _ => "null".into(),
     };
     format!(
-        "{{\"done\":true,\"text\":{},\"source\":\"{source}\",\"call\":{call},\"propose\":{propose},\"docs\":[{}]}}",
+        "{{\"done\":true,\"text\":{},\"source\":\"{source}\",\"doc_id\":{doc_id},\"call\":{call},\"propose\":{propose},\"docs\":[{}]}}",
         esc(&text),
-        docs.iter().map(|d| esc(d)).collect::<Vec<_>>().join(",")
+        docs.iter().map(|d| esc(&d.text)).collect::<Vec<_>>().join(",")
     )
 }
 
@@ -144,13 +154,25 @@ pub unsafe extern "C" fn ms_init(model_path: *const c_char, kb_dir: *const c_cha
         let bytes = std::fs::read(&mp).map_err(|e| format!("model: {e}"))?;
         let model = Model::load(&bytes).map_err(|e| format!("model: {e}"))?;
         let mut kb = vec![];
+        let mut known = std::collections::HashSet::new();
         for lang in ["en", "fr"] {
             let (idx, t) = load_kb(&dir, lang)?;
+            for line in std::fs::read_to_string(format!("{dir}/kb_{lang}.tsv")).unwrap_or_default().lines() {
+                if let Some(title) = line.split('\t').nth(1) {
+                    known.insert(title.to_lowercase());
+                }
+            }
             kb.push((lang.to_string(), idx, t));
+        }
+        // The tool catalogue; missing in old installs, where only the KB titles are known.
+        for line in std::fs::read_to_string(format!("{dir}/tools.tsv")).unwrap_or_default().lines().skip(1) {
+            for c in line.split('\t').take(2) {
+                known.insert(c.to_lowercase());
+            }
         }
         let state = State::new(&model);
         let info = format!("{{\"layers\":{},\"d\":{},\"ctx\":{},\"vocab\":{}}}", model.cfg.layers, model.cfg.d, model.cfg.ctx, model.cfg.vocab);
-        *COACH.lock().unwrap() = Some(Coach { model, state, kb, pending: None });
+        *COACH.lock().unwrap() = Some(Coach { model, state, kb, pending: None, known });
         Ok(info)
     })())
 }
@@ -166,20 +188,22 @@ pub unsafe extern "C" fn ms_coach_begin(lang: *const c_char, ctx: *const c_char,
     out((|| {
         let c = g.as_mut().ok_or("coach not initialised")?;
         let (_, idx, tmpl) = c.kb.iter().find(|k| k.0 == lang).or(c.kb.first()).ok_or("no knowledge base")?;
-        let docs: Vec<String> = idx
+        let docs: Vec<Evidence> = idx
             .relevant(&user, 2, MIN_SCORE)
             .iter()
             .map(|d| {
                 let t = tmpl.iter().find(|t| t.0 == d.id).map(|t| t.1.as_str()).unwrap_or("");
-                if t.is_empty() { d.text.clone() } else { fill_error(t, &d.text, &user) }
+                let text = if t.is_empty() { d.text.clone() } else { fill_error(t, &d.text, &user) };
+                Evidence { id: d.id.clone(), title: d.title.clone(), text }
             })
             .collect();
-        let turn = Turn { ctx: &ctx, docs: &docs, user: &user };
+        let texts: Vec<String> = docs.iter().map(|d| d.text.clone()).collect();
+        let turn = Turn { ctx: &ctx, docs: &texts, user: &user };
         match coach::begin(&c.model, &mut c.state, &turn) {
-            Begin::Answer(r) => Ok(reply_json(&r, &docs, &lang)),
+            Begin::Answer(r) => Ok(reply_json(&r, &docs, &user, &lang, &c.known)),
             Begin::Call { name, arg, pending } => {
                 let j = format!("{{\"done\":false,\"call\":{{\"name\":{},\"arg\":{}}}}}", esc(&name), esc(&arg));
-                c.pending = Some((name, arg, pending, docs, lang.clone()));
+                c.pending = Some((name, arg, pending, docs, lang.clone(), user.clone()));
                 Ok(j)
             }
         }
@@ -196,9 +220,9 @@ pub unsafe extern "C" fn ms_coach_finish(result: *const c_char) -> *mut c_char {
     let mut g = COACH.lock().unwrap();
     out((|| {
         let c = g.as_mut().ok_or("coach not initialised")?;
-        let (name, a, ids, docs, lang) = c.pending.take().ok_or("no pending call")?;
+        let (name, a, ids, docs, lang, user) = c.pending.take().ok_or("no pending call")?;
         let r = coach::finish(&c.model, &mut c.state, &name, &a, ids, &result);
-        Ok(reply_json(&r, &docs, &lang))
+        Ok(reply_json(&r, &docs, &user, &lang, &c.known))
     })())
 }
 
@@ -255,5 +279,17 @@ mod tests {
         assert!(r.starts_with("{\"ok\":true"), "{r}");
         let found = unsafe { CStr::from_ptr(ms_search(c"en".as_ptr(), c"nmap".as_ptr(), 1)) }.to_string_lossy().into_owned();
         assert!(found.contains("tool:nmap"), "{found}");
+        // The tiny fixture model writes nonsense: the envelope must never present it as the
+        // model's answer; a question about a documented command gets that command's excerpt.
+        let r = unsafe { CStr::from_ptr(ms_coach_begin(c"fr".as_ptr(), c"screen=coach lang=fr online=no lab=none".as_ptr(), c"que fait cat ?".as_ptr())) }
+            .to_string_lossy()
+            .into_owned();
+        let r = if r.contains("\"done\":false") {
+            unsafe { CStr::from_ptr(ms_coach_finish(c"error=unexpected_call".as_ptr())) }.to_string_lossy().into_owned()
+        } else {
+            r
+        };
+        assert!(r.contains("\"source\":\"documented\"") && r.contains("\"doc_id\":\"cmd:cat\""), "{r}");
+        assert!(r.contains("cat affiche le contenu de fichiers"), "{r}");
     }
 }

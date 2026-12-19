@@ -15,13 +15,18 @@ import 'toolbox.dart';
 class CoachMessage {
   final bool user;
   final String text;
-  /// "model" (the model's checked answer), "documented" (facts shown because the model's
-  /// answer failed a check), "system" (what the app did, e.g. an installation result).
+  /// "model" (the model's answer, which passed every grounding check), "documented" (a
+  /// verbatim excerpt of [docId], shown because the answer was rejected), "app" (facts from the
+  /// function the app ran), "none" (nothing reliable to show), "system" (what the app did,
+  /// e.g. an installation result). See coach_presentation.dart.
   final String source;
+  final String? docId;
+  /// The language the coach answered in (the question's).
+  final String lang;
   final String? call; // "check_tool_compatibility nmap → tool=…"
   String? propose; // "install nmap" until the user answers
   final List<String> docs;
-  CoachMessage({required this.user, required this.text, this.source = 'model', this.call, this.propose, this.docs = const []});
+  CoachMessage({required this.user, required this.text, this.source = 'system', this.docId, this.lang = 'en', this.call, this.propose, this.docs = const []});
 }
 
 /// MOBSEC's offline coach: MOBSEC-SLM (trained from scratch, int8, run by core/mobsec-ffi) with
@@ -40,7 +45,7 @@ class CoachService extends ChangeNotifier {
     try {
       final dir = Directory(p.join((await getApplicationSupportDirectory()).path, 'mobsec', 'coach'));
       await dir.create(recursive: true);
-      for (final f in ['mobsec-slm.mbai', 'kb_en.tsv', 'kb_fr.tsv']) {
+      for (final f in ['mobsec-slm.mbai', 'kb_en.tsv', 'kb_fr.tsv', 'tools.tsv']) {
         final data = await rootBundle.load('assets/mobsec/$f');
         final out = File(p.join(dir.path, f));
         if (!await out.exists() || await out.length() != data.lengthInBytes) {
@@ -88,6 +93,8 @@ class CoachService extends ChangeNotifier {
         user: false,
         text: r['text'] as String,
         source: r['source'] as String,
+        docId: r['doc_id'] as String?,
+        lang: lang,
         call: callText,
         propose: propose,
         docs: (r['docs'] as List).cast<String>(),

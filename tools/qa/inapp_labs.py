@@ -65,7 +65,8 @@ def main():
         adb(f"chcon -hR {ctx} {BASE}")
 
     # A pristine copy of every lab, taken from what the app installed (reset between labs).
-    proot("[ -d /root/.labs-pristine ] || cp -a /root/labs /root/.labs-pristine")
+    # Per lab: a lab installed after the first run (new catalogue entries) gets its copy too.
+    proot("mkdir -p /root/.labs-pristine && for d in /root/labs/*/; do n=$(basename $d); [ -d /root/.labs-pristine/$n ] || cp -a $d /root/.labs-pristine/$n; done")
     rows, ok = [], 0
     for lab in CAT:
         i = lab["id"]

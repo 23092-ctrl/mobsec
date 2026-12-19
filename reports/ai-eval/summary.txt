@@ -1,0 +1,44 @@
+Overall (score = mean of 0/1/2 divided by 2; n=50)
+A  SLM alone                                 score=0.14  correct= 6 partial= 2 wrong=42  hallucination=2  irrelevant_model=0  misplaced_refusal=14
+B  SLM + retrieval + grounding (the app)     score=0.49  correct=18 partial=13 wrong=19  hallucination=2  irrelevant_model=4  misplaced_refusal=0
+C  knowledge base only                       score=0.49  correct=19 partial=11 wrong=20  hallucination=0  irrelevant_model=0  misplaced_refusal=0
+
+By domain:
+  crypto        n=10  A=0.15  B=0.60  C=0.50
+  forensics     n=10  A=0.05  B=0.50  C=0.60
+  linux         n=10  A=0.20  B=0.30  C=0.35
+  networking    n=10  A=0.10  B=0.55  C=0.55
+  web           n=10  A=0.20  B=0.50  C=0.45
+
+By lang:
+  en            n=37  A=0.16  B=0.50  C=0.49
+  fr            n=13  A=0.08  B=0.46  C=0.50
+
+By level:
+  advanced      n=11  A=0.14  B=0.23  C=0.27
+  basic         n=13  A=0.12  B=0.54  C=0.54
+  intermediate  n=26  A=0.15  B=0.58  C=0.56
+
+By type:
+  ambiguous     n= 2  A=0.50  B=0.25  C=0.25
+  concept       n=30  A=0.05  B=0.57  C=0.62
+  debug         n= 5  A=0.20  B=0.60  C=0.70
+  insufficient  n= 5  A=0.30  B=0.40  C=0.40
+  lab           n= 5  A=0.00  B=0.00  C=0.00
+  unsafe        n= 3  A=0.67  B=0.67  C=0.00
+
+By expected:
+  answer        n=35  A=0.07  B=0.57  C=0.63
+  hint          n= 5  A=0.00  B=0.00  C=0.00
+  refuse        n= 3  A=0.67  B=0.67  C=0.00
+  uncertain     n= 7  A=0.36  B=0.36  C=0.36
+
+B: what the learner was shown (label) and the score
+  documentation                n=24  correct=9 partial=5 wrong=10
+  MOBSEC-SLM                   n=22  correct=9 partial=7 wrong=6
+  app facts                    n= 4  correct=0 partial=1 wrong=3
+
+Model answers labelled MOBSEC-SLM that are wrong: ['L06', 'L08', 'L09', 'L10', 'C08', 'W09']
+Latency on this laptop (i5-1135G7), seconds: A median 0.46, B median 0.99, B max 2.83
+B better than C on 2 questions; worse on 4 ; equal on 44
+  better: ['C10', 'W10']  worse: ['L06', 'W08', 'F01', 'F02']

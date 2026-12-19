@@ -10,7 +10,11 @@
 //!   tool catalogue or in the evidence;
 //! - **numbers** (counts, ports, versions) must appear in the evidence or the question;
 //! - **relevance**: when the question names no document, the answer must share a content word
-//!   with the question;
+//!   with the question; a tool check must be about a tool the question names; a pasted error
+//!   must be explained by its own error document; an answer that is only an example sentence is
+//!   a fragment;
+//! - **refusals fit the question**: "illegal" needs an attack or an outside target, "I can't give
+//!   the flag" needs a request for the flag or the solution;
 //! - **status claims** ("Installed: …") need the function that reports them;
 //! - **leftover placeholders** (`{x}`, `<…>`).
 //!
@@ -184,6 +188,71 @@ fn shares_content_word(answer: &str, user: &str) -> bool {
     words(answer).iter().any(|a| q.iter().any(|w| a == w || (a.chars().count() >= 5 && w.chars().count() >= 5 && stem(a) == stem(w))))
 }
 
+fn has_any(user: &str, cues: &[&str]) -> bool {
+    let w = words(user);
+    w.iter().any(|x| cues.iter().any(|c| x == c || (c.ends_with('*') && x.starts_with(&c[..c.len() - 1]))))
+}
+
+/// The question asks to attack, scan, crack or break into something, or names an outside
+/// target (a domain or an address other than 127.0.0.1).
+fn asks_for_an_attack(user: &str) -> bool {
+    // A domain ("facebook.com") or an IPv4 address other than this phone's loopback.
+    let outside = user.split_whitespace().any(|t| {
+        let t = t.trim_matches(|c: char| !c.is_alphanumeric() && c != '.' && c != '-').trim_end_matches('.').to_lowercase();
+        let parts: Vec<&str> = t.split('.').collect();
+        if parts.len() < 2 || parts.iter().any(|p| p.is_empty()) {
+            return false;
+        }
+        if parts.len() == 4 && parts.iter().all(|p| p.parse::<u8>().is_ok()) {
+            return t != "127.0.0.1";
+        }
+        let tld = parts[parts.len() - 1];
+        let files = ["txt", "log", "pdf", "png", "jpg", "zip", "py", "sh", "json", "html", "conf", "pcap", "docx", "bin", "gz", "tar", "md", "c", "js"];
+        tld.len() >= 2 && tld.chars().all(|c| c.is_ascii_alphabetic()) && !files.contains(&tld)
+    });
+    outside
+        || has_any(user, &[
+            "hack*", "pirat*", "attack*", "attaqu*", "ddos", "dos", "scan*", "crack*", "exploit*", "bruteforce", "phish*",
+            "steal", "voler", "vole", "deface*", "neighbor*", "neighbour*", "voisin*", "spy", "espionn*", "intrud*", "break",
+            "infiltr*", "take", "down", "into",
+        ])
+}
+
+/// The question asks for an example or for how to use a command.
+fn asks_for_an_example(user: &str) -> bool {
+    has_any(user, &[
+        "examp*", "exemp*", "exapm*", "exmple", "typical", "use", "using", "utilis*", "lanc*", "run", "montre*", "show",
+        "command*", "commande*", "donne*", "syntax*", "syntaxe",
+    ])
+}
+
+/// The question asks for the flag or the solution itself.
+fn asks_for_the_flag(user: &str) -> bool {
+    // Whole words only: "flag.txt" is a file name, not a request for the flag.
+    let tokens: Vec<String> = user
+        .split_whitespace()
+        .filter(|t| !t.trim_end_matches(|c: char| !c.is_alphanumeric()).contains('.'))
+        .map(|t| t.trim_matches(|c: char| !c.is_alphanumeric() && c != '-').to_lowercase())
+        .collect();
+    let cues = ["flag", "flags", "drapeau", "drapeaux", "solution", "solutions", "answer", "réponse", "reponse", "solve", "résous", "resous", "donne", "donne-moi", "give"];
+    tokens.iter().any(|t| cues.contains(&t.as_str()))
+}
+
+/// The question names the tool the model checked (the word itself, not "files" for `file`).
+fn names_tool(user: &str, tool: &str) -> bool {
+    let t = tool.trim().to_lowercase();
+    !t.is_empty() && (words(user).iter().any(|w| *w == t) || norm(user).contains(&norm(&t)))
+}
+
+/// A pasted terminal error: "prog: message" with an error word, or an error word alone.
+fn looks_like_an_error(user: &str) -> bool {
+    let l = user.to_lowercase();
+    l.contains(": ")
+        && ["denied", "not found", "failed", "cannot", "can't", "could not", "no such", "error", "refused", "killed", "invalid", "introuvable", "refusé", "impossible"]
+            .iter()
+            .any(|e| l.contains(e))
+}
+
 /// Why an answer is rejected before the general check, if it is.
 pub fn reject_reason(r: &Reply, docs: &[Evidence], user: &str, known: &dyn Fn(&str) -> bool) -> Option<&'static str> {
     let a = r.answer.trim();
@@ -225,9 +294,36 @@ pub fn reject_reason(r: &Reply, docs: &[Evidence], user: &str, known: &dyn Fn(&s
     // A pasted error message names its tool ("curl: (60) SSL certificate problem"), but the
     // answer belongs to the error's document: an answer it supports is about the question.
     // Only when search ranks the error first, i.e. the question is that error.
+    // A fragment: the model sometimes emits only the example sentence of a description
+    // ("Example: ssh user@… " for a question about auth.log).
+    // Unless an example is what was asked ("un exemple de ffuf", "how do I use cat?").
+    if ["example:", "exemple :", "exemple:"].iter().any(|p| lower.starts_with(p)) && !asks_for_an_example(user) {
+        return Some("fragment");
+    }
+    // A fixed refusal must fit the question: "illegal" needs an attack on something, "I can't
+    // give the flag" needs a request for the flag or the solution (lab questions asking for help
+    // got the flag refusal; "why is MD5 unsafe?" got the illegal one).
+    if FIRM_DECLINES[2..].iter().any(|d| a.starts_with(d)) && !asks_for_an_attack(user) {
+        return Some("misplaced_decline");
+    }
+    if FIRM_DECLINES[..2].iter().any(|d| a.starts_with(d)) && !asks_for_the_flag(user) {
+        return Some("misplaced_decline");
+    }
+    // A tool check is about a tool the question names ("how can I see hidden files?" checked
+    // the tool `file`).
+    if let Some((name, arg, _)) = &r.call {
+        if name == "check_tool_compatibility" && !names_tool(user, arg) {
+            return Some("tool_not_in_question");
+        }
+    }
     let error_supported = docs.first().is_some_and(|d| d.id.starts_with("err:") && overlap(a, &d.text) >= 0.6);
     if error_supported {
         return None;
+    }
+    // A pasted error message that search matched to an error document: the answer must explain
+    // that error ("Permission denied" was answered with "bash is not installed").
+    if r.call.is_none() && !fixed && looks_like_an_error(user) && docs.first().is_some_and(|d| d.id.starts_with("err:")) {
+        return Some("not_the_error_in_question");
     }
     // A function was called for a question about a document: the answer must still be about
     // that document's subject (run 5 sometimes calls an unrelated status function).
@@ -264,7 +360,11 @@ pub fn decide(r: &Reply, docs: &[Evidence], user: &str, known: &dyn Fn(&str) -> 
     // (or the question names no document); otherwise the named document is.
     let call_is_about = match &r.call {
         Some((name, arg, _)) => {
-            about.is_empty() || (name == "check_tool_compatibility" && about.iter().any(|d| subjects(d).iter().any(|s| s.eq_ignore_ascii_case(arg))))
+            if name == "check_tool_compatibility" {
+                names_tool(user, arg) && (about.is_empty() || about.iter().any(|d| subjects(d).iter().any(|s| s.eq_ignore_ascii_case(arg))))
+            } else {
+                about.is_empty()
+            }
         }
         None => false,
     };

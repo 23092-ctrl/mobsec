@@ -32,6 +32,11 @@
        fixed declines, which name 127.0.0.1, are exempt;
      - when the question names no document, the answer shares a content word with the
        question (found on the emulator: "what is robots.txt" got mv's description);
+     - a tool check is about a tool the question names; a pasted error is explained by its own
+       error document; an answer that is only an example sentence is rejected unless an
+       example was asked;
+     - the fixed refusals fit the question: "illegal" needs an attack or an outside target,
+       "I can't give the flag" needs a request for the flag or the solution;
      - status claims ("Installed: …") come with the function that reports them;
      - no leftover placeholders;
    - otherwise the learner sees, with an explicit "I can't answer this with certainty yet":
@@ -114,7 +119,13 @@ Development history, all runs kept in `slm/runs/r5/`:
 - `e2e_grounded_v5.txt`: both fixed; the package-name check no longer reads French words
   ("paquet nommé …", "du paquet diffère") as package names;
 - `e2e_grounded_v6.txt`: adds the relevance rule. Identical to v5 on all 608 questions (none
-  triggers it); it fixes the on-device case it was written for. This is the current version.
+  triggers it); it fixes the on-device case it was written for;
+- `e2e_grounded_v7.txt`: four rules from the 50-question evaluation; it also rejected 43 good
+  example answers;
+- `e2e_grounded_v8.txt`: the example rule refined. Versus v6: wrong answers shown as the model's
+  13.0 → 7.7 % (unseen topics) and 17.7 → 14.0 % (unseen phrasings), correct model answers kept
+  (22.3 → 22.3 %, 56.0 → 55.7 %), F1 0.749 → 0.766 and 0.747 → 0.749. **Current version.**
+  Independent 50-question, three-condition evaluation: `reports/MOBSEC_AI_EVALUATION.md`.
 
 The knowledge base's description of the labs was corrected from 21 to 50 labs between v3 and v4
 (`slm/kb/features.py`); the model itself is unchanged.

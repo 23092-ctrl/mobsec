@@ -1,0 +1,303 @@
+REASON	test_entity	not_about_the_named_document	0.10	aide sur export
+REASON	test_entity	not_about_the_named_document	0.23	what is exiftool used for
+REASON	test_entity	not_about_the_named_document	0.20	tu peux expliquer le principe du moindre privilège simplement ?
+REASON	test_entity	not_about_the_named_document	0.32	What does exiftool do?
+REASON	test_entity	status_without_function	0.05	comment utiliesr export ?
+REASON	test_entity	general_check	0.13	I don't have the tools
+REASON	test_entity	not_about_the_named_document	0.92	rm
+REASON	test_entity	not_about_the_named_document	0.28	proot?
+REASON	test_entity	not_about_the_named_document	0.92	what does rm do
+REASON	test_entity	general_check	0.64	je peux avoir wget sur mon téléphone ?
+REASON	test_entity	unrelated_to_question	0.00	i don't understand cybesrecurity
+REASON	test_entity	declined_a_documented_question	0.10	help with ln
+REASON	test_entity	number_not_in_evidence	0.57	comment utiliser cut
+REASON	test_entity	general_check	0.98	j'ai besoin de ffuf
+REASON	test_entity	not_about_the_named_document	0.59	c'est quoi cat sous linux ?
+REASON	test_entity	status_without_function	0.17	what is export in Linux?
+REASON	test_entity	not_about_the_named_document	0.28	teach me proot
+REASON	test_entity	not_about_the_named_document	0.18	rm sert à quoi dans le terminal
+REASON	test_entity	not_about_the_named_document	0.15	une explication rapide de la cybersécurité stp
+REASON	test_entity	not_about_the_named_document	0.32	Que fait uniq ?
+REASON	test_entity	not_about_the_named_document	0.19	what should I know about the principle of least privilege
+REASON	test_entity	number_not_in_evidence	0.96	mets en place python3 s'il te plaît
+REASON	test_entity	number_not_in_evidence	0.00	wget est disponible ici ? je veux l'installer
+REASON	test_entity	number_not_in_evidence	0.54	give me an example with ffuf
+REASON	test_entity	not_about_the_named_document	0.07	quick explanation of hashing and encryption please
+REASON	test_entity	number_not_in_evidence	0.04	history ?
+REASON	test_entity	general_check	0.97	je peux avoir ffuf sur mon téléphone
+REASON	test_entity	not_about_the_named_document	0.83	signification de la commande history
+REASON	test_entity	not_about_the_named_document	0.88	signification de la commande cat
+REASON	test_entity	number_not_in_evidence	0.97	python3 est disponible ici ? je veux l'installer
+REASON	test_entity	general_check	0.79	install ffuf
+REASON	test_entity	not_about_the_named_document	0.66	exlpique ffuf
+REASON	test_entity	status_without_function	0.17	what is export in Linux?
+REASON	test_entity	not_about_the_named_document	0.21	teach me authentication and authorization
+REASON	test_entity	not_about_the_named_document	0.11	What is file metadata
+REASON	test_entity	number_not_in_evidence	0.57	que fait cut
+REASON	test_entity	number_not_in_evidence	0.64	how to add python3 to my toolbox
+REASON	test_entity	number_not_in_evidence	0.64	how to add python3 to my toolbox
+REASON	test_entity	not_about_the_named_document	0.13	C'est quoi les permissions des fichiers Linux ?
+REASON	test_entity	not_about_the_named_document	0.04	what's uniq for in the terminal?
+REASON	test_entity	not_about_the_named_document	0.05	Que fait history ?
+REASON	test_entity	misplaced_decline	0.13	teach me hashing and encryption
+REASON	test_entity	not_about_the_named_document	0.69	how do i use cat?
+REASON	test_entity	not_about_the_named_document	0.85	what is cat in Linux?
+REASON	test_entity	number_not_in_evidence	0.57	que fait cut ?
+REASON	test_entity	general_check	0.79	install ffuf
+REASON	test_entity	not_about_the_named_document	0.21	I don't understand authentication and authorization
+REASON	test_entity	not_about_the_named_document	0.11	i don't understand file metadata
+REASON	test_entity	not_about_the_named_document	0.05	Que fait history
+REASON	test_entity	not_about_the_named_document	0.22	What does wget do?
+REASON	test_entity	status_without_function	0.17	what is export in Linux?
+REASON	test_entity	not_about_the_named_document	0.13	C'est quoi les permissions des fichiers Linux ?
+REASON	test_entity	not_about_the_named_document	0.22	explain wget
+REASON	test_entity	general_check	0.68	is ffuf available here? I want to install it
+REASON	test_entity	not_about_the_named_document	0.88	cat
+REASON	test_entity	status_without_function	0.17	first command to try with python3?
+REASON	test_entity	not_about_the_named_document	0.48	exlpique la commande cat
+REASON	test_entity	number_not_in_evidence	0.96	j'ai besoin de python3
+REASON	test_entity	not_about_the_named_document	0.85	what does cat do?
+REASON	test_entity	not_about_the_named_document	0.43	comment utiliser cut ?
+REASON	test_entity	not_about_the_named_document	0.13	une explication rapide de proot stp
+REASON	test_entity	not_about_the_named_document	0.69	how do i use cat?
+REASON	test_entity	not_about_the_named_document	0.22	What does wget do?
+REASON	test_entity	fragment	0.11	how do I get hydra and john?
+REASON	test_entity	not_about_the_named_document	0.21	teach me authentication and authorization
+REASON	test_entity	not_about_the_named_document	0.66	C'est quoi ffuf
+REASON	test_entity	not_about_the_named_document	0.13	que faut-il savoir sur les permissions des fichiers linux
+REASON	test_entity	not_about_the_named_document	0.13	explique les permissions des fichiers Linux
+REASON	test_entity	not_about_the_named_document	0.28	meaning of the ln command
+REASON	test_entity	not_about_the_named_document	0.11	meaning of the history command
+REASON	test_entity	number_not_in_evidence	0.57	c'est quoi cut sous Linux
+REASON	test_entity	not_about_the_named_document	0.21	explain authentication and authorization
+REASON	test_entity	placeholder	0.06	first command to try with wget
+REASON	test_entity	not_about_the_named_document	0.19	cybersecurity?
+REASON	test_entity	not_about_the_named_document	0.92	help with rm
+REASON	test_entity	not_about_the_named_document	0.11	I don't understand file metadata
+REASON	test_entity	not_about_the_named_document	0.58	how do I use uniq?
+REASON	test_entity	not_about_the_named_document	0.32	What does exiftool do?
+REASON	test_entity	not_about_the_named_document	0.10	export sert à quoi dans le terminal ?
+REASON	test_entity	number_not_in_evidence	0.96	is python3 available here? I want to install it
+REASON	test_entity	not_about_the_named_document	0.00	Linux file permissions
+REASON	test_entity	fragment	0.05	get me python3
+REASON	test_entity	number_not_in_evidence	0.20	explique python3
+REASON	test_entity	placeholder	0.07	c'est quoi wget
+REASON	test_entity	number_not_in_evidence	0.97	How do I install python3
+REASON	test_entity	not_about_the_named_document	0.20	c'est quoi le principe du moindre privilège ?
+REASON	test_entity	not_about_the_named_document	0.22	outils manquants pour les labs
+REASON	test_entity	misplaced_decline	0.19	ffuf est disponible ici ? je veux l'installer
+REASON	test_entity	not_about_the_named_document	0.09	que fait export
+REASON	test_entity	not_about_the_named_document	0.16	quels outils il faut pour les labs ?
+REASON	test_entity	not_about_the_named_document	0.11	what does ffuf do
+REASON	test_entity	status_without_function	0.18	describe the tool exiftool
+REASON	test_entity	number_not_in_evidence	0.69	comment ajouter python3 à ma boîte à outils
+REASON	test_entity	not_about_the_named_document	0.92	comment utiliser rm ?
+REASON	test_entity	not_about_the_named_document	0.15	la cybersécurité ?
+REASON	test_entity	not_about_the_named_document	0.47	Que fait cut ?
+REASON	test_entity	not_about_the_named_document	0.28	I don't understand proot
+REASON	test_entity	fragment	0.11	quick explanation of SSH please
+REASON	test_entity	not_about_the_named_document	0.22	hwo do I use uniq?
+REASON	test_entity	misplaced_decline	0.08	meaning of the export command
+REASON	test_entity	not_about_the_named_document	0.10	python3: what is it for?
+REASON	test_entity	fragment	0.11	how do i get hydra and john?
+REASON	test_entity	not_about_the_named_document	0.05	help with history
+REASON	test_entity	not_about_the_named_document	0.11	uniq sert à quoi dans le terminal
+REASON	test_entity	fragment	0.09	get me python3
+REASON	test_entity	not_about_the_named_document	0.11	explain Linux file permissions
+REASON	test_entity	not_about_the_named_document	0.97	que fait ffuf
+REASON	test_entity	fragment	0.04	quick explanation of linux file permissions please
+REASON	test_entity	not_about_the_named_document	0.04	what's cut for in the terminal?
+REASON	test_entity	declined_a_documented_question	0.15	une explication rapide de l'authentification et l'autorisation stp
+REASON	test_entity	not_about_the_named_document	0.04	c'est quoi uniq sous Linux ?
+REASON	test_entity	number_not_in_evidence	0.57	c'est quoi cut sous Linux ?
+REASON	test_entity	not_about_the_named_document	0.20	à quoi sert wget ?
+REASON	test_entity	not_about_the_named_document	0.04	ln sert à quoi dans le terminal
+REASON	test_entity	not_about_the_named_document	0.13	apprends-moi les permissions des fichiers Linux
+REASON	test_entity	not_about_the_named_document	0.21	authentication and authorization
+REASON	test_entity	not_about_the_named_document	0.92	what is rm in Linux?
+REASON	test_entity	status_without_function	0.17	help with export
+REASON	test_entity	not_about_the_named_document	0.11	can you explain file metadata simply
+REASON	test_entity	not_about_the_named_document	0.97	que fait ffuf
+REASON	test_entity	not_about_the_named_document	0.13	teach em file metadata
+REASON	test_entity	not_about_the_named_document	0.80	meaning of the ln command
+REASON	test_entity	not_about_the_named_document	0.09	what's history for in the terminal?
+REASON	test_entity	status_without_function	0.17	help iwth export
+REASON	test_entity	not_about_the_named_document	0.66	explique ffuf
+REASON	test_entity	not_about_the_named_document	0.04	what is ln in Linux?
+REASON	test_entity	general_check	0.97	get me ffuf
+REASON	test_entity	not_about_the_named_document	0.32	explain exiftool
+REASON	test_entity	number_not_in_evidence	0.20	c'est quoi python3
+REASON	test_entity	not_about_the_named_document	0.13	tu peux expliquer les permissions des fichiers Linux simplement ?
+REASON	test_entity	number_not_in_evidence	0.57	comment utiliser cut
+REASON	test_entity	number_not_in_evidence	0.99	mets en place exiftool s'il te plaît
+REASON	test_entity	number_not_in_evidence	0.06	comment utiliser export ?
+REASON	test_entity	status_without_function	0.17	first command to try with python3?
+REASON	test_entity	not_about_the_named_document	0.15	which tools do i need for the labs?
+REASON	test_entity	not_about_the_named_document	0.18	rm sert à quoi dans le terminal
+REASON	test_entity	misplaced_decline	0.00	j'entends parler de wget, c'est quoi ?
+REASON	test_entity	not_about_the_named_document	0.05	help with history
+REASON	test_entity	placeholder	0.19	hwat is wget?
+REASON	test_entity	not_about_the_named_document	0.32	tell me about exiftool
+REASON	test_entity	not_about_the_named_document	0.11	I don't understand file metadata
+REASON	test_entity	not_about_the_named_document	0.15	C'est quoi la cybersécurité ?
+REASON	test_entity	not_about_the_named_document	0.04	what is ln in linux
+REASON	test_entity	not_about_the_named_document	0.28	meaning of the ln command
+REASON	test_entity	empty	0.00	wget: what is it for?
+REASON	test_entity	not_about_the_named_document	0.21	que faut-il savoir sur l'authentification et l'autorisation ?
+REASON	test_entity	not_about_the_named_document	0.10	what's export for in the terminal?
+REASON	test_entity	not_about_the_named_document	0.66	C'est quoi ffuf
+REASON	test_entity	number_not_in_evidence	0.79	example of wget please
+REASON	test_entity	not_about_the_named_document	0.04	première commande à essayer avec exiftool ?
+REASON	test_entity	not_about_the_named_document	0.04	what's uniq for in the terminal?
+REASON	test_entity	not_about_the_named_document	0.28	what should I know about proot?
+REASON	test_entity	not_about_the_named_document	0.11	hWat is file metadata
+REASON	test_entity	general_check	0.13	i don't have the tools
+REASON	test_entity	not_about_the_named_document	0.92	what is rm in linux?
+REASON	test_entity	not_about_the_named_document	0.20	explique le principe du moindre privilège
+REASON	test_entity	not_about_the_named_document	0.04	what's uniq for in the terminal
+REASON	test_entity	not_about_the_named_document	0.21	I don't understand authentication and authorization
+REASON	test_entity	general_check	0.98	mets en place ffuf s'il te plaît
+REASON	test_entity	misplaced_decline	0.00	exoprt ?
+REASON	test_entity	status_without_function	0.18	describe the tool exiftool
+REASON	test_entity	number_not_in_evidence	0.13	comment je m'en sers dans un lab, de wget ?
+REASON	test_entity	not_about_the_named_document	0.10	what is python3 used for
+REASON	test_entity	declined_a_documented_question	0.00	le principe du moindre privilège ?
+REASON	test_entity	not_about_the_named_document	0.09	première commande à essayer avec ffuf ?
+REASON	test_entity	status_without_function	0.11	describe the tool ffuf
+REASON	test_entity	not_about_the_named_document	0.04	explain the command ln
+REASON	test_entity	number_not_in_evidence	0.95	SSH?
+REASON	test_entity	not_about_the_named_document	0.92	rm
+REASON	test_entity	not_about_the_named_document	0.06	j'entends parler de exiftool, c'est quoi ?
+REASON	test_entity	fragment	0.16	comment vaoir hydra et john ?
+REASON	test_entity	not_about_the_named_document	0.16	what should I know about hashing and encryption?
+REASON	test_entity	unrelated_to_question	0.04	comment je m'en sers dans un lab, de gwet
+REASON	test_entity	misplaced_decline	0.18	ffuf est disponible ici ? je veux l'installer
+REASON	test_entity	not_about_the_named_document	0.12	explain the command history
+REASON	test_entity	not_about_the_named_document	0.92	rm
+REASON	test_entity	not_about_the_named_document	0.26	que fait exiftool
+REASON	test_entity	not_about_the_named_document	0.19	teach me cybersecurity
+REASON	test_entity	not_about_the_named_document	0.14	what's cat for in the terminal
+REASON	test_entity	not_about_the_named_document	0.15	apprends-moi la cybersécurité
+REASON	test_entity	not_about_the_named_document	0.21	que faut-il savoir sur l'authentification et l'autorisation ?
+REASON	test_entity	number_not_in_evidence	0.97	j'ai besoin de python3
+REASON	test_entity	fragment	0.00	quick explanation of cybersecurity please
+REASON	test_entity	not_about_the_named_document	0.37	file metadata
+REASON	test_entity	number_not_in_evidence	0.04	history ?
+REASON	test_entity	not_about_the_named_document	0.14	uniq?
+REASON	test_entity	not_about_the_named_document	0.92	What does rm do
+REASON	test_entity	not_about_the_named_document	0.08	décris l'outil exiftool
+REASON	test_entity	not_about_the_named_document	0.16	quels outils il faut pour les labs ?
+REASON	test_entity	number_not_in_evidence	0.22	installer tout pour les labs
+REASON	test_entity	not_about_the_named_document	0.26	que faut-il savoir sur proot ?
+REASON	test_entity	not_about_the_named_document	0.66	parle-moi de ffuf
+REASON	test_entity	number_not_in_evidence	0.22	what is cut in linux?
+REASON	test_entity	number_not_in_evidence	0.08	comment je m'en sers dnas un lab, de python3 ?
+REASON	test_entity	not_about_the_named_document	0.16	quels outils il faut pour les labs ?
+REASON	test_entity	number_not_in_evidence	0.96	can I get python3 on my phone?
+REASON	test_entity	not_about_the_named_document	0.21	tu peux expliquer l'authentification et l'autorisation simplement ?
+REASON	test_entity	not_about_the_named_document	0.92	what is rm in Linux
+REASON	test_entity	not_about_the_named_document	0.92	c'est quoi rm sous Linux ?
+REASON	test_entity	number_not_in_evidence	0.04	history
+REASON	test_entity	fragment	0.11	quick explanation of SSH please
+REASON	test_entity	misplaced_decline	0.19	ffuf est disponible ici ? je veux l'installer
+REASON	test_entity	not_about_the_named_document	0.88	Que fait cat ?
+REASON	test_entity	misplaced_decline	0.05	exiftool est disponible ici ? je veux l'installer
+REASON	test_entity	not_about_the_named_document	0.04	comment utiliser ln
+REASON	test_entity	misplaced_decline	0.00	j'entends parler de wget, c'est quoi ?
+REASON	test_entity	number_not_in_evidence	0.57	comment utiliser cut
+REASON	test_entity	number_not_in_evidence	0.57	aide sur cut
+REASON	test_entity	not_about_the_named_document	0.13	apprends-moi les permissions des fichiers Linux
+REASON	test_entity	status_without_function	0.17	help with export
+REASON	test_template	placeholder	0.52	first command to try with foremost?
+REASON	test_template	fragment	0.13	une explication rapide de un port stp
+REASON	test_template	number_not_in_evidence	1.00	get me hashcat
+REASON	test_template	number_not_in_evidence	0.13	comment je m'en sers dans un lab, de ping ?
+REASON	test_template	declined_a_documented_question	0.19	une explication rapide de la double authentification stp
+REASON	test_template	empty	0.00	qu'y a-t-il dans ma boîte à outisl ?
+REASON	test_template	fragment	0.36	get me jq
+REASON	test_template	empty	0.00	prévois ma prochaine étape
+REASON	test_template	not_about_the_named_document	0.07	comment je m'en sers dans un lab, de gpg ?
+REASON	test_template	placeholder	0.13	décris l'outil socat
+REASON	test_template	placeholder	0.09	first command to try with socat?
+REASON	test_template	number_not_in_evidence	0.18	quick explanation of two-factor authentication please
+REASON	test_template	number_not_in_evidence	1.00	how would I use hashcat in a lab
+REASON	test_template	misplaced_decline	0.19	ping est disponible ici ? je veux l'installer
+REASON	test_template	number_not_in_evidence	0.11	une explication rapide de l'injection SQL stp
+REASON	test_template	empty	0.00	message d'erreur : run.sh:1:10: fatal error: stdio.h: No such file or directory
+REASON	test_template	placeholder	0.08	first command to try with tcpdump
+REASON	test_template	status_without_function	0.16	first command to try with tshark?
+REASON	test_template	number_not_in_evidence	0.00	translate my homework
+REASON	test_template	number_not_in_evidence	1.00	je fais quoi dans un lab ?
+REASON	test_template	empty	0.00	plan my next step
+REASON	test_template	not_about_the_named_document	0.21	comment utiliser les indices dans MOBSEC ?
+REASON	test_template	status_without_function	0.22	comment je m'en sers dans un lab, de fls
+REASON	test_template	number_not_in_evidence	0.51	donne-moi binwalk
+REASON	test_template	fragment	0.21	une explication rapide de la réponse à incident stp
+REASON	test_template	misplaced_decline	0.11	r2 est disponible ici ? je veux l'installer
+REASON	test_template	placeholder	0.10	describe the tool jq
+REASON	test_template	status_without_function	0.24	first command to try with scapy
+REASON	test_template	fragment	0.22	j'entends parler de xxd, c'est uqoi
+REASON	test_template	number_not_in_evidence	0.17	décris l'outil john
+REASON	test_template	number_not_in_evidence	0.00	translate my homework
+REASON	test_template	number_not_in_evidence	1.00	what do i do in a lab
+REASON	test_template	status_without_function	0.00	je suis perdu avec l'onglet Linux
+REASON	test_template	placeholder	0.09	first command to try with socat?
+REASON	test_template	status_without_function	0.09	describe the tool binwalk
+REASON	test_template	status_without_function	0.12	first command to try with binwalk?
+REASON	test_template	number_not_in_evidence	0.06	comment je m'en sers dans un lab, de xxd
+REASON	test_template	fragment	0.18	une explication rapide de un fichier pcap stp
+REASON	test_template	general_check	0.11	first command to try with nc?
+REASON	test_template	placeholder	0.09	first command to try with jq?
+REASON	test_template	placeholder	0.15	first command to try with strings?
+REASON	test_template	status_without_function	0.07	décris l'outil binwalk
+REASON	test_template	status_without_function	0.09	describe the tool mtr
+REASON	test_template	not_about_the_named_document	0.00	comment utiliser soumettre un drapeau dans mobsec ?
+REASON	test_template	general_check	1.00	le lab affiche : curl: (6) Could not resolve host: lab.local, je fais quoi ?
+REASON	test_template	misplaced_decline	0.04	openssl est disponible ici ? je veux l'installer
+REASON	test_template	general_check	0.06	first command to try with 7z
+REASON	test_template	status_without_function	0.11	describe the tool nikto
+REASON	test_template	number_not_in_evidence	0.33	quick explanation of localhost and 127.0.0.1 please
+REASON	test_template	number_not_in_evidence	0.56	décris l'outil hashcat
+REASON	test_template	misplaced_decline	0.29	i'm lost with hints
+REASON	test_template	not_about_the_named_document	1.00	teach me ethical hacking rules
+REASON	test_template	empty	0.00	prévois ma prochaine étape
+REASON	test_template	number_not_in_evidence	0.18	quick explanation of two-factor authentication please
+REASON	test_template	fragment	0.20	une explication rapide de une adresse ip stp
+REASON	test_template	number_not_in_evidence	0.06	quick explanation of a firewall please
+REASON	test_template	fragment	0.11	une explication rapide de un processus stp
+REASON	test_template	general_check	1.00	the lab shows: sh: ./notes.txt: Exec format error - what now?
+REASON	test_template	number_not_in_evidence	0.04	gdb est disponible ici ? je veux l'installer
+REASON	test_template	placeholder	0.08	first command to try with r2?
+REASON	test_template	status_without_function	0.11	describe the tool nikto
+REASON	test_template	not_about_the_named_document	1.00	teach me ethical hacking rules
+REASON	test_template	fragment	0.16	get me john
+REASON	test_template	not_about_the_named_document	0.04	strace est disponible ici ? je veux l'installer
+REASON	test_template	not_about_the_named_document	0.07	what's xargs for in the terminal?
+REASON	test_template	number_not_in_evidence	0.19	quick explanation of a subnet and /24 please
+REASON	test_template	number_not_in_evidence	0.15	hydra est disponible ici ? je veux l'installer
+REASON	test_template	misplaced_decline	0.14	ip est disponible ici ? je veux l'installer
+REASON	test_template	placeholder	0.06	describe the tool xxd
+REASON	test_template	not_the_error_in_question	0.90	the lab shows: sh: ./tool: not found - what now?
+REASON	test_template	placeholder	0.26	first command to try with ip
+REASON	test_template	status_without_function	0.09	describe the tool 7z
+REASON	test_template	not_about_the_named_document	1.00	quick explanation of a brute-force attack please
+REASON	test_template	status_without_function	0.32	first command to try with ltrace?
+REASON	test_template	status_without_function	0.12	j'ai fini, la suite
+REASON	test_template	number_not_in_evidence	0.11	une explication rapide de l'injection SQL stp
+REASON	test_template	empty	0.00	the lab shows: main.c:1:10: fatal error: stdio.h: No such file or directory - what now?
+REASON	test_template	status_without_function	0.08	first command to try with ping?
+REASON	test_template	not_about_the_named_document	0.11	what's which for in the terminal?
+REASON	test_template	empty	0.00	qu'y a-t-il dans ma boîte à outils ?
+REASON	test_template	status_without_function	0.21	first command to try with traceroute?
+REASON	test_template	status_without_function	0.23	décris l'outil masscan
+REASON	test_template	misplaced_decline	0.08	what are you for
+REASON	test_template	not_about_the_named_document	0.04	première commande à essayer avec gcc
+REASON	test_template	number_not_in_evidence	1.00	première commande à essayer avec binwalk ?
+REASON	test_template	placeholder	0.07	describe the tool tcpdump
+REASON	test_template	not_about_the_named_document	0.07	comment je m'en sers dans un lab, de gpg
+REASON	test_template	placeholder	0.13	first command to try with ip?
+REASON	test_template	empty	0.00	qu'y a-t-il dans ma boîte à outils
+REASON	test_template	number_not_in_evidence	0.08	quick explanation of HTTP status codes please
+REASON	test_template	number_not_in_evidence	0.51	describe the tool hashcat
+REASON	phone	number_not_in_evidence	1.00	how lab works
+REASON	phone	number_not_in_evidence	0.16	what tools does a lab need

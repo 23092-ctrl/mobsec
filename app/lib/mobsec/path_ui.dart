@@ -5,6 +5,7 @@ import '../ui/theme/ide_theme.dart';
 import 'labs.dart';
 import 'learning_path.dart';
 import 'lessons.dart';
+import 'placement.dart';
 import 'progress.dart';
 import 'ui.dart';
 
@@ -52,6 +53,16 @@ class PathScreen extends StatelessWidget {
                   '$mastered unités maîtrisées sur ${path.units.length}. La maîtrise demande des labs résolus sans indice ; les leçons seules ne comptent pas.'),
                   style: const TextStyle(color: Ide.textMuted)),
             ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(8, 4, 16, 0),
+              child: TextButton.icon(
+                onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PlacementScreen())),
+                icon: const Icon(Icons.quiz_outlined),
+                label: Text(p.placement == null
+                    ? tr('Take the placement test (about 5 minutes)', 'Passer le test de positionnement (environ 5 minutes)')
+                    : tr('Retake the placement test (your labs and mastery are kept)', 'Repasser le test (tes labs et ta maîtrise sont conservés)')),
+              ),
+            ),
             if (step != null && step.kind != 'done')
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
@@ -62,7 +73,10 @@ class PathScreen extends StatelessWidget {
               for (final u in path.units.where((u) => u.stage == stage))
                 Builder(builder: (context) {
                   final m = path.mastery(u, e, now);
-                  final (icon, color, label) = masteryLook(m);
+                  var (icon, color, label) = masteryLook(m);
+                  if (e.assessed.contains(u.id) && m.index < Mastery.assisted.index) {
+                    (icon, color, label) = (Icons.fact_check_outlined, Ide.info, tr('Assessed by placement (not mastered)', 'Évalué au positionnement (pas maîtrisé)'));
+                  }
                   final ready = path.ready(u, e, now);
                   return Semantics(
                     button: true,
@@ -130,5 +144,104 @@ class PathScreen extends StatelessWidget {
         ]),
       ),
     );
+  }
+}
+
+/// The placement test: one question at a time, "I don't know" always offered, then the result
+/// with its reasons. Retaking replaces only the placement (never solved labs or mastery).
+class PlacementScreen extends StatefulWidget {
+  const PlacementScreen({super.key});
+  @override
+  State<PlacementScreen> createState() => _PlacementScreenState();
+}
+
+class _PlacementScreenState extends State<PlacementScreen> {
+  final session = PlacementSession();
+  PlacementResult? result;
+
+  @override
+  Widget build(BuildContext context) {
+    final lang = _lang();
+    final q = result == null ? session.next() : null;
+    return Scaffold(
+      appBar: AppBar(title: Text(tr('Placement test', 'Test de positionnement')), backgroundColor: Ide.panel),
+      body: SafeArea(
+        child: ListView(padding: const EdgeInsets.all(16), children: [
+          if (q != null) ...[
+            Text(tr('Question ${session.answers.length + 1} · up to 18 · about 5 minutes', 'Question ${session.answers.length + 1} · 18 au plus · environ 5 minutes'),
+                style: const TextStyle(color: Ide.textMuted)),
+            const SizedBox(height: 4),
+            Text(tr('A wrong answer or "I don\'t know" ends that topic: guessing does not help.', 'Une mauvaise réponse ou « Je ne sais pas » arrête ce thème : deviner n\'aide pas.'),
+                style: const TextStyle(color: Ide.textMuted, fontSize: 12)),
+            const SizedBox(height: 16),
+            Text(q.q[lang]!, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
+            const SizedBox(height: 12),
+            for (var i = 0; i < q.options[lang]!.length; i++)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: OutlinedButton(
+                  style: OutlinedButton.styleFrom(alignment: Alignment.centerLeft, padding: const EdgeInsets.all(14)),
+                  onPressed: () => _answer(q, i),
+                  child: Text(q.options[lang]![i]),
+                ),
+              ),
+            TextButton(onPressed: () => _answer(q, null), child: Text(tr('I don\'t know', 'Je ne sais pas'))),
+          ] else if (result != null) ..._result(context, result!, lang),
+        ]),
+      ),
+    );
+  }
+
+  Future<void> _answer(PlacementQuestion q, int? choice) async {
+    session.answer(q, choice);
+    if (session.next() == null) {
+      final r = session.result(DateTime.now());
+      await Progress.instance.savePlacement(r);
+      setState(() => result = r);
+    } else {
+      setState(() {});
+    }
+  }
+
+  List<Widget> _result(BuildContext context, PlacementResult r, String lang) {
+    final s = placementSummary(r);
+    final path = Progress.instance.path;
+    String level(int n) => switch (n) {
+          0 => tr('not yet', 'pas encore'),
+          1 => tr('basics', 'bases'),
+          2 => tr('intermediate', 'intermédiaire'),
+          _ => tr('advanced', 'avancé'),
+        };
+    final gapLessons = <String>[];
+    for (final d in s.gaps) {
+      final u = path?.units.where((u) => u.domain == d && u.lessons.isNotEmpty).firstOrNull;
+      final l = u == null ? null : lessons.where((x) => x.id == u.lessons.first).firstOrNull;
+      if (l != null) gapLessons.add(l.title[lang]!);
+    }
+    return [
+      Text(tr('Suggested entry: ${stageName(s.stage)}', 'Entrée conseillée : ${stageName(s.stage)}'),
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700, color: Ms.green)),
+      const SizedBox(height: 8),
+      Text(s.reason[lang]!),
+      const SizedBox(height: 12),
+      for (final d in placementDomains)
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          dense: true,
+          leading: Icon((r.levels[d] ?? 0) >= 2 ? Icons.trending_up : ((r.levels[d] ?? 0) == 0 ? Icons.school_outlined : Icons.trending_flat),
+              color: (r.levels[d] ?? 0) >= 2 ? Ms.green : Ide.textMuted),
+          title: Text(d),
+          trailing: Text(level(r.levels[d] ?? 0)),
+        ),
+      if (gapLessons.isNotEmpty) ...[
+        const SizedBox(height: 8),
+        Text(tr('Start with these lessons: ${gapLessons.join(', ')}', 'Commence par ces leçons : ${gapLessons.join(', ')}')),
+      ],
+      const SizedBox(height: 16),
+      FilledButton(
+        onPressed: () => Navigator.pushReplacement(context, MaterialPageRoute(builder: (_) => const PathScreen())),
+        child: Text(tr('See my path', 'Voir mon parcours')),
+      ),
+    ];
   }
 }

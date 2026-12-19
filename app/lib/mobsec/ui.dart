@@ -152,6 +152,18 @@ class HomeTab extends StatelessWidget {
                           'Installe ton Linux (Alpine, environ 4 Mo, une fois). Les labs tournent dedans.'))),
                 ]),
               ),
+            // A new learner: offer the placement test before the first recommendation.
+            if (Progress.instance.placement == null && Progress.instance.solvedAt.isEmpty && Progress.instance.lessons.isEmpty)
+              _card(
+                border: Ide.info,
+                onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PlacementScreen())),
+                child: Row(children: [
+                  const Icon(Icons.quiz_outlined, color: Ide.info),
+                  const SizedBox(width: 12),
+                  Expanded(child: Text(tr('Already know some security? Take the 5-minute placement test to skip what you know.',
+                      'Tu connais déjà un peu la sécurité ? Passe le test de 5 minutes pour sauter ce que tu sais.'))),
+                ]),
+              ),
             if (next != null || nextLesson != null)
               _card(
                 border: Ms.green,

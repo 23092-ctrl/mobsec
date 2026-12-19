@@ -1,4 +1,5 @@
 import 'learning_path.dart';
+import 'placement.dart';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:math';
@@ -80,7 +81,16 @@ class Progress extends ChangeNotifier {
   LearningPath? path;
 
   /// What the path reads from this progress (no extra storage: existing data works as is).
-  Evidence get evidence => Evidence(solvedAt: solvedAt, hints: hints, wrong: wrong, lessons: lessons);
+  Evidence get evidence => Evidence(solvedAt: solvedAt, hints: hints, wrong: wrong, lessons: lessons,
+      assessed: path == null ? const {} : assessedUnits(path!, placement));
+
+  /// The last placement test (null if never taken). Retaking replaces it and nothing else.
+  PlacementResult? placement;
+
+  Future<void> savePlacement(PlacementResult r) async {
+    placement = r;
+    await _save();
+  }
 
   /// The next step on the path, with its reason; null before the curriculum is loaded.
   Step? nextStep() => path?.next(evidence, DateTime.now(), labTitle: (id) => catalogue.where((c) => c.$1 == id).firstOrNull?.$2 ?? id);
@@ -104,6 +114,7 @@ class Progress extends ChangeNotifier {
       lessons.addAll((j['lessons'] as List? ?? []).cast<String>());
       achievements.addAll((j['achievements'] as List? ?? []).cast<String>());
       installId = j['install_id'] as String? ?? '';
+      placement = PlacementResult.fromJson(j['placement']);
     } catch (_) {}
     if (!RegExp(r'^[0-9a-f]{32}$').hasMatch(installId)) {
       installId = _newInstallId();
@@ -126,6 +137,7 @@ class Progress extends ChangeNotifier {
       'lessons': lessons.toList(),
       'achievements': achievements.toList(),
       'install_id': installId,
+      if (placement != null) 'placement': placement!.toJson(),
     }));
     notifyListeners();
   }

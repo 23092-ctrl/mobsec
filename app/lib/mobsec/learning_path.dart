@@ -43,7 +43,10 @@ class Evidence {
   final Map<String, int> solvedAt; // lab → epoch ms of the last solve
   final Map<String, int> hints, wrong; // lab → count
   final Set<String> lessons;
-  const Evidence({this.solvedAt = const {}, this.hints = const {}, this.wrong = const {}, this.lessons = const {}});
+  /// Units the placement test assessed (prerequisites satisfied, skipped by recommendations).
+  /// Never mastery: [LearningPath.mastery] ignores it.
+  final Set<String> assessed;
+  const Evidence({this.solvedAt = const {}, this.hints = const {}, this.wrong = const {}, this.lessons = const {}, this.assessed = const {}});
 }
 
 /// The next thing to do, and why.
@@ -125,7 +128,7 @@ class LearningPath {
   bool ready(Unit u, Evidence e, DateTime now) {
     bool shown(String pre) {
       final p = byId[pre];
-      if (p == null || _done(p, e, now)) return true;
+      if (p == null || _done(p, e, now) || e.assessed.contains(pre)) return true;
       return units.any((d) => d.prerequisites.contains(pre) && d.labs.any((l) => _independent(l, e)));
     }
 
@@ -170,7 +173,11 @@ class LearningPath {
       });
     }
     // 3. The easiest ready unit not mastered: units in progress first, then by stage, then path order.
-    final candidates = units.where((u) => ready(u, e, now) && mastery(u, e, now) != Mastery.mastered && openLabs(u, e).isNotEmpty).toList()
+    // Units the placement assessed are skipped unless the learner already started them.
+    final candidates = units
+        .where((u) => ready(u, e, now) && mastery(u, e, now) != Mastery.mastered && openLabs(u, e).isNotEmpty)
+        .where((u) => !e.assessed.contains(u.id) || mastery(u, e, now).index >= Mastery.practising.index)
+        .toList()
       ..sort((a, b) {
         final pa = mastery(a, e, now).index >= Mastery.assisted.index ? 0 : 1, pb = mastery(b, e, now).index >= Mastery.assisted.index ? 0 : 1;
         if (pa != pb) return pa - pb;

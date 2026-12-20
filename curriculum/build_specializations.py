@@ -316,20 +316,20 @@ PROGRESSION = {
    "beginner": st(["l4-detection"], ["det-01"]), "developing": st(["l4-detection-tuning"], ["det-02"]), "intermediate": st(["l4-cloud-defense", "l4-container-runtime"], ["cdef-01", "crt-01"]),
    "advanced": st(["l5-hunting-repeatable"], ["det-03"]), "professional": st(["l5-detection-lifecycle"], ["sim-01"])}),
  "malware-analysis": (["crypto-encoding", "crypto-hashes"], "Analyse de logiciels malveillants", {
-   "beginner": st(["l4-malware-triage"]), "developing": st([], ["mal-01"]), "intermediate": st(planned="behaviour report from a synthetic sandbox run"),
-   "advanced": st([], ["mal-02"]), "professional": st([], ["mix-01"])}),
+   "beginner": st(["l4-malware-triage"], ["ma-01"]), "developing": st(["l4-malware-formats"], ["mal-01"]), "intermediate": st(["l5-malware-behaviour"], ["ma-02"]),
+   "advanced": st(["l5-malware-obfuscation"], ["mal-02", "ma-03"]), "professional": st(["l5-malware-report"], ["mix-01", "mx-ir1"])}),
  "reverse-engineering": (["net-programming", "crypto-ciphers"], "Rétro-ingénierie", {
-   "beginner": st(["l5-reversing", "l2-ciphers"]), "developing": st([], ["crypto-03", "crypto-04"]), "intermediate": st(planned="bytecode reading exercises"),
-   "advanced": st([], ["adv-01", "adv-02"]), "professional": st(planned="native binary analysis in an isolated lab")}),
+   "beginner": st(["l3-re-binaries", "l5-reversing"], ["re-01"]), "developing": st(["l4-re-disassembly"], ["re-02"]),
+   "intermediate": st(["l5-re-dataflow"], ["re-03"]), "advanced": st(["l5-re-diffing"], ["adv-01", "adv-02", "re-04"]), "professional": st(["l5-re-report"], ["re-05"])}),
  "advanced-forensics": (["linux-basics"], "Investigation numérique avancée", {
    "beginner": st(["l0-archives"], ["fx-g1", "linux-05"]), "developing": st(["l2-osint-metadata"], ["osint-01"]), "intermediate": st(["l6-files"], ["forensics-03"]),
    "advanced": st(["l5-forensics-carving"], ["forensics-01", "forensics-02", "forensics-04"]), "professional": st(["l5-forensic-timeline"], ["mix-02"])}),
  "memory-disk-forensics": (["linux-processes", "forensics-files"], "Investigation mémoire et disque", {
-   "beginner": st(["l4-memdisk"], ["md-01"]), "developing": st(planned="filesystem timeline from synthetic MAC times"), "intermediate": st(planned="small synthetic disk image"),
-   "advanced": st(planned="memory and disk evidence joined to logs"), "professional": st(planned="full images in an isolated analysis lab")}),
+   "beginner": st(["l3-fs-timeline"], ["fd-01"]), "developing": st(["l4-memdisk", "l4-disk-artifacts"], ["md-01", "fd-02"]), "intermediate": st(["l5-mem-disk-correlation"], ["fd-03"]),
+   "advanced": st(["l5-forensic-validation"], ["fd-04"]), "professional": st(["l5-forensic-report"], ["fd-05"])}),
  "incident-response": (["soc-monitoring"], "Réponse à incident et reprise", {
-   "beginner": st(["l4-ir"], ["soc-02"]), "developing": st(["l4-soc-investigation"], ["soc-03"]), "intermediate": st(planned="containment and recovery decisions on a scoped incident, with a recovery plan"),
-   "advanced": st(["l5-soc-casework"], ["soc-01", "soc-04", "mixf-03"]), "professional": st(["l5-soc-shift"], ["sim-01"])}),
+   "beginner": st(["l4-ir"], ["soc-02"]), "developing": st(["l4-soc-investigation"], ["soc-03"]), "intermediate": st(["l4-ir-scoping"], ["ir-01"]),
+   "advanced": st(["l5-soc-casework"], ["soc-01", "soc-04", "mixf-03"]), "professional": st(["l5-soc-shift", "l5-ir-response-plan"], ["sim-01", "mx-ir1"])}),
  "cloud-defense": (["cloud-foundations", "soc-monitoring"], "Sécurité et défense du cloud", {
    "beginner": st(["l3-cloud"], ["cloud-01"]), "developing": st(["l4-cloud-defense"], ["cdef-01"]), "intermediate": st(["l4-cloud-identity-threats"], ["cd-02"]),
    "advanced": st(["l5-cloud-detection"], ["cd-03"]), "professional": st(["l5-cloud-purple"], ["cl-05"])}),

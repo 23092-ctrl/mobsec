@@ -823,14 +823,14 @@
       "en": [
        "One machine contacts a rare destination at a fixed interval, day and night, with near-identical requests",
        "A password stored as a salted fast hash, chosen from a common list",
-       "One workload runs with the host's powers and an all-powerful identity, and one area has no default traffic restriction",
-       "A message hidden in the lowest bit of each colour byte"
+       "A downloaded program reached an outside server, copied a share using the user's account and sent it out",
+       "One workload runs with the host's powers and an all-powerful identity, and one area has no default traffic restriction"
       ],
       "fr": [
        "Une machine contacte une destination rare à intervalle fixe, jour et nuit, avec des requêtes presque identiques",
        "Un mot de passe stocké en empreinte rapide salée, choisi dans une liste courante",
-       "Une charge tourne avec les pouvoirs de l'hôte et une identité toute-puissante, et une zone n'a pas de restriction de trafic par défaut",
-       "Un message caché dans le bit de poids faible de chaque octet de couleur"
+       "Un programme téléchargé a contacté un serveur externe, copié un partage avec le compte de l'utilisateur et l'a envoyé dehors",
+       "Une charge tourne avec les pouvoirs de l'hôte et une identité toute-puissante, et une zone n'a pas de restriction de trafic par défaut"
       ]
      },
      "answer": 1
@@ -867,14 +867,14 @@
       "en": [
        "The salt is public and the hash is fast, so each guess costs one hash",
        "Whoever can write what the administrator runs controls the administrator",
-       "A name is a label; the first bytes say what a file is",
-       "A file can carry text that the picture never shows"
+       "A file can carry text that the picture never shows",
+       "A new comparison and conditional jump before a copy is a new check"
       ],
       "fr": [
        "Le sel est public et l'empreinte rapide : chaque essai coûte un calcul",
        "Qui peut écrire ce que l'administrateur exécute contrôle l'administrateur",
-       "Un nom est une étiquette ; les premiers octets disent ce qu'est un fichier",
-       "Un fichier peut porter du texte que l'image ne montre jamais"
+       "Un fichier peut porter du texte que l'image ne montre jamais",
+       "Une nouvelle comparaison et un saut conditionnel avant une copie sont un nouveau contrôle"
       ]
      },
      "answer": 0
@@ -888,14 +888,14 @@
      "options": {
       "en": [
        "unzip",
+       "objdump",
        "strings",
-       "tcpdump",
        "python3"
       ],
       "fr": [
        "unzip",
+       "objdump",
        "strings",
-       "tcpdump",
        "python3"
       ]
      },
@@ -1375,13 +1375,13 @@
      "options": {
       "en": [
        "Read the scope first, turn evidence into findings, then change the rules and verify needed and forbidden flows",
-       "Pivot from the user name to an identifier it uses, then to what that identifier signed",
+       "Start from the alert, decode what the program carries, follow host, account and network evidence, then order the response",
        "Try each word of the list as the archive's password",
        "List what runs as the administrator, then who can change each item, through ownership or group"
       ],
       "fr": [
        "Lire d'abord le périmètre, transformer les preuves en constats, puis changer les règles et vérifier flux nécessaires et interdits",
-       "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé",
+       "Partir de l'alerte, décoder ce que porte le programme, suivre machine, compte et réseau, puis ordonner la réponse",
        "Essayer chaque mot de la liste comme mot de passe de l'archive",
        "Lister ce qui tourne en administrateur, puis qui peut modifier chaque élément, par propriété ou par groupe"
       ]
@@ -1530,6 +1530,65 @@
    "size_kb": 0.8
   },
   {
+   "id": "fd-01",
+   "title": {
+    "en": "Times on a filesystem",
+    "fr": "Les heures d'un système de fichiers"
+   },
+   "mode": "guided",
+   "level": 3,
+   "skills": [
+    "forensics"
+   ],
+   "tools": [],
+   "minutes": 10,
+   "domain": "forensics",
+   "env": "synthetic",
+   "concepts": [
+    "mac_times",
+    "timeline",
+    "creation_time"
+   ],
+   "objective": {
+    "en": "Read file timestamps, tell modification, access, change and creation times apart, and place files on a timeline around a login.",
+    "fr": "Lis les horodatages des fichiers, distingue modification, accès, changement et création, et place les fichiers sur une chronologie autour d'une connexion."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/fd-01/files && cat times.txt auth_excerpt.log",
+     "tr , '\\t' < bodyfile.csv",
+     "Which time says when a file came into existence?",
+     "Sort the files created on Dec 16 after the login time"
+    ],
+    "fr": [
+     "cd /root/labs/fd-01/files && cat times.txt auth_excerpt.log",
+     "tr , '\\t' < bodyfile.csv",
+     "Quelle heure dit quand un fichier est apparu ?",
+     "Trie les fichiers créés le 16 décembre après l'heure de connexion"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Creation is crtime; mtime changes every time content is written.",
+     "Files created long ago can still be modified today.",
+     "Two files were born after 14:02:41; take the earlier."
+    ],
+    "fr": [
+     "La création, c'est crtime ; mtime change à chaque écriture.",
+     "Un fichier créé il y a longtemps peut être modifié aujourd'hui.",
+     "Deux fichiers sont nés après 14:02:41 ; prends le plus tôt."
+    ]
+   },
+   "solution": {
+    "en": "The login is at 14:02:41. By creation time (crtime) only /tmp/.x.sh (14:05:12) and /tmp/report.tmp (14:06:01) were born after it; .x.sh is first, a hidden script in /tmp minutes after a password login. authorized_keys was changed at 14:01 (ctime, before the login: worth a question of its own), budget.xlsx was read at 14:03 (atime, weak evidence) and .bash_history was written at 14:09. A timeline uses each time for what it means.",
+    "fr": "La connexion est à 14:02:41. Par heure de création (crtime), seuls /tmp/.x.sh (14:05:12) et /tmp/report.tmp (14:06:01) sont nés après ; .x.sh est le premier, un script caché dans /tmp quelques minutes après une connexion par mot de passe. authorized_keys a changé à 14:01 (ctime, avant la connexion : une question à part), budget.xlsx a été lu à 14:03 (atime, preuve faible)."
+   },
+   "flag_sha256": "9c78f319fc302e140c215fe5ce783f614f43d2f54de872d9180ba9d72b91203b",
+   "archive": "labs/fd-01.tar.gz",
+   "archive_sha256": "d36d94ff72bc12c0389d98301573d9fff66c0ace2722104ecf11c5ccb057c117",
+   "size_kb": 0.7
+  },
+  {
    "id": "k8-01",
    "title": {
     "en": "Read a Dockerfile and a Deployment",
@@ -1588,6 +1647,69 @@
    "archive": "labs/k8-01.tar.gz",
    "archive_sha256": "36b185e50fd4c5d8938f7e6fe10e074e829e6ce5f9da6dc822bcc9007e119233",
    "size_kb": 0.8
+  },
+  {
+   "id": "ma-01",
+   "title": {
+    "en": "First triage of a sample",
+    "fr": "Premier tri d'un échantillon"
+   },
+   "mode": "guided",
+   "level": 3,
+   "skills": [
+    "malware",
+    "forensics"
+   ],
+   "tools": [
+    "strings"
+   ],
+   "minutes": 10,
+   "domain": "malware",
+   "env": "files",
+   "concepts": [
+    "static_triage",
+    "hashes",
+    "strings",
+    "ioc_matching"
+   ],
+   "objective": {
+    "en": "Hash a sample, list its readable strings, and match what you find against an indicator feed.",
+    "fr": "Calcule l'empreinte d'un échantillon, liste ses chaînes lisibles et compare-les à un flux d'indicateurs."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/ma-01/files && sha256sum quarantine/invoice_helper.bin: is the hash in iocs.txt?",
+     "strings -n 8 quarantine/invoice_helper.bin",
+     "Which strings look like network indicators?",
+     "grep each against iocs.txt"
+    ],
+    "fr": [
+     "cd /root/labs/ma-01/files && sha256sum quarantine/invoice_helper.bin : l'empreinte est-elle dans iocs.txt ?",
+     "strings -n 8 quarantine/invoice_helper.bin",
+     "Quelles chaînes ressemblent à des indicateurs réseau ?",
+     "Cherche chacune dans iocs.txt"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Compare the full hash, character by character: near misses are not matches.",
+     "URLs, domains, mutex names and paths are typical strings to note.",
+     "Only one domain from the sample is in the feed."
+    ],
+    "fr": [
+     "Compare l'empreinte entière, caractère par caractère : presque n'est pas égal.",
+     "URL, domaines, noms de mutex et chemins sont des chaînes typiques à noter.",
+     "Un seul domaine de l'échantillon est dans le flux."
+    ]
+   },
+   "solution": {
+    "en": "sha256sum gives a hash that is not in the feed: one feed entry differs by its last character, a near miss that does not count. strings shows a user agent, a URL on cdn-invoice-check.example.invalid, a mutex name and a file path. The domain is in the partner feed: that matches, and the hash does not (the sample may be a variant). Report both facts: matched domain, unknown hash, plus the other strings as candidate indicators. Nothing was executed.",
+    "fr": "sha256sum donne une empreinte absente du flux : une entrée diffère par son dernier caractère, un presque qui ne compte pas. strings montre un agent utilisateur, une URL sur cdn-invoice-check.example.invalid, un nom de mutex et un chemin. Le domaine est dans le flux, pas l'empreinte (variante possible). Rapporte les deux faits et les autres chaînes comme indicateurs candidats. Rien n'a été exécuté."
+   },
+   "flag_sha256": "17cefa33dda895bb38bd80649ae61382a6bce69058ea09086b450d8cf508660d",
+   "archive": "labs/ma-01.tar.gz",
+   "archive_sha256": "3c267d948ed333b3693463e99f8538556cac32a86ac86677baa277466da7250c",
+   "size_kb": 4.6
   },
   {
    "id": "mb-02",
@@ -1810,6 +1932,69 @@
    "archive": "labs/mob-01.tar.gz",
    "archive_sha256": "a0d4ebb2417f40b59af38059e0f79e7c93fabae65496388f10c4758addb8c91f",
    "size_kb": 1.5
+  },
+  {
+   "id": "re-01",
+   "title": {
+    "en": "A first look inside a program",
+    "fr": "Un premier regard dans un programme"
+   },
+   "mode": "guided",
+   "level": 3,
+   "skills": [
+    "reversing",
+    "programming"
+   ],
+   "tools": [
+    "strings"
+   ],
+   "minutes": 10,
+   "domain": "reverse-engineering",
+   "env": "files",
+   "concepts": [
+    "elf_header",
+    "symbols",
+    "strings",
+    "call_instruction"
+   ],
+   "objective": {
+    "en": "Identify a compiled program's format, strings and functions, and read which function main calls.",
+    "fr": "Identifie le format, les chaînes et les fonctions d'un programme compilé, et lis quelle fonction main appelle."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/re-01/files && file checksum-tool",
+     "readelf -h checksum-tool | grep -E 'Class|Machine|Entry'",
+     "strings checksum-tool | grep -i checksum",
+     "readelf -s checksum-tool | grep FUNC; then read listing_main.txt: which call is not a library function (puts, printf)?"
+    ],
+    "fr": [
+     "cd /root/labs/re-01/files && file checksum-tool",
+     "readelf -h checksum-tool | grep -E 'Class|Machine|Entry'",
+     "strings checksum-tool | grep -i checksum",
+     "readelf -s checksum-tool | grep FUNC ; puis lis listing_main.txt : quel appel n'est pas une fonction de bibliothèque (puts, printf) ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "readelf reads the header whatever the processor; objdump listings show instructions.",
+     "call <name> in the listing names the function called.",
+     "puts@plt and printf@plt are library functions; the other call is the program's own."
+    ],
+    "fr": [
+     "readelf lit l'en-tête quel que soit le processeur ; les listings objdump montrent les instructions.",
+     "call <nom> dans le listing nomme la fonction appelée.",
+     "puts@plt et printf@plt sont des fonctions de bibliothèque ; l'autre appel est une fonction du programme."
+    ]
+   },
+   "solution": {
+    "en": "file and readelf show a 64-bit ELF for x86-64 with its entry point; strings shows the usage message and 'checksum-tool 1.2: %u'. The symbol table lists main and compute_checksum. In main's listing, after the argument count check, main loads argv[1] and calls compute_checksum, then printf with the result; puts and printf come through the PLT (the dynamic library). Reading calls and strings is the first map of an unknown program.",
+    "fr": "file et readelf montrent un ELF 64 bits x86-64 et son point d'entrée ; strings montre le message d'usage et « checksum-tool 1.2: %u ». La table des symboles liste main et compute_checksum. Dans le listing de main, après la vérification du nombre d'arguments, main charge argv[1] et appelle compute_checksum, puis printf ; puts et printf passent par la PLT (bibliothèque dynamique)."
+   },
+   "flag_sha256": "373966f645a173e581c1eca52e25788fe26d92c3212a36f94eb6247135d4252b",
+   "archive": "labs/re-01.tar.gz",
+   "archive_sha256": "64eda5f77615ff1ae9adbf204ffc5d69d0af0498cca745fc50a9c4d626a58a33",
+   "size_kb": 3.0
   },
   {
    "id": "soc-02",
@@ -2283,19 +2468,19 @@
      },
      "options": {
       "en": [
-       "An archive protected by a weak password taken from a list",
+       "The real content is hidden under several layers of reversible transformations",
+       "A downloaded program reached an outside server, copied a share using the user's account and sent it out",
        "An exposed workload's identity may create workloads where the payment keys live, and new workloads can mount them",
-       "The server trusts a session value the client controls (encoded, not signed)",
-       "An administrative interface logs in without encryption and a forgotten rule lets the visitor network reach internal hosts"
+       "The server trusts a session value the client controls (encoded, not signed)"
       ],
       "fr": [
-       "Une archive protégée par un mot de passe faible tiré d'une liste",
+       "Le vrai contenu est caché sous plusieurs couches de transformations réversibles",
+       "Un programme téléchargé a contacté un serveur externe, copié un partage avec le compte de l'utilisateur et l'a envoyé dehors",
        "L'identité d'une charge exposée peut créer des charges là où vivent les clés de paiement, et une nouvelle charge peut les monter",
-       "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)",
-       "Une interface d'administration se connecte sans chiffrement et une règle oubliée laisse le réseau visiteur atteindre l'interne"
+       "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)"
       ]
      },
-     "answer": 2
+     "answer": 3
     },
     {
      "key": "approach",
@@ -2305,19 +2490,19 @@
      },
      "options": {
       "en": [
-       "Start from the exposed workload, follow its identity's permissions, and check what those permissions reach indirectly",
        "Decode the session value, change who you are, send it back",
        "Baseline what is common, stack the rare, then test timing and size of the rare pairs",
-       "Turn the policy into allowed zone pairs, classify observed connections, then find the first rule matching the forbidden one"
+       "Turn the policy into allowed zone pairs, classify observed connections, then find the first rule matching the forbidden one",
+       "Compare the two listings instruction by instruction, ignoring addresses"
       ],
       "fr": [
-       "Partir de la charge exposée, suivre les permissions de son identité, et vérifier ce qu'elles atteignent indirectement",
        "Décoder la valeur de session, changer d'identité, la renvoyer",
        "Établir la normale, empiler le rare, puis tester rythme et taille des paires rares",
-       "Transformer la politique en paires de zones permises, classer les connexions observées, puis trouver la première règle qui correspond à l'interdite"
+       "Transformer la politique en paires de zones permises, classer les connexions observées, puis trouver la première règle qui correspond à l'interdite",
+       "Comparer les deux listings instruction par instruction, en ignorant les adresses"
       ]
      },
-     "answer": 1
+     "answer": 0
     },
     {
      "key": "why",
@@ -2854,13 +3039,13 @@
      "options": {
       "en": [
        "A rarely used third-party role changed a policy, and anonymous reads of the same data followed",
-       "One password tried against every account; one worked, and the intruder hid a forwarding rule to run invoice fraud",
+       "The real content is hidden under several layers of reversible transformations",
        "An unknown local service that answers a simple text command",
        "Look-alike identities; only a shared identifier links the accounts"
       ],
       "fr": [
        "Un rôle de prestataire rarement utilisé a changé une politique, puis des lectures anonymes des mêmes données ont suivi",
-       "Un mot de passe essayé sur chaque compte ; l'un a marché, et l'intrus a caché une règle de transfert pour une fraude au virement",
+       "Le vrai contenu est caché sous plusieurs couches de transformations réversibles",
        "Un service local inconnu qui répond à une commande texte simple",
        "Des identités ressemblantes ; seul un identifiant commun relie les comptes"
       ]
@@ -2875,14 +3060,14 @@
      },
      "options": {
       "en": [
-       "Assess control by control with configuration and evidence, plan, apply to copies, verify with the checker",
        "Start from the claim, find the first sign-in that breaks the user's pattern, then what that session changed",
+       "Start from the alert, decode what the program carries, follow host, account and network evidence, then order the response",
        "List listening ports, connect, read its greeting and answer it",
        "Look past the image's end for another file and extract it"
       ],
       "fr": [
-       "Évaluer contrôle par contrôle avec configuration et preuves, planifier, appliquer aux copies, vérifier avec le vérificateur",
        "Partir de l'affirmation, trouver la première connexion hors des habitudes, puis ce que cette session a changé",
+       "Partir de l'alerte, décoder ce que porte le programme, suivre machine, compte et réseau, puis ordonner la réponse",
        "Lister les ports en écoute, se connecter, lire son accueil et y répondre",
        "Chercher un autre fichier après la fin de l'image et l'extraire"
       ]
@@ -2919,13 +3104,13 @@
      },
      "options": {
       "en": [
-       "grep, file, base64, python3",
+       "objdump",
        "nc",
        "base64",
        "grep, file, gunzip, python3"
       ],
       "fr": [
-       "grep, file, base64, python3",
+       "objdump",
        "nc",
        "base64",
        "grep, file, gunzip, python3"
@@ -3223,6 +3408,69 @@
      "answer": 2
     }
    ]
+  },
+  {
+   "id": "re-02",
+   "title": {
+    "en": "Read a loop",
+    "fr": "Lire une boucle"
+   },
+   "mode": "semi-guided",
+   "level": 4,
+   "skills": [
+    "reversing",
+    "programming"
+   ],
+   "tools": [
+    "strings"
+   ],
+   "minutes": 15,
+   "domain": "reverse-engineering",
+   "env": "files",
+   "concepts": [
+    "disassembly",
+    "loops",
+    "constants",
+    "data_flow"
+   ],
+   "objective": {
+    "en": "Read a function's disassembly: its initial value, loop, arithmetic and return value.",
+    "fr": "Lis le désassemblage d'une fonction : valeur initiale, boucle, calcul et valeur de retour."
+   },
+   "steps": {
+    "en": [
+     "Find the value stored in the accumulator before the loop",
+     "Find the operations applied per character (shl, sub, add): what single multiplication do they make?",
+     "Find what happens to the result before ret",
+     "Compute it by hand or with python3 for the two characters"
+    ],
+    "fr": [
+     "Trouve la valeur mise dans l'accumulateur avant la boucle",
+     "Trouve les opérations appliquées à chaque caractère (shl, sub, add) : quelle multiplication font-elles ?",
+     "Trouve ce qui arrive au résultat avant ret",
+     "Calcule-le à la main ou avec python3 pour les deux caractères"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Compilers replace multiplications by shifts: shl x,5 is x×32.",
+     "x×32 − x = x×31; movzx eax,BYTE PTR loads one character.",
+     "movzx eax,ax keeps only the low 16 bits."
+    ],
+    "fr": [
+     "Les compilateurs remplacent les multiplications par des décalages : shl x,5 vaut x×32.",
+     "x×32 − x = x×31 ; movzx eax,BYTE PTR charge un caractère.",
+     "movzx eax,ax ne garde que les 16 bits faibles."
+    ]
+   },
+   "solution": {
+    "en": "The function starts the accumulator at 7, then for each byte computes h×32 − h (shl eax,5 then sub: the compiler's way of writing h×31) and adds the byte; at the end movzx eax,ax keeps the low 16 bits. For 'AB': 7×31+65 = 282, 282×31+66 = 8808, 8808 & 0xffff = 8808. Reading constants, the loop condition (test of the current byte) and the final mask is how you recover an algorithm without source.",
+    "fr": "La fonction démarre l'accumulateur à 7, puis pour chaque octet calcule h×32 − h (shl eax,5 puis sub : la façon du compilateur d'écrire h×31) et ajoute l'octet ; à la fin movzx eax,ax garde les 16 bits faibles. Pour « AB » : 7×31+65 = 282, 282×31+66 = 8808, 8808 & 0xffff = 8808."
+   },
+   "flag_sha256": "9fdb682591cb5278d0e978887dd94f3db037d121a2a0cce8d76485f868591f69",
+   "archive": "labs/re-02.tar.gz",
+   "archive_sha256": "ed9abd2b6973cd9c2347a70bacb4030700692dab07e0ee8803e5e9367c5d3ff3",
+   "size_kb": 2.9
   },
   {
    "id": "soc-03",
@@ -3770,19 +4018,19 @@
      },
      "options": {
       "en": [
+       "The program collects more than its documentation declares",
        "An intruder uploaded a disguised archive with an encoded script; the stolen data is protected by a one-byte key",
        "A service runs privileged and adds a powerful capability, breaking isolation",
-       "A policy change opened confidential data to everyone and an outside address downloaded it",
-       "A password stored as a salted fast hash, chosen from a common list"
+       "A policy change opened confidential data to everyone and an outside address downloaded it"
       ],
       "fr": [
+       "Le programme collecte plus que ce que déclare sa documentation",
        "Un intrus a envoyé une archive déguisée avec un script encodé ; les données volées sont protégées par une clé d'un octet",
        "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe",
-       "Un changement de politique a ouvert des données confidentielles à tous et une adresse externe les a téléchargées",
-       "Un mot de passe stocké en empreinte rapide salée, choisi dans une liste courante"
+       "Un changement de politique a ouvert des données confidentielles à tous et une adresse externe les a téléchargées"
       ]
      },
-     "answer": 1
+     "answer": 2
     },
     {
      "key": "approach",
@@ -3794,14 +4042,14 @@
       "en": [
        "Find the unexpected success after many failures, identify the backup's real format, test the list against the salted hash",
        "Review each service's security settings in the configuration",
-       "Baseline what is common, stack the rare, then test timing and size of the rare pairs",
-       "Read the recorded payloads in order and join the pieces"
+       "Start from the alert, decode what the program carries, follow host, account and network evidence, then order the response",
+       "Baseline what is common, stack the rare, then test timing and size of the rare pairs"
       ],
       "fr": [
        "Trouver la réussite inattendue après de nombreux échecs, identifier le vrai format de la sauvegarde, tester la liste contre l'empreinte salée",
        "Relire les réglages de sécurité de chaque service dans la configuration",
-       "Établir la normale, empiler le rare, puis tester rythme et taille des paires rares",
-       "Lire les contenus enregistrés dans l'ordre et recoller les morceaux"
+       "Partir de l'alerte, décoder ce que porte le programme, suivre machine, compte et réseau, puis ordonner la réponse",
+       "Établir la normale, empiler le rare, puis tester rythme et taille des paires rares"
       ]
      },
      "answer": 1
@@ -3836,13 +4084,13 @@
      },
      "options": {
       "en": [
-       "tcpdump",
+       "objdump",
        "grep, file, base64, python3",
        "unzip",
        "grep"
       ],
       "fr": [
-       "tcpdump",
+       "objdump",
        "grep, file, base64, python3",
        "unzip",
        "grep"
@@ -3938,6 +4186,129 @@
    "size_kb": 8.3
   },
   {
+   "id": "fd-02",
+   "title": {
+    "en": "Deleted is not erased",
+    "fr": "Supprimé n'est pas effacé"
+   },
+   "mode": "semi-guided",
+   "level": 5,
+   "skills": [
+    "forensics"
+   ],
+   "tools": [
+    "strings"
+   ],
+   "minutes": 15,
+   "domain": "forensics",
+   "env": "synthetic",
+   "concepts": [
+    "inodes",
+    "deletion",
+    "carving",
+    "evidence_mapping"
+   ],
+   "objective": {
+    "en": "Find deleted entries in filesystem metadata and map carved data back to the file it came from.",
+    "fr": "Trouve les entrées supprimées dans les métadonnées et rattache des données récupérées au fichier d'origine."
+   },
+   "steps": {
+    "en": [
+     "Which inodes are marked deleted, and when?",
+     "carve_map.txt: which carved block belongs to which inode?",
+     "strings carved/<block>: what did the file say?"
+    ],
+    "fr": [
+     "Quels inodes sont marqués supprimés, et quand ?",
+     "carve_map.txt : quel bloc récupéré appartient à quel inode ?",
+     "strings carved/<bloc> : que disait le fichier ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Deleting removes the name and marks space free; the bytes often stay until overwritten.",
+     "Match carved blocks to inodes by size and the mapping notes.",
+     "Only one block maps to a deleted configuration file."
+    ],
+    "fr": [
+     "Supprimer retire le nom et libère la place ; les octets restent souvent jusqu'à réécriture.",
+     "Rattache les blocs aux inodes par taille et notes de correspondance.",
+     "Un seul bloc correspond à un fichier de configuration supprimé."
+    ]
+   },
+   "solution": {
+    "en": "Two inodes are deleted: stage.tgz at 14:21:40 and x.conf at 14:22:05, seconds apart (cleanup). carve_map ties block 0442 to inode 1212 (x.conf); strings shows its content: a relay host archive-drop.example.invalid and the flag line. Block 0510 is unallocated and matches no inode: report it as unattributed. Deletion removes names, not necessarily data; attributing carved data to a file needs evidence (size, journal, offsets), stated in the report.",
+    "fr": "Deux inodes sont supprimés : stage.tgz à 14:21:40 et x.conf à 14:22:05, à quelques secondes (nettoyage). carve_map relie le bloc 0442 à l'inode 1212 (x.conf) ; strings montre un hôte relais archive-drop.example.invalid et la ligne du drapeau. Le bloc 0510 ne correspond à aucun inode : à signaler comme non attribué."
+   },
+   "flag_sha256": "de49cdef268adcd7c329121e1b4edabef5102d16e6b4cb04e028a51f069f064d",
+   "archive": "labs/fd-02.tar.gz",
+   "archive_sha256": "e75705b1cea04a17edf54ab77db486e129690397c9fbf1915403db12b785ae90",
+   "size_kb": 1.7
+  },
+  {
+   "id": "ir-01",
+   "title": {
+    "en": "How far did it go?",
+    "fr": "Jusqu'où est-ce allé ?"
+   },
+   "mode": "semi-guided",
+   "level": 5,
+   "skills": [
+    "soc",
+    "logs"
+   ],
+   "tools": [
+    "jq"
+   ],
+   "minutes": 20,
+   "domain": "incident-response",
+   "env": "synthetic",
+   "concepts": [
+    "scoping",
+    "affected_assets",
+    "lateral_movement",
+    "containment_set"
+   ],
+   "objective": {
+    "en": "Determine an incident's scope from endpoint, authentication and proxy evidence, to decide what to contain.",
+    "fr": "Détermine le périmètre d'un incident à partir des preuves poste, authentification et proxy, pour décider quoi confiner."
+   },
+   "steps": {
+    "en": [
+     "Find every host where the malicious hash ran (edr.jsonl)",
+     "Which account was used there, and where did it log on afterwards (auth.log)?",
+     "Does the proxy confirm the same activity?",
+     "List the hosts to contain, sorted"
+    ],
+    "fr": [
+     "Trouve chaque machine où l'empreinte malveillante a tourné (edr.jsonl)",
+     "Quel compte y était utilisé, et où s'est-il connecté ensuite (auth.log) ?",
+     "Le proxy confirme-t-il la même activité ?",
+     "Liste les machines à confiner, triées"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Start from the indicator, not from the alert's single host.",
+     "An account used on an infected host is exposed; follow its logons after the infection time.",
+     "omar's logon is unrelated to the indicator."
+    ],
+    "fr": [
+     "Pars de l'indicateur, pas de la seule machine de l'alerte.",
+     "Un compte utilisé sur une machine infectée est exposé ; suis ses connexions après l'infection.",
+     "La connexion d'omar n'a rien à voir avec l'indicateur."
+    ]
+   },
+   "solution": {
+    "en": "The hash ran on WS-03 (09:12) and WS-07 (09:40), both contacting cdn-invoice-check.example.invalid (proxy). lena's account, exposed on WS-03, then logs on to FS-01 at 09:30 and from WS-07 to WS-11 by remote desktop at 09:55. Scope: FS-01, WS-03, WS-07, WS-11 (WS-11 has no execution yet but was reached with the exposed account). omar's logon to FS-01 is normal activity. Containment: isolate the four, reset lena's credentials, block the domain, then hunt the hash fleet-wide.",
+    "fr": "L'empreinte a tourné sur WS-03 (09:12) et WS-07 (09:40), toutes deux en contact avec cdn-invoice-check.example.invalid. Le compte de lena, exposé sur WS-03, se connecte à FS-01 à 09:30 et de WS-07 vers WS-11 en bureau à distance à 09:55. Périmètre : FS-01, WS-03, WS-07, WS-11. La connexion d'omar est normale. Confinement : isoler les quatre, réinitialiser lena, bloquer le domaine, chercher l'empreinte partout."
+   },
+   "flag_sha256": "d14f1271b4bb9be967aca9ab90c832b75fb32464a4f23b61d2d1277290e69f7b",
+   "archive": "labs/ir-01.tar.gz",
+   "archive_sha256": "f4e5aac47516518d931cb0cf6381c25aaaef03ca935bec539a40d40c31ce3364",
+   "size_kb": 1.1
+  },
+  {
    "id": "k8-03",
    "title": {
     "en": "Who can read the secrets?",
@@ -3996,6 +4367,70 @@
    "archive": "labs/k8-03.tar.gz",
    "archive_sha256": "bbdb6ec1b1454ecfca28f9180b7f0e7c84ad4b4b0f0d0de066d047afa4e82694",
    "size_kb": 0.8
+  },
+  {
+   "id": "ma-02",
+   "title": {
+    "en": "Behaviour and configuration",
+    "fr": "Comportement et configuration"
+   },
+   "mode": "semi-guided",
+   "level": 5,
+   "skills": [
+    "malware",
+    "crypto"
+   ],
+   "tools": [
+    "strings",
+    "jq"
+   ],
+   "minutes": 20,
+   "domain": "malware",
+   "env": "files",
+   "concepts": [
+    "sandbox_report",
+    "process_tree",
+    "persistence_indicators",
+    "config_extraction"
+   ],
+   "objective": {
+    "en": "Correlate a behavioural report with static strings and extract a sample's embedded configuration without running it.",
+    "fr": "Corrèle un rapport de comportement avec les chaînes statiques et extrais la configuration embarquée sans exécuter l'échantillon."
+   },
+   "steps": {
+    "en": [
+     "jq . sandbox_report.json: processes, files, network",
+     "strings sample/sync-agent.bin: which string looks like stored data?",
+     "Decode it (it is a common text encoding) and read the fields",
+     "Which fields explain the report (persistence, contact, interval)?"
+    ],
+    "fr": [
+     "jq . sandbox_report.json : processus, fichiers, réseau",
+     "strings sample/sync-agent.bin : quelle chaîne ressemble à des données stockées ?",
+     "Décode-la (un encodage texte courant) et lis les champs",
+     "Quels champs expliquent le rapport (persistance, contact, intervalle) ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "The report says what happened; the sample says why.",
+     "A long string after a short prefix is often an embedded configuration.",
+     "The configuration is base64 JSON."
+    ],
+    "fr": [
+     "Le rapport dit ce qui s'est passé ; l'échantillon dit pourquoi.",
+     "Une longue chaîne après un court préfixe est souvent une configuration embarquée.",
+     "La configuration est du JSON en base64."
+    ]
+   },
+   "solution": {
+    "en": "The report shows the sample writing /tmp/.cache/sync-agent and /tmp/.c, starting crontab with /tmp/.c (persistence through the user's crontab) and contacting relay-a.example.invalid on 443. strings shows CFG: followed by base64; decoded it is JSON: campaign nightjar-23, two relays (only relay-a was seen in the sandbox, relay-b is a fallback worth blocking too), sleep 900 s, persist user-crontab. Static extraction completes the dynamic view: indicators for detection are both relays, the file paths and a crontab change by a non-admin process.",
+    "fr": "Le rapport montre l'écriture de /tmp/.cache/sync-agent et /tmp/.c, crontab lancé avec /tmp/.c (persistance par la crontab) et un contact vers relay-a.example.invalid en 443. strings montre CFG: suivi de base64 ; décodé c'est du JSON : campagne nightjar-23, deux relais (seul relay-a vu en bac à sable, relay-b est un repli à bloquer aussi), sommeil 900 s, persistance crontab. L'extraction statique complète la vue dynamique."
+   },
+   "flag_sha256": "c5ed1c2a5663c51ab4a73c3971ed7fad6746f5a83b983a9870be55f7a5ff15d0",
+   "archive": "labs/ma-02.tar.gz",
+   "archive_sha256": "04dbfbc8f48c8d0d0e8d3a76e60e2e2b453e0d657721e9e7f980f21dfe67b760",
+   "size_kb": 4.7
   },
   {
    "id": "mb-03",
@@ -4494,13 +4929,13 @@
      },
      "options": {
       "en": [
-       "A fix is proven by testing both what must work and what must be blocked",
+       "A new comparison and conditional jump before a copy is a new check",
        "A reused identifier is evidence; a similar name is not",
        "Each source shows one step; only the joined timeline shows intent, impact and what must be undone",
        "Encoding has no key: anyone with the files can reverse it"
       ],
       "fr": [
-       "Une correction se prouve en testant ce qui doit marcher et ce qui doit être bloqué",
+       "Une nouvelle comparaison et un saut conditionnel avant une copie sont un nouveau contrôle",
        "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas",
        "Chaque source montre une étape ; seule la chronologie jointe montre l'intention, l'impact et ce qu'il faut défaire",
        "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse"
@@ -4718,14 +5153,14 @@
      },
      "options": {
       "en": [
+       "Each source covers a different link; only together do they prove the chain",
        "Machines on a schedule are regular in a way people are not, and a destination nobody else uses stands out",
-       "The salt is public and the hash is fast, so each guess costs one hash",
        "A reused identifier is evidence; a similar name is not",
        "Cutting the shared step blocks every route at once; removing a session does not last"
       ],
       "fr": [
+       "Chaque source couvre un maillon différent ; ensemble seulement elles prouvent la chaîne",
        "Une machine programmée est régulière comme aucun humain, et une destination que personne d'autre n'utilise ressort",
-       "Le sel est public et l'empreinte rapide : chaque essai coûte un calcul",
        "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas",
        "Couper l'étape commune bloque toutes les routes ; retirer une session ne dure pas"
       ]
@@ -4777,6 +5212,67 @@
      "answer": 0
     }
    ]
+  },
+  {
+   "id": "re-03",
+   "title": {
+    "en": "Rebuild the logic",
+    "fr": "Reconstruire la logique"
+   },
+   "mode": "semi-guided",
+   "level": 5,
+   "skills": [
+    "reversing",
+    "programming"
+   ],
+   "tools": [],
+   "minutes": 20,
+   "domain": "reverse-engineering",
+   "env": "files",
+   "concepts": [
+    "bytecode",
+    "control_flow",
+    "conditions",
+    "test_evidence"
+   ],
+   "objective": {
+    "en": "Reconstruct a function's branches and transformations from its bytecode, checked against observed behaviour.",
+    "fr": "Reconstruis les branches et transformations d'une fonction depuis son bytecode, vérifiées sur le comportement observé."
+   },
+   "steps": {
+    "en": [
+     "Read route_dis.txt top to bottom: what is done to the input first?",
+     "List each comparison and where its jump goes",
+     "Check your reconstruction against every line of tests.txt",
+     "Apply it to 'mx-4471-q', paying attention to the order of the checks"
+    ],
+    "fr": [
+     "Lis route_dis.txt de haut en bas : que fait-on d'abord à l'entrée ?",
+     "Liste chaque comparaison et où va son saut",
+     "Vérifie ta reconstruction sur chaque ligne de tests.txt",
+     "Applique-la à « mx-4471-q », en faisant attention à l'ordre des tests"
+    ]
+   },
+   "hints": {
+    "en": [
+     "The input is normalised before any test.",
+     "The checks happen in a fixed order; the first one that matches decides.",
+     "Only the digits are summed; the parity chooses the label."
+    ],
+    "fr": [
+     "L'entrée est normalisée avant tout test.",
+     "Les tests se font dans un ordre fixe ; le premier qui correspond décide.",
+     "Seuls les chiffres sont additionnés ; la parité choisit l'étiquette."
+    ]
+   },
+   "solution": {
+    "en": "route strips and upper-cases the ticket; under 6 characters it returns 'invalid'. If it starts with MX, it sums the digits: even gives 'priority-<sum>', odd 'standard-<sum>'. Otherwise ending in Q gives 'quality', else 'general'. 'mx-4471-q' becomes 'MX-4471-Q': it starts with MX, so the Q rule is never reached (order matters); 4+4+7+1 = 16, even: 'priority-16'. The tests confirm each branch.",
+    "fr": "route nettoie et met en majuscules ; sous 6 caractères, « invalid ». Si ça commence par MX, il additionne les chiffres : pair donne « priority-<somme> », impair « standard-<somme> ». Sinon, finir par Q donne « quality », sinon « general ». « mx-4471-q » devient « MX-4471-Q » : commence par MX, donc la règle Q n'est jamais atteinte ; 4+4+7+1 = 16, pair : « priority-16 »."
+   },
+   "flag_sha256": "1e39d0b373255aba78b273a887f4d9434e867e9116b47973adad5bee74e55843",
+   "archive": "labs/re-03.tar.gz",
+   "archive_sha256": "308848ee2a3c3bfe7438070e71b33b5f113b7a602f6f58db9ce915446f440d7b",
+   "size_kb": 1.3
   },
   {
    "id": "rt-01",
@@ -5617,18 +6113,18 @@
      "options": {
       "en": [
        "A reversible transformation of the password, stored in the code",
-       "One workload runs with the host's powers and an all-powerful identity, and one area has no default traffic restriction",
        "One machine contacts a rare destination at a fixed interval, day and night, with near-identical requests",
-       "Another file glued after the end of the image"
+       "Another file glued after the end of the image",
+       "The new build adds an undocumented bound before a copy"
       ],
       "fr": [
        "Une transformation réversible du mot de passe, stockée dans le code",
-       "Une charge tourne avec les pouvoirs de l'hôte et une identité toute-puissante, et une zone n'a pas de restriction de trafic par défaut",
        "Une machine contacte une destination rare à intervalle fixe, jour et nuit, avec des requêtes presque identiques",
-       "Un autre fichier collé après la fin de l'image"
+       "Un autre fichier collé après la fin de l'image",
+       "Le nouveau build ajoute une borne non documentée avant une copie"
       ]
      },
-     "answer": 2
+     "answer": 1
     },
     {
      "key": "approach",
@@ -5640,17 +6136,17 @@
       "en": [
        "Pivot from the user name to an identifier it uses, then to what that identifier signed",
        "Review each service's security settings in the configuration",
-       "Baseline what is common, stack the rare, then test timing and size of the rare pairs",
-       "Score each identity on how easily its credentials can be abused and on what it reaches directly and indirectly"
+       "Peel each layer statically into a file, check every result, then confirm with the timeline",
+       "Baseline what is common, stack the rare, then test timing and size of the rare pairs"
       ],
       "fr": [
        "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé",
        "Relire les réglages de sécurité de chaque service dans la configuration",
-       "Établir la normale, empiler le rare, puis tester rythme et taille des paires rares",
-       "Noter chaque identité sur la facilité d'abus de ses identifiants et sur ce qu'elle atteint directement et indirectement"
+       "Retirer chaque couche statiquement dans un fichier, vérifier chaque résultat, puis confirmer avec la chronologie",
+       "Établir la normale, empiler le rare, puis tester rythme et taille des paires rares"
       ]
      },
-     "answer": 2
+     "answer": 3
     },
     {
      "key": "why",
@@ -5719,6 +6215,66 @@
      "answer": 0
     }
    ]
+  },
+  {
+   "id": "fd-03",
+   "title": {
+    "en": "Memory meets disk",
+    "fr": "La mémoire rencontre le disque"
+   },
+   "mode": "semi-guided",
+   "level": 6,
+   "skills": [
+    "forensics",
+    "logs"
+   ],
+   "tools": [],
+   "minutes": 20,
+   "domain": "forensics",
+   "env": "synthetic",
+   "concepts": [
+    "process_tree",
+    "session_attribution",
+    "memory_disk_correlation"
+   ],
+   "objective": {
+    "en": "Follow a process up its parent chain to a session, and confirm it with disk and authentication evidence.",
+    "fr": "Remonte la chaîne de parents d'un processus jusqu'à une session, et confirme-la avec les preuves disque et authentification."
+   },
+   "steps": {
+    "en": [
+     "netscan.txt: which PID holds the connection?",
+     "pslist.txt: follow its parents up to the sshd session",
+     "netscan again: where does that session come from? Check auth.log",
+     "bodyfile: when was the program written?"
+    ],
+    "fr": [
+     "netscan.txt : quel PID tient la connexion ?",
+     "pslist.txt : remonte ses parents jusqu'à la session sshd",
+     "netscan encore : d'où vient cette session ? Vérifie auth.log",
+     "bodyfile : quand le programme a-t-il été écrit ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "PPID is the parent's PID.",
+     "The per-connection sshd process (not the listener) holds the client's address.",
+     "rania has two sessions today; only one is the parent of the process."
+    ],
+    "fr": [
+     "PPID est le PID du parent.",
+     "Le sshd propre à la connexion (pas l'écouteur) porte l'adresse du client.",
+     "rania a deux sessions aujourd'hui ; une seule est parente du processus."
+    ]
+   },
+   "solution": {
+    "en": "PID 2210 (sync-helper) holds the connection to 203.0.113.200:443. Its parent is bash 2195, whose parent is sshd 2190, the per-connection process whose socket comes from 198.51.100.50:51122; auth.log shows that session as a password login at 14:02:41. The disk shows sync-helper written at 14:05:58, eight seconds before the process started (14:06:03). rania's 11:15 key-based login from 192.0.2.44 is unrelated. Memory gives the live relationships, disk gives the file history, the log gives authentication: together they attribute the process.",
+    "fr": "Le PID 2210 (sync-helper) tient la connexion vers 203.0.113.200:443. Son parent est bash 2195, dont le parent est sshd 2190, le processus de connexion dont le socket vient de 198.51.100.50:51122 ; auth.log montre cette session comme connexion par mot de passe à 14:02:41. Le disque montre sync-helper écrit à 14:05:58, cinq secondes avant le démarrage. La connexion par clé de 11:15 depuis 192.0.2.44 n'a rien à voir."
+   },
+   "flag_sha256": "90da1894dace4ba173ce6a634e95d0457dab688eda88ad0c9a007307439f2c48",
+   "archive": "labs/fd-03.tar.gz",
+   "archive_sha256": "67df9f359969cfce843a6cc5dc802f4efbcf63e2e8e209fce63874e27a6a5e60",
+   "size_kb": 0.8
   },
   {
    "id": "forensics-01",
@@ -5812,18 +6368,18 @@
      "options": {
       "en": [
        "The server trusts a session value the client controls (encoded, not signed)",
-       "A guessed service-account password and a forgotten delegation let an account add itself to a tier-0 group",
        "Readable text stored inside the image file",
-       "One workload runs with the host's powers and an all-powerful identity, and one area has no default traffic restriction"
+       "One workload runs with the host's powers and an all-powerful identity, and one area has no default traffic restriction",
+       "The real content is hidden under several layers of reversible transformations"
       ],
       "fr": [
        "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)",
-       "Un mot de passe de compte de service deviné et une délégation oubliée ont permis à un compte de s'ajouter à un groupe tier 0",
        "Du texte lisible stocké dans le fichier image",
-       "Une charge tourne avec les pouvoirs de l'hôte et une identité toute-puissante, et une zone n'a pas de restriction de trafic par défaut"
+       "Une charge tourne avec les pouvoirs de l'hôte et une identité toute-puissante, et une zone n'a pas de restriction de trafic par défaut",
+       "Le vrai contenu est caché sous plusieurs couches de transformations réversibles"
       ]
      },
-     "answer": 2
+     "answer": 1
     },
     {
      "key": "approach",
@@ -5834,18 +6390,18 @@
      "options": {
       "en": [
        "Score each identity on how easily its credentials can be abused and on what it reaches directly and indirectly",
-       "Review components, transport settings and shipped files, confirm with device evidence, then diff the new version finding by finding",
        "Compute every file's fingerprint and match it against the indicators",
-       "List the readable text inside the file"
+       "List the readable text inside the file",
+       "Map the functions from main, reconstruct what is assembled and where it goes, compare with the documentation"
       ],
       "fr": [
        "Noter chaque identité sur la facilité d'abus de ses identifiants et sur ce qu'elle atteint directement et indirectement",
-       "Revoir composants, réglages de transport et fichiers livrés, confirmer avec les traces de l'appareil, puis comparer la nouvelle version constat par constat",
        "Calculer l'empreinte de chaque fichier et la comparer aux indicateurs",
-       "Lister le texte lisible dans le fichier"
+       "Lister le texte lisible dans le fichier",
+       "Cartographier les fonctions depuis main, reconstruire ce qui est assemblé et où ça va, comparer à la documentation"
       ]
      },
-     "answer": 3
+     "answer": 2
     },
     {
      "key": "why",
@@ -5857,13 +6413,13 @@
       "en": [
        "A file can carry text that the picture never shows",
        "Each source shows one step; only the joined timeline shows intent, impact and what must be undone",
-       "Machines on a schedule are regular in a way people are not, and a destination nobody else uses stands out",
+       "Behaviour comes from code, not from the datasheet",
        "The configuration shows the hole, the audit trail shows who and what, the verification proves the fix, the rule prevents a repeat going unseen"
       ],
       "fr": [
        "Un fichier peut porter du texte que l'image ne montre jamais",
        "Chaque source montre une étape ; seule la chronologie jointe montre l'intention, l'impact et ce qu'il faut défaire",
-       "Une machine programmée est régulière comme aucun humain, et une destination que personne d'autre n'utilise ressort",
+       "Le comportement vient du code, pas de la fiche",
        "La configuration montre le trou, l'audit qui et quoi, la vérification prouve la correction, la règle empêche une répétition invisible"
       ]
      },
@@ -6496,13 +7052,13 @@
       "en": [
        "A rarely used third-party role changed a policy, and anonymous reads of the same data followed",
        "A forgotten identity with an old unprotected key can reach sensitive data indirectly, by passing a powerful role",
-       "An administrative interface logs in without encryption and a forgotten rule lets the visitor network reach internal hosts",
+       "One timestamp was set on purpose to look old; independent records contradict it",
        "A known-bad file must be found by its fingerprint, despite misleading names"
       ],
       "fr": [
        "Un rôle de prestataire rarement utilisé a changé une politique, puis des lectures anonymes des mêmes données ont suivi",
        "Une identité oubliée avec une vieille clé non protégée atteint des données sensibles indirectement, en passant un rôle puissant",
-       "Une interface d'administration se connecte sans chiffrement et une règle oubliée laisse le réseau visiteur atteindre l'interne",
+       "Un horodatage a été réglé exprès pour paraître ancien ; des enregistrements indépendants le contredisent",
        "Un fichier connu mauvais se trouve par son empreinte, malgré des noms trompeurs"
       ]
      },
@@ -6850,19 +7406,19 @@
      },
      "options": {
       "en": [
-       "Score each identity on how easily its credentials can be abused and on what it reaches directly and indirectly",
        "Explore forgotten paths, reuse what they leak, adjust what the client controls",
        "Turn the policy into allowed zone pairs, classify observed connections, then find the first rule matching the forbidden one",
-       "Find the unexpected success after many failures, identify the backup's real format, test the list against the salted hash"
+       "Find the unexpected success after many failures, identify the backup's real format, test the list against the salted hash",
+       "Peel each layer statically into a file, check every result, then confirm with the timeline"
       ],
       "fr": [
-       "Noter chaque identité sur la facilité d'abus de ses identifiants et sur ce qu'elle atteint directement et indirectement",
        "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle",
        "Transformer la politique en paires de zones permises, classer les connexions observées, puis trouver la première règle qui correspond à l'interdite",
-       "Trouver la réussite inattendue après de nombreux échecs, identifier le vrai format de la sauvegarde, tester la liste contre l'empreinte salée"
+       "Trouver la réussite inattendue après de nombreux échecs, identifier le vrai format de la sauvegarde, tester la liste contre l'empreinte salée",
+       "Retirer chaque couche statiquement dans un fichier, vérifier chaque résultat, puis confirmer avec la chronologie"
       ]
      },
-     "answer": 3
+     "answer": 2
     },
     {
      "key": "why",
@@ -6894,13 +7450,13 @@
      },
      "options": {
       "en": [
-       "jq, python3",
+       "diff",
        "curl",
        "grep, jq",
        "grep, file, gunzip, python3"
       ],
       "fr": [
-       "jq, python3",
+       "diff",
        "curl",
        "grep, jq",
        "grep, file, gunzip, python3"
@@ -7056,16 +7612,16 @@
      },
      "options": {
       "en": [
-       "An unreviewed change makes the job collect private keys and copy them off-site",
+       "One timestamp was set on purpose to look old; independent records contradict it",
        "A service runs privileged and adds a powerful capability, breaking isolation",
        "A broad temporary rule lets a public-facing zone reach the database zone, against the policy",
-       "Secrets kept in the app's settings files, only encoded"
+       "The program collects more than its documentation declares"
       ],
       "fr": [
-       "Un changement non relu fait collecter des clés privées par la tâche et les copie à l'extérieur",
+       "Un horodatage a été réglé exprès pour paraître ancien ; des enregistrements indépendants le contredisent",
        "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe",
        "Une règle temporaire trop large permet à une zone exposée d'atteindre la zone base de données, contre la politique",
-       "Des secrets gardés dans les fichiers de réglages de l'app, seulement encodés"
+       "Le programme collecte plus que ce que déclare sa documentation"
       ]
      },
      "answer": 2
@@ -7343,19 +7899,19 @@
      },
      "options": {
       "en": [
-       "Decode the session value, change who you are, send it back",
        "Read the recorded payloads in order and join the pieces",
        "Start from the claim, find the first sign-in that breaks the user's pattern, then what that session changed",
-       "Pivot from the user name to an identifier it uses, then to what that identifier signed"
+       "Pivot from the user name to an identifier it uses, then to what that identifier signed",
+       "Map the functions from main, reconstruct what is assembled and where it goes, compare with the documentation"
       ],
       "fr": [
-       "Décoder la valeur de session, changer d'identité, la renvoyer",
        "Lire les contenus enregistrés dans l'ordre et recoller les morceaux",
        "Partir de l'affirmation, trouver la première connexion hors des habitudes, puis ce que cette session a changé",
-       "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé"
+       "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé",
+       "Cartographier les fonctions depuis main, reconstruire ce qui est assemblé et où ça va, comparer à la documentation"
       ]
      },
-     "answer": 2
+     "answer": 1
     },
     {
      "key": "why",
@@ -7368,13 +7924,13 @@
        "Sign-ins, mailbox changes and outgoing mail share the account and the time: together they tell one story",
        "Cutting the shared step blocks every route at once; removing a session does not last",
        "A fingerprint depends on content only, never on the name",
-       "A reused identifier is evidence; a similar name is not"
+       "Some times are writable by programs, others are kept by the system itself"
       ],
       "fr": [
        "Connexions, changements de boîte et mails sortants partagent le compte et l'heure : ensemble ils racontent une histoire",
        "Couper l'étape commune bloque toutes les routes ; retirer une session ne dure pas",
        "Une empreinte ne dépend que du contenu, jamais du nom",
-       "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas"
+       "Certaines heures sont modifiables par les programmes, d'autres tenues par le système"
       ]
      },
      "answer": 0
@@ -7389,13 +7945,13 @@
       "en": [
        "nc",
        "grep",
-       "tcpdump",
+       "objdump",
        "awk"
       ],
       "fr": [
        "nc",
        "grep",
-       "tcpdump",
+       "objdump",
        "awk"
       ]
      },
@@ -7547,19 +8103,19 @@
      },
      "options": {
       "en": [
+       "One timestamp was set on purpose to look old; independent records contradict it",
        "A broad temporary rule lets a public-facing zone reach the database zone, against the policy",
        "A group-writable script runs every night as the administrator, and the service account is in that group",
-       "An intruder uploaded a disguised archive with an encoded script; the stolen data is protected by a one-byte key",
        "A departed contractor's account, never disabled, was used at night to get in, keep a way back, and take source code out"
       ],
       "fr": [
+       "Un horodatage a été réglé exprès pour paraître ancien ; des enregistrements indépendants le contredisent",
        "Une règle temporaire trop large permet à une zone exposée d'atteindre la zone base de données, contre la politique",
        "Un script modifiable par un groupe tourne chaque nuit en administrateur, et le compte de service est dans ce groupe",
-       "Un intrus a envoyé une archive déguisée avec un script encodé ; les données volées sont protégées par une clé d'un octet",
        "Le compte d'un prestataire parti, jamais désactivé, a servi la nuit à entrer, garder un accès et sortir du code source"
       ]
      },
-     "answer": 1
+     "answer": 2
     },
     {
      "key": "approach",
@@ -7591,15 +8147,15 @@
      },
      "options": {
       "en": [
-       "Changing the last bit of a colour is invisible but carries one bit",
+       "Each layer only hides the next; none needs to run to be understood",
        "Whoever can write what the administrator runs controls the administrator",
-       "Each stage gives the input of the next: address → upload → script → key",
+       "Each source covers a different link; only together do they prove the chain",
        "The log names the account, the file reveals the hash, the list holds the candidates"
       ],
       "fr": [
-       "Changer le dernier bit d'une couleur est invisible mais porte un bit",
+       "Chaque couche ne fait que cacher la suivante ; aucune n'a besoin de tourner pour être comprise",
        "Qui peut écrire ce que l'administrateur exécute contrôle l'administrateur",
-       "Chaque étape donne l'entrée de la suivante : adresse → envoi → script → clé",
+       "Chaque source couvre un maillon différent ; ensemble seulement elles prouvent la chaîne",
        "Le journal nomme le compte, le fichier livre l'empreinte, la liste contient les candidats"
       ]
      },
@@ -7614,14 +8170,14 @@
      "options": {
       "en": [
        "tcpdump",
-       "grep, jq, python3",
        "grep, file, gunzip, python3",
+       "objdump",
        "grep"
       ],
       "fr": [
        "tcpdump",
-       "grep, jq, python3",
        "grep, file, gunzip, python3",
+       "objdump",
        "grep"
       ]
      },
@@ -7800,18 +8356,18 @@
      "options": {
       "en": [
        "Look past the image's end for another file and extract it",
+       "Compare the two listings instruction by instruction, ignoring addresses",
        "Enumerate every route through memberships, admin rights and sessions, then find the relationship they all share",
-       "Try each word of the list as the archive's password",
-       "Identify the format from the content, then open it with the right tool"
+       "Try each word of the list as the archive's password"
       ],
       "fr": [
        "Chercher un autre fichier après la fin de l'image et l'extraire",
+       "Comparer les deux listings instruction par instruction, en ignorant les adresses",
        "Énumérer chaque route par appartenances, droits admin et sessions, puis trouver le lien commun",
-       "Essayer chaque mot de la liste comme mot de passe de l'archive",
-       "Identifier le format par le contenu, puis l'ouvrir avec le bon outil"
+       "Essayer chaque mot de la liste comme mot de passe de l'archive"
       ]
      },
-     "answer": 1
+     "answer": 2
     },
     {
      "key": "why",
@@ -7822,13 +8378,13 @@
      "options": {
       "en": [
        "Cutting the shared step blocks every route at once; removing a session does not last",
-       "A reused identifier is evidence; a similar name is not",
+       "Behaviour comes from code, not from the datasheet",
        "The protocol sends credentials unencrypted; only the packet split hides them",
        "A baseline turns 'it grew' into 'these files appeared on this day', and the committed version shows what nobody reviewed"
       ],
       "fr": [
        "Couper l'étape commune bloque toutes les routes ; retirer une session ne dure pas",
-       "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas",
+       "Le comportement vient du code, pas de la fiche",
        "Le protocole envoie les identifiants sans chiffrement ; seul le découpage les cache",
        "Une ligne de base transforme « ça grossit » en « ces fichiers sont apparus ce jour-là », et la version enregistrée montre ce que personne n'a relu"
       ]
@@ -7843,14 +8399,14 @@
      },
      "options": {
       "en": [
+       "objdump",
        "awk",
-       "grep",
        "nc",
        "python3"
       ],
       "fr": [
+       "objdump",
        "awk",
-       "grep",
        "nc",
        "python3"
       ]
@@ -8053,15 +8609,15 @@
      "options": {
       "en": [
        "A guessed service-account password and a forgotten delegation let an account add itself to a tier-0 group",
+       "The new build adds an undocumented bound before a copy",
        "A group-writable script runs every night as the administrator, and the service account is in that group",
-       "An exposed workload's identity may create workloads where the payment keys live, and new workloads can mount them",
-       "A service runs privileged and adds a powerful capability, breaking isolation"
+       "An exposed workload's identity may create workloads where the payment keys live, and new workloads can mount them"
       ],
       "fr": [
        "Un mot de passe de compte de service deviné et une délégation oubliée ont permis à un compte de s'ajouter à un groupe tier 0",
+       "Le nouveau build ajoute une borne non documentée avant une copie",
        "Un script modifiable par un groupe tourne chaque nuit en administrateur, et le compte de service est dans ce groupe",
-       "L'identité d'une charge exposée peut créer des charges là où vivent les clés de paiement, et une nouvelle charge peut les monter",
-       "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe"
+       "L'identité d'une charge exposée peut créer des charges là où vivent les clés de paiement, et une nouvelle charge peut les monter"
       ]
      },
      "answer": 0
@@ -8682,18 +9238,18 @@
      "options": {
       "en": [
        "Walk back from the logon through events, flows, leases and rights; plan containment to validation; detect the membership change",
+       "Peel each layer statically into a file, check every result, then confirm with the timeline",
        "Explore forgotten paths, reuse what they leak, adjust what the client controls",
-       "List what runs as the administrator, then who can change each item, through ownership or group",
-       "Separate configuration changes from data access, then link them by resource and time"
+       "Compare all timestamps of the file, then check them against independent records"
       ],
       "fr": [
        "Remonter depuis la connexion par événements, flux, baux et droits ; planifier du confinement à la validation ; détecter le changement d'appartenance",
+       "Retirer chaque couche statiquement dans un fichier, vérifier chaque résultat, puis confirmer avec la chronologie",
        "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle",
-       "Lister ce qui tourne en administrateur, puis qui peut modifier chaque élément, par propriété ou par groupe",
-       "Séparer changements de configuration et accès aux données, puis les relier par ressource et par temps"
+       "Comparer tous les horodatages du fichier, puis les confronter à des enregistrements indépendants"
       ]
      },
-     "answer": 1
+     "answer": 2
     },
     {
      "key": "why",
@@ -8911,13 +9467,13 @@
      },
      "options": {
       "en": [
-       "Identify the format from the content, then open it with the right tool",
+       "Peel each layer statically into a file, check every result, then confirm with the timeline",
        "Look past the image's end for another file and extract it",
        "Enumerate every route through memberships, admin rights and sessions, then find the relationship they all share",
        "Separate configuration changes from data access, then link them by resource and time"
       ],
       "fr": [
-       "Identifier le format par le contenu, puis l'ouvrir avec le bon outil",
+       "Retirer chaque couche statiquement dans un fichier, vérifier chaque résultat, puis confirmer avec la chronologie",
        "Chercher un autre fichier après la fin de l'image et l'extraire",
        "Énumérer chaque route par appartenances, droits admin et sessions, puis trouver le lien commun",
        "Séparer changements de configuration et accès aux données, puis les relier par ressource et par temps"
@@ -9118,14 +9674,14 @@
      },
      "options": {
       "en": [
-       "One machine contacts a rare destination at a fixed interval, day and night, with near-identical requests",
-       "A departed contractor's account, never disabled, was used at night to get in, keep a way back, and take source code out",
+       "One timestamp was set on purpose to look old; independent records contradict it",
+       "A downloaded program reached an outside server, copied a share using the user's account and sent it out",
        "Another file glued after the end of the image",
        "A forgotten identity with an old unprotected key can reach sensitive data indirectly, by passing a powerful role"
       ],
       "fr": [
-       "Une machine contacte une destination rare à intervalle fixe, jour et nuit, avec des requêtes presque identiques",
-       "Le compte d'un prestataire parti, jamais désactivé, a servi la nuit à entrer, garder un accès et sortir du code source",
+       "Un horodatage a été réglé exprès pour paraître ancien ; des enregistrements indépendants le contredisent",
+       "Un programme téléchargé a contacté un serveur externe, copié un partage avec le compte de l'utilisateur et l'a envoyé dehors",
        "Un autre fichier collé après la fin de l'image",
        "Une identité oubliée avec une vieille clé non protégée atteint des données sensibles indirectement, en passant un rôle puissant"
       ]
@@ -9165,13 +9721,13 @@
        "Each mistake looks minor alone; chained they open the door",
        "Risk is credential weakness times reachable data, and indirect permissions count as much as direct ones",
        "Each step has an inverse, so the stored constants lead back to the password",
-       "Permission to create workloads includes everything those workloads may use"
+       "Each source answers one question, and the response must not destroy evidence others still need"
       ],
       "fr": [
        "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte",
        "Le risque, c'est la faiblesse des identifiants fois les données atteignables, et les droits indirects comptent autant que les directs",
        "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe",
-       "Le droit de créer des charges inclut tout ce que ces charges peuvent utiliser"
+       "Chaque source répond à une question, et la réponse ne doit pas détruire des preuves encore utiles"
       ]
      },
      "answer": 1
@@ -9458,14 +10014,14 @@
      },
      "options": {
       "en": [
+       "objdump",
        "curl",
-       "sha256sum",
        "grep, jq",
        "jq, python3"
       ],
       "fr": [
+       "objdump",
        "curl",
-       "sha256sum",
        "grep, jq",
        "jq, python3"
       ]
@@ -9490,6 +10046,495 @@
        "Écrire une règle pour tout changement donnant accès à tous → Trouver le changement et les lectures externes dans l'audit → Modifier la politique et la vérifier avec le vérificateur",
        "Trouver le changement et les lectures externes dans l'audit → Modifier la politique et la vérifier avec le vérificateur → Écrire une règle pour tout changement donnant accès à tous",
        "Écrire une règle pour tout changement donnant accès à tous → Modifier la politique et la vérifier avec le vérificateur → Trouver le changement et les lectures externes dans l'audit"
+      ]
+     },
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "fd-04",
+   "title": {
+    "en": "Older than it looks?",
+    "fr": "Plus vieux qu'il n'y paraît ?"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "forensics"
+   ],
+   "tools": [],
+   "minutes": 20,
+   "domain": "forensics",
+   "env": "synthetic",
+   "concepts": [
+    "timestamp_manipulation",
+    "evidence_validation",
+    "journal",
+    "corroboration"
+   ],
+   "objective": {
+    "en": "Validate a timestamp against independent evidence and decide which to trust.",
+    "fr": "Valide un horodatage face à des preuves indépendantes et décide lequel croire."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Some times can be set by any program, others are kept by the filesystem itself.",
+     "Compare all four times of the file, and with a normal file nearby.",
+     "An independent record of the allocation settles it."
+    ],
+    "fr": [
+     "Certaines heures peuvent être réglées par n'importe quel programme, d'autres sont tenues par le système de fichiers.",
+     "Compare les quatre heures du fichier, et avec un fichier normal voisin.",
+     "Un enregistrement indépendant de l'allocation tranche."
+    ]
+   },
+   "solution": {
+    "en": "backupd's mtime says 2019, but its creation time is 2026-12-16 14:07:10 and its ctime 14:07:12; the journal shows inode 5521 allocated at 14:07:10 and its times set by utime() two seconds later: the 2019 mtime was written on purpose (timestomping). Memory shows the process starting at 14:07:30. A genuinely old file such as rotate has consistent times. Conclusion with confidence: the program appeared at 14:07:10 on Dec 16; the administrator's statement is contradicted by three independent sources.",
+    "fr": "Le mtime de backupd dit 2019, mais sa création est le 16/12 à 14:07:10 et son ctime 14:07:12 ; le journal montre l'inode 5521 alloué à 14:07:10 et ses heures réglées par utime() deux secondes après : le mtime 2019 a été écrit exprès. La mémoire montre le démarrage à 14:07:30. Un vrai vieux fichier comme rotate a des heures cohérentes. Conclusion : apparu à 14:07:10 ; l'affirmation de l'administrateur est contredite par trois sources."
+   },
+   "flag_sha256": "3690993d121368e4d369156770ebb367a0e9a8c6fb52cecf5dbb5e3960e86a38",
+   "archive": "labs/fd-04.tar.gz",
+   "archive_sha256": "4799c8db02c2284a5faddaec2989ae1af26d2e2d6af7482e190304a8c9df0a50",
+   "size_kb": 0.6,
+   "case": {
+    "code": "case-93cd",
+    "title": {
+     "en": "Older than it looks?",
+     "fr": "Plus vieux qu'il n'y paraît ?"
+    },
+    "brief": {
+     "en": "An administrator says a program on a server has been there for years. You have records from the server. When did it really appear? Flag: MOBSEC{<HH:MM:SS>} (UTC, Dec 16).",
+     "fr": "Un administrateur affirme qu'un programme est sur un serveur depuis des années. Tu as des enregistrements du serveur. Quand est-il vraiment apparu ? Drapeau : MOBSEC{<HH:MM:SS>} (UTC, 16 déc.)."
+    },
+    "domains": [
+     "forensics"
+    ],
+    "base_hints": {
+     "en": [
+      "Some times can be set by any program, others are kept by the filesystem itself.",
+      "Compare all four times of the file, and with a normal file nearby.",
+      "An independent record of the allocation settles it."
+     ],
+     "fr": [
+      "Certaines heures peuvent être réglées par n'importe quel programme, d'autres sont tenues par le système de fichiers.",
+      "Compare les quatre heures du fichier, et avec un fichier normal voisin.",
+      "Un enregistrement indépendant de l'allocation tranche."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "timestamp manipulation",
+      "evidence validation",
+      "corroboration"
+     ],
+     "fr": [
+      "manipulation d'horodatage",
+      "validation des preuves",
+      "corroboration"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Cross-checking metadata against a journal"
+     ],
+     "fr": [
+      "Recoupement des métadonnées avec un journal"
+     ]
+    },
+    "alternatives": {
+     "en": "The filesystem's own journal and change records in a full image, examined with a forensic suite.",
+     "fr": "Le journal du système de fichiers et ses enregistrements dans une image complète, examinés avec une suite d'analyse."
+    },
+    "steps": {
+     "en": [
+      "List every time recorded for the program",
+      "Find the one that disagrees with the others",
+      "Confirm with an independent record"
+     ],
+     "fr": [
+      "Lister chaque heure enregistrée pour le programme",
+      "Trouver celle qui contredit les autres",
+      "Confirmer par un enregistrement indépendant"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "One timestamp was set on purpose to look old; independent records contradict it",
+       "The server trusts a session value the client controls (encoded, not signed)",
+       "The program collects more than its documentation declares",
+       "The real content is hidden under several layers of reversible transformations"
+      ],
+      "fr": [
+       "Un horodatage a été réglé exprès pour paraître ancien ; des enregistrements indépendants le contredisent",
+       "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)",
+       "Le programme collecte plus que ce que déclare sa documentation",
+       "Le vrai contenu est caché sous plusieurs couches de transformations réversibles"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Compare all timestamps of the file, then check them against independent records",
+       "Peel each layer statically into a file, check every result, then confirm with the timeline",
+       "List what runs as the administrator, then who can change each item, through ownership or group",
+       "Review each service's security settings in the configuration"
+      ],
+      "fr": [
+       "Comparer tous les horodatages du fichier, puis les confronter à des enregistrements indépendants",
+       "Retirer chaque couche statiquement dans un fichier, vérifier chaque résultat, puis confirmer avec la chronologie",
+       "Lister ce qui tourne en administrateur, puis qui peut modifier chaque élément, par propriété ou par groupe",
+       "Relire les réglages de sécurité de chaque service dans la configuration"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "A finding is closed only when the new version is checked against the same evidence",
+       "Each step has an inverse, so the stored constants lead back to the password",
+       "A fingerprint depends on content only, never on the name",
+       "Some times are writable by programs, others are kept by the system itself"
+      ],
+      "fr": [
+       "Un constat n'est clos que quand la nouvelle version est vérifiée sur les mêmes preuves",
+       "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe",
+       "Une empreinte ne dépend que du contenu, jamais du nom",
+       "Certaines heures sont modifiables par les programmes, d'autres tenues par le système"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "grep",
+       "objdump",
+       "python3",
+       "jq"
+      ],
+      "fr": [
+       "grep",
+       "objdump",
+       "python3",
+       "jq"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Find the one that disagrees with the others → Confirm with an independent record → List every time recorded for the program",
+       "List every time recorded for the program → Find the one that disagrees with the others → Confirm with an independent record",
+       "Find the one that disagrees with the others → List every time recorded for the program → Confirm with an independent record",
+       "Confirm with an independent record → Find the one that disagrees with the others → List every time recorded for the program"
+      ],
+      "fr": [
+       "Trouver celle qui contredit les autres → Confirmer par un enregistrement indépendant → Lister chaque heure enregistrée pour le programme",
+       "Lister chaque heure enregistrée pour le programme → Trouver celle qui contredit les autres → Confirmer par un enregistrement indépendant",
+       "Trouver celle qui contredit les autres → Lister chaque heure enregistrée pour le programme → Confirmer par un enregistrement indépendant",
+       "Confirmer par un enregistrement indépendant → Trouver celle qui contredit les autres → Lister chaque heure enregistrée pour le programme"
+      ]
+     },
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "fd-05",
+   "title": {
+    "en": "The finance folder",
+    "fr": "Le dossier finance"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "forensics",
+    "logs",
+    "networking"
+   ],
+   "tools": [],
+   "minutes": 45,
+   "domain": "forensics",
+   "env": "synthetic",
+   "mixed": true,
+   "simulation": true,
+   "concepts": [
+    "memory_disk_correlation",
+    "staging",
+    "exfiltration",
+    "evidence_references",
+    "confidence"
+   ],
+   "objective": {
+    "en": "Reconstruct an intrusion from disk, memory and logs, reference the evidence precisely, and state confidence and limits.",
+    "fr": "Reconstitue une intrusion depuis disque, mémoire et journaux, référence précisément les preuves, et dis confiance et limites."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Build the chain from the login to the last network event, one source per link.",
+     "Memory shows what each process was asked to do; disk shows what it left behind.",
+     "Several archives exist; only one was created and sent during the incident."
+    ],
+    "fr": [
+     "Bâtis la chaîne de la connexion au dernier événement réseau, une source par maillon.",
+     "La mémoire montre ce qu'on a demandé à chaque processus ; le disque ce qu'il a laissé.",
+     "Plusieurs archives existent ; une seule a été créée et envoyée pendant l'incident."
+    ]
+   },
+   "solution": {
+    "en": "14:02:41 password login as rania from 198.51.100.50 (auth.log). 14:05:58 sync-helper written (bodyfile); 14:06:03 started (pslist), connected to 203.0.113.200 (netscan). 14:20:09 its child tar packs /srv/finance into /tmp/.s/stage.tgz (pslist args; bodyfile crtime 14:20:10, 30 MB). 14:21:02 curl uploads it to archive-drop.example.invalid; the proxy records a 30 MB PUT at 14:21:03. The archive's recorded hash identifies the exfiltrated evidence item; the daily backup and photos archives predate the incident. Limitations: synthetic tool output, no memory or disk image, contents of the upload not observed beyond its size.",
+    "fr": "14:02:41 connexion par mot de passe de rania depuis 198.51.100.50. 14:05:58 sync-helper écrit ; 14:06:03 démarré, connecté à 203.0.113.200. 14:20:09 son enfant tar emballe /srv/finance dans /tmp/.s/stage.tgz (30 Mo). 14:21:02 curl l'envoie vers archive-drop.example.invalid ; le proxy note un PUT de 30 Mo à 14:21:03. L'empreinte enregistrée de cette archive identifie la preuve ; les autres archives sont antérieures. Limites : sorties synthétiques, pas d'image."
+   },
+   "stages": [
+    {
+     "id": "start",
+     "q": {
+      "en": "Which process started the activity on the server? (name)",
+      "fr": "Quel processus a lancé l'activité sur le serveur ? (nom)"
+     },
+     "answers_sha256": [
+      "9c9641e5f0d9e20990d45a841912ca5f81ede728cf8ed2cf75d4ad94bbaae793"
+     ]
+    },
+    {
+     "id": "what",
+     "q": {
+      "en": "Which folder was packed? (full path)",
+      "fr": "Quel dossier a été emballé ? (chemin complet)"
+     },
+     "answers_sha256": [
+      "da08aa89581182e9b4d86c137983dc029d0ff554685a84e66bf55c4335ad2c3e"
+     ]
+    },
+    {
+     "id": "where",
+     "q": {
+      "en": "Where did the archive go? (host)",
+      "fr": "Où est partie l'archive ? (hôte)"
+     },
+     "answers_sha256": [
+      "a2e7281bd9fc301a736ab588b46b07bb496120d7c9816132fc9bc606ffffa934"
+     ]
+    }
+   ],
+   "flag_sha256": "ae06b512d196a49badde9dccf5514036cd39ef6153a59352a947178e426937a0",
+   "archive": "labs/fd-05.tar.gz",
+   "archive_sha256": "0df3f9c50a0e6aac9ce40a3563ded1abe1cd73977aac7320a9051e729e0aa6ba",
+   "size_kb": 1.8,
+   "case": {
+    "code": "case-ad7f",
+    "title": {
+     "en": "The finance folder",
+     "fr": "Le dossier finance"
+    },
+    "brief": {
+     "en": "A collected evidence package from a server where finance data may have left. Reconstruct what happened, cite the evidence and say how sure you are. Follow the README.",
+     "fr": "Un lot de preuves collectées sur un serveur d'où des données financières sont peut-être sorties. Reconstitue ce qui s'est passé, cite les preuves et dis ton degré de certitude. Suis le README."
+    },
+    "domains": [
+     "forensics",
+     "logs",
+     "networking"
+    ],
+    "base_hints": {
+     "en": [
+      "Build the chain from the login to the last network event, one source per link.",
+      "Memory shows what each process was asked to do; disk shows what it left behind.",
+      "Several archives exist; only one was created and sent during the incident."
+     ],
+     "fr": [
+      "Bâtis la chaîne de la connexion au dernier événement réseau, une source par maillon.",
+      "La mémoire montre ce qu'on a demandé à chaque processus ; le disque ce qu'il a laissé.",
+      "Plusieurs archives existent ; une seule a été créée et envoyée pendant l'incident."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "memory and disk correlation",
+      "staging",
+      "data leaving",
+      "evidence references",
+      "confidence"
+     ],
+     "fr": [
+      "corrélation mémoire et disque",
+      "préparation",
+      "sortie de données",
+      "références de preuves",
+      "confiance"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Chain of evidence across sources"
+     ],
+     "fr": [
+      "Chaîne de preuves entre sources"
+     ]
+    },
+    "alternatives": {
+     "en": "Volatility on a memory image and a disk image in a forensic suite, in an isolated lab.",
+     "fr": "Volatility sur une image mémoire et une image disque dans une suite d'analyse, en labo isolé."
+    },
+    "steps": {
+     "en": [
+      "Find who logged in and what they started",
+      "Follow the process's children to the packing and the sending",
+      "Identify the evidence item that left, by its recorded reference"
+     ],
+     "fr": [
+      "Trouver qui s'est connecté et ce qu'il a lancé",
+      "Suivre les enfants du processus jusqu'à l'emballage et l'envoi",
+      "Identifier l'élément parti, par sa référence enregistrée"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "A reversible transformation of the password, stored in the code",
+       "The new build adds an undocumented bound before a copy",
+       "A program started after a login packed a folder and sent it out",
+       "Look-alike identities; only a shared identifier links the accounts"
+      ],
+      "fr": [
+       "Une transformation réversible du mot de passe, stockée dans le code",
+       "Le nouveau build ajoute une borne non documentée avant une copie",
+       "Un programme lancé après une connexion a emballé un dossier et l'a envoyé dehors",
+       "Des identités ressemblantes ; seul un identifiant commun relie les comptes"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Compare the two listings instruction by instruction, ignoring addresses",
+       "Chain the sources from login to the last network event, one link per source, and reference each item",
+       "Score each identity on how easily its credentials can be abused and on what it reaches directly and indirectly",
+       "Decode the session value, change who you are, send it back"
+      ],
+      "fr": [
+       "Comparer les deux listings instruction par instruction, en ignorant les adresses",
+       "Chaîner les sources de la connexion au dernier événement réseau, un maillon par source, et référencer chaque élément",
+       "Noter chaque identité sur la facilité d'abus de ses identifiants et sur ce qu'elle atteint directement et indirectement",
+       "Décoder la valeur de session, changer d'identité, la renvoyer"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Each mistake looks minor alone; chained they open the door",
+       "Each source covers a different link; only together do they prove the chain",
+       "Whoever can write what the administrator runs controls the administrator",
+       "Without a signature or server-side session, whatever the client sends is believed"
+      ],
+      "fr": [
+       "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte",
+       "Chaque source couvre un maillon différent ; ensemble seulement elles prouvent la chaîne",
+       "Qui peut écrire ce que l'administrateur exécute contrôle l'administrateur",
+       "Sans signature ni session côté serveur, tout ce que le client envoie est cru"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "grep",
+       "base64",
+       "python3",
+       "jq, python3"
+      ],
+      "fr": [
+       "grep",
+       "base64",
+       "python3",
+       "jq, python3"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Identify the evidence item that left, by its recorded reference → Find who logged in and what they started → Follow the process's children to the packing and the sending",
+       "Find who logged in and what they started → Identify the evidence item that left, by its recorded reference → Follow the process's children to the packing and the sending",
+       "Find who logged in and what they started → Follow the process's children to the packing and the sending → Identify the evidence item that left, by its recorded reference",
+       "Follow the process's children to the packing and the sending → Find who logged in and what they started → Identify the evidence item that left, by its recorded reference"
+      ],
+      "fr": [
+       "Identifier l'élément parti, par sa référence enregistrée → Trouver qui s'est connecté et ce qu'il a lancé → Suivre les enfants du processus jusqu'à l'emballage et l'envoi",
+       "Trouver qui s'est connecté et ce qu'il a lancé → Identifier l'élément parti, par sa référence enregistrée → Suivre les enfants du processus jusqu'à l'emballage et l'envoi",
+       "Trouver qui s'est connecté et ce qu'il a lancé → Suivre les enfants du processus jusqu'à l'emballage et l'envoi → Identifier l'élément parti, par sa référence enregistrée",
+       "Suivre les enfants du processus jusqu'à l'emballage et l'envoi → Trouver qui s'est connecté et ce qu'il a lancé → Identifier l'élément parti, par sa référence enregistrée"
       ]
      },
      "answer": 2
@@ -9665,14 +10710,14 @@
      "options": {
       "en": [
        "Cutting the shared step blocks every route at once; removing a session does not last",
-       "The protocol sends credentials unencrypted; only the packet split hides them",
-       "The policy says what should happen, the records what did, the rule order why",
+       "Each layer only hides the next; none needs to run to be understood",
+       "Each source covers a different link; only together do they prove the chain",
        "Permission to create workloads includes everything those workloads may use"
       ],
       "fr": [
        "Couper l'étape commune bloque toutes les routes ; retirer une session ne dure pas",
-       "Le protocole envoie les identifiants sans chiffrement ; seul le découpage les cache",
-       "La politique dit ce qui devrait arriver, les enregistrements ce qui est arrivé, l'ordre des règles pourquoi",
+       "Chaque couche ne fait que cacher la suivante ; aucune n'a besoin de tourner pour être comprise",
+       "Chaque source couvre un maillon différent ; ensemble seulement elles prouvent la chaîne",
        "Le droit de créer des charges inclut tout ce que ces charges peuvent utiliser"
       ]
      },
@@ -9994,6 +11039,232 @@
    ]
   },
   {
+   "id": "ma-03",
+   "title": {
+    "en": "Layers",
+    "fr": "Couches"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "malware",
+    "programming"
+   ],
+   "tools": [
+    "python3"
+   ],
+   "minutes": 25,
+   "domain": "malware",
+   "env": "files",
+   "concepts": [
+    "obfuscation_layers",
+    "static_deobfuscation",
+    "behaviour_correlation"
+   ],
+   "objective": {
+    "en": "Peel several layers of encoding statically and connect the decoded stage with the behavioural timeline.",
+    "fr": "Retire plusieurs couches d'encodage statiquement et relie l'étape décodée à la chronologie de comportement."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Never pipe a decoded stage into a shell: write each layer to a file and look at it.",
+     "The comments describe the order of the layers.",
+     "After decompressing, the bytes are reversed and then combined with one constant byte."
+    ],
+    "fr": [
+     "Ne donne jamais une étape décodée à un shell : écris chaque couche dans un fichier et regarde-la.",
+     "Les commentaires décrivent l'ordre des couches.",
+     "Après décompression, les octets sont inversés puis combinés avec un octet constant."
+    ]
+   },
+   "solution": {
+    "en": "The variable D is base64; decoded it is gzip; decompressed, the bytes are reversed; reversing them back and XOR-ing each with 42 gives the final shell stage, which only echoes that it would stage /tmp/.s.tgz and send it to sink.paperwork-cdn.example.invalid. The sandbox timeline shows the DNS query for that host one second after start, so static and dynamic evidence agree. Each layer only hides the next; none needed execution to understand. Indicators: the host, the staging path, the script name, and the pattern of a 'helper' script with a large encoded variable.",
+    "fr": "La variable D est du base64 ; décodée c'est du gzip ; décompressée, les octets sont inversés ; en les remettant dans l'ordre et en faisant un XOR avec 42, on obtient l'étape finale, qui affiche seulement qu'elle préparerait /tmp/.s.tgz et l'enverrait vers sink.paperwork-cdn.example.invalid. La chronologie montre la requête DNS vers cet hôte une seconde après le démarrage : statique et dynamique concordent."
+   },
+   "flag_sha256": "849b2c8952ab0b424316ab97abbb129d7d4b1190f275560db0d3cba6225d7af8",
+   "archive": "labs/ma-03.tar.gz",
+   "archive_sha256": "6b0888b14e6236cf6e7d71c564b994353a861a048513af8682d65e961c337193",
+   "size_kb": 0.7,
+   "case": {
+    "code": "case-83c0",
+    "title": {
+     "en": "Layers",
+     "fr": "Couches"
+    },
+    "brief": {
+     "en": "A script was found on a workstation, with a timeline of what happened when it ran. Work out where its final part points, without running anything. Flag: MOBSEC{<host>}.",
+     "fr": "Un script a été trouvé sur un poste, avec une chronologie de ce qui s'est passé à son lancement. Trouve vers où pointe sa dernière partie, sans rien exécuter. Drapeau : MOBSEC{<hôte>}."
+    },
+    "domains": [
+     "malware",
+     "programming"
+    ],
+    "base_hints": {
+     "en": [
+      "Never pipe a decoded stage into a shell: write each layer to a file and look at it.",
+      "The comments describe the order of the layers.",
+      "After decompressing, the bytes are reversed and then combined with one constant byte."
+     ],
+     "fr": [
+      "Ne donne jamais une étape décodée à un shell : écris chaque couche dans un fichier et regarde-la.",
+      "Les commentaires décrivent l'ordre des couches.",
+      "Après décompression, les octets sont inversés puis combinés avec un octet constant."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "layered obfuscation",
+      "static deobfuscation",
+      "behaviour correlation"
+     ],
+     "fr": [
+      "obfuscation en couches",
+      "désobfuscation statique",
+      "corrélation de comportement"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Decode-to-file, never decode-to-shell"
+     ],
+     "fr": [
+      "Décoder vers un fichier, jamais vers un shell"
+     ]
+    },
+    "alternatives": {
+     "en": "CyberChef recipes; an emulator sandbox for stages that compute their own keys.",
+     "fr": "Des recettes CyberChef ; un bac à sable émulé pour les étapes qui calculent leurs clés."
+    },
+    "steps": {
+     "en": [
+      "Identify the outer layer and decode it",
+      "Repeat for each layer in the order the comments suggest",
+      "Read the final stage and match it with the timeline"
+     ],
+     "fr": [
+      "Identifier la couche externe et la décoder",
+      "Recommencer pour chaque couche dans l'ordre suggéré",
+      "Lire l'étape finale et la relier à la chronologie"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "Another file glued after the end of the image",
+       "The real content is hidden under several layers of reversible transformations",
+       "A file whose name lies about its format",
+       "Secrets kept in the app's settings files, only encoded"
+      ],
+      "fr": [
+       "Un autre fichier collé après la fin de l'image",
+       "Le vrai contenu est caché sous plusieurs couches de transformations réversibles",
+       "Un fichier dont le nom ment sur son format",
+       "Des secrets gardés dans les fichiers de réglages de l'app, seulement encodés"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Walk back from the logon through events, flows, leases and rights; plan containment to validation; detect the membership change",
+       "Turn the policy into allowed zone pairs, classify observed connections, then find the first rule matching the forbidden one",
+       "Walk back from the alert through every source, build one timeline, then decide containment and a detection for the persistence",
+       "Peel each layer statically into a file, check every result, then confirm with the timeline"
+      ],
+      "fr": [
+       "Remonter depuis la connexion par événements, flux, baux et droits ; planifier du confinement à la validation ; détecter le changement d'appartenance",
+       "Transformer la politique en paires de zones permises, classer les connexions observées, puis trouver la première règle qui correspond à l'interdite",
+       "Remonter depuis l'alerte à travers chaque source, bâtir une chronologie, puis décider du confinement et d'une détection de la persistance",
+       "Retirer chaque couche statiquement dans un fichier, vérifier chaque résultat, puis confirmer avec la chronologie"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "A name is a label; the first bytes say what a file is",
+       "Each mistake looks minor alone; chained they open the door",
+       "Risks compound: one weak workload with a strong identity is worse than both apart",
+       "Each layer only hides the next; none needs to run to be understood"
+      ],
+      "fr": [
+       "Un nom est une étiquette ; les premiers octets disent ce qu'est un fichier",
+       "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte",
+       "Les risques s'additionnent : une charge faible avec une identité forte est pire que les deux séparées",
+       "Chaque couche ne fait que cacher la suivante ; aucune n'a besoin de tourner pour être comprise"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "python3",
+       "curl",
+       "grep, jq",
+       "tcpdump"
+      ],
+      "fr": [
+       "python3",
+       "curl",
+       "grep, jq",
+       "tcpdump"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Repeat for each layer in the order the comments suggest → Read the final stage and match it with the timeline → Identify the outer layer and decode it",
+       "Identify the outer layer and decode it → Repeat for each layer in the order the comments suggest → Read the final stage and match it with the timeline",
+       "Identify the outer layer and decode it → Read the final stage and match it with the timeline → Repeat for each layer in the order the comments suggest",
+       "Read the final stage and match it with the timeline → Repeat for each layer in the order the comments suggest → Identify the outer layer and decode it"
+      ],
+      "fr": [
+       "Recommencer pour chaque couche dans l'ordre suggéré → Lire l'étape finale et la relier à la chronologie → Identifier la couche externe et la décoder",
+       "Identifier la couche externe et la décoder → Recommencer pour chaque couche dans l'ordre suggéré → Lire l'étape finale et la relier à la chronologie",
+       "Identifier la couche externe et la décoder → Lire l'étape finale et la relier à la chronologie → Recommencer pour chaque couche dans l'ordre suggéré",
+       "Lire l'étape finale et la relier à la chronologie → Recommencer pour chaque couche dans l'ordre suggéré → Identifier la couche externe et la décoder"
+      ]
+     },
+     "answer": 1
+    }
+   ]
+  },
+  {
    "id": "mb-04",
    "title": {
     "en": "NotesPlus: assess, then retest",
@@ -10164,14 +11435,14 @@
      "options": {
       "en": [
        "Another app can read the notes, uploads travel unprotected, and a shared secret ships inside the app; the new version fixes two of the three",
-       "Look-alike identities; only a shared identifier links the accounts",
        "Another file glued after the end of the image",
+       "The real content is hidden under several layers of reversible transformations",
        "A message hidden in the lowest bit of each colour byte"
       ],
       "fr": [
        "Une autre app peut lire les notes, les envois circulent sans protection et un secret partagé est livré dans l'app ; la nouvelle version en corrige deux sur trois",
-       "Des identités ressemblantes ; seul un identifiant commun relie les comptes",
        "Un autre fichier collé après la fin de l'image",
+       "Le vrai contenu est caché sous plusieurs couches de transformations réversibles",
        "Un message caché dans le bit de poids faible de chaque octet de couleur"
       ]
      },
@@ -10209,17 +11480,17 @@
       "en": [
        "The log names the account, the file reveals the hash, the list holds the candidates",
        "Sign-ins, mailbox changes and outgoing mail share the account and the time: together they tell one story",
-       "A finding is closed only when the new version is checked against the same evidence",
-       "A reused identifier is evidence; a similar name is not"
+       "Each layer only hides the next; none needs to run to be understood",
+       "A finding is closed only when the new version is checked against the same evidence"
       ],
       "fr": [
        "Le journal nomme le compte, le fichier livre l'empreinte, la liste contient les candidats",
        "Connexions, changements de boîte et mails sortants partagent le compte et l'heure : ensemble ils racontent une histoire",
-       "Un constat n'est clos que quand la nouvelle version est vérifiée sur les mêmes preuves",
-       "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas"
+       "Chaque couche ne fait que cacher la suivante ; aucune n'a besoin de tourner pour être comprise",
+       "Un constat n'est clos que quand la nouvelle version est vérifiée sur les mêmes preuves"
       ]
      },
-     "answer": 2
+     "answer": 3
     },
     {
      "key": "tool",
@@ -10550,6 +11821,285 @@
    ]
   },
   {
+   "id": "mx-ir1",
+   "title": {
+    "en": "Thursday's alert",
+    "fr": "L'alerte de jeudi"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "soc",
+    "malware",
+    "reversing",
+    "forensics",
+    "logs"
+   ],
+   "tools": [
+    "strings",
+    "python3"
+   ],
+   "minutes": 60,
+   "domain": "incident-response",
+   "env": "synthetic",
+   "mixed": true,
+   "simulation": true,
+   "concepts": [
+    "triage",
+    "static_analysis",
+    "config_decoding",
+    "memory_disk_correlation",
+    "scoping",
+    "response_ordering"
+   ],
+   "objective": {
+    "en": "Connect an alert, an inert sample's analysis, memory and disk evidence, logs and notes into one account of what happened, and choose a sound response.",
+    "fr": "Relie une alerte, l'analyse d'un échantillon inerte, des preuves mémoire et disque, des journaux et des notes en un récit, et choisis une réponse juste."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "The helpdesk note is not evidence; the timeline is. Start from the alert's host and time.",
+     "The sample's configuration is protected by the routine its analysis shows; decoding it tells you where to look next.",
+     "Order matters in the response: some actions destroy the evidence others need."
+    ],
+    "fr": [
+     "La note du support n'est pas une preuve ; la chronologie l'est. Pars de la machine et de l'heure de l'alerte.",
+     "La configuration de l'échantillon est protégée par la routine que montre son analyse ; la décoder dit où regarder ensuite.",
+     "L'ordre compte dans la réponse : certaines actions détruisent les preuves dont d'autres ont besoin."
+    ]
+   },
+   "solution": {
+    "en": "08:58 tobi downloads updater.bin (proxy, disk); 09:03 it runs and the alert fires; it connects to 198.51.100.77, which the proxy names pulse-metrics.example.invalid. Decoding the bytes after CFG1 with XOR 0x5c (the decrypt_config routine) gives that C2, a 600-second sleep and the target FS-02:/finance. 09:38 tobi's account logs on to FS-02 from WS-21; 09:39 robocopy (child of updater.bin) copies the finance share; 09:47 tar packs it; 09:50 28 MB are POSTed to the C2; 09:52 the archive is deleted. Supported: execution, C2, copy, upload of 28 MB. Uncertain: exactly which files left (archive deleted, contents not recovered). nadia's FS-02 logon is routine. Sound plan: isolate WS-21 powered on (A01), capture memory (A02) before any reimage (A08), reset tobi (A04), block the C2 (A05), review FS-02 and notify the data owner (A07), hunt fleet-wide (A09); not power-off, delete-before-hash, company-wide lockout or blind restore; a public scanner (A11) is a judgement call the checker neither requires nor forbids.",
+    "fr": "08:58 tobi télécharge updater.bin ; 09:03 il tourne et l'alerte part ; il contacte 198.51.100.77, que le proxy nomme pulse-metrics.example.invalid. Décoder les octets après CFG1 par XOR 0x5c donne ce C2, un sommeil de 600 s et la cible FS-02:/finance. 09:38 le compte de tobi se connecte à FS-02 ; 09:39 robocopy copie le partage finance ; 09:47 tar l'emballe ; 09:50 28 Mo partent vers le C2 ; 09:52 l'archive est supprimée. Établi : exécution, C2, copie, envoi de 28 Mo. Incertain : quels fichiers exactement. Plan juste : isoler sans éteindre, capturer la mémoire avant toute réinstallation, réinitialiser tobi, bloquer le C2, revoir FS-02 et prévenir le propriétaire, chasser partout."
+   },
+   "stages": [
+    {
+     "id": "c2",
+     "q": {
+      "en": "Where does the sample report to? (host name, from its configuration)",
+      "fr": "Où l'échantillon rend-il compte ? (nom d'hôte, d'après sa configuration)"
+     },
+     "answers_sha256": [
+      "6d5f4765afc6124f5de5590ccd170654b040b81abe489e70c5dde032a7ec3e63"
+     ]
+    },
+    {
+     "id": "reach",
+     "q": {
+      "en": "Which other machine did it reach, and with whose account? (HOST_user)",
+      "fr": "Quelle autre machine a-t-il atteinte, et avec quel compte ? (MACHINE_utilisateur)"
+     },
+     "answers_sha256": [
+      "bf4fcfd575ab6cfedf45a03c6fe9e931d2cad6551eda3d4730368ea13bd51f93"
+     ]
+    },
+    {
+     "id": "left",
+     "q": {
+      "en": "How many bytes left, according to the proxy?",
+      "fr": "Combien d'octets sont sortis, d'après le proxy ?"
+     },
+     "answers_sha256": [
+      "a64ae10bf070d6b2f0bb578b65ae236f8f869b38b0adbf465d474ddb08c9fc1b"
+     ]
+    }
+   ],
+   "flag_sha256": "2f4226265eb53d7dcd95ff9376d1e86a7b2657be3d2b7ef79fafb81ecf317216",
+   "archive": "labs/mx-ir1.tar.gz",
+   "archive_sha256": "a4ffd069cd3803d8ced7905ad80a5398f953f4613ecd7999b0c4b88fd83d67bc",
+   "size_kb": 6.3,
+   "case": {
+    "code": "case-39bb",
+    "title": {
+     "en": "Thursday's alert",
+     "fr": "L'alerte de jeudi"
+    },
+    "brief": {
+     "en": "Thursday 10:15. One medium alert, an open helpdesk ticket and what the team collected. Work out what happened, what is proven and what is not, and choose a sound response. Follow the README.",
+     "fr": "Jeudi 10:15. Une alerte moyenne, un ticket ouvert et ce que l'équipe a collecté. Trouve ce qui s'est passé, ce qui est prouvé et ce qui ne l'est pas, et choisis une réponse juste. Suis le README."
+    },
+    "domains": [
+     "incident-response",
+     "soc",
+     "malware",
+     "reversing",
+     "forensics",
+     "logs"
+    ],
+    "base_hints": {
+     "en": [
+      "The helpdesk note is not evidence; the timeline is. Start from the alert's host and time.",
+      "The sample's configuration is protected by the routine its analysis shows; decoding it tells you where to look next.",
+      "Order matters in the response: some actions destroy the evidence others need."
+     ],
+     "fr": [
+      "La note du support n'est pas une preuve ; la chronologie l'est. Pars de la machine et de l'heure de l'alerte.",
+      "La configuration de l'échantillon est protégée par la routine que montre son analyse ; la décoder dit où regarder ensuite.",
+      "L'ordre compte dans la réponse : certaines actions détruisent les preuves dont d'autres ont besoin."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "triage",
+      "static analysis",
+      "configuration decoding",
+      "memory and disk correlation",
+      "scoping",
+      "response ordering"
+     ],
+     "fr": [
+      "tri",
+      "analyse statique",
+      "décodage de configuration",
+      "corrélation mémoire et disque",
+      "périmètre",
+      "ordre de la réponse"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Evidence chaining across six sources",
+      "Evidence-preserving response order"
+     ],
+     "fr": [
+      "Chaînage de preuves sur six sources",
+      "Ordre de réponse qui préserve les preuves"
+     ]
+    },
+    "alternatives": {
+     "en": "A SOAR playbook with the same ordering rules; EDR live response for memory capture.",
+     "fr": "Un playbook SOAR avec les mêmes règles d'ordre ; la réponse en direct d'un EDR pour capturer la mémoire."
+    },
+    "steps": {
+     "en": [
+      "Rebuild the timeline from the alert",
+      "Decode the program's configuration to learn where it reports and what it targets",
+      "Confirm with the other sources, then choose and order the response"
+     ],
+     "fr": [
+      "Reconstruire la chronologie depuis l'alerte",
+      "Décoder la configuration du programme pour savoir où il rend compte et ce qu'il vise",
+      "Confirmer avec les autres sources, puis choisir et ordonner la réponse"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "A forgotten identity with an old unprotected key can reach sensitive data indirectly, by passing a powerful role",
+       "A broad temporary rule lets a public-facing zone reach the database zone, against the policy",
+       "A downloaded program reached an outside server, copied a share using the user's account and sent it out",
+       "Two routes from a compromised account to the most powerful group share one over-broad local admin right"
+      ],
+      "fr": [
+       "Une identité oubliée avec une vieille clé non protégée atteint des données sensibles indirectement, en passant un rôle puissant",
+       "Une règle temporaire trop large permet à une zone exposée d'atteindre la zone base de données, contre la politique",
+       "Un programme téléchargé a contacté un serveur externe, copié un partage avec le compte de l'utilisateur et l'a envoyé dehors",
+       "Deux routes d'un compte compromis vers le groupe le plus puissant partagent un droit d'admin local trop large"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Start from the alert, decode what the program carries, follow host, account and network evidence, then order the response",
+       "List what runs as the administrator, then who can change each item, through ownership or group",
+       "Review each service's security settings in the configuration",
+       "Start from the exposed workload, follow its identity's permissions, and check what those permissions reach indirectly"
+      ],
+      "fr": [
+       "Partir de l'alerte, décoder ce que porte le programme, suivre machine, compte et réseau, puis ordonner la réponse",
+       "Lister ce qui tourne en administrateur, puis qui peut modifier chaque élément, par propriété ou par groupe",
+       "Relire les réglages de sécurité de chaque service dans la configuration",
+       "Partir de la charge exposée, suivre les permissions de son identité, et vérifier ce qu'elles atteignent indirectement"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Encoding has no key: anyone with the files can reverse it",
+       "A service tells you what it expects once you talk to it",
+       "The policy says what should happen, the records what did, the rule order why",
+       "Each source answers one question, and the response must not destroy evidence others still need"
+      ],
+      "fr": [
+       "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse",
+       "Un service dit ce qu'il attend dès qu'on lui parle",
+       "La politique dit ce qui devrait arriver, les enregistrements ce qui est arrivé, l'ordre des règles pourquoi",
+       "Chaque source répond à une question, et la réponse ne doit pas détruire des preuves encore utiles"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "strings, python3",
+       "unzip",
+       "nc",
+       "grep, jq"
+      ],
+      "fr": [
+       "strings, python3",
+       "unzip",
+       "nc",
+       "grep, jq"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Confirm with the other sources, then choose and order the response → Decode the program's configuration to learn where it reports and what it targets → Rebuild the timeline from the alert",
+       "Decode the program's configuration to learn where it reports and what it targets → Confirm with the other sources, then choose and order the response → Rebuild the timeline from the alert",
+       "Rebuild the timeline from the alert → Decode the program's configuration to learn where it reports and what it targets → Confirm with the other sources, then choose and order the response",
+       "Confirm with the other sources, then choose and order the response → Rebuild the timeline from the alert → Decode the program's configuration to learn where it reports and what it targets"
+      ],
+      "fr": [
+       "Confirmer avec les autres sources, puis choisir et ordonner la réponse → Décoder la configuration du programme pour savoir où il rend compte et ce qu'il vise → Reconstruire la chronologie depuis l'alerte",
+       "Décoder la configuration du programme pour savoir où il rend compte et ce qu'il vise → Confirmer avec les autres sources, puis choisir et ordonner la réponse → Reconstruire la chronologie depuis l'alerte",
+       "Reconstruire la chronologie depuis l'alerte → Décoder la configuration du programme pour savoir où il rend compte et ce qu'il vise → Confirmer avec les autres sources, puis choisir et ordonner la réponse",
+       "Confirmer avec les autres sources, puis choisir et ordonner la réponse → Reconstruire la chronologie depuis l'alerte → Décoder la configuration du programme pour savoir où il rend compte et ce qu'il vise"
+      ]
+     },
+     "answer": 2
+    }
+   ]
+  },
+  {
    "id": "nw-02",
    "title": {
     "en": "Branch office assessment",
@@ -10710,19 +12260,19 @@
      },
      "options": {
       "en": [
-       "A service runs privileged and adds a powerful capability, breaking isolation",
        "An administrative interface logs in without encryption and a forgotten rule lets the visitor network reach internal hosts",
+       "The real content is hidden under several layers of reversible transformations",
        "A reversible transformation of the password, stored in the code",
        "A policy change opened confidential data to everyone and an outside address downloaded it"
       ],
       "fr": [
-       "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe",
        "Une interface d'administration se connecte sans chiffrement et une règle oubliée laisse le réseau visiteur atteindre l'interne",
+       "Le vrai contenu est caché sous plusieurs couches de transformations réversibles",
        "Une transformation réversible du mot de passe, stockée dans le code",
        "Un changement de politique a ouvert des données confidentielles à tous et une adresse externe les a téléchargées"
       ]
      },
-     "answer": 1
+     "answer": 0
     },
     {
      "key": "approach",
@@ -10732,15 +12282,15 @@
      },
      "options": {
       "en": [
-       "Separate configuration changes from data access, then link them by resource and time",
-       "Explore forgotten paths, reuse what they leak, adjust what the client controls",
+       "Peel each layer statically into a file, check every result, then confirm with the timeline",
        "Collect the lowest bit of each pixel byte and regroup them by 8",
+       "Map the functions from main, reconstruct what is assembled and where it goes, compare with the documentation",
        "Read the scope first, turn evidence into findings, then change the rules and verify needed and forbidden flows"
       ],
       "fr": [
-       "Séparer changements de configuration et accès aux données, puis les relier par ressource et par temps",
-       "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle",
+       "Retirer chaque couche statiquement dans un fichier, vérifier chaque résultat, puis confirmer avec la chronologie",
        "Récupérer le bit faible de chaque octet de pixel et les regrouper par 8",
+       "Cartographier les fonctions depuis main, reconstruire ce qui est assemblé et où ça va, comparer à la documentation",
        "Lire d'abord le périmètre, transformer les preuves en constats, puis changer les règles et vérifier flux nécessaires et interdits"
       ]
      },
@@ -10756,17 +12306,17 @@
       "en": [
        "The configuration shows the hole, the audit trail shows who and what, the verification proves the fix, the rule prevents a repeat going unseen",
        "A fingerprint depends on content only, never on the name",
-       "A fix is proven by testing both what must work and what must be blocked",
-       "Risk is credential weakness times reachable data, and indirect permissions count as much as direct ones"
+       "Behaviour comes from code, not from the datasheet",
+       "A fix is proven by testing both what must work and what must be blocked"
       ],
       "fr": [
        "La configuration montre le trou, l'audit qui et quoi, la vérification prouve la correction, la règle empêche une répétition invisible",
        "Une empreinte ne dépend que du contenu, jamais du nom",
-       "Une correction se prouve en testant ce qui doit marcher et ce qui doit être bloqué",
-       "Le risque, c'est la faiblesse des identifiants fois les données atteignables, et les droits indirects comptent autant que les directs"
+       "Le comportement vient du code, pas de la fiche",
+       "Une correction se prouve en testant ce qui doit marcher et ce qui doit être bloqué"
       ]
      },
-     "answer": 2
+     "answer": 3
     },
     {
      "key": "tool",
@@ -10808,6 +12358,493 @@
        "Réécrire les règles pour que les flux nécessaires passent et que le réseau visiteur n'atteigne rien d'interne → Rapporter la connexion en clair et l'accès visiteur → Identifier ce qui est hors périmètre",
        "Rapporter la connexion en clair et l'accès visiteur → Réécrire les règles pour que les flux nécessaires passent et que le réseau visiteur n'atteigne rien d'interne → Identifier ce qui est hors périmètre",
        "Identifier ce qui est hors périmètre → Rapporter la connexion en clair et l'accès visiteur → Réécrire les règles pour que les flux nécessaires passent et que le réseau visiteur n'atteigne rien d'interne"
+      ]
+     },
+     "answer": 3
+    }
+   ]
+  },
+  {
+   "id": "re-04",
+   "title": {
+    "en": "What changed between builds?",
+    "fr": "Qu'est-ce qui a changé entre deux builds ?"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "reversing",
+    "programming"
+   ],
+   "tools": [
+    "strings"
+   ],
+   "minutes": 20,
+   "domain": "reverse-engineering",
+   "env": "files",
+   "concepts": [
+    "binary_diffing",
+    "bounds_check",
+    "compiler_output"
+   ],
+   "objective": {
+    "en": "Compare two builds of a function and explain the behavioural difference the vendor did not document.",
+    "fr": "Compare deux builds d'une fonction et explique la différence de comportement non documentée."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Diff the two listings; ignore address differences, look at new instructions.",
+     "A comparison followed by a conditional jump to an early return is a new check.",
+     "jbe jumps to the copy only if the length is at most the constant; otherwise -1 is returned."
+    ],
+    "fr": [
+     "Compare les deux listings ; ignore les adresses, cherche les nouvelles instructions.",
+     "Une comparaison suivie d'un saut vers un retour anticipé est un nouveau contrôle.",
+     "jbe saute vers la copie seulement si la longueur est au plus la constante ; sinon -1 est renvoyé."
+    ]
+   },
+   "solution": {
+    "en": "Version 2 adds a comparison of the length argument with 0x30 and a jump (jbe) that skips a 'return -1' path, before memcpy: lengths above 48 are rejected, 48 and below are copied. Version 1 copied any length into a 64-byte field, so lengths of 64 or more overflowed the record. The other change (kind set to 2 instead of 1) is a value change, not a safety one. Binary diffing turns 'robustness improvements' into a precise statement: the patch adds a bound of 48.",
+    "fr": "La version 2 ajoute une comparaison de la longueur avec 0x30 et un saut (ja) vers un chemin qui renvoie -1 avant memcpy : au-delà de 48 c'est refusé, 48 et moins est copié. La version 1 copiait n'importe quelle longueur dans un champ de 64 octets. L'autre changement (kind à 2 au lieu de 1) n'est pas lié à la sécurité."
+   },
+   "flag_sha256": "74b0c973d63fac7fee9877f5abf9628e0ef8d88d8bce307de6cf98673a772a57",
+   "archive": "labs/re-04.tar.gz",
+   "archive_sha256": "41a0cedc348fd8607e4276ae9f0581ac936fc9ef0585db167fe3e07b06e99415",
+   "size_kb": 3.3,
+   "case": {
+    "code": "case-c34e",
+    "title": {
+     "en": "Two builds",
+     "fr": "Deux builds"
+    },
+    "brief": {
+     "en": "Two builds of the same harmless program and a listing of one function from each. The vendor's notes only say 'robustness improvements'. What is the largest length the new one accepts? Flag: MOBSEC{<decimal>}.",
+     "fr": "Deux builds du même programme inoffensif et le listing d'une fonction de chacun. Les notes de l'éditeur disent seulement « améliorations de robustesse ». Quelle est la plus grande longueur acceptée par le nouveau ? Drapeau : MOBSEC{<décimal>}."
+    },
+    "domains": [
+     "reverse-engineering",
+     "reversing",
+     "programming"
+    ],
+    "base_hints": {
+     "en": [
+      "Diff the two listings; ignore address differences, look at new instructions.",
+      "A comparison followed by a conditional jump to an early return is a new check.",
+      "jbe jumps to the copy only if the length is at most the constant; otherwise -1 is returned."
+     ],
+     "fr": [
+      "Compare les deux listings ; ignore les adresses, cherche les nouvelles instructions.",
+      "Une comparaison suivie d'un saut vers un retour anticipé est un nouveau contrôle.",
+      "jbe saute vers la copie seulement si la longueur est au plus la constante ; sinon -1 est renvoyé."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "binary comparison",
+      "bounds checks",
+      "compiler output"
+     ],
+     "fr": [
+      "comparaison de binaires",
+      "contrôles de bornes",
+      "sortie du compilateur"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Diffing two builds"
+     ],
+     "fr": [
+      "Comparaison de deux builds"
+     ]
+    },
+    "alternatives": {
+     "en": "BinDiff or Diaphora on full binaries.",
+     "fr": "BinDiff ou Diaphora sur les binaires complets."
+    },
+    "steps": {
+     "en": [
+      "Line up the two functions",
+      "Find the instructions only the new one has",
+      "Read the constant and the jump's meaning"
+     ],
+     "fr": [
+      "Aligner les deux fonctions",
+      "Trouver les instructions propres au nouveau",
+      "Lire la constante et le sens du saut"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "A clear-text login whose password was split across several packets",
+       "Look-alike identities; only a shared identifier links the accounts",
+       "The new build adds an undocumented bound before a copy",
+       "Another app can read the notes, uploads travel unprotected, and a shared secret ships inside the app; the new version fixes two of the three"
+      ],
+      "fr": [
+       "Une connexion en clair dont le mot de passe est coupé en plusieurs paquets",
+       "Des identités ressemblantes ; seul un identifiant commun relie les comptes",
+       "Le nouveau build ajoute une borne non documentée avant une copie",
+       "Une autre app peut lire les notes, les envois circulent sans protection et un secret partagé est livré dans l'app ; la nouvelle version en corrige deux sur trois"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Read the stored settings and decode their values",
+       "List listening ports, connect, read its greeting and answer it",
+       "Compare the two listings instruction by instruction, ignoring addresses",
+       "Read the configuration and the audit trail together, fix with a verified change, then detect the change class"
+      ],
+      "fr": [
+       "Lire les réglages stockés et décoder leurs valeurs",
+       "Lister les ports en écoute, se connecter, lire son accueil et y répondre",
+       "Comparer les deux listings instruction par instruction, en ignorant les adresses",
+       "Lire ensemble la configuration et la piste d'audit, corriger par un changement vérifié, puis détecter la classe de changement"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "The configuration shows the hole, the audit trail shows who and what, the verification proves the fix, the rule prevents a repeat going unseen",
+       "A new comparison and conditional jump before a copy is a new check",
+       "Each source answers one question (who, from where, with which right); the plan and the rule close what they revealed",
+       "The policy says what should happen, the records what did, the rule order why"
+      ],
+      "fr": [
+       "La configuration montre le trou, l'audit qui et quoi, la vérification prouve la correction, la règle empêche une répétition invisible",
+       "Une nouvelle comparaison et un saut conditionnel avant une copie sont un nouveau contrôle",
+       "Chaque source répond à une question (qui, d'où, avec quel droit) ; le plan et la règle ferment ce qu'elles ont révélé",
+       "La politique dit ce qui devrait arriver, les enregistrements ce qui est arrivé, l'ordre des règles pourquoi"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "python3",
+       "grep, jq, python3",
+       "awk",
+       "diff"
+      ],
+      "fr": [
+       "python3",
+       "grep, jq, python3",
+       "awk",
+       "diff"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Line up the two functions → Find the instructions only the new one has → Read the constant and the jump's meaning",
+       "Line up the two functions → Read the constant and the jump's meaning → Find the instructions only the new one has",
+       "Find the instructions only the new one has → Line up the two functions → Read the constant and the jump's meaning",
+       "Find the instructions only the new one has → Read the constant and the jump's meaning → Line up the two functions"
+      ],
+      "fr": [
+       "Aligner les deux fonctions → Trouver les instructions propres au nouveau → Lire la constante et le sens du saut",
+       "Aligner les deux fonctions → Lire la constante et le sens du saut → Trouver les instructions propres au nouveau",
+       "Trouver les instructions propres au nouveau → Aligner les deux fonctions → Lire la constante et le sens du saut",
+       "Trouver les instructions propres au nouveau → Lire la constante et le sens du saut → Aligner les deux fonctions"
+      ]
+     },
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "re-05",
+   "title": {
+    "en": "Does it do what it says?",
+    "fr": "Fait-il ce qu'il annonce ?"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "reversing",
+    "programming"
+   ],
+   "tools": [
+    "strings"
+   ],
+   "minutes": 40,
+   "domain": "reverse-engineering",
+   "env": "files",
+   "simulation": true,
+   "concepts": [
+    "function_identification",
+    "behaviour_reconstruction",
+    "evidence_based_report"
+   ],
+   "objective": {
+    "en": "Analyse an unfamiliar program, identify its significant functions, reconstruct what it collects and sends, and report against its documentation.",
+    "fr": "Analyse un programme inconnu, identifie ses fonctions importantes, reconstruis ce qu'il collecte et envoie, et compare à sa documentation."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Start with the readable text and the list of functions, then follow main's calls.",
+     "One function assembles the message from several collectors.",
+     "Compare each collector with the datasheet."
+    ],
+    "fr": [
+     "Commence par le texte lisible et la liste des fonctions, puis suis les appels de main.",
+     "Une fonction assemble le message à partir de plusieurs collecteurs.",
+     "Compare chaque collecteur à la fiche technique."
+    ]
+   },
+   "solution": {
+    "en": "main calls build_payload then send_report. build_payload calls collect_uptime, collect_version and collect_local_accounts and formats them with '%s&%s&%s'. collect_local_accounts loops over getpwent and appends every account name: the agent collects the system's user list, which the datasheet does not declare. send_report formats the destination telemetry.vendor.example.invalid and the 3600-second interval (it only prints in this training build). Report: undeclared collection of account names (privacy and reconnaissance value); recommend asking the vendor, blocking the agent's egress until clarified, and a configuration that disables the user collector.",
+    "fr": "main appelle build_payload puis send_report. build_payload appelle collect_uptime, collect_version et collect_local_accounts et les met en forme avec « %s&%s&%s ». collect_local_accounts parcourt getpwent et ajoute chaque nom de compte : l'agent collecte la liste des utilisateurs, non déclarée. send_report formate la destination telemetry.vendor.example.invalid et l'intervalle de 3600 s. Recommandation : interroger l'éditeur, bloquer ses sorties en attendant, désactiver ce collecteur."
+   },
+   "stages": [
+    {
+     "id": "builder",
+     "q": {
+      "en": "Which function assembles the data that is sent?",
+      "fr": "Quelle fonction assemble les données envoyées ?"
+     },
+     "answers_sha256": [
+      "03038065b859680ab42a06d841bd70229238bcd2b471daeae2cafefb75643972"
+     ]
+    },
+    {
+     "id": "where",
+     "q": {
+      "en": "Where would it send it? (host)",
+      "fr": "Où l'enverrait-il ? (hôte)"
+     },
+     "answers_sha256": [
+      "ad5f5dab896b85bb6b04fa25838ac60d9eb25d24891515f7cc83c9c61d44aeab"
+     ]
+    },
+    {
+     "id": "often",
+     "q": {
+      "en": "How often? (seconds)",
+      "fr": "À quelle fréquence ? (secondes)"
+     },
+     "answers_sha256": [
+      "8b34042b7a96b3ba94b27ad723ca8f57787eefbab2083b3098173c444aefbfdf"
+     ]
+    }
+   ],
+   "flag_sha256": "e7704df470b8510d039582febe0f0a6bf8741bdef4e3830fdb982398220fda0f",
+   "archive": "labs/re-05.tar.gz",
+   "archive_sha256": "e37b837282ff25086381f2144a02aafd2faa52f9252febdbcb861fba18b92ecd",
+   "size_kb": 4.3,
+   "case": {
+    "code": "case-cd0a",
+    "title": {
+     "en": "Does it do what it says?",
+     "fr": "Fait-il ce qu'il annonce ?"
+    },
+    "brief": {
+     "en": "Procurement asks whether a vendor's agent (a harmless fictional program) does only what its datasheet says. Analyse it and report. Follow the README; the flag names what it collects without saying so.",
+     "fr": "Les achats demandent si l'agent d'un éditeur (un programme fictif inoffensif) fait seulement ce que dit sa fiche. Analyse-le et rends compte. Suis le README ; le drapeau nomme ce qu'il collecte sans le dire."
+    },
+    "domains": [
+     "reverse-engineering",
+     "reversing",
+     "programming"
+    ],
+    "base_hints": {
+     "en": [
+      "Start with the readable text and the list of functions, then follow main's calls.",
+      "One function assembles the message from several collectors.",
+      "Compare each collector with the datasheet."
+     ],
+     "fr": [
+      "Commence par le texte lisible et la liste des fonctions, puis suis les appels de main.",
+      "Une fonction assemble le message à partir de plusieurs collecteurs.",
+      "Compare chaque collecteur à la fiche technique."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "function identification",
+      "behaviour reconstruction",
+      "evidence-based reporting"
+     ],
+     "fr": [
+      "identification de fonctions",
+      "reconstruction du comportement",
+      "rapport fondé sur les preuves"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Top-down call-graph reading"
+     ],
+     "fr": [
+      "Lecture du graphe d'appels de haut en bas"
+     ]
+    },
+    "alternatives": {
+     "en": "Ghidra or radare2 with decompilation; observing the program in an isolated lab.",
+     "fr": "Ghidra ou radare2 avec décompilation ; observer le programme dans un labo isolé."
+    },
+    "steps": {
+     "en": [
+      "Follow main's calls",
+      "Reconstruct what the message contains",
+      "Compare with the datasheet and report the difference"
+     ],
+     "fr": [
+      "Suivre les appels de main",
+      "Reconstruire ce que contient le message",
+      "Comparer à la fiche et rapporter l'écart"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "An administrative interface logs in without encryption and a forgotten rule lets the visitor network reach internal hosts",
+       "The program collects more than its documentation declares",
+       "Several baseline controls fail, and one of the failures was already used to get in",
+       "Readable text stored inside the image file"
+      ],
+      "fr": [
+       "Une interface d'administration se connecte sans chiffrement et une règle oubliée laisse le réseau visiteur atteindre l'interne",
+       "Le programme collecte plus que ce que déclare sa documentation",
+       "Plusieurs contrôles du référentiel échouent, et l'un d'eux a déjà servi à entrer",
+       "Du texte lisible stocké dans le fichier image"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Map the functions from main, reconstruct what is assembled and where it goes, compare with the documentation",
+       "Separate configuration changes from data access, then link them by resource and time",
+       "Compare all timestamps of the file, then check them against independent records",
+       "Explore forgotten paths, reuse what they leak, adjust what the client controls"
+      ],
+      "fr": [
+       "Cartographier les fonctions depuis main, reconstruire ce qui est assemblé et où ça va, comparer à la documentation",
+       "Séparer changements de configuration et accès aux données, puis les relier par ressource et par temps",
+       "Comparer tous les horodatages du fichier, puis les confronter à des enregistrements indépendants",
+       "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Behaviour comes from code, not from the datasheet",
+       "Machines on a schedule are regular in a way people are not, and a destination nobody else uses stands out",
+       "Intelligence says what to look for; only the data says where, and the benign cases decide how precise the rule must be",
+       "A finding is closed only when the new version is checked against the same evidence"
+      ],
+      "fr": [
+       "Le comportement vient du code, pas de la fiche",
+       "Une machine programmée est régulière comme aucun humain, et une destination que personne d'autre n'utilise ressort",
+       "Le renseignement dit quoi chercher ; seules les données disent où, et les cas bénins décident de la précision de la règle",
+       "Un constat n'est clos que quand la nouvelle version est vérifiée sur les mêmes preuves"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "sha256sum",
+       "objdump",
+       "file",
+       "grep, file, gunzip, python3"
+      ],
+      "fr": [
+       "sha256sum",
+       "objdump",
+       "file",
+       "grep, file, gunzip, python3"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Compare with the datasheet and report the difference → Follow main's calls → Reconstruct what the message contains",
+       "Reconstruct what the message contains → Follow main's calls → Compare with the datasheet and report the difference",
+       "Reconstruct what the message contains → Compare with the datasheet and report the difference → Follow main's calls",
+       "Follow main's calls → Reconstruct what the message contains → Compare with the datasheet and report the difference"
+      ],
+      "fr": [
+       "Comparer à la fiche et rapporter l'écart → Suivre les appels de main → Reconstruire ce que contient le message",
+       "Reconstruire ce que contient le message → Suivre les appels de main → Comparer à la fiche et rapporter l'écart",
+       "Reconstruire ce que contient le message → Comparer à la fiche et rapporter l'écart → Suivre les appels de main",
+       "Suivre les appels de main → Reconstruire ce que contient le message → Comparer à la fiche et rapporter l'écart"
       ]
      },
      "answer": 3
@@ -10993,17 +13030,17 @@
       "en": [
        "Readable text stored inside the image file",
        "One workload runs with the host's powers and an all-powerful identity, and one area has no default traffic restriction",
-       "A file whose name lies about its format",
-       "A departed contractor's account, never disabled, was used at night to get in, keep a way back, and take source code out"
+       "A departed contractor's account, never disabled, was used at night to get in, keep a way back, and take source code out",
+       "One timestamp was set on purpose to look old; independent records contradict it"
       ],
       "fr": [
        "Du texte lisible stocké dans le fichier image",
        "Une charge tourne avec les pouvoirs de l'hôte et une identité toute-puissante, et une zone n'a pas de restriction de trafic par défaut",
-       "Un fichier dont le nom ment sur son format",
-       "Le compte d'un prestataire parti, jamais désactivé, a servi la nuit à entrer, garder un accès et sortir du code source"
+       "Le compte d'un prestataire parti, jamais désactivé, a servi la nuit à entrer, garder un accès et sortir du code source",
+       "Un horodatage a été réglé exprès pour paraître ancien ; des enregistrements indépendants le contredisent"
       ]
      },
-     "answer": 3
+     "answer": 2
     },
     {
      "key": "approach",
@@ -11263,17 +13300,17 @@
       "en": [
        "A clear-text login whose password was split across several packets",
        "Secrets kept in the app's settings files, only encoded",
-       "A password stored as a salted fast hash, chosen from a common list",
-       "Several baseline controls fail, and one of the failures was already used to get in"
+       "Several baseline controls fail, and one of the failures was already used to get in",
+       "The new build adds an undocumented bound before a copy"
       ],
       "fr": [
        "Une connexion en clair dont le mot de passe est coupé en plusieurs paquets",
        "Des secrets gardés dans les fichiers de réglages de l'app, seulement encodés",
-       "Un mot de passe stocké en empreinte rapide salée, choisi dans une liste courante",
-       "Plusieurs contrôles du référentiel échouent, et l'un d'eux a déjà servi à entrer"
+       "Plusieurs contrôles du référentiel échouent, et l'un d'eux a déjà servi à entrer",
+       "Le nouveau build ajoute une borne non documentée avant une copie"
       ]
      },
-     "answer": 3
+     "answer": 2
     },
     {
      "key": "approach",
@@ -11283,19 +13320,19 @@
      },
      "options": {
       "en": [
-       "Turn the policy into allowed zone pairs, classify observed connections, then find the first rule matching the forbidden one",
        "Assess control by control with configuration and evidence, plan, apply to copies, verify with the checker",
        "Decode the session value, change who you are, send it back",
-       "Explore forgotten paths, reuse what they leak, adjust what the client controls"
+       "Explore forgotten paths, reuse what they leak, adjust what the client controls",
+       "Map the functions from main, reconstruct what is assembled and where it goes, compare with the documentation"
       ],
       "fr": [
-       "Transformer la politique en paires de zones permises, classer les connexions observées, puis trouver la première règle qui correspond à l'interdite",
        "Évaluer contrôle par contrôle avec configuration et preuves, planifier, appliquer aux copies, vérifier avec le vérificateur",
        "Décoder la valeur de session, changer d'identité, la renvoyer",
-       "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle"
+       "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle",
+       "Cartographier les fonctions depuis main, reconstruire ce qui est assemblé et où ça va, comparer à la documentation"
       ]
      },
-     "answer": 1
+     "answer": 0
     },
     {
      "key": "why",
@@ -11578,18 +13615,18 @@
      "options": {
       "en": [
        "A file can carry text that the picture never shows",
+       "Behaviour comes from code, not from the datasheet",
        "Intelligence says what to look for; only the data says where, and the benign cases decide how precise the rule must be",
-       "A name is a label; the first bytes say what a file is",
        "Risks compound: one weak workload with a strong identity is worse than both apart"
       ],
       "fr": [
        "Un fichier peut porter du texte que l'image ne montre jamais",
+       "Le comportement vient du code, pas de la fiche",
        "Le renseignement dit quoi chercher ; seules les données disent où, et les cas bénins décident de la précision de la règle",
-       "Un nom est une étiquette ; les premiers octets disent ce qu'est un fichier",
        "Les risques s'additionnent : une charge faible avec une identité forte est pire que les deux séparées"
       ]
      },
-     "answer": 1
+     "answer": 2
     },
     {
      "key": "tool",

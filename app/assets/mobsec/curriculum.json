@@ -483,9 +483,11 @@
     "crypto-hashes"
    ],
    "lessons": [
-    "l4-malware-triage"
+    "l4-malware-triage",
+    "l4-malware-formats"
    ],
    "labs": [
+    "ma-01",
     "mal-01",
     "mal-02"
    ],
@@ -1500,6 +1502,227 @@
    "labs": [
     "k8-05"
    ]
+  },
+  {
+   "id": "malware-behaviour",
+   "domain": "malware",
+   "stage": "expert",
+   "skill": "malware",
+   "title": {
+    "en": "Behaviour, configuration and obfuscation",
+    "fr": "Comportement, configuration et obfuscation"
+   },
+   "objective": {
+    "en": "Correlate behaviour reports with static evidence, extract configurations and peel obfuscation without running samples.",
+    "fr": "Corréler rapports de comportement et preuves statiques, extraire des configurations et retirer l'obfuscation sans exécuter."
+   },
+   "prerequisites": [
+    "malware"
+   ],
+   "lessons": [
+    "l5-malware-behaviour",
+    "l5-malware-obfuscation"
+   ],
+   "labs": [
+    "ma-02",
+    "ma-03"
+   ]
+  },
+  {
+   "id": "re-basics",
+   "domain": "reverse-engineering",
+   "stage": "intermediate",
+   "skill": "reversing",
+   "title": {
+    "en": "Reading compiled programs",
+    "fr": "Lire des programmes compilés"
+   },
+   "objective": {
+    "en": "Identify an executable's structure and read the disassembly of small harmless functions.",
+    "fr": "Identifier la structure d'un exécutable et lire le désassemblage de petites fonctions inoffensives."
+   },
+   "prerequisites": [
+    "net-programming"
+   ],
+   "lessons": [
+    "l3-re-binaries",
+    "l4-re-disassembly"
+   ],
+   "labs": [
+    "re-01",
+    "re-02"
+   ]
+  },
+  {
+   "id": "re-dataflow",
+   "domain": "reverse-engineering",
+   "stage": "advanced",
+   "skill": "reversing",
+   "title": {
+    "en": "Logic reconstruction and build comparison",
+    "fr": "Reconstruction de logique et comparaison de builds"
+   },
+   "objective": {
+    "en": "Rebuild control and data flow, and explain what changed between two builds.",
+    "fr": "Reconstruire flot de contrôle et de données, et expliquer ce qui a changé entre deux builds."
+   },
+   "prerequisites": [
+    "re-basics"
+   ],
+   "lessons": [
+    "l5-re-dataflow",
+    "l5-re-diffing"
+   ],
+   "labs": [
+    "re-03",
+    "re-04"
+   ]
+  },
+  {
+   "id": "re-capstone",
+   "domain": "reverse-engineering",
+   "stage": "expert",
+   "skill": "reversing",
+   "title": {
+    "en": "Professional simulation: program analysis",
+    "fr": "Simulation professionnelle : analyse de programme"
+   },
+   "objective": {
+    "en": "Analyse an unfamiliar harmless program against its documentation and report.",
+    "fr": "Analyser un programme inoffensif inconnu face à sa documentation et rendre compte."
+   },
+   "prerequisites": [
+    "re-dataflow"
+   ],
+   "lessons": [
+    "l5-re-report"
+   ],
+   "labs": [
+    "re-05"
+   ]
+  },
+  {
+   "id": "fs-timeline",
+   "domain": "memory-forensics",
+   "stage": "intermediate",
+   "skill": "forensics",
+   "title": {
+    "en": "Filesystem times and deleted data",
+    "fr": "Heures des fichiers et données supprimées"
+   },
+   "objective": {
+    "en": "Build timelines from file times and recover deleted entries with evidence.",
+    "fr": "Bâtir des chronologies depuis les heures des fichiers et retrouver des entrées supprimées avec preuves."
+   },
+   "prerequisites": [
+    "linux-basics"
+   ],
+   "lessons": [
+    "l3-fs-timeline",
+    "l4-disk-artifacts"
+   ],
+   "labs": [
+    "fd-01",
+    "fd-02"
+   ]
+  },
+  {
+   "id": "mem-disk-correlation",
+   "domain": "memory-forensics",
+   "stage": "advanced",
+   "skill": "forensics",
+   "title": {
+    "en": "Memory and disk correlation and validation",
+    "fr": "Corrélation et validation mémoire et disque"
+   },
+   "objective": {
+    "en": "Attribute processes through memory, disk and logs, and validate evidence that may have been manipulated.",
+    "fr": "Attribuer des processus via mémoire, disque et journaux, et valider des preuves peut-être manipulées."
+   },
+   "prerequisites": [
+    "memory-forensics",
+    "fs-timeline"
+   ],
+   "lessons": [
+    "l5-mem-disk-correlation",
+    "l5-forensic-validation"
+   ],
+   "labs": [
+    "fd-03",
+    "fd-04"
+   ]
+  },
+  {
+   "id": "forensics-capstone",
+   "domain": "memory-forensics",
+   "stage": "expert",
+   "skill": "forensics",
+   "title": {
+    "en": "Professional simulation: forensic report",
+    "fr": "Simulation professionnelle : rapport forensique"
+   },
+   "objective": {
+    "en": "Reconstruct an intrusion from a synthetic evidence package and write a referenced report.",
+    "fr": "Reconstituer une intrusion depuis un lot de preuves synthétiques et rédiger un rapport référencé."
+   },
+   "prerequisites": [
+    "mem-disk-correlation"
+   ],
+   "lessons": [
+    "l5-forensic-report"
+   ],
+   "labs": [
+    "fd-05"
+   ]
+  },
+  {
+   "id": "ir-scoping",
+   "domain": "soc",
+   "stage": "advanced",
+   "skill": "soc",
+   "title": {
+    "en": "Scoping and containment",
+    "fr": "Périmètre et confinement"
+   },
+   "objective": {
+    "en": "Scope an incident across sources and choose containment.",
+    "fr": "Délimiter un incident sur plusieurs sources et choisir le confinement."
+   },
+   "prerequisites": [
+    "incident-response"
+   ],
+   "lessons": [
+    "l4-ir-scoping"
+   ],
+   "labs": [
+    "ir-01"
+   ]
+  },
+  {
+   "id": "ir-capstone",
+   "domain": "mixed",
+   "stage": "expert",
+   "skill": "soc",
+   "title": {
+    "en": "Cross-specialization investigation",
+    "fr": "Investigation inter-spécialités"
+   },
+   "objective": {
+    "en": "Connect alert, sample analysis, memory, disk and logs into one account, report it and order a sound response.",
+    "fr": "Relier alerte, analyse d'échantillon, mémoire, disque et journaux en un récit, le rapporter et ordonner une réponse juste."
+   },
+   "prerequisites": [
+    "ir-scoping",
+    "malware",
+    "memory-forensics"
+   ],
+   "lessons": [
+    "l5-malware-report",
+    "l5-ir-response-plan"
+   ],
+   "labs": [
+    "mx-ir1"
+   ]
   }
  ],
  "tracks": [
@@ -1642,7 +1865,8 @@
     "fr": "Des scénarios longs évalués sur des livrables."
    },
    "units": [
-    "soc-capstone"
+    "soc-capstone",
+    "ir-capstone"
    ]
   }
  ],
@@ -2648,7 +2872,7 @@
   {
    "id": "malware-analysis",
    "side": "defensive",
-   "status": "partial",
+   "status": "implemented",
    "name": {
     "en": "Malware static and dynamic analysis",
     "fr": "Analyse de logiciels malveillants"
@@ -2667,57 +2891,60 @@
      "lessons": [
       "l4-malware-triage"
      ],
-     "labs": [],
+     "labs": [
+      "ma-01"
+     ],
      "planned": "",
-     "missing": [
-      "practice"
-     ]
+     "missing": []
     },
     "developing": {
-     "lessons": [],
+     "lessons": [
+      "l4-malware-formats"
+     ],
      "labs": [
       "mal-01"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "intermediate": {
-     "lessons": [],
-     "labs": [],
-     "planned": "behaviour report from a synthetic sandbox run",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-malware-behaviour"
+     ],
+     "labs": [
+      "ma-02"
+     ],
+     "planned": "",
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
+     "lessons": [
+      "l5-malware-obfuscation"
+     ],
      "labs": [
-      "mal-02"
+      "mal-02",
+      "ma-03"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "professional": {
-     "lessons": [],
+     "lessons": [
+      "l5-malware-report"
+     ],
      "labs": [
-      "mix-01"
+      "mix-01",
+      "mx-ir1"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     }
    }
   },
   {
    "id": "reverse-engineering",
    "side": "defensive",
-   "status": "partial",
+   "status": "implemented",
    "name": {
     "en": "Reverse engineering",
     "fr": "Rétro-ingénierie"
@@ -2733,54 +2960,56 @@
    "stages": {
     "beginner": {
      "lessons": [
-      "l5-reversing",
-      "l2-ciphers"
+      "l3-re-binaries",
+      "l5-reversing"
      ],
-     "labs": [],
+     "labs": [
+      "re-01"
+     ],
      "planned": "",
-     "missing": [
-      "practice"
-     ]
+     "missing": []
     },
     "developing": {
-     "lessons": [],
+     "lessons": [
+      "l4-re-disassembly"
+     ],
      "labs": [
-      "crypto-03",
-      "crypto-04"
+      "re-02"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "intermediate": {
-     "lessons": [],
-     "labs": [],
-     "planned": "bytecode reading exercises",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
-    },
-    "advanced": {
-     "lessons": [],
+     "lessons": [
+      "l5-re-dataflow"
+     ],
      "labs": [
-      "adv-01",
-      "adv-02"
+      "re-03"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
+    },
+    "advanced": {
+     "lessons": [
+      "l5-re-diffing"
+     ],
+     "labs": [
+      "adv-01",
+      "adv-02",
+      "re-04"
+     ],
+     "planned": "",
+     "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "native binary analysis in an isolated lab",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-re-report"
+     ],
+     "labs": [
+      "re-05"
+     ],
+     "planned": "",
+     "missing": []
     }
    }
   },
@@ -2858,7 +3087,7 @@
   {
    "id": "memory-disk-forensics",
    "side": "defensive",
-   "status": "partial",
+   "status": "implemented",
    "name": {
     "en": "Memory and disk forensics",
     "fr": "Investigation mémoire et disque"
@@ -2874,56 +3103,62 @@
    "stages": {
     "beginner": {
      "lessons": [
-      "l4-memdisk"
+      "l3-fs-timeline"
      ],
      "labs": [
-      "md-01"
+      "fd-01"
      ],
      "planned": "",
      "missing": []
     },
     "developing": {
-     "lessons": [],
-     "labs": [],
-     "planned": "filesystem timeline from synthetic MAC times",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l4-memdisk",
+      "l4-disk-artifacts"
+     ],
+     "labs": [
+      "md-01",
+      "fd-02"
+     ],
+     "planned": "",
+     "missing": []
     },
     "intermediate": {
-     "lessons": [],
-     "labs": [],
-     "planned": "small synthetic disk image",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-mem-disk-correlation"
+     ],
+     "labs": [
+      "fd-03"
+     ],
+     "planned": "",
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
-     "labs": [],
-     "planned": "memory and disk evidence joined to logs",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-forensic-validation"
+     ],
+     "labs": [
+      "fd-04"
+     ],
+     "planned": "",
+     "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "full images in an isolated analysis lab",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-forensic-report"
+     ],
+     "labs": [
+      "fd-05"
+     ],
+     "planned": "",
+     "missing": []
     }
    }
   },
   {
    "id": "incident-response",
    "side": "defensive",
-   "status": "partial",
+   "status": "implemented",
    "name": {
     "en": "Incident response and recovery",
     "fr": "Réponse à incident et reprise"
@@ -2957,13 +3192,14 @@
      "missing": []
     },
     "intermediate": {
-     "lessons": [],
-     "labs": [],
-     "planned": "containment and recovery decisions on a scoped incident, with a recovery plan",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l4-ir-scoping"
+     ],
+     "labs": [
+      "ir-01"
+     ],
+     "planned": "",
+     "missing": []
     },
     "advanced": {
      "lessons": [
@@ -2979,10 +3215,12 @@
     },
     "professional": {
      "lessons": [
-      "l5-soc-shift"
+      "l5-soc-shift",
+      "l5-ir-response-plan"
      ],
      "labs": [
-      "sim-01"
+      "sim-01",
+      "mx-ir1"
      ],
      "planned": "",
      "missing": []

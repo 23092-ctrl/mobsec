@@ -28,7 +28,7 @@ void main() {
   String visible(String s) => s.toLowerCase().split(RegExp(r'\s+')).where((w) => !w.contains('.') && !w.contains('/')).join(' ');
 
   test('every unguided lab is a case: unique neutral code, scenario title and brief (EN/FR), 5 questions, a debrief', () {
-    expect(cases.length, 34);
+    expect(cases.length, 40);
     final codes = cases.map((l) => l.code).toSet();
     expect(codes.length, cases.length);
     for (final l in cases) {
@@ -103,7 +103,7 @@ void main() {
 
   test('mixed investigations: several domains, checkpoints with answers checked offline', () {
     final mixed = cases.where((l) => l.mixed).toList();
-    expect(mixed.map((l) => l.id).toSet(), {'mix-01', 'mix-02', 'sim-01', 'mixf-03', 'ad-05', 'th-04', 'cl-05', 'mb-04', 'sy-02'});
+    expect(mixed.map((l) => l.id).toSet(), {'mix-01', 'mix-02', 'sim-01', 'mixf-03', 'ad-05', 'th-04', 'cl-05', 'mb-04', 'sy-02', 'fd-05', 'mx-ir1'});
     for (final l in mixed) {
       expect(l.domains.length, greaterThanOrEqualTo(3), reason: l.id);
       expect(l.stages.length, greaterThanOrEqualTo(3), reason: '${l.id}: checkpoints measure how evidence is connected');

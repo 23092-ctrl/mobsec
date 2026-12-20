@@ -20,6 +20,22 @@ CAT = json.load(open(os.path.join(HERE, "..", "app", "assets", "mobsec", "labs.j
 
 # Each solver runs in the lab's files/ folder and prints something containing the flag.
 SOLVE = {
+    # Batch 5 (labs/spec_labs6.py): malware, reversing, memory/disk forensics, incident response, mx-ir1.
+    "ma-01": "for d in $(strings -n 8 quarantine/invoice_helper.bin | grep -o '[a-z0-9.-]*[.]example[.]invalid'); do grep -q \"domain $d\" iocs.txt && echo \"MOBSEC{$d}\"; done",
+    "ma-02": "strings sample/sync-agent.bin | grep -o 'CFG:[A-Za-z0-9+/=]*' | cut -c5- | base64 -d | python3 -c \"import json,sys;print('MOBSEC{'+json.load(sys.stdin)['campaign']+'}')\"",
+    "ma-03": "python3 -c \"\nimport re,base64,gzip\nd=re.search(r\\\"D='([^']*)'\\\",open('sample/print_helper.sh').read())[1]\nx=gzip.decompress(base64.b64decode(d))[::-1]\nt=bytes(b^42 for b in x).decode()\nprint('MOBSEC{'+re.search(r'to ([a-z0-9.-]+)',t)[1]+'}')\"",
+    "re-01": "grep -o 'call .*<[a-z_]*>' listing_main.txt | grep -v plt | grep -o '<[a-z_]*>' | tr -d '<>' | sed 's/.*/MOBSEC{&}/'",
+    "re-02": "python3 -c \"\nimport re\nt=open('listing_score.txt').read()\nh=int(re.search(r'DWORD PTR \\[rbp-0x4\\],0x([0-9a-f]+)',t)[1],16)\nk=int(re.search(r'shl\\s+eax,0x([0-9a-f]+)',t)[1],16)\nfor c in b'AB': h=(h*(2**k)-h+c)&0xffffffff\nprint('MOBSEC{%d}'%(h&0xffff))\"",
+    "re-03": "python3 -c \"\nc='mx-4471-q'.strip().upper()\nd=sum(int(x) for x in c if x.isdigit())\nprint('MOBSEC{'+('priority-' if d%2==0 else 'standard-')+str(d)+'}' if c.startswith('MX') else 'other')\"",
+    "re-04": "v=$(grep -o 'cmp .*,0x[0-9a-f]*' v2/parse_field.txt | grep -o '0x[0-9a-f]*$'); echo \"MOBSEC{$((v))}\"",
+    "re-05": "for f in $(grep -o '<collect_[a-z_]*>' listings.txt | tr -d '<>' | sort -u | sed 's/collect_//'); do grep -qi \"$f\" vendor_datasheet.txt || echo \"MOBSEC{$f}\"; done",
+    "fd-01": "awk -F, 'NR>1 && $6 ~ /^[0-9][0-9]:/ && $6 > \"14:02:41\" {print $6, $1}' bodyfile.csv | sort | head -1 | awk '{n=split($2,a,\"/\"); print \"MOBSEC{\" a[n] \"}\"}'",
+    "fd-02": "b=$(grep inode carve_map.txt | grep -v unallocated | grep -o 'block [0-9]*' | awk '{print $2}'); strings carved/block_$b.bin | grep -o 'MOBSEC{[^}]*}'",
+    "fd-03": "p=$(awk '/203.0.113.200/{print $1}' memory/netscan.txt); while :; do l=$(awk -v p=$p '$1==p' memory/pslist.txt); n=$(echo \"$l\" | awk '{print $5}'); [ \"$n\" = sshd ] && break; p=$(echo \"$l\" | awk '{print $2}'); done; ip=$(awk -v p=$p '$1==p{print $3}' memory/netscan.txt | cut -d: -f1); echo \"MOBSEC{$ip}\"",
+    "fd-04": "grep allocated disk/journal.txt | awk '{print $2}' | sed 's/.*/MOBSEC{&}/'",
+    "fd-05": "f=$(grep -o 'czf [^ ]*' evidence/memory/pslist.txt | awk '{print $2}'); grep \" $f$\" evidence/hashes.txt | cut -c1-12 | sed 's/.*/MOBSEC{&}/'",
+    "ir-01": "python3 -c \"\nimport json\nE=[json.loads(l) for l in open('edr.jsonl')]\nbad={e['host']:e['time'] for e in E if e['sha256']!='benign'}\nhosts=set(bad)\nfor l in open('auth.log'):\n  t,src,_,dst,_,user=l.split()[:6]\n  if src in bad and 'user=lena' in l and t>bad[src] or (src in hosts and 'user=lena' in l): hosts.add(dst)\nprint('MOBSEC{'+'-'.join(sorted(hosts))+'}')\"",
+    "mx-ir1": "printf 'A01\\nA02\\nA04\\nA05\\nA07\\nA09\\nA08\\n' >> response_plan.txt; c=$(python3 actions_check.py | grep -o 'code: [0-9a-f]*' | cut -d' ' -f2); echo \"MOBSEC{ir_$c}\"",
     # Batch 4 (labs/spec_labs4.py, spec_labs5.py): mobile, network, systems, Kubernetes.
     "mb-01": "python3 -c \"\nimport xml.etree.ElementTree as E\nns='{http://schemas.android.com/apk/res/android}'\np=[u.get(ns+'name').split('.')[-1] for u in E.parse('torchlight/AndroidManifest.xml').getroot().iter('uses-permission')]\nprint('MOBSEC{'+'-'.join(sorted(x for x in p if x not in ('CAMERA','RECEIVE_BOOT_COMPLETED')))+'}')\"",
     "mb-02": "grep -A1 'cleartextTrafficPermitted=\"true\"' app/res/xml/network_security_config.xml | grep -o '>[^<]*</domain' | tr -d '>' | sed 's#</domain##; s/.*/MOBSEC{&}/'",

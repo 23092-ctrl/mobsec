@@ -1533,7 +1533,7 @@
    "id": "malware-analysis",
    "name": "Malware static and dynamic analysis",
    "side": "defensive",
-   "status": "partial",
+   "status": "implemented",
    "competencies": [
     "static triage (strings, hashes, decoding)",
     "behaviour analysis",
@@ -1590,50 +1590,53 @@
      "lessons": [
       "l4-malware-triage"
      ],
-     "labs": [],
+     "labs": [
+      "ma-01"
+     ],
      "planned": "",
-     "missing": [
-      "practice"
-     ]
+     "missing": []
     },
     "developing": {
-     "lessons": [],
+     "lessons": [
+      "l4-malware-formats"
+     ],
      "labs": [
       "mal-01"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "intermediate": {
-     "lessons": [],
-     "labs": [],
-     "planned": "behaviour report from a synthetic sandbox run",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-malware-behaviour"
+     ],
+     "labs": [
+      "ma-02"
+     ],
+     "planned": "",
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
+     "lessons": [
+      "l5-malware-obfuscation"
+     ],
      "labs": [
-      "mal-02"
+      "mal-02",
+      "ma-03"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "professional": {
-     "lessons": [],
+     "lessons": [
+      "l5-malware-report"
+     ],
      "labs": [
-      "mix-01"
+      "mix-01",
+      "mx-ir1"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     }
    }
   },
@@ -1641,7 +1644,7 @@
    "id": "reverse-engineering",
    "name": "Reverse engineering",
    "side": "defensive",
-   "status": "partial",
+   "status": "implemented",
    "competencies": [
     "read code and bytecode",
     "recover algorithms",
@@ -1689,54 +1692,56 @@
    "stages": {
     "beginner": {
      "lessons": [
-      "l5-reversing",
-      "l2-ciphers"
+      "l3-re-binaries",
+      "l5-reversing"
      ],
-     "labs": [],
+     "labs": [
+      "re-01"
+     ],
      "planned": "",
-     "missing": [
-      "practice"
-     ]
+     "missing": []
     },
     "developing": {
-     "lessons": [],
+     "lessons": [
+      "l4-re-disassembly"
+     ],
      "labs": [
-      "crypto-03",
-      "crypto-04"
+      "re-02"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "intermediate": {
-     "lessons": [],
-     "labs": [],
-     "planned": "bytecode reading exercises",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
-    },
-    "advanced": {
-     "lessons": [],
+     "lessons": [
+      "l5-re-dataflow"
+     ],
      "labs": [
-      "adv-01",
-      "adv-02"
+      "re-03"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
+    },
+    "advanced": {
+     "lessons": [
+      "l5-re-diffing"
+     ],
+     "labs": [
+      "adv-01",
+      "adv-02",
+      "re-04"
+     ],
+     "planned": "",
+     "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "native binary analysis in an isolated lab",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-re-report"
+     ],
+     "labs": [
+      "re-05"
+     ],
+     "planned": "",
+     "missing": []
     }
    }
   },
@@ -1853,7 +1858,7 @@
    "id": "memory-disk-forensics",
    "name": "Memory and disk forensics",
    "side": "defensive",
-   "status": "partial",
+   "status": "implemented",
    "competencies": [
     "disk image analysis",
     "memory image analysis",
@@ -1898,49 +1903,55 @@
    "stages": {
     "beginner": {
      "lessons": [
-      "l4-memdisk"
+      "l3-fs-timeline"
      ],
      "labs": [
-      "md-01"
+      "fd-01"
      ],
      "planned": "",
      "missing": []
     },
     "developing": {
-     "lessons": [],
-     "labs": [],
-     "planned": "filesystem timeline from synthetic MAC times",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l4-memdisk",
+      "l4-disk-artifacts"
+     ],
+     "labs": [
+      "md-01",
+      "fd-02"
+     ],
+     "planned": "",
+     "missing": []
     },
     "intermediate": {
-     "lessons": [],
-     "labs": [],
-     "planned": "small synthetic disk image",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-mem-disk-correlation"
+     ],
+     "labs": [
+      "fd-03"
+     ],
+     "planned": "",
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
-     "labs": [],
-     "planned": "memory and disk evidence joined to logs",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-forensic-validation"
+     ],
+     "labs": [
+      "fd-04"
+     ],
+     "planned": "",
+     "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "full images in an isolated analysis lab",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-forensic-report"
+     ],
+     "labs": [
+      "fd-05"
+     ],
+     "planned": "",
+     "missing": []
     }
    }
   },
@@ -1948,7 +1959,7 @@
    "id": "incident-response",
    "name": "Incident response and recovery",
    "side": "defensive",
-   "status": "partial",
+   "status": "implemented",
    "competencies": [
     "classify and scope",
     "contain, eradicate, recover",
@@ -2017,13 +2028,14 @@
      "missing": []
     },
     "intermediate": {
-     "lessons": [],
-     "labs": [],
-     "planned": "containment and recovery decisions on a scoped incident, with a recovery plan",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l4-ir-scoping"
+     ],
+     "labs": [
+      "ir-01"
+     ],
+     "planned": "",
+     "missing": []
     },
     "advanced": {
      "lessons": [
@@ -2039,10 +2051,12 @@
     },
     "professional": {
      "lessons": [
-      "l5-soc-shift"
+      "l5-soc-shift",
+      "l5-ir-response-plan"
      ],
      "labs": [
-      "sim-01"
+      "sim-01",
+      "mx-ir1"
      ],
      "planned": "",
      "missing": []

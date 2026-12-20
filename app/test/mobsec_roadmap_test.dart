@@ -138,6 +138,16 @@ void main() {
     expect(path.specializations.where((s) => s.status == 'implemented').map((s) => s.id), containsAll(['active-directory', 'threat-hunting']));
   });
 
+  test('batch 5: malware, reversing, memory/disk and incident response complete; the cross investigation is mixed and unguided', () {
+    final done = path.specializations.where((s) => s.status == 'implemented').map((s) => s.id);
+    expect(done, containsAll(['malware-analysis', 'reverse-engineering', 'memory-disk-forensics', 'incident-response']));
+    final x = labs['mx-ir1']!;
+    expect([x.mode, x.mixed, x.simulation, x.stages.length >= 3], ['unguided', true, true, true]);
+    for (final id in ['malware-analysis', 'incident-response']) {
+      expect(path.specializations.firstWhere((s) => s.id == id).stages['professional']!.labs, contains('mx-ir1'));
+    }
+  });
+
   test('difficulty does not go backwards: the median lab level never drops from one stage to the next', () {
     final bad = <String>[];
     for (final s in path.specializations) {

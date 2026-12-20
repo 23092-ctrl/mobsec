@@ -1,0 +1,40 @@
+id,dir,title,level,mode,skills,tools,service,objective,solution,flag_matches_hash,result,seconds,stderr_tail
+mb-01,/root/labs/mb-01,Read the manifest,2,guided,mobile,,no,"Read an Android manifest: its permissions and components, and judge them against what the app is for.","python3 -c ""
+import xml.etree.ElementTree as E
+ns='{http://schemas.android.com/apk/res/android}'
+p=[u.get(ns+'name').split('.')[-1] for u in E.parse('torchlight/AndroidManifest.xml').getroot().iter('uses-permission')]
+print('MOBSEC{'+'-'.join(sorted(x for x in p if x not in ('CAMERA','RECEIVE_BOOT_COMPLETED')))+'}')""",yes,PASS,0.8,
+k8-01,/root/labs/k8-01,Read a Dockerfile and a Deployment,3,guided,containers,,no,Read an image definition and a Kubernetes Deployment and spot their basic security settings.,grep -B3 'privileged: true' app/deployment.yaml | grep -o 'name: [a-z-]*' | awk '{print $2}' | sed 's/.*/MOBSEC{&}/',yes,PASS,0.5,
+mb-02,/root/labs/mb-02,Allowed in clear,3,guided,mobile networking,,no,Read an app's network security configuration and find where it allows unencrypted traffic.,"grep -A1 'cleartextTrafficPermitted=""true""' app/res/xml/network_security_config.xml | grep -o '>[^<]*</domain' | tr -d '>' | sed 's#</domain##; s/.*/MOBSEC{&}/'",yes,PASS,0.5,
+k8-02,/root/labs/k8-02,Configuration or secret?,4,guided,containers,,no,"Separate configuration from secrets in Kubernetes manifests, and notice other common manifest weaknesses.",grep -i password manifests/configmap.yaml | cut -d: -f1 | tr -d ' ' | sed 's/.*/MOBSEC{&}/',yes,PASS,0.5,
+k8-03,/root/labs/k8-03,Who can read the secrets?,5,semi-guided,containers,jq,no,"Follow RBAC bindings to roles and rules, and find an identity with far more access than it needs.","python3 -c ""
+import json
+r=json.load(open('export/rbac.json'))
+wide={c['name'] for c in r['clusterroles'] if any('*' in x['resources'] or 'secrets' in x['resources'] for x in c['rules'])}
+for b in r['clusterrolebindings']:
+  if b['role'] in wide:
+    for s in b['subjects']:
+      if s['kind']=='ServiceAccount': print('MOBSEC{'+s['namespace']+'/'+s['name']+'}')""",yes,PASS,0.7,
+mb-03,/root/labs/mb-03,What the API trusts,5,semi-guided,mobile web,jq,no,"Combine decompiled code, captured traffic and server logs to find an API endpoint that trusts the app instead of the user.",grep 'session=none -> 200' api_access.log | awk '{print $2}' | sed 's/.*/MOBSEC{&}/',yes,PASS,0.5,
+nw-01,/root/cases/case-82ab,The flow that should not exist,6,unguided,networking,,no,"Compare a segmentation policy, a ruleset and observed flows to find a crossing that should not exist and the rule that allows it.",grep '10.10.1.0/24 -d 10.10.0.0/16' firewall.rules | grep -o -- '--comment [a-z-]*' | awk '{print $2}' | sed 's/.*/MOBSEC{&}/',yes,PASS,0.5,
+sy-01,/root/cases/case-7f6d,From the web account to root,6,unguided,privesc linux,,no,"Connect group membership, file permissions and scheduled jobs to find how a service account reaches root.","u=www-data; for g in $(grep ""$u"" export/etc/group | cut -d: -f1); do for s in $(awk '$6==""root""{print $7}' export/etc/cron.d/*); do grep -q ""^-....w.* root $g *$s"" export/file_list.txt && echo ""MOBSEC{$s}""; done; done",yes,PASS,0.6,
+k8-04,/root/cases/case-ee25,One permission too many,7,unguided,containers,jq,no,"Combine workloads, RBAC and network policies to find how an exposed workload could reach another namespace's secrets.","python3 -c ""
+import json
+x=json.load(open('export/cluster.json'))
+exp=[p['serviceAccount'] for p in x['pods'] if 'internet' in p.get('exposed','')]
+for r in x['rbac']:
+  if r['subject'].split('/')[1] in exp and 'create' in r['verbs'] and 'pods' in r['resources']: print('MOBSEC{'+r['subject']+'}')""",yes,PASS,0.5,
+k8-05,/root/cases/case-a27f,Cluster configuration review,7,unguided,containers privesc,jq python3,no,"Review exported workloads, RBAC and network policies, prioritise findings, fix the configuration and verify it against policy.","python3 -c ""
+import json
+d=json.load(open('fixed/deployments.json'))
+for dep in d:
+  dep.pop('volumes',None)
+  for c in dep['containers']: c['securityContext']={'runAsNonRoot':True}
+json.dump(d,open('fixed/deployments.json','w'))
+r=[b for b in json.load(open('fixed/rbac.json')) if not (b['role']=='cluster-admin' and b['subject'].startswith('shop/'))]
+json.dump(r,open('fixed/rbac.json','w'))
+n=json.load(open('fixed/networkpolicies.json'))+[{'namespace':'shop','name':'default-deny','default_deny':True}]
+json.dump(n,open('fixed/networkpolicies.json','w'))""; c=$(python3 policy_check.py | grep -o 'code: [0-9a-f]*' | cut -d' ' -f2); echo ""MOBSEC{k8s_$c}""",yes,PASS,0.7,
+mb-04,/root/cases/case-cf8f,"NotesPlus: assess, then retest",7,unguided,mobile networking web,jq,no,"Assess an app version from static files and device evidence, report findings with severity and fixes, and retest the vendor's new version.",grep -o 'String [A-Z_]*SECRET' app_v1.4/decompiled/com/example/notesplus/BuildConfig.java | awk '{print $2}' | sed 's/.*/MOBSEC{&}/',yes,PASS,0.5,
+nw-02,/root/cases/case-1e75,Branch office assessment,7,unguided,networking,python3,no,"Work within a scope, turn synthetic evidence into findings, fix the segmentation and verify the fix.","printf 'allow 10.20.0.0/24 10.20.0.0/24 any\ndeny 10.30.0.0/24 10.20.0.0/24 any\nallow 10.30.0.0/24 0.0.0.0/0 443\n' > fixed.rules; c=$(python3 rule_check.py | grep -o 'code: [0-9a-f]*' | cut -d' ' -f2); echo ""MOBSEC{net_$c}""",yes,PASS,0.5,
+sy-02,/root/cases/case-3524,Server baseline review,7,unguided,privesc linux logs,python3,no,"Assess a server against a baseline using configuration and logs, plan the hardening, apply it to local copies and verify it.","printf 'Port 22\nPermitRootLogin no\nPasswordAuthentication no\nAllowGroups ops\n' > config/sshd_config; printf 'root ALL=(ALL) ALL\nops ALL=(root) /usr/bin/systemctl restart nginx\n' > config/sudoers; printf '644 /etc/passwd\n640 /etc/shadow\n440 /etc/sudoers\n' > config/permissions.txt; printf 'tcp 0.0.0.0:22 sshd\ntcp 127.0.0.1:6379 redis\n' > config/listening.txt; c=$(python3 baseline_check.py | grep -o 'code: [0-9a-f]*' | cut -d' ' -f2); echo ""MOBSEC{sys_$c}""",yes,PASS,0.3,

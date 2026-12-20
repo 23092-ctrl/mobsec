@@ -11,12 +11,12 @@ Simulations and synthetic data teach the reasoning and the tools; they are **not
 | Specialization | Side | Status | Environments | Offline on the phone |
 |---|---|---|---|---|
 | Web application and API penetration testing | offensive | implemented | `alpine` | yes: local services in the app's Linux |
-| Android and mobile application security testing | offensive | partial | `static`, `alpine`, `emulator` | static parts yes; dynamic parts need an emulator or a second test app |
-| Network and infrastructure penetration testing | offensive | partial | `alpine`, `synthetic`, `isolated` | single-host parts yes; multi-host networks need an isolated VM lab |
-| Linux and Windows system security assessment | offensive | partial | `alpine`, `static` | Linux yes; Windows only as exported artifacts |
+| Android and mobile application security testing | offensive | implemented | `static`, `alpine`, `emulator` | static parts yes; dynamic parts need an emulator or a second test app |
+| Network and infrastructure penetration testing | offensive | implemented | `alpine`, `synthetic`, `isolated` | single-host parts yes; multi-host networks need an isolated VM lab |
+| Linux and Windows system security assessment | offensive | implemented | `alpine`, `static` | Linux yes; Windows only as exported artifacts |
 | Active Directory security assessment | offensive | implemented | `static`, `synthetic`, `isolated` | analysis of exports yes; live practice needs an isolated Windows lab |
 | Cloud penetration testing (AWS, Azure, GCP concepts) | offensive | implemented | `synthetic`, `static`, `external` | simulations yes; real accounts only as an optional authorised external lab |
-| Container and Kubernetes security assessment | offensive | partial | `static`, `alpine`, `isolated` | static review yes; a live cluster needs an isolated environment |
+| Container and Kubernetes security assessment | offensive | implemented | `static`, `alpine`, `isolated` | static review yes; a live cluster needs an isolated environment |
 | Red team operations and adversary simulation | offensive | partial | `static`, `isolated` | planning and tabletop yes; execution only in an isolated lab |
 | Vulnerability research and analysis | offensive | partial | `static`, `alpine` | yes for small programs |
 | Binary exploitation fundamentals | offensive | partial | `isolated` | limited: needs a native toolchain and debugger in an isolated environment |
@@ -34,7 +34,7 @@ Simulations and synthetic data teach the reasoning and the tools; they are **not
 | Threat intelligence and IOC analysis | defensive | partial | `alpine`, `synthetic` | yes |
 | Security monitoring and alert triage | defensive | partial | `alpine`, `synthetic` | yes |
 
-Implemented 8, partial 15, planned 0 (of 23).
+Implemented 12, partial 11, planned 0 (of 23).
 
 ## Purple team and integrated scenarios
 
@@ -77,7 +77,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Environment:** app's Alpine Linux. Offline: yes: local services in the app's Linux.
 - **Note:** Next priority. Only intentionally vulnerable local services on 127.0.0.1; never external targets.
 
-### Android and mobile application security testing (partial)
+### Android and mobile application security testing (implemented)
 
 - **Competencies:** static review of an APK (manifest, components, storage, network config); local data storage review; dynamic testing of a test app; report and fix verification
 - **Prerequisites:** Linux basics; Android app structure; encoding vs encryption
@@ -92,7 +92,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Environment:** static artifacts, app's Alpine Linux, emulator / test app. Offline: static parts yes; dynamic parts need an emulator or a second test app.
 - **Note:** Dynamic testing on the phone itself is limited by Android sandboxing; plan an emulator-based lab.
 
-### Network and infrastructure penetration testing (partial)
+### Network and infrastructure penetration testing (implemented)
 
 - **Competencies:** service discovery and enumeration; protocol analysis; credential hygiene findings; segmentation review
 - **Prerequisites:** TCP/IP, ports and services; Linux; packet captures
@@ -107,7 +107,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Environment:** app's Alpine Linux, synthetic simulation, isolated lab needed. Offline: single-host parts yes; multi-host networks need an isolated VM lab.
 - **Note:** The phone cannot host a real multi-machine network; synthetic captures cover analysis, an isolated lab covers practice.
 
-### Linux and Windows system security assessment (partial)
+### Linux and Windows system security assessment (implemented)
 
 - **Competencies:** Linux privilege and configuration review; Windows configuration and event review; hardening recommendations
 - **Prerequisites:** Linux permissions and processes
@@ -152,7 +152,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Environment:** synthetic simulation, static artifacts, optional external lab. Offline: simulations yes; real accounts only as an optional authorised external lab.
 - **Note:** Simulated configurations are not a real cloud assessment; label them as such.
 
-### Container and Kubernetes security assessment (partial)
+### Container and Kubernetes security assessment (implemented)
 
 - **Competencies:** image and layer review; runtime privilege review; Kubernetes RBAC and pod security review
 - **Prerequisites:** Linux processes and permissions

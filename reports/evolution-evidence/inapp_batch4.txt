@@ -1,0 +1,14 @@
+PASS  mb-01           0.8s  
+PASS  k8-01           0.5s  
+PASS  mb-02           0.5s  
+PASS  k8-02           0.5s  
+PASS  k8-03           0.7s  
+PASS  mb-03           0.5s  
+PASS  nw-01           0.5s  
+PASS  sy-01           0.6s  
+PASS  k8-04           0.5s  
+PASS  k8-05           0.7s  
+PASS  mb-04           0.5s  
+PASS  nw-02           0.5s  
+PASS  sy-02           0.3s  
+13/13 labs solved inside the app's Linux

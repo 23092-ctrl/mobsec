@@ -104,6 +104,17 @@ flowchart LR
   cloud_defense --> cloud_capstone
   cloud_defense --> cloud_identity_threats
   cloud_identity_threats --> cloud_detection
+  mobile --> mobile_api
+  web_http --> mobile_api
+  mobile_api --> mobile_capstone
+  net_traffic --> net_segmentation
+  net_segmentation --> net_capstone
+  linux_privesc --> sys_hardening
+  sys_hardening --> sys_capstone
+  logs_analysis --> sys_capstone
+  containers --> k8s_rbac
+  k8s_rbac --> k8s_attack_surface
+  k8s_attack_surface --> k8s_capstone
 ```
 
 ## Layers
@@ -118,12 +129,12 @@ flowchart LR
 | Specialization | Side | Entry | Beginner | Developing | Intermediate | Advanced | Professional | Status |
 |---|---|---|---|---|---|---|---|---|
 | Web application and API penetration testing | offensive | web-http | 2L 2P | 2L 3P | 1L 5P | 1L 1P | 1L 1P | implemented |
-| Android and mobile application security testing | offensive | linux-basics, crypto-encoding | 1L 0P | 0L 1P | planned | 0L 1P | planned | partial |
-| Network and infrastructure penetration testing | offensive | net-basics | 2L 1P | 1L 1P | 0L 3P | 0L 2P | planned | partial |
-| Linux and Windows system security assessment | offensive | linux-permissions, linux-processes | 2L 2P | 1L 2P | 0L 4P | planned | planned | partial |
+| Android and mobile application security testing | offensive | linux-basics, crypto-encoding | 1L 1P | 1L 2P | 1L 1P | 1L 1P | 1L 1P | implemented |
+| Network and infrastructure penetration testing | offensive | net-basics | 2L 1P | 1L 1P | 1L 3P | 1L 3P | 1L 1P | implemented |
+| Linux and Windows system security assessment | offensive | linux-permissions, linux-processes | 2L 2P | 1L 2P | 1L 4P | 1L 1P | 1L 1P | implemented |
 | Active Directory security assessment | offensive | security-principles, linux-permissions | 1L 1P | 1L 1P | 1L 1P | 1L 1P | 1L 1P | implemented |
 | Cloud penetration testing (AWS, Azure, GCP concepts) | offensive | security-principles, web-http | 1L 1P | 1L 1P | 1L 1P | 1L 1P | 1L 1P | implemented |
-| Container and Kubernetes security assessment | offensive | linux-permissions, linux-processes | 1L 0P | 0L 1P | planned | 0L 1P | planned | partial |
+| Container and Kubernetes security assessment | offensive | linux-permissions, linux-processes | 2L 1P | 1L 2P | 1L 1P | 1L 2P | 1L 1P | implemented |
 | Red team operations and adversary simulation | offensive | security-principles, soc-monitoring | 2L 1P | planned | planned | planned | planned | partial |
 | Vulnerability research and analysis | offensive | net-programming | 1L 1P | planned | planned | planned | planned | partial |
 | Binary exploitation fundamentals | offensive | vulnresearch-foundations | 1L 1P | planned | planned | planned | planned | partial |

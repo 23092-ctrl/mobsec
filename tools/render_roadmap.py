@@ -215,5 +215,15 @@ L += ["## Tested in batch 1 (1.1.0+22, Dec 20, 2026)", "",
       "| Host solver | 95/95 | laptop |",
       "| logs-g1 and fx-g1 inside the app's Linux | 2/2 | emulator, `inapp_batch3.txt` |",
       "| SOC analyst page opens with the lesson and the new guided lab | pass | emulator |",
-      "| Stage re-mapping and the soc-04 level change | laptop tests only (made after the emulator run; data only) | laptop |", ""]
+      "| Stage re-mapping and the soc-04 level change | laptop tests only (made after the emulator run; data only) | laptop |", "",
+      "## Tested in batch 4: mobile, network, systems, containers/Kubernetes (1.1.0+25, Dec 20, 2026)", "",
+      "| Check | Result | Where |", "|---|---|---|",
+      "| 15 lessons, 13 labs; the four specializations complete (strict rule); stage order and difficulty checks | 207 Flutter tests pass | laptop |",
+      "| Remediation checkers (nw-02 rules, sy-02 baseline, k8-05 policy): unfixed configuration rejected, intended fix prints the expected code | pass | laptop |",
+      "| Host solver, flag uniqueness, lesson-leak check | 108/108, no duplicates, no leaks | laptop |",
+      "| 13 new labs inside the app's Linux (\"Install all labs (13)\" → 108 installed) | 13/13 | emulator, `inapp_batch4.txt` |",
+      "| Offline (no active network): Kubernetes page with 5 stages; new lesson's objectives, mistakes, quiz; practice link opens k8-01; solve opens Developing | pass | emulator |",
+      "| Single-domain simulations (nw-02, k8-05) keep their checkpoints after being unmarked as mixed | pass (\"3 checkpoints\" shown) | laptop test + emulator |",
+      "| Crash buffer | 0 | emulator |",
+      "| Tools in the app's Linux: no kubectl, docker, yq, xmllint or PyYAML; jq and Python's XML parser present | recorded | emulator |", ""]
 write("MOBSEC_CURRICULUM_IMPLEMENTATION_STATUS.md", L)

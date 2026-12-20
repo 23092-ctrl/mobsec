@@ -206,5 +206,14 @@ L += ["## Tested in batch 1 (1.1.0+22, Dec 20, 2026)", "",
       "| Host solver | 93/93 | laptop |",
       "| 6 cloud labs inside the app's Linux (\"Install all labs (6)\" → 93 installed) | 6/6 | emulator, `inapp_batch2.txt` |",
       "| cl-05 fix verification in the app: unfixed policy rejected; fixed policy prints the code the checkpoint expects (3bb31a74df) | pass | emulator |",
-      "| UI walk-through of the cloud pages | not repeated (same screens as batch 1) | — |", ""]
+      "| UI walk-through of the cloud pages | not repeated (same screens as batch 1) | — |", "",
+      "## Tested in batch 3 (1.1.0+24, Dec 20, 2026)", "",
+      "| Check | Result | Where |", "|---|---|---|",
+      "| 8 new lessons, 2 new guided labs (logs-g1, fx-g1), stage re-mapping; 4 more specializations complete | 207 Flutter tests pass | laptop |",
+      "| New test: difficulty never goes backwards between stages (found 4 inversions, fixed by moving labs; soc-04 re-rated 5 → 6) | pass | laptop |",
+      "| New check: no lesson contains a lab's answer (found and fixed 10 leaks, 2 of them pre-existing: l2-logs and a quiz option) | none left | laptop, `labs/verify_labs.py` |",
+      "| Host solver | 95/95 | laptop |",
+      "| logs-g1 and fx-g1 inside the app's Linux | 2/2 | emulator, `inapp_batch3.txt` |",
+      "| SOC analyst page opens with the lesson and the new guided lab | pass | emulator |",
+      "| Stage re-mapping and the soc-04 level change | laptop tests only (made after the emulator run; data only) | laptop |", ""]
 write("MOBSEC_CURRICULUM_IMPLEMENTATION_STATUS.md", L)

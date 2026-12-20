@@ -117,7 +117,7 @@ flowchart LR
 
 | Specialization | Side | Entry | Beginner | Developing | Intermediate | Advanced | Professional | Status |
 |---|---|---|---|---|---|---|---|---|
-| Web application and API penetration testing | offensive | web-http | 2L 2P | 2L 3P | 1L 5P | 0L 1P | 0L 1P | partial |
+| Web application and API penetration testing | offensive | web-http | 2L 2P | 2L 3P | 1L 5P | 1L 1P | 1L 1P | implemented |
 | Android and mobile application security testing | offensive | linux-basics, crypto-encoding | 1L 0P | 0L 1P | planned | 0L 1P | planned | partial |
 | Network and infrastructure penetration testing | offensive | net-basics | 2L 1P | 1L 1P | 0L 3P | 0L 2P | planned | partial |
 | Linux and Windows system security assessment | offensive | linux-permissions, linux-processes | 2L 2P | 1L 2P | 0L 4P | planned | planned | partial |
@@ -127,19 +127,19 @@ flowchart LR
 | Red team operations and adversary simulation | offensive | security-principles, soc-monitoring | 2L 1P | planned | planned | planned | planned | partial |
 | Vulnerability research and analysis | offensive | net-programming | 1L 1P | planned | planned | planned | planned | partial |
 | Binary exploitation fundamentals | offensive | vulnresearch-foundations | 1L 1P | planned | planned | planned | planned | partial |
-| SOC analyst training | defensive | logs-analysis | 2L 1P | 0L 2P | 1L 2P | 0L 1P | 0L 1P | partial |
-| SIEM operations and log analysis | defensive | logs-analysis | 1L 1P | 1L 2P | 0L 1P | 0L 1P | planned | partial |
+| SOC analyst training | defensive | logs-analysis | 1L 2P | 1L 1P | 1L 3P | 1L 1P | 1L 1P | implemented |
+| SIEM operations and log analysis | defensive | logs-analysis | 1L 2P | 1L 1P | 1L 2P | 1L 1P | planned | partial |
 | Threat hunting | defensive | soc-monitoring | 1L 1P | 1L 1P | 1L 1P | 1L 1P | 1L 1P | implemented |
-| Detection engineering | defensive | logs-analysis | 1L 1P | 0L 1P | 2L 2P | 0L 1P | 0L 1P | partial |
+| Detection engineering | defensive | logs-analysis | 1L 1P | 1L 1P | 2L 2P | 1L 1P | 1L 1P | implemented |
 | Malware static and dynamic analysis | defensive | crypto-encoding, crypto-hashes | 1L 0P | 0L 1P | planned | 0L 1P | 0L 1P | partial |
 | Reverse engineering | defensive | net-programming, crypto-ciphers | 2L 0P | 0L 2P | planned | 0L 2P | planned | partial |
-| Advanced digital forensics | defensive | linux-basics | 2L 1P | 0L 1P | 1L 1P | 0L 3P | 0L 1P | partial |
+| Advanced digital forensics | defensive | linux-basics | 1L 2P | 1L 1P | 1L 1P | 1L 3P | 1L 1P | implemented |
 | Memory and disk forensics | defensive | linux-processes, forensics-files | 1L 1P | planned | planned | planned | planned | partial |
-| Incident response and recovery | defensive | soc-monitoring | 1L 0P | 0L 1P | 0L 1P | 0L 2P | 0L 1P | partial |
+| Incident response and recovery | defensive | soc-monitoring | 1L 1P | 1L 1P | planned | 1L 3P | 1L 1P | partial |
 | Cloud security and defense | defensive | cloud-foundations, soc-monitoring | 1L 1P | 1L 1P | 1L 1P | 1L 1P | 1L 1P | implemented |
 | Container runtime security | defensive | containers, soc-monitoring | 2L 0P | 0L 1P | planned | planned | planned | partial |
 | Threat intelligence and IOC analysis | defensive | crypto-hashes, logs-analysis | 2L 1P | planned | 0L 1P | 0L 1P | 0L 1P | partial |
-| Security monitoring and alert triage | defensive | logs-analysis | 1L 0P | 0L 1P | 0L 1P | 0L 1P | 0L 1P | partial |
+| Security monitoring and alert triage | defensive | logs-analysis | 1L 1P | planned | 1L 1P | 1L 1P | 1L 1P | partial |
 
 L = lessons, P = practical labs (any format). Details: `MOBSEC_SPECIALIZATION_LEARNING_PATHS.md`; environments and offline feasibility: `MOBSEC_PRO_CURRICULUM_MAP.md`.
 

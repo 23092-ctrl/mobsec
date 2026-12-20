@@ -1,0 +1,3 @@
+PASS  logs-g1         0.3s  
+PASS  fx-g1           0.3s  
+2/2 labs solved inside the app's Linux

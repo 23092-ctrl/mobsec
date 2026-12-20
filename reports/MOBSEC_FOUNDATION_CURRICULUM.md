@@ -80,6 +80,7 @@ Filter and count log lines to answer questions about events.
 
 - Builds on: linux-basics
 - Lesson `l2-logs` Reading logs like an investigator
+- Practice `logs-g1` First look at a log (guided, L1)
 - Practice `logs-01` Who logged in at night? (semi-guided, L2)
 - Practice `logs-03` The brute force that worked (semi-guided, L6)
 
@@ -120,6 +121,7 @@ Solve problems that need several foundations at once, without being told which.
 
 Connect findings from several disciplines in one realistic case, with no category given.
 
+- Lesson `l5-forensic-timeline` Building and defending a forensic timeline
 - `mix-02` The gateway session (mixed, unguided, L6)
 - `mix-01` Saturday night at the shop (mixed, unguided, L7)
 

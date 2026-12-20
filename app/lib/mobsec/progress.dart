@@ -59,7 +59,7 @@ class Progress extends ChangeNotifier {
   /// Every skill a lab trains (labs.json); one missing here would never be tracked.
   static const skills = [
     'linux', 'permissions', 'crypto', 'passwords', 'logs', 'web', 'http', 'sqli', 'networking', 'forensics',
-    'privesc', 'programming', 'reversing', 'mobile', 'containers', 'malware', 'osint',
+    'privesc', 'programming', 'reversing', 'mobile', 'containers', 'malware', 'osint', 'soc', 'detection',
   ];
 
   final Map<String, Bkt> skill = {for (final s in skills) s: Bkt()};

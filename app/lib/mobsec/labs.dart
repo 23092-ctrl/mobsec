@@ -36,6 +36,10 @@ class Lab {
   Map<String, dynamic>? get _case => j['case'] as Map<String, dynamic>?;
   bool get isCase => _case != null;
   bool get mixed => j['mixed'] == true;
+  /// A professional simulation: an unknown event, several sources, deliverables.
+  bool get simulation => j['simulation'] == true;
+  /// How the lab runs: a real local service, synthetic data analysed in Linux, or local files.
+  String get environment => hasService ? 'service' : (j['env'] as String? ?? 'files');
   String get code => _case?['code'] as String? ?? id;
   String caseTitle(String lang) => (_case?['title'] as Map?)?[lang] as String? ?? title(lang);
   String brief(String lang) => (_case?['brief'] as Map?)?[lang] as String? ?? objective(lang);

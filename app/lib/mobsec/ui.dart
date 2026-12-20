@@ -376,7 +376,7 @@ class LabsTab extends StatelessWidget {
                 ]),
                 const SizedBox(height: 6),
                 Wrap(spacing: 6, runSpacing: 4, children: [
-                  _chip(Ms.modeName(lab.mode), Ms.mode(lab.mode)),
+                  _chip(lab.simulation ? tr('Professional simulation', 'Simulation professionnelle') : Ms.modeName(lab.mode), Ms.mode(lab.mode)),
                   _chip('${tr('level', 'niveau')} ${lab.level}', Ide.info),
                   if (lab.mixed) _chip(tr('${lab.stages.length} checkpoints', '${lab.stages.length} étapes'), Ide.info),
                   _chip('~${lab.minutes} min', Ide.textMuted),
@@ -449,7 +449,7 @@ class _LabScreenState extends State<LabScreen> {
         listenable: Listenable.merge([mgr, LinuxEnv.instance]),
         builder: (context, _) => ListView(padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + MediaQuery.of(context).padding.bottom + 24), children: [
           Wrap(spacing: 6, children: [
-            _chip(Ms.modeName(lab.mode), Ms.mode(lab.mode)),
+            _chip(lab.simulation ? tr('Professional simulation', 'Simulation professionnelle') : Ms.modeName(lab.mode), Ms.mode(lab.mode)),
             // A case shows no skill, domain or tool before it is solved.
             if (!concealed(lab)) for (final s in lab.skills) _chip(s, Ide.info),
             if (lab.port > 0) _chip('127.0.0.1:${lab.port}', Ide.textMuted),
@@ -459,6 +459,13 @@ class _LabScreenState extends State<LabScreen> {
           const SizedBox(height: 6),
           Text(tr('Files: ${lab.dir}/files', 'Fichiers : ${lab.dir}/files'),
               style: const TextStyle(fontFamily: Ide.codeFont, color: Ide.textMuted, fontSize: 12)),
+          // What kind of execution this is, stated plainly (never a claim of a real-world assessment).
+          Text(switch (lab.environment) {
+                'service' => tr('Runs for real: a local service on 127.0.0.1, on this phone only.', 'Exécution réelle : un service local sur 127.0.0.1, sur ce téléphone seulement.'),
+                'synthetic' => tr('Synthetic data: generated logs analysed in the app\'s Linux. Not a live system.', 'Données synthétiques : journaux générés analysés dans le Linux de l\'app. Pas un système réel.'),
+                _ => tr('Local files, analysed in the app\'s Linux.', 'Fichiers locaux, analysés dans le Linux de l\'app.'),
+              }, style: const TextStyle(color: Ide.textFaint, fontSize: 11)),
+          if (!concealed(lab)) _TrackContext(lab: lab),
           if (lab.tools.isNotEmpty && !concealed(lab)) _LabTools(lab: lab),
           if (lab.isCase && Progress.instance.solvedAt.containsKey(lab.id))
             Padding(
@@ -1210,5 +1217,38 @@ class _ToolboxScreenState extends State<ToolboxScreen> {
           ),
       ]),
     );
+  }
+}
+
+
+/// Context for a lab inside a professional track whose entry requirements are not met yet: what
+/// to show first, and that the lab stays open to someone who already knows it.
+class _TrackContext extends StatelessWidget {
+  final Lab lab;
+  const _TrackContext({required this.lab});
+
+  @override
+  Widget build(BuildContext context) {
+    final p = Progress.instance, path = p.path;
+    final unit = path?.unitOfLab(lab.id);
+    if (path == null || unit == null || p.solvedAt.containsKey(lab.id)) return const SizedBox.shrink();
+    final now = DateTime.now(), e = p.evidence;
+    for (final t in path.tracksOf(unit.id)) {
+      final st = path.trackStatus(t, e, now);
+      if (st.open && path.ready(unit, e, now)) continue;
+      final first = [...st.missing, ...unit.prerequisites.where((x) => !st.missing.contains(x) && !path.ready(unit, e, now))]
+          .map((id) => path.byId[id]?.title[_lang] ?? id)
+          .toSet()
+          .join(', ');
+      return Container(
+        margin: const EdgeInsets.only(top: 8),
+        padding: const EdgeInsets.all(10),
+        decoration: BoxDecoration(border: Border.all(color: Ide.info), borderRadius: BorderRadius.circular(8)),
+        child: Text(tr('Part of the ${t.title['en']} professional track. Recommended first: $first. You can still start it if you already know this.',
+            'Fait partie du parcours professionnel ${t.title['fr']}. À voir d\'abord : $first. Tu peux quand même commencer si tu connais déjà.'),
+            style: const TextStyle(fontSize: 12)),
+      );
+    }
+    return const SizedBox.shrink();
   }
 }

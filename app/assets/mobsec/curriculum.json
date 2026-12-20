@@ -595,6 +595,179 @@
     "mix-02",
     "mix-01"
    ]
+  },
+  {
+   "id": "soc-monitoring",
+   "domain": "soc",
+   "stage": "intermediate",
+   "skill": "soc",
+   "title": {
+    "en": "Security monitoring and alert triage",
+    "fr": "Surveillance et tri des alertes"
+   },
+   "objective": {
+    "en": "Triage alerts with context: true positive, false positive, or benign; escalate with reasons.",
+    "fr": "Trier des alertes avec le contexte : vrai positif, faux positif ou bénin ; escalader avec des raisons."
+   },
+   "prerequisites": [
+    "logs-analysis"
+   ],
+   "lessons": [
+    "l3-soc"
+   ],
+   "labs": [
+    "soc-02"
+   ]
+  },
+  {
+   "id": "soc-investigation",
+   "domain": "soc",
+   "stage": "advanced",
+   "skill": "soc",
+   "title": {
+    "en": "Investigation and incident classification",
+    "fr": "Enquête et classification d'incident"
+   },
+   "objective": {
+    "en": "Correlate several sources into a timeline, classify the incident and reason about containment.",
+    "fr": "Corréler plusieurs sources en une chronologie, classer l'incident et raisonner le confinement."
+   },
+   "prerequisites": [
+    "soc-monitoring",
+    "net-basics"
+   ],
+   "lessons": [
+    "l4-soc-investigation"
+   ],
+   "labs": [
+    "soc-03",
+    "soc-04"
+   ]
+  },
+  {
+   "id": "detection-engineering",
+   "domain": "detection",
+   "stage": "advanced",
+   "skill": "detection",
+   "title": {
+    "en": "Detection engineering",
+    "fr": "Ingénierie de détection"
+   },
+   "objective": {
+    "en": "Write, tune and evaluate detection rules on held-out data; hunt for what no rule caught.",
+    "fr": "Écrire, régler et évaluer des règles sur des données tenues à part ; chasser ce qu'aucune règle n'a vu."
+   },
+   "prerequisites": [
+    "soc-monitoring"
+   ],
+   "lessons": [
+    "l4-detection"
+   ],
+   "labs": [
+    "det-01",
+    "det-02",
+    "det-03"
+   ]
+  },
+  {
+   "id": "soc-capstone",
+   "domain": "soc",
+   "stage": "expert",
+   "skill": "soc",
+   "title": {
+    "en": "Professional simulation: night shift",
+    "fr": "Simulation professionnelle : garde de nuit"
+   },
+   "objective": {
+    "en": "Investigate an unknown event end to end; deliver an incident report and a detection.",
+    "fr": "Enquêter de bout en bout sur un événement inconnu ; livrer un rapport d'incident et une détection."
+   },
+   "prerequisites": [
+    "soc-investigation",
+    "detection-engineering"
+   ],
+   "lessons": [],
+   "labs": [
+    "sim-01"
+   ]
+  }
+ ],
+ "tracks": [
+  {
+   "id": "soc-analyst",
+   "kind": "defensive",
+   "title": {
+    "en": "SOC analyst",
+    "fr": "Analyste SOC"
+   },
+   "summary": {
+    "en": "Defensive operations: monitor, triage, investigate, classify, contain and report. A SOC defends; it is not a red team.",
+    "fr": "Opérations défensives : surveiller, trier, enquêter, classer, confiner et rendre compte. Un SOC défend ; ce n'est pas une red team."
+   },
+   "entry": [
+    "linux-basics",
+    "logs-analysis"
+   ],
+   "units": [
+    "logs-analysis",
+    "soc-monitoring",
+    "soc-investigation",
+    "soc-capstone"
+   ],
+   "deliverables": {
+    "en": [
+     "alert triage decisions with reasons",
+     "an investigation timeline",
+     "an incident report"
+    ],
+    "fr": [
+     "des décisions de tri motivées",
+     "une chronologie d'enquête",
+     "un rapport d'incident"
+    ]
+   },
+   "environment": {
+    "en": "Synthetic telemetry (alerts, mail, endpoint, proxy, VPN, identity logs) analysed in the app's Linux. Not a live SIEM.",
+    "fr": "Télémétrie synthétique (alertes, mail, poste, proxy, VPN, identité) analysée dans le Linux de l'app. Pas un SIEM réel."
+   }
+  },
+  {
+   "id": "detection-engineering",
+   "kind": "defensive",
+   "title": {
+    "en": "Detection engineer",
+    "fr": "Ingénieur détection"
+   },
+   "summary": {
+    "en": "Turn attack behaviour into rules that stay precise on data they were not tuned on, and hunt for what no rule caught.",
+    "fr": "Transformer un comportement d'attaque en règles qui restent précises sur des données inconnues, et chasser ce qu'aucune règle n'a vu."
+   },
+   "entry": [
+    "linux-basics",
+    "logs-analysis"
+   ],
+   "units": [
+    "logs-analysis",
+    "soc-monitoring",
+    "detection-engineering",
+    "soc-capstone"
+   ],
+   "deliverables": {
+    "en": [
+     "detection rules scored on held-out data",
+     "a tuned rule with its trade-offs",
+     "a hunting finding"
+    ],
+    "fr": [
+     "des règles notées sur des données tenues à part",
+     "une règle réglée et ses compromis",
+     "un résultat de chasse"
+    ]
+   },
+   "environment": {
+    "en": "mdetect, a small rule engine (where / count by), on synthetic logs with dev and held-out test sets. Not Sigma or a production SIEM.",
+    "fr": "mdetect, un petit moteur de règles (where / count by), sur des journaux synthétiques avec jeux dev et test. Pas Sigma ni un SIEM de production."
+   }
   }
  ]
 }

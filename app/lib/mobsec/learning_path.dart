@@ -40,6 +40,35 @@ class Unit {
       );
 }
 
+/// A professional track: an ordered set of units with entry requirements (internal taxonomy for
+/// tracking and recommendations; an unsolved case inside a track is still shown neutrally).
+class Track {
+  final String id, kind; // kind: defensive | offensive | purple
+  final Map<String, String> title, summary, environment;
+  final Map<String, List<String>> deliverables;
+  final List<String> entry, units;
+  const Track(this.id, this.kind, this.title, this.summary, this.environment, this.deliverables, this.entry, this.units);
+
+  factory Track.fromJson(Map<String, dynamic> j) => Track(
+        j['id'] as String,
+        j['kind'] as String,
+        (j['title'] as Map).cast<String, String>(),
+        (j['summary'] as Map).cast<String, String>(),
+        (j['environment'] as Map).cast<String, String>(),
+        {for (final e in (j['deliverables'] as Map).entries) e.key as String: (e.value as List).cast<String>()},
+        (j['entry'] as List).cast<String>(),
+        (j['units'] as List).cast<String>(),
+      );
+}
+
+/// Where a learner stands in a track.
+class TrackStatus {
+  final bool open; // entry requirements met (by evidence or placement)
+  final List<String> missing; // entry units still to show
+  final int mastered, total;
+  const TrackStatus(this.open, this.missing, this.mastered, this.total);
+}
+
 /// What the learner did, as the path reads it (a view of Progress).
 class Evidence {
   final Map<String, int> solvedAt; // lab → epoch ms of the last solve
@@ -74,6 +103,7 @@ class LearningPath {
   final List<String> stages;
   final List<Unit> units;
   final Map<String, Unit> byId;
+  final List<Track> tracks;
 
   /// Labs needing more wrong flags than this before a solve count as assisted, not independent.
   static const guessLimit = 3;
@@ -81,12 +111,24 @@ class LearningPath {
   /// Spaced revision: an independent or mastered unit not practised for this long is due.
   static const reviewAfter = Duration(days: 21);
 
-  LearningPath(this.stages, this.units) : byId = {for (final u in units) u.id: u};
+  LearningPath(this.stages, this.units, [this.tracks = const []]) : byId = {for (final u in units) u.id: u};
 
   factory LearningPath.fromJson(String text) {
     final j = jsonDecode(text) as Map<String, dynamic>;
-    return LearningPath((j['stages'] as List).cast<String>(), [for (final u in j['units'] as List) Unit.fromJson(u as Map<String, dynamic>)]);
+    return LearningPath((j['stages'] as List).cast<String>(), [for (final u in j['units'] as List) Unit.fromJson(u as Map<String, dynamic>)],
+        [for (final t in (j['tracks'] as List? ?? const [])) Track.fromJson(t as Map<String, dynamic>)]);
   }
+
+  /// A track opens when each entry unit has evidence (a solve) or was assessed by the placement
+  /// test. Opening lessons never opens a track.
+  TrackStatus trackStatus(Track t, Evidence e, DateTime now) {
+    final missing = [for (final id in t.entry) if (byId[id] case final u? when !_done(u, e, now) && !e.assessed.contains(id)) id];
+    final mastered = t.units.where((id) => byId[id] != null && mastery(byId[id]!, e, now) == Mastery.mastered).length;
+    return TrackStatus(missing.isEmpty, missing, mastered, t.units.length);
+  }
+
+  /// The tracks a unit belongs to.
+  List<Track> tracksOf(String unitId) => tracks.where((t) => t.units.contains(unitId)).toList();
 
   /// The unit a lab belongs to.
   Unit? unitOfLab(String lab) => units.where((u) => u.labs.contains(lab)).firstOrNull;

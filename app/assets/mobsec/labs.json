@@ -702,19 +702,19 @@
      },
      "options": {
       "en": [
-       "Readable text stored inside the image file",
+       "One password tried against every account; one worked, and the intruder hid a forwarding rule to run invoice fraud",
+       "One machine contacts a rare destination at a fixed interval, day and night, with near-identical requests",
        "A password stored as a salted fast hash, chosen from a common list",
-       "A file whose name lies about its format",
        "A message hidden in the lowest bit of each colour byte"
       ],
       "fr": [
-       "Du texte lisible stocké dans le fichier image",
+       "Un mot de passe essayé sur chaque compte ; l'un a marché, et l'intrus a caché une règle de transfert pour une fraude au virement",
+       "Une machine contacte une destination rare à intervalle fixe, jour et nuit, avec des requêtes presque identiques",
        "Un mot de passe stocké en empreinte rapide salée, choisi dans une liste courante",
-       "Un fichier dont le nom ment sur son format",
        "Un message caché dans le bit de poids faible de chaque octet de couleur"
       ]
      },
-     "answer": 1
+     "answer": 2
     },
     {
      "key": "approach",
@@ -725,18 +725,18 @@
      "options": {
       "en": [
        "Review each service's security settings in the configuration",
+       "Walk back from the alert through every source, build one timeline, then decide containment and a detection for the persistence",
        "Hash every candidate with the same salt and compare",
-       "Explore forgotten paths, reuse what they leak, adjust what the client controls",
-       "Look past the image's end for another file and extract it"
+       "Explore forgotten paths, reuse what they leak, adjust what the client controls"
       ],
       "fr": [
        "Relire les réglages de sécurité de chaque service dans la configuration",
+       "Remonter depuis l'alerte à travers chaque source, bâtir une chronologie, puis décider du confinement et d'une détection de la persistance",
        "Hacher chaque candidat avec le même sel et comparer",
-       "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle",
-       "Chercher un autre fichier après la fin de l'image et l'extraire"
+       "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle"
       ]
      },
-     "answer": 1
+     "answer": 2
     },
     {
      "key": "why",
@@ -1134,14 +1134,14 @@
      "options": {
       "en": [
        "Read the stored settings and decode their values",
+       "Start from the claim, find the first sign-in that breaks the user's pattern, then what that session changed",
        "Pivot from the user name to an identifier it uses, then to what that identifier signed",
-       "Review each service's security settings in the configuration",
        "Try each word of the list as the archive's password"
       ],
       "fr": [
        "Lire les réglages stockés et décoder leurs valeurs",
+       "Partir de l'affirmation, trouver la première connexion hors des habitudes, puis ce que cette session a changé",
        "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé",
-       "Relire les réglages de sécurité de chaque service dans la configuration",
        "Essayer chaque mot de la liste comme mot de passe de l'archive"
       ]
      },
@@ -1346,6 +1346,68 @@
    "archive": "labs/mob-01.tar.gz",
    "archive_sha256": "a0d4ebb2417f40b59af38059e0f79e7c93fabae65496388f10c4758addb8c91f",
    "size_kb": 1.5
+  },
+  {
+   "id": "soc-02",
+   "title": {
+    "en": "Morning alert queue",
+    "fr": "La file d'alertes du matin"
+   },
+   "mode": "guided",
+   "level": 3,
+   "skills": [
+    "logs",
+    "soc"
+   ],
+   "tools": [
+    "jq"
+   ],
+   "minutes": 20,
+   "domain": "soc",
+   "env": "synthetic",
+   "concepts": [
+    "alert_triage",
+    "true_false_positive",
+    "context_enrichment"
+   ],
+   "objective": {
+    "en": "Triage 8 alerts with the context the SOC has: which are real?",
+    "fr": "Trie 8 alertes avec le contexte dont dispose le SOC : lesquelles sont réelles ?"
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/soc-02/files && jq -c . alerts.jsonl",
+     "For each alert, find the context file that explains it (ls context/)",
+     "Benign if a ticket, travel record, asset role or VPN egress explains it; true positive if nothing does",
+     "Join the true positive ids, sorted, with - : MOBSEC{A0x-A0y-…}"
+    ],
+    "fr": [
+     "cd /root/labs/soc-02/files && jq -c . alerts.jsonl",
+     "Pour chaque alerte, trouve le fichier de contexte qui l'explique (ls context/)",
+     "Bénin si un ticket, un déplacement, le rôle d'une machine ou la sortie VPN l'explique ; vrai positif sinon",
+     "Joins les identifiants des vrais positifs, triés, avec - : MOBSEC{A0x-A0y-…}"
+    ]
+   },
+   "hints": {
+    "en": [
+     "An alert is a question, not a verdict: what would make this activity normal?",
+     "Four alerts are explained by context/ (a ticket, a trip, the VPN egress, the scanner's role).",
+     "A05 and A06 are the same host two minutes apart; A08 is an account on leave."
+    ],
+    "fr": [
+     "Une alerte est une question, pas un verdict : qu'est-ce qui rendrait cette activité normale ?",
+     "Quatre alertes s'expliquent par context/ (un ticket, un voyage, la sortie VPN, le rôle du scanner).",
+     "A05 et A06 concernent la même machine à deux minutes d'écart ; A08 est un compte en congé."
+    ]
+   },
+   "solution": {
+    "en": "False positives: A01 (amina is in Nouakchott; the Paris sign-in is the VPN egress), A02 (CHG-1042), A04 (CHG-1047, scheduled migration), A07 (the scheduled vulnerability scanner). True positives: A03 (admin account created by SYSTEM at 03:14, no ticket), A05 (document reader spawning a shell that decodes and runs a command), A06 (the same host then reaches a listed address), A08 (31 failures then success for an account on leave, from an unknown address). Flag MOBSEC{A03-A05-A06-A08}. Next: escalate A05/A06 together as one incident on WS-17; A03 and A08 as separate investigations.",
+    "fr": "Faux positifs : A01 (amina est à Nouakchott ; la connexion de Paris est la sortie VPN), A02 (CHG-1042), A04 (CHG-1047, migration prévue), A07 (le scanner de vulnérabilités planifié). Vrais positifs : A03 (compte admin créé par SYSTEM à 03:14, sans ticket), A05 (un lecteur de documents lance un shell qui décode et exécute une commande), A06 (la même machine contacte ensuite une adresse listée), A08 (31 échecs puis un succès pour un compte en congé, depuis une adresse inconnue). Drapeau MOBSEC{A03-A05-A06-A08}. Ensuite : escalader A05/A06 ensemble comme un incident sur WS-17 ; A03 et A08 comme enquêtes séparées."
+   },
+   "flag_sha256": "9be1f22521a4cbe20dd44d11b77b7db266fd1487e641c1b3db3b85acdc986671",
+   "archive": "labs/soc-02.tar.gz",
+   "archive_sha256": "4a18674af5bb37f3d57af3c8385c912a11e6dc29d37c22bcb03cd4b70156ff69",
+   "size_kb": 1.8
   },
   {
    "id": "web-01",
@@ -1757,14 +1819,14 @@
      },
      "options": {
       "en": [
+       "A departed contractor's account, never disabled, was used at night to get in, keep a way back, and take source code out",
        "Another file glued after the end of the image",
-       "A service runs privileged and adds a powerful capability, breaking isolation",
        "An archive protected by a weak password taken from a list",
        "The server trusts a session value the client controls (encoded, not signed)"
       ],
       "fr": [
+       "Le compte d'un prestataire parti, jamais désactivé, a servi la nuit à entrer, garder un accès et sortir du code source",
        "Un autre fichier collé après la fin de l'image",
-       "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe",
        "Une archive protégée par un mot de passe faible tiré d'une liste",
        "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)"
       ]
@@ -1782,13 +1844,13 @@
        "Look past the image's end for another file and extract it",
        "Decode the session value, change who you are, send it back",
        "Review each service's security settings in the configuration",
-       "Try each word of the list as the archive's password"
+       "Baseline what is common, stack the rare, then test timing and size of the rare pairs"
       ],
       "fr": [
        "Chercher un autre fichier après la fin de l'image et l'extraire",
        "Décoder la valeur de session, changer d'identité, la renvoyer",
        "Relire les réglages de sécurité de chaque service dans la configuration",
-       "Essayer chaque mot de la liste comme mot de passe de l'archive"
+       "Établir la normale, empiler le rare, puis tester rythme et taille des paires rares"
       ]
      },
      "answer": 1
@@ -1804,13 +1866,13 @@
        "Changing the last bit of a colour is invisible but carries one bit",
        "Those settings give the service nearly the host's full power",
        "Without a signature or server-side session, whatever the client sends is believed",
-       "Each step has an inverse, so the stored constants lead back to the password"
+       "Machines on a schedule are regular in a way people are not, and a destination nobody else uses stands out"
       ],
       "fr": [
        "Changer le dernier bit d'une couleur est invisible mais porte un bit",
        "Ces réglages donnent au service presque tout le pouvoir de l'hôte",
        "Sans signature ni session côté serveur, tout ce que le client envoie est cru",
-       "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe"
+       "Une machine programmée est régulière comme aucun humain, et une destination que personne d'autre n'utilise ressort"
       ]
      },
      "answer": 2
@@ -1954,6 +2016,69 @@
    "archive": "labs/cont-01.tar.gz",
    "archive_sha256": "e4f890df13a4ca359921a976316f26fa96e052cc13a30d5a85e8a8cf8bd6cfb1",
    "size_kb": 1.1
+  },
+  {
+   "id": "det-01",
+   "title": {
+    "en": "Your first detection rule",
+    "fr": "Ta première règle de détection"
+   },
+   "mode": "guided",
+   "level": 4,
+   "skills": [
+    "logs",
+    "detection"
+   ],
+   "tools": [
+    "python3"
+   ],
+   "minutes": 20,
+   "domain": "detection",
+   "env": "synthetic",
+   "concepts": [
+    "detection_rule",
+    "threshold",
+    "false_positive",
+    "held_out_evaluation"
+   ],
+   "objective": {
+    "en": "Write a rule that flags SSH brute force without flagging people who mistype or the monitoring probe.",
+    "fr": "Écris une règle qui repère la force brute SSH sans signaler les fautes de frappe ni la sonde de supervision."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/det-01/files && python3 mdetect.py check rule.txt   (the starting rule flags every failure)",
+     "Read the false positives: python3 mdetect.py explain rule.txt dev.jsonl <id>",
+     "Add a threshold: count by src >= N within S",
+     "Re-check until dev shows 0 false positives and 0 missed, then submit the completion code"
+    ],
+    "fr": [
+     "cd /root/labs/det-01/files && python3 mdetect.py check rule.txt   (la règle de départ signale chaque échec)",
+     "Lis les faux positifs : python3 mdetect.py explain rule.txt dev.jsonl <id>",
+     "Ajoute un seuil : count by src >= N within S",
+     "Revérifie jusqu'à 0 faux positif et 0 manqué sur dev, puis soumets le code"
+    ]
+   },
+   "hints": {
+    "en": [
+     "What separates an attacker from a person mistyping: how many failures, from one source, in how long?",
+     "The probe fails every 5 minutes; people fail 1-3 times a minute apart; the attacker fails every few seconds.",
+     "count by src >= 10 within 60 is one rule that separates them; check it on dev, never tune on test."
+    ],
+    "fr": [
+     "Qu'est-ce qui distingue un attaquant d'une faute de frappe : combien d'échecs, d'une source, en combien de temps ?",
+     "La sonde échoue toutes les 5 minutes ; les gens 1 à 3 fois à une minute d'écart ; l'attaquant toutes les quelques secondes.",
+     "count by src >= 10 within 60 est une règle qui les sépare ; vérifie sur dev, n'ajuste jamais sur test."
+    ]
+   },
+   "solution": {
+    "en": "Failures alone are noisy (the monitoring probe and typos). A rate threshold per source captures the attack: where event == ssh_fail + count by src >= 10 within 60. On dev this gives 0 false positives and 0 misses; the held-out test day has two different attacking addresses and the same rule catches both, which is the point of a behaviour rule over an IP list. Tuning: a lower threshold catches slower attacks but starts catching people; a longer window catches low-and-slow attempts but needs an exclusion for the probe (where user != nagios).",
+    "fr": "Les échecs seuls sont bruyants (sonde, fautes de frappe). Un seuil de fréquence par source capture l'attaque : where event == ssh_fail + count by src >= 10 within 60. Sur dev : 0 faux positif, 0 manqué ; le jour de test a deux autres adresses et la même règle les attrape, c'est l'intérêt d'une règle de comportement plutôt qu'une liste d'IP. Réglage : un seuil plus bas attrape des attaques plus lentes mais aussi des personnes ; une fenêtre plus longue demande d'exclure la sonde (where user != nagios)."
+   },
+   "flag_sha256": "bbd4868d42dead4fea30854fed37b43b4028b9f6850e5e4be389cf42ac4094ea",
+   "archive": "labs/det-01.tar.gz",
+   "archive_sha256": "efb622269c6eadaf37f96affdfabcf8d59dab4b104d4fe24dc6dc8e934cf4bfb",
+   "size_kb": 15.5
   },
   {
    "id": "mal-01",
@@ -2109,13 +2234,13 @@
      },
      "options": {
       "en": [
-       "The server trusts a session value the client controls (encoded, not signed)",
+       "One password tried against every account; one worked, and the intruder hid a forwarding rule to run invoice fraud",
        "An unknown local service that answers a simple text command",
        "Look-alike identities; only a shared identifier links the accounts",
        "A password stored as a salted fast hash, chosen from a common list"
       ],
       "fr": [
-       "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)",
+       "Un mot de passe essayé sur chaque compte ; l'un a marché, et l'intrus a caché une règle de transfert pour une fraude au virement",
        "Un service local inconnu qui répond à une commande texte simple",
        "Des identités ressemblantes ; seul un identifiant commun relie les comptes",
        "Un mot de passe stocké en empreinte rapide salée, choisi dans une liste courante"
@@ -2132,13 +2257,13 @@
      "options": {
       "en": [
        "Find the unexpected success after many failures, identify the backup's real format, test the list against the salted hash",
-       "Trace the visitor in the log, identify their upload's real format, decode the script without running it, apply its key",
+       "Start from the claim, find the first sign-in that breaks the user's pattern, then what that session changed",
        "List listening ports, connect, read its greeting and answer it",
        "Look past the image's end for another file and extract it"
       ],
       "fr": [
        "Trouver la réussite inattendue après de nombreux échecs, identifier le vrai format de la sauvegarde, tester la liste contre l'empreinte salée",
-       "Suivre le visiteur dans le journal, identifier le vrai format de son envoi, décoder le script sans l'exécuter, appliquer sa clé",
+       "Partir de l'affirmation, trouver la première connexion hors des habitudes, puis ce que cette session a changé",
        "Lister les ports en écoute, se connecter, lire son accueil et y répondre",
        "Chercher un autre fichier après la fin de l'image et l'extraire"
       ]
@@ -2399,14 +2524,14 @@
      "options": {
       "en": [
        "Read the recorded payloads in order and join the pieces",
+       "Start from the claim, find the first sign-in that breaks the user's pattern, then what that session changed",
        "Read the code and apply each step backwards",
-       "Pivot from the user name to an identifier it uses, then to what that identifier signed",
        "Review each service's security settings in the configuration"
       ],
       "fr": [
        "Lire les contenus enregistrés dans l'ordre et recoller les morceaux",
+       "Partir de l'affirmation, trouver la première connexion hors des habitudes, puis ce que cette session a changé",
        "Lire le code et appliquer chaque étape à l'envers",
-       "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé",
        "Relire les réglages de sécurité de chaque service dans la configuration"
       ]
      },
@@ -2479,6 +2604,69 @@
      "answer": 2
     }
    ]
+  },
+  {
+   "id": "soc-03",
+   "title": {
+    "en": "Build the timeline across sources",
+    "fr": "Bâtir la chronologie entre les sources"
+   },
+   "mode": "semi-guided",
+   "level": 4,
+   "skills": [
+    "logs",
+    "soc",
+    "networking"
+   ],
+   "tools": [
+    "jq"
+   ],
+   "minutes": 25,
+   "domain": "soc",
+   "env": "synthetic",
+   "concepts": [
+    "event_correlation",
+    "investigation_timeline",
+    "persistence"
+   ],
+   "objective": {
+    "en": "Correlate mail, endpoint and proxy events into a timeline: delivery, execution, persistence.",
+    "fr": "Corrèle les événements mail, poste et proxy en une chronologie : livraison, exécution, persistance."
+   },
+   "steps": {
+    "en": [
+     "Start from the host and user of the alert: grep WS-17 / chloe in each source",
+     "Find the message that brought the file the user opened",
+     "In edr_events.jsonl, follow the parent → child chain from the document reader",
+     "What did the chain install so it survives a reboot or logout?"
+    ],
+    "fr": [
+     "Pars de la machine et de l'utilisateur de l'alerte : grep WS-17 / chloe dans chaque source",
+     "Trouve le message qui a apporté le fichier ouvert",
+     "Dans edr_events.jsonl, suis la chaîne parent → enfant depuis le lecteur de documents",
+     "Qu'a installé la chaîne pour survivre à un redémarrage ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Times are your join key: put every source in one sorted list.",
+     "The document reader's child process is where the attack becomes code.",
+     "Scheduled tasks (crontab) are a classic persistence; the proxy shows what runs on schedule afterwards."
+    ],
+    "fr": [
+     "L'heure est ta clé de jointure : mets toutes les sources dans une seule liste triée.",
+     "Le processus enfant du lecteur de documents est là où l'attaque devient du code.",
+     "Les tâches planifiées (crontab) sont une persistance classique ; le proxy montre ce qui tourne ensuite à intervalle régulier."
+    ]
+   },
+   "solution": {
+    "en": "09:12:40 the mail gateway delivers 'Invoice 8841 overdue' with invoice_8841.odt to chloe. 09:13:58 soffice.bin opens it; 09:14:07 soffice.bin starts sh, which downloads u.sh from update-check.example.invalid (proxy GET at 09:14:08) and runs it. 09:15:02 crontab installs a scheduled job, then the files are deleted; from then on WS-17 POSTs to the same domain every 600 s (beaconing). Containment: isolate WS-17, block the domain, reset chloe's credentials, remove the crontab entry, hunt for the same domain on other hosts.",
+    "fr": "09:12:40 la passerelle mail livre « Invoice 8841 overdue » avec invoice_8841.odt à chloe. 09:13:58 soffice.bin l'ouvre ; 09:14:07 soffice.bin lance sh, qui télécharge u.sh depuis update-check.example.invalid (GET proxy à 09:14:08) et l'exécute. 09:15:02 crontab installe une tâche planifiée, puis les fichiers sont supprimés ; ensuite WS-17 envoie un POST au même domaine toutes les 600 s. Confinement : isoler WS-17, bloquer le domaine, réinitialiser les identifiants de chloe, supprimer la tâche, chercher le domaine sur les autres machines."
+   },
+   "flag_sha256": "c67e1f1e7c7d37c860a1160da3c35801f76b7badbe51ebfcb6a7e97ea7ce5065",
+   "archive": "labs/soc-03.tar.gz",
+   "archive_sha256": "62066800e2cd38b58d4baacf89e3c17e822662f8692e67941b4d3bf21251aae1",
+   "size_kb": 1.2
   },
   {
    "id": "cont-02",
@@ -2624,13 +2812,13 @@
       "en": [
        "Find the unexpected success after many failures, identify the backup's real format, test the list against the salted hash",
        "Review each service's security settings in the configuration",
-       "Try each word of the list as the archive's password",
+       "Baseline what is common, stack the rare, then test timing and size of the rare pairs",
        "Read the recorded payloads in order and join the pieces"
       ],
       "fr": [
        "Trouver la réussite inattendue après de nombreux échecs, identifier le vrai format de la sauvegarde, tester la liste contre l'empreinte salée",
        "Relire les réglages de sécurité de chaque service dans la configuration",
-       "Essayer chaque mot de la liste comme mot de passe de l'archive",
+       "Établir la normale, empiler le rare, puis tester rythme et taille des paires rares",
        "Lire les contenus enregistrés dans l'ordre et recoller les morceaux"
       ]
      },
@@ -2703,6 +2891,69 @@
      "answer": 2
     }
    ]
+  },
+  {
+   "id": "det-02",
+   "title": {
+    "en": "The rule that pages every night",
+    "fr": "La règle qui réveille chaque nuit"
+   },
+   "mode": "semi-guided",
+   "level": 5,
+   "skills": [
+    "logs",
+    "detection"
+   ],
+   "tools": [
+    "python3"
+   ],
+   "minutes": 25,
+   "domain": "detection",
+   "env": "synthetic",
+   "concepts": [
+    "rule_tuning",
+    "precision",
+    "overfitting",
+    "behavioural_detection"
+   ],
+   "objective": {
+    "en": "Tune a noisy rule: keep every real detection, drop the false positives, and still work on unseen data.",
+    "fr": "Règle une règle bruyante : garde toutes les vraies détections, retire les faux positifs, et marche sur des données inconnues."
+   },
+   "steps": {
+    "en": [
+     "python3 mdetect.py check rule.txt: read the false positives",
+     "What do the real detections do that the backup job and the admins do not?",
+     "Describe the behaviour, not today's details: avoid exact parents or hosts that may change",
+     "Check on dev; submit the test completion code"
+    ],
+    "fr": [
+     "python3 mdetect.py check rule.txt : lis les faux positifs",
+     "Que font les vraies détections que la sauvegarde et les admins ne font pas ?",
+     "Décris le comportement, pas les détails du jour : évite les parents ou machines exacts qui peuvent changer",
+     "Vérifie sur dev ; soumets le code du test"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Encoding data is normal; decoding something and handing it straight to a shell is the behaviour.",
+     "A rule that names the parent (php-fpm, apache2) passes dev and fails test: the test day has another web server.",
+     "One regex: base64, a decode option (-d or --decode), then a pipe into sh or bash."
+    ],
+    "fr": [
+     "Encoder des données est normal ; décoder quelque chose et le donner directement à un shell, c'est le comportement.",
+     "Une règle qui nomme le parent (php-fpm, apache2) passe dev et échoue sur test : le jour de test a un autre serveur web.",
+     "Une regex : base64, une option de décodage (-d ou --decode), puis un tube vers sh ou bash."
+    ]
+   },
+   "solution": {
+    "en": "The original rule matches the nightly backup (base64 -w0 of a key) and admins encoding files. The behaviour worth paging on is decode-then-execute: where cmdline matches base64\\s+(-d|--decode)\\s*\\|\\s*(ba)?sh. A rule tuned on details (parent in php-fpm, apache2; user == www-data plus 'base64 -d') passes dev but the held-out day has nginx and node parents and a --decode variant: it misses them. That is overfitting, and the reason for a held-out set. Next steps for production: add the host's role as context, and route matches from web servers as high severity.",
+    "fr": "La règle d'origine attrape la sauvegarde nocturne (base64 -w0 d'une clé) et les admins qui encodent des fichiers. Le comportement qui mérite une alerte est décoder-puis-exécuter : where cmdline matches base64\\s+(-d|--decode)\\s*\\|\\s*(ba)?sh. Une règle réglée sur des détails (parent php-fpm, apache2) passe dev mais le jour de test a des parents nginx et node et une variante --decode : elle les manque. C'est du surapprentissage, et la raison d'un jeu de test tenu à part."
+   },
+   "flag_sha256": "ccb5bdbf3c9276738e6e0d463d13ffff2ff8ec5959f05f803c6661966e215774",
+   "archive": "labs/det-02.tar.gz",
+   "archive_sha256": "b6117b63fd41b5841eb1457a1a003b3d61098b7b84d988d828a7a5efffcae224",
+   "size_kb": 8.3
   },
   {
    "id": "mob-02",
@@ -2870,17 +3121,17 @@
       "en": [
        "A reused identifier is evidence; a similar name is not",
        "Viewers stop at the image's end; the extra bytes stay invisible",
-       "Encoding has no key: anyone with the files can reverse it",
-       "A name is a label; the first bytes say what a file is"
+       "Each source shows one step; only the joined timeline shows intent, impact and what must be undone",
+       "Encoding has no key: anyone with the files can reverse it"
       ],
       "fr": [
        "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas",
        "Les visionneuses s'arrêtent à la fin de l'image ; les octets en plus restent invisibles",
-       "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse",
-       "Un nom est une étiquette ; les premiers octets disent ce qu'est un fichier"
+       "Chaque source montre une étape ; seule la chronologie jointe montre l'intention, l'impact et ce qu'il faut défaire",
+       "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse"
       ]
      },
-     "answer": 2
+     "answer": 3
     },
     {
      "key": "tool",
@@ -2892,13 +3143,13 @@
       "en": [
        "python3",
        "base64",
-       "strings",
+       "awk",
        "grep"
       ],
       "fr": [
        "python3",
        "base64",
-       "strings",
+       "awk",
        "grep"
       ]
      },
@@ -3048,19 +3299,19 @@
      },
      "options": {
       "en": [
+       "One machine contacts a rare destination at a fixed interval, day and night, with near-identical requests",
        "Look-alike identities; only a shared identifier links the accounts",
-       "A file whose name lies about its format",
        "A known-bad file must be found by its fingerprint, despite misleading names",
        "Readable text stored inside the image file"
       ],
       "fr": [
+       "Une machine contacte une destination rare à intervalle fixe, jour et nuit, avec des requêtes presque identiques",
        "Des identités ressemblantes ; seul un identifiant commun relie les comptes",
-       "Un fichier dont le nom ment sur son format",
        "Un fichier connu mauvais se trouve par son empreinte, malgré des noms trompeurs",
        "Du texte lisible stocké dans le fichier image"
       ]
      },
-     "answer": 0
+     "answer": 1
     },
     {
      "key": "approach",
@@ -3092,19 +3343,19 @@
      },
      "options": {
       "en": [
+       "Machines on a schedule are regular in a way people are not, and a destination nobody else uses stands out",
        "Changing the last bit of a colour is invisible but carries one bit",
        "The salt is public and the hash is fast, so each guess costs one hash",
-       "A reused identifier is evidence; a similar name is not",
-       "Each step has an inverse, so the stored constants lead back to the password"
+       "A reused identifier is evidence; a similar name is not"
       ],
       "fr": [
+       "Une machine programmée est régulière comme aucun humain, et une destination que personne d'autre n'utilise ressort",
        "Changer le dernier bit d'une couleur est invisible mais porte un bit",
        "Le sel est public et l'empreinte rapide : chaque essai coûte un calcul",
-       "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas",
-       "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe"
+       "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas"
       ]
      },
-     "answer": 2
+     "answer": 3
     },
     {
      "key": "tool",
@@ -3116,14 +3367,14 @@
       "en": [
        "nc",
        "grep",
-       "curl",
-       "sha256sum"
+       "awk",
+       "curl"
       ],
       "fr": [
        "nc",
        "grep",
-       "curl",
-       "sha256sum"
+       "awk",
+       "curl"
       ]
      },
      "answer": 1
@@ -3149,6 +3400,239 @@
       ]
      },
      "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "soc-04",
+   "title": {
+    "en": "The bank details that changed",
+    "fr": "Les coordonnées bancaires qui ont changé"
+   },
+   "mode": "unguided",
+   "level": 5,
+   "skills": [
+    "logs",
+    "soc"
+   ],
+   "tools": [],
+   "minutes": 25,
+   "domain": "soc",
+   "env": "synthetic",
+   "concepts": [
+    "password_spraying",
+    "mailbox_rules",
+    "business_email_compromise",
+    "incident_classification"
+   ],
+   "objective": {
+    "en": "Find how the account was taken over and what the intruder set up.",
+    "fr": "Trouve comment le compte a été pris et ce que l'intrus a mis en place."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Start from what the ticket claims, then look for the earliest thing that does not fit farid's normal pattern.",
+     "One address tried every user once, a few seconds apart, with an old mail client.",
+     "That session also created a mailbox rule: read its conditions and action."
+    ],
+    "fr": [
+     "Pars de ce que dit le ticket, puis cherche la première chose qui ne colle pas aux habitudes de farid.",
+     "Une adresse a essayé chaque utilisateur une fois, à quelques secondes d'écart, avec un vieux client mail.",
+     "Cette session a aussi créé une règle de boîte : lis ses conditions et son action."
+    ]
+   },
+   "solution": {
+    "en": "At 02:00, 198.51.100.77 tries one password against every account, a few seconds apart, over legacy IMAP (no MFA): password spraying. farid's attempt succeeds. Minutes later the same session creates the rule archive-sync: mail about invoices or payments is forwarded to an outside address, marked read and hidden, so farid never sees replies. From 08:00 his account sends suppliers 'updated bank details': business email compromise (invoice fraud). Classification: account compromise → BEC. Response: revoke farid's sessions, reset the password, enforce MFA and block legacy authentication, delete the rule, warn the suppliers, check other accounts for successful sign-ins from 198.51.100.77.",
+    "fr": "À 02:00, 198.51.100.77 essaie un mot de passe contre chaque compte, à quelques secondes d'écart, via IMAP ancien (sans MFA) : pulvérisation de mots de passe. La tentative sur farid réussit. Quelques minutes après, la même session crée la règle archive-sync : les mails sur les factures ou paiements sont transférés à une adresse externe, marqués lus et cachés. Dès 08:00, son compte envoie aux fournisseurs de « nouvelles coordonnées bancaires » : compromission de messagerie (fraude au virement). Réponse : révoquer les sessions de farid, changer le mot de passe, imposer la MFA et bloquer l'authentification ancienne, supprimer la règle, prévenir les fournisseurs, vérifier les autres comptes."
+   },
+   "flag_sha256": "12f199fbcf9e4ddedb0d6136c369167aba31e951b4bebc40d07079155fe13abb",
+   "archive": "labs/soc-04.tar.gz",
+   "archive_sha256": "545dda15658eaec7ca2bf96fb7c145b764f6dd2e284b82548d8360a4f3111011",
+   "size_kb": 1.2,
+   "case": {
+    "code": "case-de05",
+    "title": {
+     "en": "Ticket #4471",
+     "fr": "Ticket n° 4471"
+    },
+    "brief": {
+     "en": "A supplier says a colleague's emails asked them to change something important, and the colleague denies sending them. You have the helpdesk ticket and three exports. Find out what happened. Flag: MOBSEC{<address that got in>_<account it got into>}.",
+     "fr": "Un fournisseur dit que des mails d'un collègue lui ont demandé de changer quelque chose d'important, et le collègue nie les avoir envoyés. Tu as le ticket et trois exports. Trouve ce qui s'est passé. Drapeau : MOBSEC{<adresse entrée>_<compte atteint>}."
+    },
+    "domains": [
+     "soc",
+     "logs"
+    ],
+    "base_hints": {
+     "en": [
+      "Start from what the ticket claims, then look for the earliest thing that does not fit farid's normal pattern.",
+      "One address tried every user once, a few seconds apart, with an old mail client.",
+      "That session also created a mailbox rule: read its conditions and action."
+     ],
+     "fr": [
+      "Pars de ce que dit le ticket, puis cherche la première chose qui ne colle pas aux habitudes de farid.",
+      "Une adresse a essayé chaque utilisateur une fois, à quelques secondes d'écart, avec un vieux client mail.",
+      "Cette session a aussi créé une règle de boîte : lis ses conditions et son action."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "password spraying",
+      "legacy authentication without MFA",
+      "mailbox forwarding rules",
+      "business email compromise",
+      "incident classification"
+     ],
+     "fr": [
+      "pulvérisation de mots de passe",
+      "authentification ancienne sans MFA",
+      "règles de transfert de boîte",
+      "compromission de messagerie",
+      "classification d'incident"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Pattern analysis: one source, every user, once, seconds apart = spraying",
+      "Pivot on the session: same address, same client, minutes later",
+      "Classification from impact: forwarding + payment-change mails = BEC"
+     ],
+     "fr": [
+      "Analyse de schéma : une source, chaque utilisateur, une fois, à quelques secondes = pulvérisation",
+      "Pivot sur la session : même adresse, même client, minutes après",
+      "Classification par l'impact : transfert + mails de changement de RIB = BEC"
+     ]
+    },
+    "alternatives": {
+     "en": "A SIEM query counting distinct users per source; the mail platform's audit log for rule creation.",
+     "fr": "Une requête SIEM comptant les utilisateurs distincts par source ; le journal d'audit de la messagerie pour la création de règles."
+    },
+    "steps": {
+     "en": [
+      "Find the odd sign-in pattern across accounts",
+      "Link the successful session to the rule it created",
+      "Confirm with the outgoing messages"
+     ],
+     "fr": [
+      "Trouver le schéma de connexion anormal sur les comptes",
+      "Relier la session réussie à la règle qu'elle a créée",
+      "Confirmer avec les messages sortants"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "Look-alike identities; only a shared identifier links the accounts",
+       "Another file glued after the end of the image",
+       "A reversible transformation of the password, stored in the code",
+       "One password tried against every account; one worked, and the intruder hid a forwarding rule to run invoice fraud"
+      ],
+      "fr": [
+       "Des identités ressemblantes ; seul un identifiant commun relie les comptes",
+       "Un autre fichier collé après la fin de l'image",
+       "Une transformation réversible du mot de passe, stockée dans le code",
+       "Un mot de passe essayé sur chaque compte ; l'un a marché, et l'intrus a caché une règle de transfert pour une fraude au virement"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Decode the session value, change who you are, send it back",
+       "Read the recorded payloads in order and join the pieces",
+       "Start from the claim, find the first sign-in that breaks the user's pattern, then what that session changed",
+       "Pivot from the user name to an identifier it uses, then to what that identifier signed"
+      ],
+      "fr": [
+       "Décoder la valeur de session, changer d'identité, la renvoyer",
+       "Lire les contenus enregistrés dans l'ordre et recoller les morceaux",
+       "Partir de l'affirmation, trouver la première connexion hors des habitudes, puis ce que cette session a changé",
+       "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Sign-ins, mailbox changes and outgoing mail share the account and the time: together they tell one story",
+       "A fingerprint depends on content only, never on the name",
+       "A reused identifier is evidence; a similar name is not",
+       "Encoding has no key: anyone with the files can reverse it"
+      ],
+      "fr": [
+       "Connexions, changements de boîte et mails sortants partagent le compte et l'heure : ensemble ils racontent une histoire",
+       "Une empreinte ne dépend que du contenu, jamais du nom",
+       "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas",
+       "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "nc",
+       "python3",
+       "grep",
+       "tcpdump"
+      ],
+      "fr": [
+       "nc",
+       "python3",
+       "grep",
+       "tcpdump"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Find the odd sign-in pattern across accounts → Confirm with the outgoing messages → Link the successful session to the rule it created",
+       "Confirm with the outgoing messages → Link the successful session to the rule it created → Find the odd sign-in pattern across accounts",
+       "Find the odd sign-in pattern across accounts → Link the successful session to the rule it created → Confirm with the outgoing messages",
+       "Link the successful session to the rule it created → Find the odd sign-in pattern across accounts → Confirm with the outgoing messages"
+      ],
+      "fr": [
+       "Trouver le schéma de connexion anormal sur les comptes → Confirmer avec les messages sortants → Relier la session réussie à la règle qu'elle a créée",
+       "Confirmer avec les messages sortants → Relier la session réussie à la règle qu'elle a créée → Trouver le schéma de connexion anormal sur les comptes",
+       "Trouver le schéma de connexion anormal sur les comptes → Relier la session réussie à la règle qu'elle a créée → Confirmer avec les messages sortants",
+       "Relier la session réussie à la règle qu'elle a créée → Trouver le schéma de connexion anormal sur les comptes → Confirmer avec les messages sortants"
+      ]
+     },
+     "answer": 2
     }
    ]
   },
@@ -3313,6 +3797,241 @@
    "size_kb": 0.4
   },
   {
+   "id": "det-03",
+   "title": {
+    "en": "Steady as a clock",
+    "fr": "Régulier comme une horloge"
+   },
+   "mode": "unguided",
+   "level": 6,
+   "skills": [
+    "logs",
+    "detection",
+    "networking"
+   ],
+   "tools": [
+    "python3"
+   ],
+   "minutes": 30,
+   "domain": "detection",
+   "env": "synthetic",
+   "concepts": [
+    "threat_hunting",
+    "beaconing",
+    "baselining",
+    "rare_domain"
+   ],
+   "objective": {
+    "en": "Hunt for command-and-control beaconing in proxy data that raised no alert.",
+    "fr": "Chasse une balise de commande et contrôle dans des données proxy sans alerte."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "With no alert to start from, describe normal first: which domains do most machines use, and how?",
+     "Count, per domain, how many hosts use it. Rare is interesting; rare and frequent is more interesting.",
+     "For a suspicious host/domain pair, look at the gaps between connections and the sizes."
+    ],
+    "fr": [
+     "Sans alerte de départ, décris d'abord la normale : quels domaines la plupart des machines utilisent, et comment ?",
+     "Compte, par domaine, combien de machines l'utilisent. Rare est intéressant ; rare et fréquent l'est davantage.",
+     "Pour une paire machine/domaine suspecte, regarde les écarts entre connexions et les tailles."
+    ]
+   },
+   "solution": {
+    "en": "Every domain is used by most hosts except metrics-cdn.example.invalid, used only by ws-17, 144 times: every 600 s ± 3 s, around the clock, with almost the same small size (312-314 bytes). People do not browse at 03:00 every ten minutes with identical requests: that regularity is beaconing. The hourly update checks are periodic too, but every host does them, with large jitter and varying sizes. Hunting method: baseline (prevalence per domain), stack rare values, then test the timing (low variance of intervals) and size. Next: turn the finding into a detection (prevalence and interval statistics) and open an incident for ws-17.",
+    "fr": "Chaque domaine est utilisé par la plupart des machines sauf metrics-cdn.example.invalid, utilisé seulement par ws-17, 144 fois : toutes les 600 s ± 3 s, jour et nuit, avec presque la même petite taille (312-314 octets). Personne ne navigue à 03:00 toutes les dix minutes avec des requêtes identiques : cette régularité est une balise. Les vérifications de mises à jour sont périodiques aussi, mais toutes les machines les font, avec un grand décalage et des tailles variables. Méthode : ligne de base (prévalence par domaine), valeurs rares, puis rythme (faible variance des intervalles) et taille."
+   },
+   "flag_sha256": "7ef0ef426dfff24c6214abaaa3c0e328b0ed2dd5a32556ed3b1a575ed28d504c",
+   "archive": "labs/det-03.tar.gz",
+   "archive_sha256": "c64ca5c1ca43123de8a64304cef7ddc507530192b61560dbdff62d24434db746",
+   "size_kb": 22.9,
+   "case": {
+    "code": "case-1828",
+    "title": {
+     "en": "Is anything off?",
+     "fr": "Quelque chose cloche ?"
+    },
+    "brief": {
+     "en": "The network team exported yesterday's web proxy log for 24 workstations. Nothing alerted. Leadership asks whether any machine deserves a closer look. Flag: MOBSEC{<host>}.",
+     "fr": "L'équipe réseau a exporté le journal du proxy web d'hier pour 24 postes. Rien n'a alerté. La direction demande si une machine mérite un examen. Drapeau : MOBSEC{<machine>}."
+    },
+    "domains": [
+     "detection",
+     "logs",
+     "networking"
+    ],
+    "base_hints": {
+     "en": [
+      "With no alert to start from, describe normal first: which domains do most machines use, and how?",
+      "Count, per domain, how many hosts use it. Rare is interesting; rare and frequent is more interesting.",
+      "For a suspicious host/domain pair, look at the gaps between connections and the sizes."
+     ],
+     "fr": [
+      "Sans alerte de départ, décris d'abord la normale : quels domaines la plupart des machines utilisent, et comment ?",
+      "Compte, par domaine, combien de machines l'utilisent. Rare est intéressant ; rare et fréquent l'est davantage.",
+      "Pour une paire machine/domaine suspecte, regarde les écarts entre connexions et les tailles."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "threat hunting",
+      "baselining",
+      "stacking rare values",
+      "beaconing",
+      "command and control"
+     ],
+     "fr": [
+      "chasse aux menaces",
+      "ligne de base",
+      "empilement des valeurs rares",
+      "balise",
+      "commande et contrôle"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Prevalence analysis (how many hosts per destination)",
+      "Interval analysis (low variance = scheduled)"
+     ],
+     "fr": [
+      "Analyse de prévalence (machines par destination)",
+      "Analyse d'intervalles (faible variance = programmé)"
+     ]
+    },
+    "alternatives": {
+     "en": "RITA or a notebook computing interval statistics; a SIEM rare-domain report.",
+     "fr": "RITA ou un notebook calculant les statistiques d'intervalles ; un rapport de domaines rares du SIEM."
+    },
+    "steps": {
+     "en": [
+      "Count how many hosts use each destination",
+      "Pick the rare destinations and their hosts",
+      "Check the intervals and sizes of those connections"
+     ],
+     "fr": [
+      "Compter combien de machines utilisent chaque destination",
+      "Choisir les destinations rares et leurs machines",
+      "Vérifier les intervalles et tailles de ces connexions"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "The server trusts a session value the client controls (encoded, not signed)",
+       "A reversible transformation of the password, stored in the code",
+       "One machine contacts a rare destination at a fixed interval, day and night, with near-identical requests",
+       "Another file glued after the end of the image"
+      ],
+      "fr": [
+       "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)",
+       "Une transformation réversible du mot de passe, stockée dans le code",
+       "Une machine contacte une destination rare à intervalle fixe, jour et nuit, avec des requêtes presque identiques",
+       "Un autre fichier collé après la fin de l'image"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Pivot from the user name to an identifier it uses, then to what that identifier signed",
+       "Review each service's security settings in the configuration",
+       "Baseline what is common, stack the rare, then test timing and size of the rare pairs",
+       "Decode the session value, change who you are, send it back"
+      ],
+      "fr": [
+       "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé",
+       "Relire les réglages de sécurité de chaque service dans la configuration",
+       "Établir la normale, empiler le rare, puis tester rythme et taille des paires rares",
+       "Décoder la valeur de session, changer d'identité, la renvoyer"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Viewers stop at the image's end; the extra bytes stay invisible",
+       "Machines on a schedule are regular in a way people are not, and a destination nobody else uses stands out",
+       "Each mistake looks minor alone; chained they open the door",
+       "Those settings give the service nearly the host's full power"
+      ],
+      "fr": [
+       "Les visionneuses s'arrêtent à la fin de l'image ; les octets en plus restent invisibles",
+       "Une machine programmée est régulière comme aucun humain, et une destination que personne d'autre n'utilise ressort",
+       "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte",
+       "Ces réglages donnent au service presque tout le pouvoir de l'hôte"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "unzip",
+       "awk",
+       "sha256sum",
+       "base64"
+      ],
+      "fr": [
+       "unzip",
+       "awk",
+       "sha256sum",
+       "base64"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Count how many hosts use each destination → Pick the rare destinations and their hosts → Check the intervals and sizes of those connections",
+       "Pick the rare destinations and their hosts → Count how many hosts use each destination → Check the intervals and sizes of those connections",
+       "Count how many hosts use each destination → Check the intervals and sizes of those connections → Pick the rare destinations and their hosts",
+       "Check the intervals and sizes of those connections → Pick the rare destinations and their hosts → Count how many hosts use each destination"
+      ],
+      "fr": [
+       "Compter combien de machines utilisent chaque destination → Choisir les destinations rares et leurs machines → Vérifier les intervalles et tailles de ces connexions",
+       "Choisir les destinations rares et leurs machines → Compter combien de machines utilisent chaque destination → Vérifier les intervalles et tailles de ces connexions",
+       "Compter combien de machines utilisent chaque destination → Vérifier les intervalles et tailles de ces connexions → Choisir les destinations rares et leurs machines",
+       "Vérifier les intervalles et tailles de ces connexions → Choisir les destinations rares et leurs machines → Compter combien de machines utilisent chaque destination"
+      ]
+     },
+     "answer": 0
+    }
+   ]
+  },
+  {
    "id": "forensics-01",
    "title": {
     "en": "What's in the picture?",
@@ -3403,19 +4122,19 @@
      },
      "options": {
       "en": [
-       "An unknown local service that answers a simple text command",
        "The server trusts a session value the client controls (encoded, not signed)",
        "Look-alike identities; only a shared identifier links the accounts",
-       "Readable text stored inside the image file"
+       "Readable text stored inside the image file",
+       "One machine contacts a rare destination at a fixed interval, day and night, with near-identical requests"
       ],
       "fr": [
-       "Un service local inconnu qui répond à une commande texte simple",
        "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)",
        "Des identités ressemblantes ; seul un identifiant commun relie les comptes",
-       "Du texte lisible stocké dans le fichier image"
+       "Du texte lisible stocké dans le fichier image",
+       "Une machine contacte une destination rare à intervalle fixe, jour et nuit, avec des requêtes presque identiques"
       ]
      },
-     "answer": 3
+     "answer": 2
     },
     {
      "key": "approach",
@@ -3447,19 +4166,19 @@
      },
      "options": {
       "en": [
-       "A reused identifier is evidence; a similar name is not",
        "Each mistake looks minor alone; chained they open the door",
-       "The salt is public and the hash is fast, so each guess costs one hash",
-       "A file can carry text that the picture never shows"
+       "A file can carry text that the picture never shows",
+       "Each source shows one step; only the joined timeline shows intent, impact and what must be undone",
+       "Machines on a schedule are regular in a way people are not, and a destination nobody else uses stands out"
       ],
       "fr": [
-       "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas",
        "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte",
-       "Le sel est public et l'empreinte rapide : chaque essai coûte un calcul",
-       "Un fichier peut porter du texte que l'image ne montre jamais"
+       "Un fichier peut porter du texte que l'image ne montre jamais",
+       "Chaque source montre une étape ; seule la chronologie jointe montre l'intention, l'impact et ce qu'il faut défaire",
+       "Une machine programmée est régulière comme aucun humain, et une destination que personne d'autre n'utilise ressort"
       ]
      },
-     "answer": 3
+     "answer": 1
     },
     {
      "key": "tool",
@@ -3470,14 +4189,14 @@
      "options": {
       "en": [
        "strings",
-       "base64",
-       "sha256sum",
+       "grep, jq, python3",
+       "awk",
        "grep"
       ],
       "fr": [
        "strings",
-       "base64",
-       "sha256sum",
+       "grep, jq, python3",
+       "awk",
        "grep"
       ]
      },
@@ -3599,14 +4318,14 @@
      },
      "options": {
       "en": [
-       "Secrets kept in the app's settings files, only encoded",
        "The server trusts a session value the client controls (encoded, not signed)",
+       "One password tried against every account; one worked, and the intruder hid a forwarding rule to run invoice fraud",
        "A password stored as a salted fast hash, chosen from a common list",
        "A file whose name lies about its format"
       ],
       "fr": [
-       "Des secrets gardés dans les fichiers de réglages de l'app, seulement encodés",
        "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)",
+       "Un mot de passe essayé sur chaque compte ; l'un a marché, et l'intrus a caché une règle de transfert pour une fraude au virement",
        "Un mot de passe stocké en empreinte rapide salée, choisi dans une liste courante",
        "Un fichier dont le nom ment sur son format"
       ]
@@ -3622,15 +4341,15 @@
      "options": {
       "en": [
        "Identify the format from the content, then open it with the right tool",
+       "Start from the claim, find the first sign-in that breaks the user's pattern, then what that session changed",
        "List listening ports, connect, read its greeting and answer it",
-       "Hash every candidate with the same salt and compare",
-       "Decode the session value, change who you are, send it back"
+       "Hash every candidate with the same salt and compare"
       ],
       "fr": [
        "Identifier le format par le contenu, puis l'ouvrir avec le bon outil",
+       "Partir de l'affirmation, trouver la première connexion hors des habitudes, puis ce que cette session a changé",
        "Lister les ports en écoute, se connecter, lire son accueil et y répondre",
-       "Hacher chaque candidat avec le même sel et comparer",
-       "Décoder la valeur de session, changer d'identité, la renvoyer"
+       "Hacher chaque candidat avec le même sel et comparer"
       ]
      },
      "answer": 0
@@ -3643,19 +4362,19 @@
      },
      "options": {
       "en": [
+       "Sign-ins, mailbox changes and outgoing mail share the account and the time: together they tell one story",
        "A name is a label; the first bytes say what a file is",
        "Encoding has no key: anyone with the files can reverse it",
-       "Without a signature or server-side session, whatever the client sends is believed",
        "A service tells you what it expects once you talk to it"
       ],
       "fr": [
+       "Connexions, changements de boîte et mails sortants partagent le compte et l'heure : ensemble ils racontent une histoire",
        "Un nom est une étiquette ; les premiers octets disent ce qu'est un fichier",
        "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse",
-       "Sans signature ni session côté serveur, tout ce que le client envoie est cru",
        "Un service dit ce qu'il attend dès qu'on lui parle"
       ]
      },
-     "answer": 0
+     "answer": 1
     },
     {
      "key": "tool",
@@ -3665,19 +4384,19 @@
      },
      "options": {
       "en": [
-       "curl",
        "file",
+       "grep, jq, python3",
        "unzip",
        "base64"
       ],
       "fr": [
-       "curl",
        "file",
+       "grep, jq, python3",
        "unzip",
        "base64"
       ]
      },
-     "answer": 1
+     "answer": 0
     },
     {
      "key": "explain",
@@ -3830,14 +4549,14 @@
      },
      "options": {
       "en": [
+       "A departed contractor's account, never disabled, was used at night to get in, keep a way back, and take source code out",
        "A known-bad file must be found by its fingerprint, despite misleading names",
-       "A service runs privileged and adds a powerful capability, breaking isolation",
        "Look-alike identities; only a shared identifier links the accounts",
        "Another file glued after the end of the image"
       ],
       "fr": [
+       "Le compte d'un prestataire parti, jamais désactivé, a servi la nuit à entrer, garder un accès et sortir du code source",
        "Un fichier connu mauvais se trouve par son empreinte, malgré des noms trompeurs",
-       "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe",
        "Des identités ressemblantes ; seul un identifiant commun relie les comptes",
        "Un autre fichier collé après la fin de l'image"
       ]
@@ -3852,14 +4571,14 @@
      },
      "options": {
       "en": [
-       "Read the stored settings and decode their values",
        "Compute every file's fingerprint and match it against the indicators",
+       "Walk back from the alert through every source, build one timeline, then decide containment and a detection for the persistence",
        "Look past the image's end for another file and extract it",
        "Try each word of the list as the archive's password"
       ],
       "fr": [
-       "Lire les réglages stockés et décoder leurs valeurs",
        "Calculer l'empreinte de chaque fichier et la comparer aux indicateurs",
+       "Remonter depuis l'alerte à travers chaque source, bâtir une chronologie, puis décider du confinement et d'une détection de la persistance",
        "Chercher un autre fichier après la fin de l'image et l'extraire",
        "Essayer chaque mot de la liste comme mot de passe de l'archive"
       ]
@@ -3874,19 +4593,19 @@
      },
      "options": {
       "en": [
-       "Those settings give the service nearly the host's full power",
        "A service tells you what it expects once you talk to it",
        "Viewers stop at the image's end; the extra bytes stay invisible",
+       "Machines on a schedule are regular in a way people are not, and a destination nobody else uses stands out",
        "Each step has an inverse, so the stored constants lead back to the password"
       ],
       "fr": [
-       "Ces réglages donnent au service presque tout le pouvoir de l'hôte",
        "Un service dit ce qu'il attend dès qu'on lui parle",
        "Les visionneuses s'arrêtent à la fin de l'image ; les octets en plus restent invisibles",
+       "Une machine programmée est régulière comme aucun humain, et une destination que personne d'autre n'utilise ressort",
        "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe"
       ]
      },
-     "answer": 2
+     "answer": 1
     },
     {
      "key": "tool",
@@ -4110,13 +4829,13 @@
        "Compute every file's fingerprint and match it against the indicators",
        "Look past the image's end for another file and extract it",
        "Read the code and apply each step backwards",
-       "List listening ports, connect, read its greeting and answer it"
+       "Baseline what is common, stack the rare, then test timing and size of the rare pairs"
       ],
       "fr": [
        "Calculer l'empreinte de chaque fichier et la comparer aux indicateurs",
        "Chercher un autre fichier après la fin de l'image et l'extraire",
        "Lire le code et appliquer chaque étape à l'envers",
-       "Lister les ports en écoute, se connecter, lire son accueil et y répondre"
+       "Établir la normale, empiler le rare, puis tester rythme et taille des paires rares"
       ]
      },
      "answer": 0
@@ -4154,13 +4873,13 @@
        "python3",
        "sha256sum",
        "grep",
-       "curl"
+       "awk"
       ],
       "fr": [
        "python3",
        "sha256sum",
        "grep",
-       "curl"
+       "awk"
       ]
      },
      "answer": 1
@@ -4612,13 +5331,13 @@
      },
      "options": {
       "en": [
-       "Look past the image's end for another file and extract it",
+       "Walk back from the alert through every source, build one timeline, then decide containment and a detection for the persistence",
        "Read the code and apply each step backwards",
        "Trace the visitor in the log, identify their upload's real format, decode the script without running it, apply its key",
        "Find the unexpected success after many failures, identify the backup's real format, test the list against the salted hash"
       ],
       "fr": [
-       "Chercher un autre fichier après la fin de l'image et l'extraire",
+       "Remonter depuis l'alerte à travers chaque source, bâtir une chronologie, puis décider du confinement et d'une détection de la persistance",
        "Lire le code et appliquer chaque étape à l'envers",
        "Suivre le visiteur dans le journal, identifier le vrai format de son envoi, décoder le script sans l'exécuter, appliquer sa clé",
        "Trouver la réussite inattendue après de nombreux échecs, identifier le vrai format de la sauvegarde, tester la liste contre l'empreinte salée"
@@ -4799,19 +5518,19 @@
      },
      "options": {
       "en": [
+       "One password tried against every account; one worked, and the intruder hid a forwarding rule to run invoice fraud",
        "A message hidden in the lowest bit of each colour byte",
-       "An archive protected by a weak password taken from a list",
        "A service runs privileged and adds a powerful capability, breaking isolation",
        "Secrets kept in the app's settings files, only encoded"
       ],
       "fr": [
+       "Un mot de passe essayé sur chaque compte ; l'un a marché, et l'intrus a caché une règle de transfert pour une fraude au virement",
        "Un message caché dans le bit de poids faible de chaque octet de couleur",
-       "Une archive protégée par un mot de passe faible tiré d'une liste",
        "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe",
        "Des secrets gardés dans les fichiers de réglages de l'app, seulement encodés"
       ]
      },
-     "answer": 0
+     "answer": 1
     },
     {
      "key": "approach",
@@ -5383,6 +6102,287 @@
       ]
      },
      "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "sim-01",
+   "title": {
+    "en": "Night shift: the contractor account",
+    "fr": "Garde de nuit : le compte du prestataire"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "logs",
+    "soc",
+    "detection",
+    "networking"
+   ],
+   "tools": [
+    "jq",
+    "python3"
+   ],
+   "minutes": 60,
+   "domain": "soc",
+   "env": "synthetic",
+   "mixed": true,
+   "simulation": true,
+   "concepts": [
+    "incident_response",
+    "account_lifecycle",
+    "mfa_fatigue",
+    "persistence",
+    "exfiltration",
+    "detection_rule"
+   ],
+   "objective": {
+    "en": "Investigate an unknown overnight event across VPN, SSH, endpoint and proxy logs; report it and write a detection.",
+    "fr": "Enquête sur un événement nocturne inconnu à travers VPN, SSH, poste et proxy ; rédige le rapport et une détection."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Start from the only alert and walk backwards in time: what had to happen on that host before it?",
+     "Who logged in to that host at night, from where, and how did they get onto the network?",
+     "Something was added so the visitor would not need a password next time. Your rule should catch that change by non-admins."
+    ],
+    "fr": [
+     "Pars de la seule alerte et remonte le temps : que fallait-il avant sur cette machine ?",
+     "Qui s'est connecté à cette machine la nuit, d'où, et comment est-il entré sur le réseau ?",
+     "Quelque chose a été ajouté pour ne plus avoir besoin de mot de passe. Ta règle doit attraper ce changement fait par des non-admins."
+    ]
+   },
+   "solution": {
+    "en": "01:02 a VPN sign-in for k.ndiaye from 203.0.113.150 (unusual country) after three MFA pushes in 40 s (push fatigue); the HR note says this contractor left on Friday and the account was never disabled. 01:05 SSH with a password to build01; 01:06 reconnaissance; 01:06:50 a key appended to ~/.ssh/authorized_keys (persistence: the 03:00 login uses that key); 01:15 tar of /srv/git/payments-service; 01:16 upload of 48 MB to files.share-drop.example.invalid (the only alert, rated low). Classification: unauthorised access with a stale account → data exfiltration of source code; severity high. Containment: disable k.ndiaye, remove the key, block the destination, revoke VPN sessions; recovery: rotate secrets present in the repository; lessons: offboarding, MFA number matching, alert severity for large uploads from servers. Detection: where cmdline matches (>>|tee\\s+-a)\\s*\\S*authorized_keys + where role != admin.",
+    "fr": "01:02 connexion VPN de k.ndiaye depuis 203.0.113.150 (pays inhabituel) après trois notifications MFA en 40 s (fatigue MFA) ; la note RH dit que ce prestataire est parti vendredi et que le compte n'a jamais été désactivé. 01:05 SSH par mot de passe sur build01 ; reconnaissance ; une clé ajoutée à ~/.ssh/authorized_keys (persistance : la connexion de 03:00 utilise cette clé) ; tar de /srv/git/payments-service ; envoi de 48 Mo vers files.share-drop.example.invalid (la seule alerte, notée basse). Classification : accès non autorisé avec un compte périmé → exfiltration de code source ; gravité haute. Confinement : désactiver k.ndiaye, retirer la clé, bloquer la destination, révoquer les sessions VPN ; reprise : changer les secrets du dépôt ; leçons : départs, MFA avec correspondance de nombre, gravité des gros envois depuis des serveurs."
+   },
+   "stages": [
+    {
+     "id": "who",
+     "q": {
+      "en": "Which account did the intruder use?",
+      "fr": "Quel compte l'intrus a-t-il utilisé ?"
+     },
+     "answers_sha256": [
+      "ad0b933000e613c79b10c6363b833968cbada2f97a93a9c9915bc165a514d7ed"
+     ]
+    },
+    {
+     "id": "keep",
+     "q": {
+      "en": "Which file gave them a way back in without a password? (full path)",
+      "fr": "Quel fichier leur a donné un retour sans mot de passe ? (chemin complet)"
+     },
+     "answers_sha256": [
+      "9397b3ce0fabc3e4f7fa9c9fbe5ec51083182a56b0b720182a4b2f4a130588dd",
+      "a4091e7161f342b800b9e6542fdd68dd4bbaffa8ce2bcf023e9ddacdd36606e6"
+     ]
+    },
+    {
+     "id": "where",
+     "q": {
+      "en": "Where did the data go? (host name)",
+      "fr": "Où sont parties les données ? (nom d'hôte)"
+     },
+     "answers_sha256": [
+      "ad1f9b232593a9f5ecf0ac1cb346d5bdece6efb400e290df19295bf3bb8f293f"
+     ]
+    }
+   ],
+   "flag_sha256": "3d1da235ae4dbf4ef08472bdc569a3432d96485bd3ba122e0b3fcf2f712152d3",
+   "archive": "labs/sim-01.tar.gz",
+   "archive_sha256": "42fec821750316f339703f99a9d1935ecda3c38b7ad4fa01e9907058f55c654e",
+   "size_kb": 9.7,
+   "case": {
+    "code": "case-beee",
+    "title": {
+     "en": "Night shift",
+     "fr": "Garde de nuit"
+    },
+    "brief": {
+     "en": "Tuesday 07:00. One low-severity alert fired overnight; you are the analyst on shift. evidence/ holds what the security team collected and an HR note. Find out what happened, answer the checkpoints, fill incident_report.md, and write the rule the README asks for: its completion code is the flag.",
+     "fr": "Mardi 07:00. Une alerte de faible gravité s'est déclenchée cette nuit ; tu es l'analyste de garde. evidence/ contient ce que l'équipe sécurité a collecté et une note RH. Trouve ce qui s'est passé, réponds aux étapes, remplis incident_report.md et écris la règle demandée par le README : son code de fin est le drapeau."
+    },
+    "domains": [
+     "soc",
+     "logs",
+     "detection",
+     "networking"
+    ],
+    "base_hints": {
+     "en": [
+      "Start from the only alert and walk backwards in time: what had to happen on that host before it?",
+      "Who logged in to that host at night, from where, and how did they get onto the network?",
+      "Something was added so the visitor would not need a password next time. Your rule should catch that change by non-admins."
+     ],
+     "fr": [
+      "Pars de la seule alerte et remonte le temps : que fallait-il avant sur cette machine ?",
+      "Qui s'est connecté à cette machine la nuit, d'où, et comment est-il entré sur le réseau ?",
+      "Quelque chose a été ajouté pour ne plus avoir besoin de mot de passe. Ta règle doit attraper ce changement fait par des non-admins."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "account lifecycle (offboarding)",
+      "MFA push fatigue",
+      "SSH key persistence",
+      "data exfiltration",
+      "incident report",
+      "detection engineering"
+     ],
+     "fr": [
+      "cycle de vie des comptes (départs)",
+      "fatigue MFA",
+      "persistance par clé SSH",
+      "exfiltration de données",
+      "rapport d'incident",
+      "ingénierie de détection"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Backward timeline from the alert across four sources",
+      "Scoping: what was accessed, kept and taken",
+      "Containment before eradication: disable, remove the key, block, then rotate secrets",
+      "A behaviour rule for persistence, evaluated on held-out data"
+     ],
+     "fr": [
+      "Chronologie à rebours depuis l'alerte sur quatre sources",
+      "Périmètre : ce qui a été accédé, gardé et pris",
+      "Confiner avant d'éradiquer : désactiver, retirer la clé, bloquer, puis changer les secrets",
+      "Une règle de comportement pour la persistance, évaluée sur des données tenues à part"
+     ]
+    },
+    "alternatives": {
+     "en": "A SIEM timeline view; auditd or file-integrity monitoring on authorized_keys; identity governance to catch stale accounts before an incident.",
+     "fr": "Une vue chronologique du SIEM ; auditd ou un contrôle d'intégrité sur authorized_keys ; une gouvernance des identités pour repérer les comptes périmés avant l'incident."
+    },
+    "steps": {
+     "en": [
+      "From the alert, find who was on that host and how they got onto the network",
+      "Find what they changed to come back and what they took",
+      "Write the report and a rule for that change by non-admins"
+     ],
+     "fr": [
+      "Depuis l'alerte, trouver qui était sur la machine et comment il est entré sur le réseau",
+      "Trouver ce qu'il a changé pour revenir et ce qu'il a pris",
+      "Rédiger le rapport et une règle pour ce changement fait par des non-admins"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "Readable text stored inside the image file",
+       "A file whose name lies about its format",
+       "A departed contractor's account, never disabled, was used at night to get in, keep a way back, and take source code out",
+       "Another file glued after the end of the image"
+      ],
+      "fr": [
+       "Du texte lisible stocké dans le fichier image",
+       "Un fichier dont le nom ment sur son format",
+       "Le compte d'un prestataire parti, jamais désactivé, a servi la nuit à entrer, garder un accès et sortir du code source",
+       "Un autre fichier collé après la fin de l'image"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Decode the session value, change who you are, send it back",
+       "Read the stored settings and decode their values",
+       "Hash every candidate with the same salt and compare",
+       "Walk back from the alert through every source, build one timeline, then decide containment and a detection for the persistence"
+      ],
+      "fr": [
+       "Décoder la valeur de session, changer d'identité, la renvoyer",
+       "Lire les réglages stockés et décoder leurs valeurs",
+       "Hacher chaque candidat avec le même sel et comparer",
+       "Remonter depuis l'alerte à travers chaque source, bâtir une chronologie, puis décider du confinement et d'une détection de la persistance"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Encoding has no key: anyone with the files can reverse it",
+       "A fingerprint depends on content only, never on the name",
+       "Changing the last bit of a colour is invisible but carries one bit",
+       "Each source shows one step; only the joined timeline shows intent, impact and what must be undone"
+      ],
+      "fr": [
+       "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse",
+       "Une empreinte ne dépend que du contenu, jamais du nom",
+       "Changer le dernier bit d'une couleur est invisible mais porte un bit",
+       "Chaque source montre une étape ; seule la chronologie jointe montre l'intention, l'impact et ce qu'il faut défaire"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "grep, jq, python3",
+       "strings",
+       "sha256sum",
+       "file"
+      ],
+      "fr": [
+       "grep, jq, python3",
+       "strings",
+       "sha256sum",
+       "file"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "From the alert, find who was on that host and how they got onto the network → Write the report and a rule for that change by non-admins → Find what they changed to come back and what they took",
+       "From the alert, find who was on that host and how they got onto the network → Find what they changed to come back and what they took → Write the report and a rule for that change by non-admins",
+       "Write the report and a rule for that change by non-admins → From the alert, find who was on that host and how they got onto the network → Find what they changed to come back and what they took",
+       "Write the report and a rule for that change by non-admins → Find what they changed to come back and what they took → From the alert, find who was on that host and how they got onto the network"
+      ],
+      "fr": [
+       "Depuis l'alerte, trouver qui était sur la machine et comment il est entré sur le réseau → Rédiger le rapport et une règle pour ce changement fait par des non-admins → Trouver ce qu'il a changé pour revenir et ce qu'il a pris",
+       "Depuis l'alerte, trouver qui était sur la machine et comment il est entré sur le réseau → Trouver ce qu'il a changé pour revenir et ce qu'il a pris → Rédiger le rapport et une règle pour ce changement fait par des non-admins",
+       "Rédiger le rapport et une règle pour ce changement fait par des non-admins → Depuis l'alerte, trouver qui était sur la machine et comment il est entré sur le réseau → Trouver ce qu'il a changé pour revenir et ce qu'il a pris",
+       "Rédiger le rapport et une règle pour ce changement fait par des non-admins → Trouver ce qu'il a changé pour revenir et ce qu'il a pris → Depuis l'alerte, trouver qui était sur la machine et comment il est entré sur le réseau"
+      ]
+     },
+     "answer": 1
     }
    ]
   }

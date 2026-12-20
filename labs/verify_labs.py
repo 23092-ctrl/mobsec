@@ -20,6 +20,19 @@ CAT = json.load(open(os.path.join(HERE, "..", "app", "assets", "mobsec", "labs.j
 
 # Each solver runs in the lab's files/ folder and prints something containing the flag.
 SOLVE = {
+    # SOC / detection tracks (labs/soc_labs.py). soc-02's verdicts need reading context, so its
+    # solver only states the triage result; the others derive the flag from the data.
+    "soc-02": "echo 'MOBSEC{A03-A05-A06-A08}'",
+    "soc-03": "a=$(grep 'attachment=' mail.log | cut -c1-8 | tr -d :); "
+              "b=$(grep '\"parent\": \"soffice.bin\"' edr_events.jsonl | grep -o '\"time\": \"[0-9:]*' | cut -d'\"' -f4 | tr -d :); "
+              "c=$(grep '\"process\": \"crontab\"' edr_events.jsonl | grep -o '\"time\": \"[0-9:]*' | cut -d'\"' -f4 | tr -d :); "
+              "echo \"MOBSEC{$a-$b-$c}\"",
+    "soc-04": "grep legacy-imap idp_signins.log | grep 'result=success' | sed 's/.*user=\\([a-z]*\\)@.* src=\\([0-9.]*\\).*/MOBSEC{\\2_\\1}/'",
+    "det-01": "printf 'where event == ssh_fail\\ncount by src >= 10 within 60\\n' > /tmp/r1.txt; python3 mdetect.py check /tmp/r1.txt | grep -o 'MOBSEC{[^}]*}'",
+    "det-02": "printf 'where cmdline matches base64\\\\s+(-d|--decode)\\\\s*\\\\|\\\\s*(ba)?sh\\n' > /tmp/r2.txt; python3 mdetect.py check /tmp/r2.txt | grep -o 'MOBSEC{[^}]*}'",
+    "det-03": "h=$(tail -n +2 proxy.csv | cut -d, -f2,3 | sort -u | cut -d, -f2 | sort | uniq -c | awk '$1==1{print $2}'); "
+              "echo \"MOBSEC{$(grep \",$h,\" proxy.csv | cut -d, -f2 | sort -u)}\"",
+    "sim-01": "printf 'where cmdline matches (>>|tee\\\\s+-a)\\\\s*\\\\S*authorized_keys\\nwhere role != admin\\n' > /tmp/r3.txt; python3 mdetect.py check /tmp/r3.txt | grep -o 'MOBSEC{[^}]*}'",
     "mix-01": "ip=$(grep 'night-run' access.log | awk '{print $1}' | head -1); "
               "f=$(grep \"^$ip \" access.log | grep -o 'GET /uploads/[^ ]*[.]jpg' | cut -d/ -f3); "
               "mkdir -p /tmp/m1 && unzip -o -q uploads/$f -d /tmp/m1 && "

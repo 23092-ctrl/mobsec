@@ -28,7 +28,7 @@ void main() {
   String visible(String s) => s.toLowerCase().split(RegExp(r'\s+')).where((w) => !w.contains('.') && !w.contains('/')).join(' ');
 
   test('every unguided lab is a case: unique neutral code, scenario title and brief (EN/FR), 5 questions, a debrief', () {
-    expect(cases.length, 17);
+    expect(cases.length, 20);
     final codes = cases.map((l) => l.code).toSet();
     expect(codes.length, cases.length);
     for (final l in cases) {
@@ -103,11 +103,11 @@ void main() {
 
   test('mixed investigations: several domains, checkpoints with answers checked offline', () {
     final mixed = cases.where((l) => l.mixed).toList();
-    expect(mixed.map((l) => l.id).toSet(), {'mix-01', 'mix-02'});
+    expect(mixed.map((l) => l.id).toSet(), {'mix-01', 'mix-02', 'sim-01'});
     for (final l in mixed) {
       expect(l.domains.length, greaterThanOrEqualTo(4));
       expect(l.stages.length, greaterThanOrEqualTo(2));
-      expect(path.unitOfLab(l.id)?.id, 'investigations');
+      expect(path.unitOfLab(l.id)?.id, l.id == 'sim-01' ? 'soc-capstone' : 'investigations');
     }
     final m1 = mixed.firstWhere((l) => l.id == 'mix-01'), m2 = mixed.firstWhere((l) => l.id == 'mix-02');
     Map<String, dynamic> st(Lab l, String id) => l.stages.firstWhere((s) => s['id'] == id);

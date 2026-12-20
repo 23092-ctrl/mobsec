@@ -387,4 +387,52 @@ const lessons = [
       'fr': Quiz('Un script se termine par eval "\$(echo \$P | base64 -d)". Comment voir ce qu\'il exécuterait ?', ['Le lancer dans le terminal', 'Décoder \$P toi-même dans un fichier et le lire', 'Le renommer en .txt'], 1, 'Reproduis le décodage sans eval : tu lis l\'étape suivante au lieu de l\'exécuter.'),
     },
   ),
+  Lesson(
+    id: 'l3-soc', level: 3, skill: 'soc', lab: 'soc-02',
+    title: {'en': 'The SOC: defending in real time', 'fr': 'Le SOC : défendre en temps réel'},
+    intro: {
+      'en': 'A Security Operations Center (SOC) is a defensive team: it monitors an organisation\'s systems, triages alerts, investigates and responds. It is not a red team, which plays the attacker in authorised exercises; purple teaming is when both work together to improve detection. An alert is a question, not a verdict: the analyst enriches it with context (assets, tickets, travel, VPN) and decides: true positive (real malicious or unauthorised activity), false positive (the rule fired on benign activity) or benign true positive (the rule was right, the activity is allowed). Then: close, escalate, or open an incident, and write down why.',
+      'fr': 'Un SOC (centre des opérations de sécurité) est une équipe défensive : il surveille les systèmes, trie les alertes, enquête et répond. Ce n\'est pas une red team, qui joue l\'attaquant lors d\'exercices autorisés ; le purple teaming, c\'est les deux ensemble pour améliorer la détection. Une alerte est une question, pas un verdict : l\'analyste l\'enrichit de contexte (machines, tickets, déplacements, VPN) et décide : vrai positif (activité malveillante ou non autorisée), faux positif (la règle s\'est déclenchée sur du bénin) ou vrai positif bénin (la règle a raison, l\'activité est permise). Puis : clôturer, escalader ou ouvrir un incident, en écrivant pourquoi.',
+    },
+    commands: {
+      'en': [('jq -c . alerts.jsonl', 'one alert per line'), ('jq -r \'.user\' alerts.jsonl | sort | uniq -c', 'alerts per user'), ('grep -ri chloe context/', 'everything known about one user')],
+      'fr': [('jq -c . alerts.jsonl', 'une alerte par ligne'), ('jq -r \'.user\' alerts.jsonl | sort | uniq -c', 'alertes par utilisateur'), ('grep -ri chloe context/', 'tout ce qu\'on sait sur un utilisateur')],
+    },
+    quiz: {
+      'en': Quiz('A port-scan alert comes from the company\'s scheduled vulnerability scanner. It is…', ['a true positive to escalate', 'a benign true positive (or false positive) to document and tune', 'proof of an attack'], 1, 'The activity is real but authorised: document it and tune the rule (an exception for the scanner during its window).'),
+      'fr': Quiz('Une alerte de scan de ports vient du scanner de vulnérabilités planifié. C\'est…', ['un vrai positif à escalader', 'un vrai positif bénin (ou faux positif) à documenter et régler', 'la preuve d\'une attaque'], 1, 'L\'activité est réelle mais autorisée : documente-la et règle la règle (exception pour le scanner pendant sa fenêtre).'),
+    },
+  ),
+  Lesson(
+    id: 'l4-soc-investigation', level: 4, skill: 'soc', lab: 'soc-03',
+    title: {'en': 'Investigating: correlate, timeline, report', 'fr': 'Enquêter : corréler, chronologie, rapport'},
+    intro: {
+      'en': 'One source rarely tells the story. Correlate on shared keys (host, user, address, time) across mail, endpoint, proxy, VPN and authentication logs, and build a single sorted timeline. Then classify the incident from what you can prove (initial access, what was executed, persistence, what left), decide containment (isolate, disable, block) before eradication (remove persistence, rotate secrets), and write a report: summary, classification, timeline, affected assets, evidence with sources, actions, lessons. Say what you could not establish.',
+      'fr': 'Une source raconte rarement toute l\'histoire. Corrèle sur des clés communes (machine, utilisateur, adresse, heure) entre mail, poste, proxy, VPN et authentification, et bâtis une seule chronologie triée. Puis classe l\'incident d\'après ce que tu peux prouver (accès initial, exécution, persistance, ce qui est sorti), décide du confinement (isoler, désactiver, bloquer) avant l\'éradication (retirer la persistance, changer les secrets), et rédige un rapport : résumé, classification, chronologie, actifs touchés, preuves et sources, actions, leçons. Dis ce que tu n\'as pas pu établir.',
+    },
+    commands: {
+      'en': [('grep -h WS-17 *.log | sort', 'one host across sources, in time order'), ('jq -r \'[.time,.parent,.process,.cmdline]|@tsv\' edr_events.jsonl', 'process chain as a table'), ('crontab -l', 'scheduled jobs of the current user')],
+      'fr': [('grep -h WS-17 *.log | sort', 'une machine sur toutes les sources, dans l\'ordre'), ('jq -r \'[.time,.parent,.process,.cmdline]|@tsv\' edr_events.jsonl', 'la chaîne de processus en tableau'), ('crontab -l', 'tâches planifiées de l\'utilisateur')],
+    },
+    quiz: {
+      'en': Quiz('An infected laptop is still beaconing. What comes first?', ['reimage it immediately', 'contain it (isolate the host, block the destination), preserve evidence, then eradicate', 'wait to collect more data'], 1, 'Containment stops the damage while keeping evidence; eradication and recovery follow.'),
+      'fr': Quiz('Un portable infecté émet encore des balises. Que faire d\'abord ?', ['le réinstaller tout de suite', 'le confiner (isoler, bloquer la destination), préserver les preuves, puis éradiquer', 'attendre pour collecter plus de données'], 1, 'Le confinement arrête les dégâts en gardant les preuves ; éradication et reprise suivent.'),
+    },
+  ),
+  Lesson(
+    id: 'l4-detection', level: 4, skill: 'detection', lab: 'det-01',
+    title: {'en': 'Detection engineering: rules that hold up', 'fr': 'Ingénierie de détection : des règles qui tiennent'},
+    intro: {
+      'en': 'A detection rule turns knowledge of an attack behaviour into an alert. It is judged on precision (how many alerts are real) and recall (how many attacks it catches). Describe the behaviour, not one incident\'s details: an IP list or one parent process passes yesterday\'s data and misses tomorrow\'s. Thresholds (N events from one source within S seconds) separate attacks from noise. Tune on development data and measure once on held-out data you never tuned on, or you are fooling yourself. MOBSEC\'s mdetect rules: where <field> <op> <value>, and count by <field> >= N within S.',
+      'fr': 'Une règle de détection transforme la connaissance d\'un comportement d\'attaque en alerte. On la juge sur la précision (combien d\'alertes sont réelles) et le rappel (combien d\'attaques elle attrape). Décris le comportement, pas les détails d\'un incident : une liste d\'IP ou un processus parent passe les données d\'hier et manque celles de demain. Les seuils (N événements d\'une source en S secondes) séparent l\'attaque du bruit. Règle sur des données de développement et mesure une fois sur des données tenues à part, sinon tu te trompes toi-même. Règles mdetect de MOBSEC : where <champ> <op> <valeur>, et count by <champ> >= N within S.',
+    },
+    commands: {
+      'en': [('python3 mdetect.py check rule.txt', 'score on dev, completion code on held-out test'), ('python3 mdetect.py explain rule.txt dev.jsonl d0007', 'why one event alerted or not'), ('python3 mdetect.py run rule.txt dev.jsonl', 'list the alerts')],
+      'fr': [('python3 mdetect.py check rule.txt', 'score sur dev, code de fin sur le test tenu à part'), ('python3 mdetect.py explain rule.txt dev.jsonl d0007', 'pourquoi un événement a alerté ou non'), ('python3 mdetect.py run rule.txt dev.jsonl', 'lister les alertes')],
+    },
+    quiz: {
+      'en': Quiz('Your rule has 0 false positives on dev because it names today\'s attacker IPs. On new data it will probably…', ['work just as well', 'miss attacks from other addresses (overfitting)', 'alert on everything'], 1, 'A rule fitted to one incident\'s details does not generalise: test it on held-out data.'),
+      'fr': Quiz('Ta règle a 0 faux positif sur dev car elle nomme les IP de l\'attaquant du jour. Sur de nouvelles données, elle va probablement…', ['marcher aussi bien', 'manquer les attaques d\'autres adresses (surapprentissage)', 'alerter sur tout'], 1, 'Une règle ajustée aux détails d\'un incident ne se généralise pas : teste-la sur des données tenues à part.'),
+    },
+  ),
 ];

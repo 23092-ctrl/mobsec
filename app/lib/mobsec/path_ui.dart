@@ -68,6 +68,24 @@ class PathScreen extends StatelessWidget {
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 4),
                 child: Text(step.reason[lang] ?? '', style: const TextStyle(color: Ms.green)),
               ),
+            if (path.tracks.isNotEmpty) ...[
+              Padding(padding: const EdgeInsets.fromLTRB(16, 16, 16, 4), child: Text(tr('PROFESSIONAL TRACKS', 'PARCOURS PROFESSIONNELS'), style: Ide.label)),
+              for (final t in path.tracks)
+                Builder(builder: (context) {
+                  final st = path.trackStatus(t, e, now);
+                  final missing = st.missing.map((id) => path.byId[id]?.title[lang] ?? id).join(', ');
+                  return ListTile(
+                    leading: Icon(st.open ? Icons.shield_outlined : Icons.lock_outline, color: st.open ? Ms.green : Ide.textFaint),
+                    title: Text('${t.title[lang]} · ${t.kind == 'defensive' ? tr('defensive', 'défensif') : t.kind}'),
+                    subtitle: Text(
+                        st.open
+                            ? tr('Open · ${st.mastered}/${st.total} units mastered', 'Ouvert · ${st.mastered}/${st.total} unités maîtrisées')
+                            : tr('Opens after: $missing (a solved lab each, or the placement test)', 'S\'ouvre après : $missing (un lab résolu chacun, ou le test de positionnement)'),
+                        style: TextStyle(color: st.open ? Ide.textMuted : Ide.textFaint, fontSize: 12)),
+                    onTap: () => _openTrack(context, t),
+                  );
+                }),
+            ],
             for (final stage in path.stages) ...[
               Padding(padding: const EdgeInsets.fromLTRB(16, 16, 16, 4), child: Text(stageName(stage).toUpperCase(), style: Ide.label)),
               for (final u in path.units.where((u) => u.stage == stage))
@@ -96,6 +114,45 @@ class PathScreen extends StatelessWidget {
             ],
           ]);
         },
+      ),
+    );
+  }
+
+  void _openTrack(BuildContext context, Track t) {
+    final lang = _lang(), p = Progress.instance, path = p.path!, now = DateTime.now();
+    showModalBottomSheet(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true,
+      builder: (c) => SafeArea(
+        child: ListView(shrinkWrap: true, padding: const EdgeInsets.fromLTRB(16, 0, 16, 16), children: [
+          Text(t.title[lang]!, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
+          const SizedBox(height: 4),
+          Text(t.summary[lang]!, style: const TextStyle(color: Ide.textMuted)),
+          const SizedBox(height: 8),
+          Text(tr('You will produce: ', 'Tu produiras : ') + t.deliverables[lang]!.join(' · '), style: const TextStyle(fontSize: 12)),
+          const SizedBox(height: 4),
+          Text(tr('Environment: ', 'Environnement : ') + t.environment[lang]!, style: const TextStyle(fontSize: 12, color: Ide.textMuted)),
+          for (final id in t.units)
+            if (path.byId[id] case final u?)
+              Builder(builder: (_) {
+                final m = path.mastery(u, p.evidence, now);
+                var (icon, color, label) = masteryLook(m);
+                if (p.evidence.assessed.contains(u.id) && m.index < Mastery.assisted.index) {
+                  (icon, color, label) = (Icons.fact_check_outlined, Ide.info, tr('Assessed by placement (not mastered)', 'Évalué au positionnement (pas maîtrisé)'));
+                }
+                return ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(icon, color: color),
+                  title: Text(u.title[lang]!),
+                  subtitle: Text('${stageName(u.stage)} · $label', style: const TextStyle(fontSize: 12)),
+                  onTap: () {
+                    Navigator.pop(c);
+                    _openUnit(context, u);
+                  },
+                );
+              }),
+        ]),
       ),
     );
   }

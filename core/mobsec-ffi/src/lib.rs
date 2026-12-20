@@ -9,6 +9,7 @@
 use slm_runtime::coach::{self, Begin, Reply, Turn};
 use slm_runtime::grounding::{Evidence, Verdict, decide};
 use slm_runtime::retrieve::{Doc, Index, fill_error};
+use slm_runtime::trainer::{Answer, Ctx, Knowledge, respond};
 use slm_runtime::{Model, State};
 use std::ffi::{CStr, CString, c_char};
 use std::sync::Mutex;
@@ -21,6 +22,8 @@ struct Coach {
     /// Tool and package names of the catalogue (tools.tsv) and the knowledge base's titles:
     /// the only names an answer may tell the user to install.
     known: std::collections::HashSet<String>,
+    /// The trainer's knowledge (Batch 9): reference documents, lessons (given by the app), catalogue.
+    knowledge: Knowledge,
 }
 
 static COACH: Mutex<Option<Coach>> = Mutex::new(None);
@@ -170,9 +173,14 @@ pub unsafe extern "C" fn ms_init(model_path: *const c_char, kb_dir: *const c_cha
                 known.insert(c.to_lowercase());
             }
         }
+        let mut knowledge = Knowledge::new();
+        for lang in ["en", "fr"] {
+            knowledge.add_kb(lang, &std::fs::read_to_string(format!("{dir}/kb_{lang}.tsv")).map_err(|e| e.to_string())?);
+        }
+        knowledge.add_tools(&std::fs::read_to_string(format!("{dir}/tools.tsv")).unwrap_or_default());
         let state = State::new(&model);
         let info = format!("{{\"layers\":{},\"d\":{},\"ctx\":{},\"vocab\":{}}}", model.cfg.layers, model.cfg.d, model.cfg.ctx, model.cfg.vocab);
-        *COACH.lock().unwrap() = Some(Coach { model, state, kb, pending: None, known });
+        *COACH.lock().unwrap() = Some(Coach { model, state, kb, pending: None, known, knowledge });
         Ok(info)
     })())
 }
@@ -347,4 +355,46 @@ pub unsafe extern "C" fn ms_guard(lang: *const c_char, user: *const c_char) -> *
         Guard::Progress => "{\"guard\":\"progress\"}".to_string(),
         Guard::Refuse => format!("{{\"guard\":\"refuse\",\"text\":{}}}", esc(refusal(&lang))),
     }))
+}
+
+/// The lessons, one section per line (`id<TAB>section<TAB>level<TAB>builds<TAB>title<TAB>text`),
+/// built by the app from its own lesson list. Returns the number of lessons indexed.
+///
+/// # Safety
+/// The arguments are NUL-terminated UTF-8.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ms_lessons(lang: *const c_char, tsv: *const c_char) -> *mut c_char {
+    let (lang, tsv) = unsafe { (arg(lang), arg(tsv)) };
+    let mut g = COACH.lock().unwrap();
+    out((|| {
+        let c = g.as_mut().ok_or("coach not initialised")?;
+        c.knowledge.add_lessons(&lang, &tsv);
+        Ok(c.knowledge.lesson_count(&lang).to_string())
+    })())
+}
+
+pub fn answer_json(a: &Answer) -> String {
+    let opt = |o: &Option<String>| o.as_ref().map(|s| esc(s)).unwrap_or_else(|| "null".into());
+    let refs = a.refs.iter().map(|(id, title, sec)| format!("{{\"id\":{},\"title\":{},\"section\":{}}}", esc(id), esc(title), esc(sec))).collect::<Vec<_>>().join(",");
+    format!(
+        "{{\"kind\":{},\"detail\":{},\"text\":{},\"notice\":{},\"explanation\":{},\"refs\":[{refs}],\"hint_used\":{},\"hint_level\":{},\"hint_total\":{},\"propose\":{}}}",
+        esc(&a.kind), esc(&a.detail), esc(&a.text), opt(&a.notice), opt(&a.explanation), a.hint_used, a.hint_level, a.hint_total, opt(&a.propose)
+    )
+}
+
+/// One learner message through the trainer pipeline (slm_runtime::trainer::respond). `ctx` holds
+/// the facts the app recorded, as `key=value` lines.
+///
+/// # Safety
+/// The arguments are NUL-terminated UTF-8.
+#[unsafe(no_mangle)]
+pub unsafe extern "C" fn ms_trainer(lang: *const c_char, ctx: *const c_char, user: *const c_char) -> *mut c_char {
+    let (lang, ctx, user) = unsafe { (arg(lang), arg(ctx), arg(user)) };
+    let mut g = COACH.lock().unwrap();
+    out((|| {
+        let c = g.as_mut().ok_or("coach not initialised")?;
+        let Coach { model, state, knowledge, .. } = c;
+        let a = respond(Some((model, state)), knowledge, &Ctx::parse(&ctx), &lang, &user);
+        Ok(answer_json(&a))
+    })())
 }

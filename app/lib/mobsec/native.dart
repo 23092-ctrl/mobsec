@@ -31,6 +31,9 @@ class MobsecNative {
       Pointer<Utf8> Function(Pointer<Utf8>, Pointer<Utf8>, Pointer<Utf8>, Pointer<Utf8>, Pointer<Utf8>, Pointer<Utf8>, int, int)>('ms_tutor');
 
   late final _guard = _lib.lookupFunction<Pointer<Utf8> Function(Pointer<Utf8>, Pointer<Utf8>), Pointer<Utf8> Function(Pointer<Utf8>, Pointer<Utf8>)>('ms_guard');
+  late final _lessons = _lib.lookupFunction<Pointer<Utf8> Function(Pointer<Utf8>, Pointer<Utf8>), Pointer<Utf8> Function(Pointer<Utf8>, Pointer<Utf8>)>('ms_lessons');
+  late final _trainer = _lib.lookupFunction<Pointer<Utf8> Function(Pointer<Utf8>, Pointer<Utf8>, Pointer<Utf8>),
+      Pointer<Utf8> Function(Pointer<Utf8>, Pointer<Utf8>, Pointer<Utf8>)>('ms_trainer');
 
   dynamic _unwrap(Pointer<Utf8> p) {
     final s = p.toDartString();
@@ -67,6 +70,13 @@ class MobsecNative {
 
   /// Before the model: `{guard: none|progress|refuse, text?}`.
   Map<String, dynamic> guard(String lang, String user) => _with([lang, user], (p) => _unwrap(_guard(p[0], p[1])) as Map<String, dynamic>);
+
+  /// Indexes the lessons' sections (lesson_index.dart) for the trainer; returns how many lessons.
+  int lessons(String lang, String tsv) => int.parse('${_with([lang, tsv], (p) => _unwrap(_lessons(p[0], p[1])))}');
+
+  /// One message through the trainer pipeline (core/slm-runtime/src/trainer.rs).
+  Map<String, dynamic> trainer(String lang, String ctx, String user) =>
+      _with([lang, ctx, user], (p) => _unwrap(_trainer(p[0], p[1], p[2])) as Map<String, dynamic>);
 
   List<dynamic> search(String lang, String query, int k) =>
       _with([lang, query], (p) => _unwrap(_search(p[0], p[1], k)) as List<dynamic>);

@@ -430,6 +430,12 @@ class _LabScreenState extends State<LabScreen> {
   String? message, log;
   bool working = false;
 
+  @override
+  void initState() {
+    super.initState();
+    LabManager.instance.viewing = widget.lab.id;
+  }
+
   Future<void> _do(Future<void> Function() f) async {
     setState(() => working = true);
     try {
@@ -899,7 +905,7 @@ class _CoachTabState extends State<CoachTab> {
 
   Widget _bubble(CoachMessage m) {
     final c = CoachService.instance;
-    final v = present(source: m.source, text: m.text, docId: m.docId, lang: m.lang);
+    final v = present(source: m.source, text: m.text, docId: m.docId, lang: m.lang, notice: m.notice, refs: m.refs);
     final (label, color) = (v.label, switch (v.kind) {
       'model' => Ms.green,
       'documented' => Ide.info,
@@ -907,6 +913,10 @@ class _CoachTabState extends State<CoachTab> {
       'path' => Ms.green,
       'guard' => Ide.warning,
       'none' => Ide.textMuted,
+      'lesson' || 'reference' => Ide.info,
+      'progress' => Ms.green,
+      'reasoning' => Ide.accent,
+      'uncertain' => Ide.textMuted,
       _ => Ide.warning,
     });
     // One accessibility node per answer, named by its source: a screen reader announces
@@ -940,10 +950,17 @@ class _CoachTabState extends State<CoachTab> {
             Padding(padding: const EdgeInsets.only(bottom: 6), child: Text(v.notice!, style: const TextStyle(fontStyle: FontStyle.italic, color: Ide.textMuted))),
           if (!m.user && v.text.isNotEmpty)
             Container(
-              padding: v.kind == 'documented' ? const EdgeInsets.only(left: 8) : EdgeInsets.zero,
-              decoration: v.kind == 'documented' ? const BoxDecoration(border: Border(left: BorderSide(color: Ide.info, width: 2))) : null,
+              padding: ['documented', 'lesson', 'reference'].contains(v.kind) ? const EdgeInsets.only(left: 8) : EdgeInsets.zero,
+              decoration: ['documented', 'lesson', 'reference'].contains(v.kind) ? const BoxDecoration(border: Border(left: BorderSide(color: Ide.info, width: 2))) : null,
               child: SelectableText(v.text, style: const TextStyle(height: 1.4)),
             ),
+          // A model rewording of the excerpt: shown apart from it and labelled as such.
+          if (!m.user && m.explanation != null) ...[
+            const SizedBox(height: 8),
+            _chip(m.lang == 'fr' ? 'Reformulation IA · vérifiée contre l\'extrait' : 'AI rewording · checked against the excerpt', Ide.textMuted),
+            const SizedBox(height: 4),
+            SelectableText(m.explanation!, style: const TextStyle(height: 1.4, color: Ide.textMuted)),
+          ],
           if (!m.user && v.lesson != null)
             TextButton.icon(
               onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => LessonScreen(lesson: v.lesson!))),

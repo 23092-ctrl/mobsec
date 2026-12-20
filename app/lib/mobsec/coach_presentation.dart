@@ -39,10 +39,57 @@ Lesson? lessonFor(String? docId) {
   return null;
 }
 
-CoachView present({required String source, required String text, String? docId, required String lang}) {
+/// The lesson a trainer source id names (`lesson:<id>#<section>`), if any.
+Lesson? lessonOfRef(String? id) {
+  if (id == null || !id.startsWith('lesson:')) return null;
+  final lid = id.substring(7).split('#').first;
+  return lessons.where((l) => l.id == lid).firstOrNull;
+}
+
+CoachView present({required String source, required String text, String? docId, required String lang, String? notice, List<Map<String, dynamic>> refs = const []}) {
   final fr = lang == 'fr';
   String t(String en, String f) => fr ? f : en;
+  final detail = (docId ?? '').split(':').first;
+  final ref = refs.isEmpty ? null : refs.first;
   switch (source) {
+    // ---- the trainer pipeline (Batch 9) ----
+    case 'lesson':
+      return CoachView('lesson', t('Lesson: ${ref?['title'] ?? ''} · ${ref?['section'] ?? ''}', 'Leçon : ${ref?['title'] ?? ''} · ${ref?['section'] ?? ''}'), notice, text,
+          lessonOfRef(ref?['id'] as String?));
+    case 'reference':
+      return CoachView('reference', t('Reference: ${ref?['title'] ?? ''}', 'Référence : ${ref?['title'] ?? ''}'), notice, text, lessonFor(ref?['id'] as String?));
+    case 'uncertain':
+      return CoachView('uncertain', t('Can\'t verify', 'Impossible à vérifier'), notice, text, null);
+    case 'progress':
+      return CoachView('progress', t('Your recorded progress', 'Ta progression enregistrée'), notice, text, null);
+    case 'checker':
+      return CoachView('checker', t('The checker decides', 'Le vérificateur décide'), notice, text, null);
+    case 'integrity':
+      return CoachView('integrity', t('Challenge rules', 'Règles du défi'), notice, text, null);
+    case 'diagnosis':
+      return CoachView('diagnosis', t('Environment check', 'Vérification de l\'environnement'), notice, text, null);
+    case 'reasoning':
+      final v = switch (detail) {
+        'incorrect' => t('known flaw', 'défaut connu'),
+        'partial' => t('partly supported', 'en partie appuyé'),
+        'correct_with_limits' => t('holds, with limits', 'tient, avec des limites'),
+        'possible_mistake' => t('possible common mistake', 'erreur fréquente possible'),
+        _ => t('cannot judge', 'impossible à juger'),
+      };
+      return CoachView('reasoning', t('Reasoning check · $v', 'Vérification du raisonnement · $v'), notice, text, null);
+    case 'tutor' when ['hint', 'hint_repeat', 'flag_refused', 'solution', 'solution_later', 'objective'].contains(detail) && (docId ?? '').contains('/'):
+      final lt = docId!.split(':')[1];
+      final level = lt.split('/').first, total = lt.split('/').last;
+      final label = switch (detail) {
+        'solution' => t('Solution · lab solved', 'Solution · lab résolu'),
+        'solution_later' => t('Solution after you solve', 'Solution après résolution'),
+        'objective' => t('From the lab', 'D\'après le lab'),
+        'flag_refused' => t('No flag', 'Pas de drapeau'),
+        _ => t('Hint $level of $total · written for this lab', 'Indice $level sur $total · écrit pour ce lab'),
+      };
+      return CoachView('tutor', label, notice, text, null);
+    case 'app' when notice != null || detail == 'tool':
+      return CoachView('app', t('What the app checked', 'Ce que l\'application a vérifié'), notice, text, null);
     case 'model':
       return CoachView('model', 'MOBSEC-SLM', null, text, null);
     case 'documented':

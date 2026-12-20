@@ -13,7 +13,12 @@ import json, re, subprocess, sys, time
 LABELS = ["Hint ", "Indice ", "Method", "Méthode", "No flag", "Pas de drapeau", "Solution", "From the lab", "D'après le lab",
           "Safety rule", "Règle de sécurité", "Your learning path", "Ton parcours",
           "MOBSEC-SLM", "From the documentation", "D'après la documentation", "What the app checked",
-          "Ce que l'application a vérifié", "Ce que l'app a vérifié", "Not in the local knowledge base", "Pas dans la base locale"]
+          "Ce que l'application a vérifié", "Ce que l'app a vérifié", "Not in the local knowledge base", "Pas dans la base locale",
+          # Batch 9 trainer answers
+          "Lesson: ", "Leçon : ", "Reference: ", "Référence : ", "Can't verify", "Impossible à vérifier", "Your recorded progress",
+          "Ta progression enregistrée", "The checker decides", "Le vérificateur décide", "Challenge rules", "Règles du défi",
+          "Reasoning check", "Vérification du raisonnement", "Environment check", "Vérification de l'environnement",
+          "Solution after you solve", "Solution après résolution", "Absent de la base locale"]
 
 
 def sh(*a):

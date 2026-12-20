@@ -7,12 +7,12 @@ import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 
 import '../l10n.dart';
-import 'app_functions.dart';
 import 'labs.dart';
-import 'lessons.dart';
+import 'lesson_index.dart';
 import 'native.dart';
 import 'progress.dart';
 import 'toolbox.dart';
+import 'trainer_context.dart';
 
 /// One message in the coach conversation.
 class CoachMessage {
@@ -29,7 +29,13 @@ class CoachMessage {
   final String? call; // "check_tool_compatibility nmap → tool=…"
   String? propose; // "install nmap" until the user answers
   final List<String> docs;
-  CoachMessage({required this.user, required this.text, this.source = 'system', this.docId, this.lang = 'en', this.call, this.propose, this.docs = const []});
+  /// Trainer answers (Batch 9): what was not read in a long message, a model rewording checked
+  /// against the excerpt (shown apart from it), the sources quoted, and the time taken.
+  final String? notice, explanation;
+  final List<Map<String, dynamic>> refs;
+  final int? millis;
+  CoachMessage({required this.user, required this.text, this.source = 'system', this.docId, this.lang = 'en', this.call, this.propose, this.docs = const [],
+      this.notice, this.explanation, this.refs = const [], this.millis});
 }
 
 /// MOBSEC's offline coach: MOBSEC-SLM (trained from scratch, int8, run by core/mobsec-ffi) with
@@ -41,6 +47,10 @@ class CoachService extends ChangeNotifier {
   final messages = <CoachMessage>[];
   bool ready = false, busy = false;
   String? error;
+  int? initMillis;
+  /// The last explained topic and its sources, for "explain it differently".
+  String _lastQuestion = '';
+  List<String> _lastRefs = [];
 
   /// Copies the model and knowledge base out of the app's assets (once), then loads them.
   Future<void> init() async {
@@ -56,7 +66,16 @@ class CoachService extends ChangeNotifier {
         }
       }
       final model = p.join(dir.path, 'mobsec-slm.mbai');
+      final sw = Stopwatch()..start();
       await Isolate.run(() => MobsecNative.open().init(model, dir.path));
+      // The lessons, as searchable sections (built from the app's own lesson list).
+      final en = lessonSectionsTsv('en'), fr = lessonSectionsTsv('fr');
+      await Isolate.run(() {
+        final n = MobsecNative.open();
+        n.lessons('en', en);
+        n.lessons('fr', fr);
+      });
+      initMillis = sw.elapsedMilliseconds;
       ready = true;
     } catch (e) {
       error = '$e';
@@ -64,7 +83,8 @@ class CoachService extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// One question. `screen` and `lab` describe where the user is, as the model was trained.
+  /// One question through the trainer pipeline (core/slm-runtime/src/trainer.rs): the app gives
+  /// the facts it recorded; the core decides what to show and whether a hint was asked for.
   Future<void> ask(String question, {String screen = 'home', String lab = 'none'}) async {
     if (!ready || busy || question.trim().isEmpty) return;
     final lang = questionLanguage(question, appLanguage.value == 'fr' ? 'fr' : 'en');
@@ -73,93 +93,43 @@ class CoachService extends ChangeNotifier {
     notifyListeners();
     try {
       final q = question.trim();
-      // In a lab, a help request gets the lab's own hints, one level at a time (never the
-      // model, which answered every such request with "I can't give the flag").
-      // Rules the model cannot override: refusing attacks on others and malware writing, and
-      // answering "what next?" from the learning path.
-      final g = await Isolate.run(() => MobsecNative.open().guard(lang, q));
-      if (g['guard'] == 'refuse') {
-        messages.add(CoachMessage(user: false, text: g['text'] as String, source: 'guard', lang: lang));
-        busy = false;
-        notifyListeners();
-        return;
+      final ctx = await TrainerContext.current(lang: lang, lastQuestion: _lastQuestion, lastRefs: _lastRefs);
+      final sw = Stopwatch()..start();
+      final r = await Isolate.run(() => MobsecNative.open().trainer(lang, ctx, q));
+      final ms = sw.elapsedMilliseconds;
+      // Only an explicit hint request spends a hint (it lowers the evidence of an independent solve).
+      if (r['hint_used'] == true) {
+        final id = LabManager.instance.running ?? LabManager.instance.viewing;
+        if (id != null) await Progress.instance.hintUsed(id);
       }
-      if (g['guard'] == 'progress') {
-        final step = Progress.instance.nextStep();
-        if (step != null && step.kind != 'done') {
-          final title = step.labId != null
-              ? (LabManager.instance.byId(step.labId!) == null ? step.labId! : shownTitle(LabManager.instance.byId(step.labId!)!, lang))
-              : (lessons.where((l) => l.id == step.lessonId).firstOrNull?.title[lang] ?? step.lessonId ?? '');
-          final head = lang == 'fr' ? 'Ensuite : $title' : 'Next: $title';
-          messages.add(CoachMessage(user: false, text: '$head\n${step.reason[lang] ?? ''}', source: 'path', lang: lang));
-          busy = false;
-          notifyListeners();
-          return;
+      final kind = r['kind'] as String;
+      final refs = (r['refs'] as List).cast<Map<String, dynamic>>();
+      if (kind == 'lesson' || kind == 'reference') {
+        final ids = refs.map((e) => e['id'] as String).toList();
+        if (r['detail'] == 'alternative') {
+          _lastRefs = [..._lastRefs, ...ids];
+        } else {
+          _lastQuestion = q;
+          _lastRefs = ids;
         }
-      }
-      if (lab != 'none' && await _tutor(q, lab, lang)) {
-        busy = false;
-        notifyListeners();
-        return;
-      }
-      final online = await AppFunctions.online();
-      final ctx = 'screen=$screen lang=$lang online=${online ? 'yes' : 'no'} lab=$lab';
-      var r = await Isolate.run(() => MobsecNative.open().begin(lang, ctx, q));
-      String? callText;
-      if (r['done'] != true) {
-        final call = r['call'] as Map<String, dynamic>;
-        final name = call['name'] as String, arg = call['arg'] as String;
-        final result = await AppFunctions.run(name, arg, lang: lang);
-        callText = '$name $arg → $result'.trim();
-        r = await Isolate.run(() => MobsecNative.open().finish(result));
-      }
-      // The app, not the model, offers the install button when the check says the tool is
-      // available and missing (the model may forget to propose it).
-      var propose = r['propose'] as String?;
-      final res = (r['call'] as Map?)?['result'] as String? ?? '';
-      final pkg = RegExp(r'package=(\S+)').firstMatch(res)?.group(1);
-      if (propose == null && pkg != null && res.contains('available=yes') && res.contains('installed=no')) {
-        propose = 'install $pkg';
       }
       messages.add(CoachMessage(
         user: false,
         text: r['text'] as String,
-        source: r['source'] as String,
-        docId: r['doc_id'] as String?,
+        source: kind,
+        docId: '${r['detail']}:${r['hint_level']}/${r['hint_total']}',
         lang: lang,
-        call: callText,
-        propose: propose,
-        docs: (r['docs'] as List).cast<String>(),
+        propose: r['propose'] as String?,
+        notice: r['notice'] as String?,
+        explanation: r['explanation'] as String?,
+        refs: refs,
+        millis: ms,
       ));
     } catch (e) {
       messages.add(CoachMessage(user: false, text: tr('The coach failed: $e', 'Le coach a échoué : $e'), source: 'system'));
     }
     busy = false;
     notifyListeners();
-  }
-
-  /// Progressive hints for [labId] (see core/slm-runtime/src/tutor.rs). Hints shown here count
-  /// like the lab page's "Show a hint" (they lower the evidence a solve gives); seeing the
-  /// method before solving counts as one more. Returns false when [q] is not a help request.
-  Future<bool> _tutor(String q, String labId, String lang) async {
-    final l = LabManager.instance.byId(labId);
-    if (l == null) return false;
-    final p = Progress.instance;
-    final used = p.hints[labId] ?? 0, solved = p.solvedAt.containsKey(labId);
-    // An unsolved case: its brief, never its classified objective, and no method before the
-    // solve (the debrief explains it afterwards).
-    final hidden = concealed(l);
-    final hints = l.hints(lang), solution = hidden ? '' : l.solution(lang), objective = l.isCase ? l.brief(lang) : l.objective(lang);
-    final first = l.steps(lang).firstOrNull ?? '';
-    final t = await Isolate.run(() => MobsecNative.open().tutor(lang, q,
-        hints: hints, solution: solution, objective: objective, firstStep: first, used: used, solved: solved));
-    if (t['intent'] == 'none' || t['text'] == null) return false;
-    for (var i = used; i < (t['used'] as int); i++) {
-      await p.hintUsed(labId);
-    }
-    if (t['kind'] == 'solution_masked' && !solved) await p.hintUsed(labId);
-    messages.add(CoachMessage(user: false, text: t['text'] as String, source: 'tutor', docId: '${t['kind']}:${t['level']}/${t['total']}', lang: lang));
-    return true;
   }
 
   /// The user confirmed a proposal: install through Alpine's package manager, then report what
@@ -197,16 +167,38 @@ class CoachService extends ChangeNotifier {
 }
 
 /// The language the question is written in (the coach answers in it), or [fallback] when unclear.
+/// Several independent signals, not a single keyword list: French and English function words,
+/// accented letters, French elisions (l', d', qu', c'est, j'ai) and English contractions (don't,
+/// it's, I'm). Command names, paths and log text carry no signal and are ignored.
 String questionLanguage(String q, String fallback) {
-  const fr = {'je', 'tu', 'comment', 'quoi', 'est', 'les', 'des', 'pour', 'avec', 'une', 'un', 'le', 'la', 'du', 'mon', 'ma', 'mes',
-    'pourquoi', 'quel', 'quelle', 'où', 'ça', 'marche', 'faire', 'installer', 'bonjour', 'salut', 'merci', 'dans', 'sur', 'pas', 'qui', 'que'};
-  const en = {'the', 'how', 'what', 'is', 'do', 'does', 'can', 'why', 'i', 'my', 'to', 'with', 'a', 'an', 'of', 'in', 'on', 'work',
-    'works', 'install', 'hello', 'hi', 'hey', 'thanks', 'please', 'where', 'which', 'who', 'it', 'this', 'not', 'and', 'you'};
-  final words = q.toLowerCase().split(RegExp(r"[^a-zàâçéèêëîïôûùüÿœ']+")).expand((w) => w.split("'")).where((w) => w.isNotEmpty);
-  var f = RegExp(r'[àâçéèêëîïôûùüÿœ]').hasMatch(q.toLowerCase()) ? 1 : 0, e = 0;
+  const fr = {
+    'je', 'tu', 'il', 'elle', 'nous', 'vous', 'ils', 'comment', 'quoi', 'est', 'sont', 'les', 'des', 'pour', 'avec', 'une', 'un', 'le', 'la', 'du',
+    'mon', 'ma', 'mes', 'ton', 'ta', 'tes', 'son', 'sa', 'ses', 'pourquoi', 'quel', 'quelle', 'quels', 'quelles', 'où', 'ça', 'cela', 'ceci', 'marche',
+    'faire', 'fait', 'installer', 'bonjour', 'salut', 'merci', 'dans', 'sur', 'pas', 'qui', 'que', 'mais', 'donc', 'car', 'parce', 'puisque', 'avant',
+    'après', 'aussi', 'très', 'plus', 'moins', 'encore', 'toujours', 'jamais', 'rien', 'tout', 'tous', 'peux', 'peut', 'dois', 'doit', 'veux', 'suis',
+    'ai', 'as', 'avons', 'sais', 'explique', 'montre', 'donne', 'dis', 'aide', 'leçon', 'indice', 'drapeau', 'oui', 'non', 'entre', 'chez', 'sans',
+    'au', 'aux', 'ce', 'cette', 'ces', 'mot', 'fichier', 'commande', 'réseau', 'sécurité', 'erreur', 'valide', 'bien', 'j\'ai', 'c\'est',
+  };
+  const en = {
+    'the', 'how', 'what', 'is', 'are', 'was', 'do', 'does', 'did', 'can', 'could', 'should', 'would', 'why', 'i', 'my', 'me', 'to', 'with', 'a', 'an',
+    'of', 'in', 'on', 'work', 'works', 'install', 'hello', 'hi', 'hey', 'thanks', 'please', 'where', 'which', 'who', 'it', 'this', 'that', 'not',
+    'and', 'you', 'your', 'from', 'by', 'for', 'about', 'because', 'so', 'but', 'if', 'then', 'than', 'there', 'here', 'have', 'has', 'had', 'be',
+    'been', 'am', 'will', 'just', 'still', 'again', 'explain', 'show', 'give', 'tell', 'help', 'hint', 'flag', 'lesson', 'file', 'command',
+    'network', 'security', 'error', 'yes', 'no', 'right', 'think', 'believe', 'understand', 'next', 'learn', 'study', 'mark', 'solved',
+  };
+  final low = q.toLowerCase();
+  final words = low.split(RegExp(r"[^a-zàâçéèêëîïôûùüÿœ']+")).where((w) => w.isNotEmpty && w.length < 20).toList();
+  var f = 0.0, e = 0.0;
   for (final w in words) {
-    if (fr.contains(w)) f++;
-    if (en.contains(w)) e++;
+    if (fr.contains(w)) f += 1;
+    if (en.contains(w)) e += 1;
+    // French elisions: l'outil, d'un, qu'est, c'est, j'ai, n'est, s'il, m'aider.
+    if (RegExp(r"^(l|d|j|qu|c|n|s|m|t)'[a-zàâçéèêëîïôûùüÿœ]").hasMatch(w)) f += 1.5;
+    // English contractions: don't, it's, I'm, you're, we've, I'll, can't.
+    if (RegExp(r"^[a-z]+'(t|s|m|re|ve|ll|d)$").hasMatch(w) && !RegExp(r"^(l|d|j|qu|c|n|s|m|t)'").hasMatch(w)) e += 1.5;
   }
-  return f > e ? 'fr' : e > f ? 'en' : fallback;
+  f += RegExp(r'[àâçéèêëîïôûùüÿœ]').allMatches(low).length.clamp(0, 3) * 1.0;
+  if (f > e) return 'fr';
+  if (e > f) return 'en';
+  return fallback;
 }

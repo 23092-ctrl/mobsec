@@ -72,6 +72,8 @@ class LabManager extends ChangeNotifier {
 
   List<Lab> labs = [];
   String? running; // lab id whose service is running
+  /// The lab whose page the learner opened last: the coach knows it even before Start.
+  String? viewing;
 
   Future<void> load() async {
     if (labs.isNotEmpty) return;

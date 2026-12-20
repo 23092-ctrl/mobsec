@@ -47,3 +47,19 @@ Rust; nothing leaves the device.
 - After installing, the app checks that the command now exists, and the coach reports what the
   check found.
 - Flags are never in any document or result the model sees.
+
+## Since Batch 9: the trainer pipeline in front of the model
+
+The app no longer sends questions straight to the model. `CoachService.ask` builds the recorded
+facts (`trainer_context.dart`: progress, weaknesses from wrong flags, hints and failed
+explanations, the open or last-opened lab, installed tools, processor) and calls `ms_trainer`
+(`core/slm-runtime/src/trainer.rs`). In order: long input is bounded and disclosed; the safety
+guard; attempts to override the rules; the official checker's authority (flag values, "mark
+solved"); challenge help (flag refused, solution only after the checker accepted the flag, a hint
+only on an explicit hint request, which alone spends a hint); learner context answered from the
+record; terminal diagnosis from the catalogue; reasoning feedback (claim, evidence, known
+misconception, question; no verdict in an unsolved unguided case); tool facts; and
+reference-first explanations from the 119 lessons (indexed at start-up from the app's own list,
+`lesson_index.dart`) and the reference documents. The model only rewords a reference document,
+and its text is shown, apart and labelled, only if it stays within the excerpt. The
+`<ctx>/<doc>/<call>` protocol above is what that rewording uses.

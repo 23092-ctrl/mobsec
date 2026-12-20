@@ -76,7 +76,10 @@ class SpecStage {
   final List<String> lessons, labs;
   final String planned;
   const SpecStage(this.lessons, this.labs, this.planned);
+  /// Something exists for this stage.
   bool get implemented => lessons.isNotEmpty || labs.isNotEmpty;
+  /// A complete stage teaches (a lesson) and practises (a lab).
+  bool get complete => lessons.isNotEmpty && labs.isNotEmpty;
 }
 
 /// A specialization (internal taxonomy): entry units and a five-stage progression.
@@ -107,7 +110,9 @@ class SpecStatus {
   final List<String> missingEntry;
   final String? current; // the first stage with unsolved labs, null when all are solved
   final Map<String, (int solved, int independent, int total)> perStage;
-  const SpecStatus(this.ready, this.missingEntry, this.current, this.perStage);
+  /// Stages the learner has reached: in order, or skipped to by an independent solve there or later.
+  final Set<String> open;
+  const SpecStatus(this.ready, this.missingEntry, this.current, this.perStage, [this.open = const {'beginner'}]);
 }
 
 /// Where a learner stands in a track.
@@ -221,7 +226,20 @@ class LearningPath {
       final pending = lessonsOnly ? !s.stages[k]!.lessons.every(e.lessons.contains) : solved < labs.length;
       if (current == null && pending) current = k;
     }
-    return SpecStatus(gatePassed(e, now) && missing.isEmpty, missing, current, per);
+    // Stages open in order: the next one when the previous is behind the learner. Demonstrated
+    // competence (an independent solve at a stage or beyond) opens everything up to it, so an
+    // experienced learner does not repeat what they already showed.
+    final open = <String>{};
+    final ids = Specialization.stageIds;
+    var lastShown = -1;
+    for (var i = 0; i < ids.length; i++) {
+      if ((s.stages[ids[i]]?.labs ?? const <String>[]).any((l) => _independent(l, e))) lastShown = i;
+    }
+    for (var i = 0; i < ids.length; i++) {
+      final prevBehind = i == 0 || ids.indexOf(current ?? 'done') >= i || current == null;
+      if (prevBehind || i <= lastShown + 1) open.add(ids[i]);
+    }
+    return SpecStatus(gatePassed(e, now) && missing.isEmpty, missing, current, per, open);
   }
 
   /// A track opens when each entry unit has evidence (a solve) or was assessed by the placement

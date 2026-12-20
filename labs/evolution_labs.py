@@ -304,7 +304,7 @@ def malware():
                   "fr": "La lecture de update.sh montre P='...' et eval \"$(echo \"$P\" | base64 -d | gunzip)\". Reproduis le décodage sans eval : extrais P, base64 -d, gunzip, et enregistre le résultat. La deuxième étape fixe C2=\"update-c2.example.invalid\" : cet hôte est l'indicateur de compromission à bloquer et à chercher dans les journaux. Le drapeau est MOBSEC{update-c2.example.invalid}. La leçon : l'analyse statique décode les couches à la main ; lancer un échantillon pour voir ce qu'il fait, c'est ainsi que les infections se propagent."})
 
     # mal-02: which sample matches a known-bad hash?
-    f = "MOBSEC{hashes_identify_files}"
+    f = "MOBSEC{known_bad_by_its_hash}"
     rng = random.Random(202)
     samples = {}
     for i in range(14):
@@ -324,7 +324,7 @@ def malware():
     write("mal-02", "iocs.txt", "\n".join(feed) + "\n")
     write("mal-02", "README.txt", "15 files were quarantined. A threat feed lists known-bad SHA-256 hashes.\n"
           "Which file is known-bad? Its content holds the flag.\n")
-    lab(id="mal-02", title={"en": "Trust the hash, not the name", "fr": "Crois l'empreinte, pas le nom"}, mode="unguided", level=6,
+    lab(id="mal-02", reinstall_if_unmarked=True, title={"en": "Trust the hash, not the name", "fr": "Crois l'empreinte, pas le nom"}, mode="unguided", level=6,
         skills=["malware", "crypto"], tools=[], minutes=12, flag=f,
         domain="malware", concepts=["file_hashes", "ioc_matching"],
         objective={"en": "Match the quarantined files against the threat feed and identify the known-bad one.",

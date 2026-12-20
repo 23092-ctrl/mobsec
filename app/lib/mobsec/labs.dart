@@ -102,7 +102,17 @@ class LabManager extends ChangeNotifier {
     }
   }
 
-  bool installed(Lab l) => Directory(p.join(LinuxEnv.instance.rootfs, l.dir.substring(1))).existsSync();
+  bool installed(Lab l) => Directory(p.join(LinuxEnv.instance.rootfs, l.dir.substring(1))).existsSync() && !stale(l);
+
+  /// An installed copy from an older archive: its marker names another archive, or (installs made
+  /// before markers existed) the lab says its old copies must be replaced, e.g. after a flag change.
+  bool stale(Lab l) {
+    final dir = p.join(LinuxEnv.instance.rootfs, l.dir.substring(1));
+    if (!Directory(dir).existsSync()) return false;
+    final marker = File(p.join(dir, '.archive_sha256'));
+    if (marker.existsSync()) return marker.readAsStringSync().trim() != l.j['archive_sha256'];
+    return l.j['reinstall_if_unmarked'] == true;
+  }
 
   /// Copies the archive into Linux, checks its SHA-256, extracts it, applies the lab's
   /// permissions. Also used to reset a lab: the folder is replaced by the original.
@@ -131,6 +141,7 @@ class LabManager extends ChangeNotifier {
     for (final perm in (l.j['perms'] as List? ?? [])) {
       cmd += ' && chmod ${perm[1]} ${l.dir}/files/${perm[0]}';
     }
+    cmd += ' && echo ${l.j['archive_sha256']} > ${l.dir}/.archive_sha256';
     final r = await env.run(cmd);
     if (r.exitCode != 0) throw StateError('install ${l.id}: ${r.stderr}');
     notifyListeners();

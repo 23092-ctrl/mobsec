@@ -28,7 +28,7 @@ void main() {
   String visible(String s) => s.toLowerCase().split(RegExp(r'\s+')).where((w) => !w.contains('.') && !w.contains('/')).join(' ');
 
   test('every unguided lab is a case: unique neutral code, scenario title and brief (EN/FR), 5 questions, a debrief', () {
-    expect(cases.length, 21);
+    expect(cases.length, 24);
     final codes = cases.map((l) => l.code).toSet();
     expect(codes.length, cases.length);
     for (final l in cases) {
@@ -103,11 +103,15 @@ void main() {
 
   test('mixed investigations: several domains, checkpoints with answers checked offline', () {
     final mixed = cases.where((l) => l.mixed).toList();
-    expect(mixed.map((l) => l.id).toSet(), {'mix-01', 'mix-02', 'sim-01'});
+    expect(mixed.map((l) => l.id).toSet(), {'mix-01', 'mix-02', 'sim-01', 'mixf-03', 'ad-05', 'th-04'});
     for (final l in mixed) {
-      expect(l.domains.length, greaterThanOrEqualTo(4));
-      expect(l.stages.length, greaterThanOrEqualTo(2));
-      expect(path.unitOfLab(l.id)?.id, l.id == 'sim-01' ? 'soc-capstone' : 'investigations');
+      expect(l.domains.length, greaterThanOrEqualTo(3), reason: l.id);
+      expect(l.stages.length, greaterThanOrEqualTo(3), reason: '${l.id}: checkpoints measure how evidence is connected');
+      expect(path.unitOfLab(l.id), isNotNull);
+    }
+    // Guided and semi-guided mixed labs carry checkpoints too.
+    for (final id in ['mixf-01', 'mixf-02']) {
+      expect(labs.firstWhere((l) => l.id == id).stages.length, 3, reason: id);
     }
     final m1 = mixed.firstWhere((l) => l.id == 'mix-01'), m2 = mixed.firstWhere((l) => l.id == 'mix-02');
     Map<String, dynamic> st(Lab l, String id) => l.stages.firstWhere((s) => s['id'] == id);

@@ -286,8 +286,8 @@ PROGRESSION = {
    "intermediate": st([], ["sys-02", "sys-03", "linux-08", "linux-09"]), "advanced": st(planned="Windows configuration and event exports with an unnamed weakness"),
    "professional": st(planned="hardening assessment of a full system against a baseline")}),
  "active-directory": (["security-principles", "linux-permissions"], "Évaluation d'Active Directory", {
-   "beginner": st(["l3-ad"], ["ad-01"]), "developing": st(planned="ACL and delegation review on a larger export"), "intermediate": st(planned="Kerberos and authentication events in synthetic logs"),
-   "advanced": st(planned="unguided attack-path case on a directory export"), "professional": st(planned="tiering remediation plan, then practice in an isolated Windows lab")}),
+   "beginner": st(["l3-ad"], ["ad-01"]), "developing": st(["l4-ad-acl"], ["ad-02"]), "intermediate": st(["l4-ad-auth"], ["ad-03"]),
+   "advanced": st(["l5-ad-paths"], ["ad-04"]), "professional": st(["l5-ad-defense"], ["ad-05"], "practice on a live domain needs an isolated Windows lab")}),
  "cloud-pentest": (["security-principles", "web-http"], "Tests d'intrusion cloud", {
    "beginner": st(["l3-cloud"], ["cloud-01"]), "developing": st(planned="identity policies: effective permissions of a role"), "intermediate": st(planned="network exposure and metadata services in simulated configs"),
    "advanced": st(planned="unguided simulated account review"), "professional": st(planned="cloud audit findings with remediation, checked by re-evaluating the policies")}),
@@ -310,8 +310,8 @@ PROGRESSION = {
    "beginner": st(["l2-logs"], ["logs-01"]), "developing": st(["l2-sqli"], ["logs-03", "logs-02"]), "intermediate": st([], ["soc-03"]),
    "advanced": st([], ["mix-02"]), "professional": st(planned="queries in a real SIEM query language on a larger dataset")}),
  "threat-hunting": (["soc-monitoring"], "Chasse aux menaces", {
-   "beginner": st(["l2-approach"], planned="a lesson on hypothesis-driven hunting"), "developing": st(planned="guided hunt with a stated hypothesis"), "intermediate": st(planned="prevalence and interval analysis on DNS data"),
-   "advanced": st([], ["det-03"]), "professional": st(planned="hunt report turned into a detection")}),
+   "beginner": st(["l3-hunting"], ["th-01"]), "developing": st(["l4-hunting-stacking"], ["th-02"]), "intermediate": st(["l4-hunting-timing"], ["th-03"]),
+   "advanced": st(["l5-hunting-repeatable"], ["det-03"]), "professional": st(["l5-hunt-report"], ["th-04"])}),
  "detection-engineering": (["logs-analysis"], "Ingénierie de détection", {
    "beginner": st(["l4-detection"], ["det-01"]), "developing": st([], ["det-02"]), "intermediate": st(["l4-cloud-defense", "l4-container-runtime"], ["cdef-01", "crt-01"]),
    "advanced": st([], ["det-03"]), "professional": st([], ["sim-01"])}),
@@ -347,8 +347,13 @@ STAGES = ["beginner", "developing", "intermediate", "advanced", "professional"]
 for sp in SPECS:
     entry, fr, stages = PROGRESSION[sp["id"]]
     sp["entry"], sp["name_fr"], sp["stages"] = entry, fr, {k: stages[k] for k in STAGES}
-    filled = [k for k in STAGES if stages[k]["lessons"] or stages[k]["labs"]]
-    sp["status"] = "implemented" if len(filled) == 5 else ("partial" if filled else "planned")
+    # A stage is complete only with a lesson that teaches it AND a practical activity.
+    for k in STAGES:
+        miss = [w for w, have in (("lesson", stages[k]["lessons"]), ("practice", stages[k]["labs"])) if not have]
+        stages[k]["missing"] = miss
+    complete = [k for k in STAGES if not stages[k]["missing"]]
+    started = [k for k in STAGES if stages[k]["lessons"] or stages[k]["labs"]]
+    sp["status"] = "implemented" if len(complete) == 5 else ("partial" if started else "planned")
 
 ORDER = ["web-api-pentest", "mobile-app-testing", "network-infra-pentest", "cloud-pentest", "malware-analysis", "advanced-forensics", "red-team"]
 

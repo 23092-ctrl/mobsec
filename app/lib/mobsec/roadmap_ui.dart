@@ -185,6 +185,9 @@ class SpecializationScreen extends StatelessWidget {
           if (spec.stages[k] case final stage?) ...[
             const SizedBox(height: 14),
             Text('${_stageLabel(k).toUpperCase()}${st.current == k ? tr('  · you are here', '  · tu es ici') : ''}', style: Ide.label),
+            if (!st.open.contains(k))
+              Text(tr('Opens when the previous stage is behind you, or when you solve a lab here on your own.', 'S\'ouvre quand l\'étape précédente est derrière toi, ou quand tu résous seul un lab ici.'),
+                  style: const TextStyle(color: Ide.textFaint, fontSize: 12)),
             for (final id in stage.lessons)
               if (lessons.where((l) => l.id == id).firstOrNull case final l?)
                 ListTile(

@@ -784,18 +784,18 @@
      "options": {
       "en": [
        "Review each service's security settings in the configuration",
+       "Enumerate every route through memberships, admin rights and sessions, then find the relationship they all share",
        "Walk back from the alert through every source, build one timeline, then decide containment and a detection for the persistence",
-       "Hash every candidate with the same salt and compare",
-       "Compare day by day to find the first difference, then compare the running script with its committed version"
+       "Hash every candidate with the same salt and compare"
       ],
       "fr": [
        "Relire les réglages de sécurité de chaque service dans la configuration",
+       "Énumérer chaque route par appartenances, droits admin et sessions, puis trouver le lien commun",
        "Remonter depuis l'alerte à travers chaque source, bâtir une chronologie, puis décider du confinement et d'une détection de la persistance",
-       "Hacher chaque candidat avec le même sel et comparer",
-       "Comparer jour par jour pour trouver la première différence, puis comparer le script en service à sa version enregistrée"
+       "Hacher chaque candidat avec le même sel et comparer"
       ]
      },
-     "answer": 2
+     "answer": 3
     },
     {
      "key": "why",
@@ -1215,13 +1215,13 @@
      "options": {
       "en": [
        "A reused identifier is evidence; a similar name is not",
-       "Each mistake looks minor alone; chained they open the door",
+       "Intelligence says what to look for; only the data says where, and the benign cases decide how precise the rule must be",
        "An archive can be tried offline, without any limit on attempts",
        "A fingerprint depends on content only, never on the name"
       ],
       "fr": [
        "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas",
-       "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte",
+       "Le renseignement dit quoi chercher ; seules les données disent où, et les cas bénins décident de la précision de la règle",
        "Une archive s'essaie hors ligne, sans limite de tentatives",
        "Une empreinte ne dépend que du contenu, jamais du nom"
       ]
@@ -1410,6 +1410,41 @@
     "en": "index.html is rw-rw-rw- (666): every account on the server can write it, unlike about.html (644). auth.log shows intern logging in with a password at 02:10, and intern's history shows the echo into index.html. webadmin made the file world-writable as a 'quick fix'. Root cause: excess permission (not a sophisticated attack); fix: 644 owned by the deploy account, and review why intern can log in to the web server at all.",
     "fr": "index.html est rw-rw-rw- (666) : tous les comptes du serveur peuvent l'écrire, contrairement à about.html (644). auth.log montre intern connecté par mot de passe à 02:10, et son historique montre l'echo vers index.html. webadmin a rendu le fichier modifiable par tous en « correctif rapide ». Cause : une permission en trop (pas une attaque sophistiquée) ; correction : 644 pour le compte de déploiement, et se demander pourquoi intern peut se connecter au serveur web."
    },
+   "mixed": true,
+   "stages": [
+    {
+     "id": "mode",
+     "q": {
+      "en": "What do the homepage's permissions allow? (octal mode)",
+      "fr": "Que permettent les droits de la page d'accueil ? (mode octal)"
+     },
+     "answers_sha256": [
+      "0b1db8cea26d126c877d20f0c1cc595262111b69a746fa605eb2b039221b1398",
+      "37984f381664576d0106a509781b55756a2f0cb1c07c19ecf1fec48b184e1a1c",
+      "c7e616822f366fb1b5e0756af498cc11d2c0862edcb32ca65882f622ff39de1b"
+     ]
+    },
+    {
+     "id": "who",
+     "q": {
+      "en": "Which account changed it?",
+      "fr": "Quel compte l'a modifiée ?"
+     },
+     "answers_sha256": [
+      "fbb5a0ea9135737942534281418105e440b23376baa51e59e375f3a1a5c61963"
+     ]
+    },
+    {
+     "id": "why",
+     "q": {
+      "en": "Which account made that change possible?",
+      "fr": "Quel compte a rendu ce changement possible ?"
+     },
+     "answers_sha256": [
+      "c6c6dc4efdd314700252330e1e36db2ef1b1cc2d703b884168c541963336a0c8"
+     ]
+    }
+   ],
    "flag_sha256": "80190ca425613ae9c66e17d9ed836622d47f5099ec23b6e6f7dd039a4bcf21ee",
    "archive": "labs/mixf-01.tar.gz",
    "archive_sha256": "dc8d3751d2ae677aeae1d3f5bde43cc4be0e24459fa7b73ca68c76daa704e7e8",
@@ -1947,14 +1982,14 @@
      "options": {
       "en": [
        "A departed contractor's account, never disabled, was used at night to get in, keep a way back, and take source code out",
-       "Another file glued after the end of the image",
        "An archive protected by a weak password taken from a list",
+       "A guessed service-account password and a forgotten delegation let an account add itself to a tier-0 group",
        "The server trusts a session value the client controls (encoded, not signed)"
       ],
       "fr": [
        "Le compte d'un prestataire parti, jamais désactivé, a servi la nuit à entrer, garder un accès et sortir du code source",
-       "Un autre fichier collé après la fin de l'image",
        "Une archive protégée par un mot de passe faible tiré d'une liste",
+       "Un mot de passe de compte de service deviné et une délégation oubliée ont permis à un compte de s'ajouter à un groupe tier 0",
        "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)"
       ]
      },
@@ -1968,13 +2003,13 @@
      },
      "options": {
       "en": [
-       "Look past the image's end for another file and extract it",
+       "Enumerate every route through memberships, admin rights and sessions, then find the relationship they all share",
        "Decode the session value, change who you are, send it back",
        "Review each service's security settings in the configuration",
        "Baseline what is common, stack the rare, then test timing and size of the rare pairs"
       ],
       "fr": [
-       "Chercher un autre fichier après la fin de l'image et l'extraire",
+       "Énumérer chaque route par appartenances, droits admin et sessions, puis trouver le lien commun",
        "Décoder la valeur de session, changer d'identité, la renvoyer",
        "Relire les réglages de sécurité de chaque service dans la configuration",
        "Établir la normale, empiler le rare, puis tester rythme et taille des paires rares"
@@ -1991,18 +2026,18 @@
      "options": {
       "en": [
        "Changing the last bit of a colour is invisible but carries one bit",
-       "Those settings give the service nearly the host's full power",
        "Without a signature or server-side session, whatever the client sends is believed",
+       "Each source answers one question (who, from where, with which right); the plan and the rule close what they revealed",
        "Machines on a schedule are regular in a way people are not, and a destination nobody else uses stands out"
       ],
       "fr": [
        "Changer le dernier bit d'une couleur est invisible mais porte un bit",
-       "Ces réglages donnent au service presque tout le pouvoir de l'hôte",
        "Sans signature ni session côté serveur, tout ce que le client envoie est cru",
+       "Chaque source répond à une question (qui, d'où, avec quel droit) ; le plan et la règle ferment ce qu'elles ont révélé",
        "Une machine programmée est régulière comme aucun humain, et une destination que personne d'autre n'utilise ressort"
       ]
      },
-     "answer": 2
+     "answer": 1
     },
     {
      "key": "tool",
@@ -2012,19 +2047,19 @@
      },
      "options": {
       "en": [
+       "jq, python3",
        "tcpdump",
        "python3",
-       "curl",
-       "grep"
+       "curl"
       ],
       "fr": [
+       "jq, python3",
        "tcpdump",
        "python3",
-       "curl",
-       "grep"
+       "curl"
       ]
      },
-     "answer": 2
+     "answer": 3
     },
     {
      "key": "explain",
@@ -2321,6 +2356,41 @@
     "en": "app.log shows a connection to bank.example.invalid with a certificate not issued for that name, then the user continued and logged in. dns.log has no query for that name at all: the laptop never asked the resolver. /etc/hosts contains '203.0.113.66 bank.example.invalid', added on Saturday, which overrides DNS. The credentials went to 203.0.113.66. Lessons: an absent log entry is evidence too; a TLS warning on a known site means stop; remove the hosts entry, reset amina's password, and find out who edited /etc/hosts.",
     "fr": "app.log montre une connexion à bank.example.invalid avec un certificat non émis pour ce nom, puis l'utilisateur a continué et s'est connecté. dns.log n'a aucune requête pour ce nom : la machine n'a jamais interrogé le résolveur. /etc/hosts contient « 203.0.113.66 bank.example.invalid », ajouté samedi, qui passe avant le DNS. Les identifiants sont partis vers 203.0.113.66. Leçons : une entrée absente est aussi une preuve ; un avertissement TLS sur un site connu veut dire stop ; retirer l'entrée, changer le mot de passe d'amina, chercher qui a modifié /etc/hosts."
    },
+   "mixed": true,
+   "stages": [
+    {
+     "id": "absent",
+     "q": {
+      "en": "Which name never reached the company resolver?",
+      "fr": "Quel nom n'a jamais atteint le résolveur de l'entreprise ?"
+     },
+     "answers_sha256": [
+      "b034cbf53a3e2a85b1eb1289fdf225eced6d717982e559ffbcb428ba25194ecf"
+     ]
+    },
+    {
+     "id": "file",
+     "q": {
+      "en": "What answered instead? (file)",
+      "fr": "Qu'est-ce qui a répondu à la place ? (fichier)"
+     },
+     "answers_sha256": [
+      "4a666ea3a3b04a24f574974df10592d51bd191614ee41b02d09f6d13c0c2f52a",
+      "4f8a2cc398d8664277a96a7843ab4958ab1d0a347cbe7c071fde0fcb58230793",
+      "9d52768bf1e23378f9d2027518552a6e0cb75b167b8e0b552835efd807be392a"
+     ]
+    },
+    {
+     "id": "where",
+     "q": {
+      "en": "Where did the login really go? (address)",
+      "fr": "Où est vraiment allée la connexion ? (adresse)"
+     },
+     "answers_sha256": [
+      "a6353bfbe92ae34a8544b367820743d0175595f96dcad8b904c39583f24c3eec"
+     ]
+    }
+   ],
    "flag_sha256": "c20e5b1c7f3dc407a2ad204200e1f830656d6b7903be3e01841b5a28bc72f3f6",
    "archive": "labs/mixf-02.tar.gz",
    "archive_sha256": "8957a41c961dfb11a31e7dcf2ea2cb37b4fd219faf33038c6fd0d19f64ef1925",
@@ -2690,17 +2760,17 @@
       "en": [
        "A password stored as a salted fast hash, chosen from a common list",
        "An archive protected by a weak password taken from a list",
-       "Look-alike identities; only a shared identifier links the accounts",
-       "A clear-text login whose password was split across several packets"
+       "A clear-text login whose password was split across several packets",
+       "Two routes from a compromised account to the most powerful group share one over-broad local admin right"
       ],
       "fr": [
        "Un mot de passe stocké en empreinte rapide salée, choisi dans une liste courante",
        "Une archive protégée par un mot de passe faible tiré d'une liste",
-       "Des identités ressemblantes ; seul un identifiant commun relie les comptes",
-       "Une connexion en clair dont le mot de passe est coupé en plusieurs paquets"
+       "Une connexion en clair dont le mot de passe est coupé en plusieurs paquets",
+       "Deux routes d'un compte compromis vers le groupe le plus puissant partagent un droit d'admin local trop large"
       ]
      },
-     "answer": 3
+     "answer": 2
     },
     {
      "key": "approach",
@@ -2734,13 +2804,13 @@
       "en": [
        "Without a signature or server-side session, whatever the client sends is believed",
        "A fingerprint depends on content only, never on the name",
-       "Those settings give the service nearly the host's full power",
+       "Cutting the shared step blocks every route at once; removing a session does not last",
        "The protocol sends credentials unencrypted; only the packet split hides them"
       ],
       "fr": [
        "Sans signature ni session côté serveur, tout ce que le client envoie est cru",
        "Une empreinte ne dépend que du contenu, jamais du nom",
-       "Ces réglages donnent au service presque tout le pouvoir de l'hôte",
+       "Couper l'étape commune bloque toutes les routes ; retirer une session ne dure pas",
        "Le protocole envoie les identifiants sans chiffrement ; seul le découpage les cache"
       ]
      },
@@ -2856,6 +2926,67 @@
    "size_kb": 1.2
   },
   {
+   "id": "th-01",
+   "title": {
+    "en": "Your first hunt",
+    "fr": "Ta première chasse"
+   },
+   "mode": "guided",
+   "level": 4,
+   "skills": [
+    "logs",
+    "detection"
+   ],
+   "tools": [],
+   "minutes": 15,
+   "domain": "threat-hunting",
+   "env": "synthetic",
+   "concepts": [
+    "hypothesis",
+    "baseline",
+    "distinct_count",
+    "nxdomain"
+   ],
+   "objective": {
+    "en": "Turn a hypothesis into a query, test it on DNS data, and separate a real outlier from a benign one.",
+    "fr": "Transforme une hypothèse en requête, teste-la sur des données DNS, et sépare une vraie anomalie d'une bénigne."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/th-01/files && cat hypothesis.txt",
+     "Distinct names per host: cut -d, -f2,3 dns.csv | sort -u | cut -d, -f1 | sort | uniq -c | sort -n | tail",
+     "For the top hosts, how many answers are NXDOMAIN? grep ws-XX dns.csv | grep -c NXDOMAIN",
+     "Which outlier fits the hypothesis, and which one has an innocent explanation?"
+    ],
+    "fr": [
+     "cd /root/labs/th-01/files && cat hypothesis.txt",
+     "Noms distincts par machine : cut -d, -f2,3 dns.csv | sort -u | cut -d, -f1 | sort | uniq -c | sort -n | tail",
+     "Pour les machines en tête, combien de réponses NXDOMAIN ? grep ws-XX dns.csv | grep -c NXDOMAIN",
+     "Quelle anomalie colle à l'hypothèse, et laquelle s'explique innocemment ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "A hunt starts from a testable hypothesis and the data that could prove it wrong.",
+     "Two hosts stand out by distinct names; only one has mostly non-existent names.",
+     "build-01 resolves many package mirrors with readable names that exist: expected for a build server."
+    ],
+    "fr": [
+     "Une chasse part d'une hypothèse testable et des données qui pourraient la réfuter.",
+     "Deux machines ressortent par le nombre de noms distincts ; une seule a surtout des noms inexistants.",
+     "build-01 résout beaucoup de miroirs de paquets aux noms lisibles et existants : normal pour un serveur de compilation."
+    ]
+   },
+   "solution": {
+    "en": "Workstations resolve the same 6 names a day. build-01 resolves about 70 distinct mirror names, all existing: a benign outlier explained by its role. ws-31 resolves its usual 6 names plus about 400 random 14-character names, nearly all NXDOMAIN: the signature of a domain-generation algorithm trying names until one answers. The hunt confirms the hypothesis on ws-31 and refutes it for build-01. Next: investigate ws-31, then turn the measure (distinct NXDOMAIN names per host per day) into a detection with a threshold and an exception list.",
+    "fr": "Les postes résolvent les mêmes 6 noms par jour. build-01 en résout environ 70, tous existants : une anomalie bénigne expliquée par son rôle. ws-31 résout ses 6 noms habituels plus environ 400 noms aléatoires de 14 caractères, presque tous NXDOMAIN : la signature d'un algorithme de génération de domaines qui essaie jusqu'à ce qu'un nom réponde. La chasse confirme l'hypothèse sur ws-31 et la réfute pour build-01. Ensuite : enquêter sur ws-31, puis transformer la mesure en détection avec un seuil et des exceptions."
+   },
+   "flag_sha256": "5e5cfb325e168520e7811beaa4aa9165c3e9a77adb781652c3f615aca2dd8847",
+   "archive": "labs/th-01.tar.gz",
+   "archive_sha256": "ea404d0d2d0470a7369bc6c9358f13706c8af03d2ac74371d08306f3c957086f",
+   "size_kb": 23.5
+  },
+  {
    "id": "ad-01",
    "title": {
     "en": "Who is really an admin?",
@@ -2916,6 +3047,66 @@
    "archive": "labs/ad-01.tar.gz",
    "archive_sha256": "cf54c0f3bc86d85d37e095c0b8bc84101c85d64d9a156e42905c2f8a8e9661c4",
    "size_kb": 0.6
+  },
+  {
+   "id": "ad-02",
+   "title": {
+    "en": "Who can change whom?",
+    "fr": "Qui peut modifier qui ?"
+   },
+   "mode": "semi-guided",
+   "level": 5,
+   "skills": [
+    "privesc"
+   ],
+   "tools": [
+    "jq"
+   ],
+   "minutes": 15,
+   "domain": "active-directory",
+   "env": "synthetic",
+   "concepts": [
+    "delegation",
+    "acl",
+    "tier0",
+    "write_members"
+   ],
+   "objective": {
+    "en": "Review delegated rights against a policy and find a delegation that leads straight to tier 0.",
+    "fr": "Revois les droits délégués face à une politique et trouve une délégation qui mène directement au tier 0."
+   },
+   "steps": {
+    "en": [
+     "Read policy.md and rights.txt",
+     "jq . export/acl.json: list each trustee, right and object",
+     "Which rights on which objects would let someone gain power over tier 0?"
+    ],
+    "fr": [
+     "Lis policy.md et rights.txt",
+     "jq . export/acl.json : liste chaque bénéficiaire, droit et objet",
+     "Quels droits sur quels objets donnent du pouvoir sur le tier 0 ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Start from the most powerful object and ask who can change it.",
+     "Adding members to a group is giving its rights to anyone you choose.",
+     "Domain Admins should only be changed by tier-0 accounts; one delegation says otherwise."
+    ],
+    "fr": [
+     "Pars de l'objet le plus puissant et demande-toi qui peut le modifier.",
+     "Ajouter des membres à un groupe, c'est donner ses droits à qui on veut.",
+     "Domain Admins ne doit être modifié que par des comptes tier 0 ; une délégation dit autre chose."
+    ]
+   },
+   "solution": {
+    "en": "Most delegations match the policy (Helpdesk resets staff passwords, the Desktop Team owns workstations). Interns has WriteMembers on Domain Admins: any intern account, or anyone who phishes one, can add itself to Domain Admins in one step. Delegated rights are as powerful as group membership, and they are invisible in a member list, which is why AD reviews read ACLs. Fix: remove the entry, restrict changes to tier-0 groups to tier-0 admins, and alert on membership changes to those groups.",
+    "fr": "La plupart des délégations suivent la politique (Helpdesk réinitialise les mots de passe, l'équipe postes gère les postes). Interns a WriteMembers sur Domain Admins : n'importe quel compte stagiaire, ou qui en hameçonne un, peut s'ajouter à Domain Admins en une étape. Les droits délégués sont aussi puissants qu'une appartenance et invisibles dans une liste de membres : c'est pourquoi les revues AD lisent les ACL. Correction : supprimer l'entrée, réserver les changements des groupes tier 0 aux admins tier 0, alerter sur ces changements."
+   },
+   "flag_sha256": "56a715de4b9bf1a5140d7000a5a6e4d114afa6720acbbcc57d0883292f523b29",
+   "archive": "labs/ad-02.tar.gz",
+   "archive_sha256": "8368eb34f4172f5c60aeae6d956bb7e720abe4830c785c29b86f1533da37197b",
+   "size_kb": 0.8
   },
   {
    "id": "bx-01",
@@ -3368,6 +3559,47 @@
     "en": "From 2026-12-07 every manifest contains three private SSH keys (/home/finance/.ssh, /home/hr/.ssh, /root/.ssh) that earlier days do not. diff backup.sh.git-HEAD backup.sh shows two unreviewed additions: the .ssh folders in the tar command, and an scp of each backup to sync@203.0.113.40. The 'growth' is the visible symptom of private keys being collected and copied off-site: configuration drift turned into data exfiltration. Response: stop the job, revoke and replace the keys, block the destination, find who changed the script (it is not in git).",
     "fr": "Dès le 2026-12-07, chaque manifeste contient trois clés SSH privées (/home/finance/.ssh, /home/hr/.ssh, /root/.ssh) absentes avant. diff backup.sh.git-HEAD backup.sh montre deux ajouts non relus : les dossiers .ssh dans tar, et un scp de chaque sauvegarde vers sync@203.0.113.40. La « croissance » est le symptôme visible d'une collecte de clés privées copiées à l'extérieur : une dérive de configuration devenue exfiltration. Réponse : arrêter la tâche, révoquer et remplacer les clés, bloquer la destination, trouver qui a modifié le script (absent du dépôt)."
    },
+   "mixed": true,
+   "stages": [
+    {
+     "id": "when",
+     "q": {
+      "en": "First day the saved files changed? (YYYY-MM-DD)",
+      "fr": "Premier jour où les fichiers sauvés ont changé ? (AAAA-MM-JJ)"
+     },
+     "answers_sha256": [
+      "b90a0e1b6b84f3d973436d87e3c61bf96bc1e26f0580b07a028a91a1a1325a3d"
+     ]
+    },
+    {
+     "id": "what",
+     "q": {
+      "en": "What started being collected? (a kind of file)",
+      "fr": "Qu'est-ce qui a commencé à être collecté ? (un type de fichier)"
+     },
+     "answers_sha256": [
+      "1ca3ed6c54169c4a586857e5b84bffb1907fd11ebc9acfdcbf7100482a68faf9",
+      "48a53f0774c8ceff574a1fdcb0d470dbd382b3db273cff4344b6d39d5379c923",
+      "4c30ba4d05e211d6762c511b1b77e40ac27802421b040abc5ac4b377be12cb91",
+      "72bd3fd223c337f89a8438753c2063cdde75b16a68f496ca49d5e129296be1b8",
+      "7f5a55cf3f88be936fb9440249cb449f3067ccee4b525d0027dc9278a29c32c1",
+      "8e5d92fdbeaf08fd881bed1788fe0a57ed97b57a71a09266937d51b34995220a",
+      "94fcd0bb51a2a7dc7321d6b4a8fba57f6eadd6652d74934e01a8460bbf6f2611",
+      "9a964bc3ab6eab21154ebe4cc5a3a22367d414b2e4f67106de0e2fb5c3cec863",
+      "bfb52445749861d0ef61aa926b916bb92cb5a62fb7cc3a2452360ea08a1e673f"
+     ]
+    },
+    {
+     "id": "where",
+     "q": {
+      "en": "Where do the copies go? (address)",
+      "fr": "Où vont les copies ? (adresse)"
+     },
+     "answers_sha256": [
+      "8e84592a1e015927dd92c269e3d11b4b81bcdc13956d2d563ea58af440648b88"
+     ]
+    }
+   ],
    "flag_sha256": "4572fa90afe7829558c97ec8c50b9ed93218ad35d6bf3349b38c86f98597048c",
    "archive": "labs/mixf-03.tar.gz",
    "archive_sha256": "8f5b345e5e35a08644d9facf08d4b79b7010d030d9fcd83bbde1aa9825787c44",
@@ -3498,13 +3730,13 @@
        "Sign-ins, mailbox changes and outgoing mail share the account and the time: together they tell one story",
        "Encoding has no key: anyone with the files can reverse it",
        "A baseline turns 'it grew' into 'these files appeared on this day', and the committed version shows what nobody reviewed",
-       "Each mistake looks minor alone; chained they open the door"
+       "Intelligence says what to look for; only the data says where, and the benign cases decide how precise the rule must be"
       ],
       "fr": [
        "Connexions, changements de boîte et mails sortants partagent le compte et l'heure : ensemble ils racontent une histoire",
        "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse",
        "Une ligne de base transforme « ça grossit » en « ces fichiers sont apparus ce jour-là », et la version enregistrée montre ce que personne n'a relu",
-       "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte"
+       "Le renseignement dit quoi chercher ; seules les données disent où, et les cas bénins décident de la précision de la règle"
       ]
      },
      "answer": 2
@@ -3700,13 +3932,13 @@
        "Read the stored settings and decode their values",
        "Review each service's security settings in the configuration",
        "Identify the format from the content, then open it with the right tool",
-       "List the readable text inside the file"
+       "Turn each behaviour in the note into a testable hypothesis, test it on each source, rule out the benign look-alikes"
       ],
       "fr": [
        "Lire les réglages stockés et décoder leurs valeurs",
        "Relire les réglages de sécurité de chaque service dans la configuration",
        "Identifier le format par le contenu, puis l'ouvrir avec le bon outil",
-       "Lister le texte lisible dans le fichier"
+       "Transformer chaque comportement de la note en hypothèse testable, la tester sur chaque source, écarter les sosies bénins"
       ]
      },
      "answer": 0
@@ -3921,15 +4153,15 @@
      },
      "options": {
       "en": [
+       "Turn each behaviour in the note into a testable hypothesis, test it on each source, rule out the benign look-alikes",
        "Collect the lowest bit of each pixel byte and regroup them by 8",
        "Trace the visitor in the log, identify their upload's real format, decode the script without running it, apply its key",
-       "Read the stored settings and decode their values",
        "Pivot from the user name to an identifier it uses, then to what that identifier signed"
       ],
       "fr": [
+       "Transformer chaque comportement de la note en hypothèse testable, la tester sur chaque source, écarter les sosies bénins",
        "Récupérer le bit faible de chaque octet de pixel et les regrouper par 8",
        "Suivre le visiteur dans le journal, identifier le vrai format de son envoi, décoder le script sans l'exécuter, appliquer sa clé",
-       "Lire les réglages stockés et décoder leurs valeurs",
        "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé"
       ]
      },
@@ -3944,18 +4176,18 @@
      "options": {
       "en": [
        "Machines on a schedule are regular in a way people are not, and a destination nobody else uses stands out",
-       "Changing the last bit of a colour is invisible but carries one bit",
        "The salt is public and the hash is fast, so each guess costs one hash",
-       "A reused identifier is evidence; a similar name is not"
+       "A reused identifier is evidence; a similar name is not",
+       "Cutting the shared step blocks every route at once; removing a session does not last"
       ],
       "fr": [
        "Une machine programmée est régulière comme aucun humain, et une destination que personne d'autre n'utilise ressort",
-       "Changer le dernier bit d'une couleur est invisible mais porte un bit",
        "Le sel est public et l'empreinte rapide : chaque essai coûte un calcul",
-       "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas"
+       "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas",
+       "Couper l'étape commune bloque toutes les routes ; retirer une session ne dure pas"
       ]
      },
-     "answer": 3
+     "answer": 2
     },
     {
      "key": "tool",
@@ -4234,13 +4466,13 @@
      "options": {
       "en": [
        "Sign-ins, mailbox changes and outgoing mail share the account and the time: together they tell one story",
-       "A baseline turns 'it grew' into 'these files appeared on this day', and the committed version shows what nobody reviewed",
+       "Cutting the shared step blocks every route at once; removing a session does not last",
        "A fingerprint depends on content only, never on the name",
        "A reused identifier is evidence; a similar name is not"
       ],
       "fr": [
        "Connexions, changements de boîte et mails sortants partagent le compte et l'heure : ensemble ils racontent une histoire",
-       "Une ligne de base transforme « ça grossit » en « ces fichiers sont apparus ce jour-là », et la version enregistrée montre ce que personne n'a relu",
+       "Couper l'étape commune bloque toutes les routes ; retirer une session ne dure pas",
        "Une empreinte ne dépend que du contenu, jamais du nom",
        "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas"
       ]
@@ -4454,6 +4686,126 @@
    "size_kb": 0.4
   },
   {
+   "id": "th-02",
+   "title": {
+    "en": "The long tail",
+    "fr": "La longue traîne"
+   },
+   "mode": "semi-guided",
+   "level": 5,
+   "skills": [
+    "logs",
+    "detection"
+   ],
+   "tools": [],
+   "minutes": 15,
+   "domain": "threat-hunting",
+   "env": "synthetic",
+   "concepts": [
+    "stacking",
+    "prevalence",
+    "long_tail",
+    "masquerading"
+   ],
+   "objective": {
+    "en": "Stack executions across hosts, review the rare ones, and explain away the benign before escalating the suspicious one.",
+    "fr": "Empile les exécutions sur les machines, examine les rares, et écarte les bénignes avant d'escalader la suspecte."
+   },
+   "steps": {
+    "en": [
+     "Count on how many hosts each path runs",
+     "List the paths seen on a single host",
+     "For each, find a reason it is normal (inventory) or a reason it is not"
+    ],
+    "fr": [
+     "Compte sur combien de machines chaque chemin tourne",
+     "Liste les chemins vus sur une seule machine",
+     "Pour chacun, trouve une raison qu'il soit normal (inventaire) ou pas"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Stacking = counting how common each value is; attackers hide in the long tail.",
+     "Three paths run on exactly one host; two are in the inventory.",
+     "A name that imitates a kernel thread, in a temporary hidden folder, running all day, is not a vendor tool."
+    ],
+    "fr": [
+     "Empiler = compter la fréquence de chaque valeur ; les attaquants se cachent dans la longue traîne.",
+     "Trois chemins tournent sur une seule machine ; deux sont dans l'inventaire.",
+     "Un nom qui imite un thread du noyau, dans un dossier temporaire caché, qui tourne toute la journée, n'est pas un outil de l'éditeur."
+    ]
+   },
+   "solution": {
+    "en": "Common binaries run on many servers. Three paths appear on a single host: /opt/profiler/bin/perf-agent on srv-04 and /usr/local/bin/backup-tool on srv-12 are both explained by the inventory. /var/tmp/.cache/kworkerd on srv-07 imitates a kernel worker name (real ones are kernel threads, not files), lives in a hidden folder under /var/tmp and ran 1,440 times today (once a minute). Rare + masquerading name + unusual location + schedule = escalate. Stacking finds candidates; context decides.",
+    "fr": "Les binaires courants tournent sur beaucoup de serveurs. Trois chemins n'apparaissent que sur une machine : perf-agent sur srv-04 et backup-tool sur srv-12 s'expliquent par l'inventaire. /var/tmp/.cache/kworkerd sur srv-07 imite le nom d'un thread du noyau (les vrais ne sont pas des fichiers), vit dans un dossier caché sous /var/tmp et a tourné 1 440 fois aujourd'hui (une fois par minute). Rare + nom usurpé + emplacement inhabituel + rythme = escalade. L'empilement trouve des candidats ; le contexte décide."
+   },
+   "flag_sha256": "b2e8fc3d7b799c6c61e1b20c1bbfb1a384cf384015c11c64f09395bf4e37729d",
+   "archive": "labs/th-02.tar.gz",
+   "archive_sha256": "d245523bb3a62971c966095baddf26d61b948bd77c458b73828b8c3c6eaa326f",
+   "size_kb": 1.3
+  },
+  {
+   "id": "th-03",
+   "title": {
+    "en": "Too slow to alert",
+    "fr": "Trop lent pour alerter"
+   },
+   "mode": "semi-guided",
+   "level": 5,
+   "skills": [
+    "logs",
+    "detection"
+   ],
+   "tools": [
+    "python3"
+   ],
+   "minutes": 20,
+   "domain": "threat-hunting",
+   "env": "synthetic",
+   "concepts": [
+    "low_and_slow",
+    "aggregation_window",
+    "distinct_accounts",
+    "threshold_evasion"
+   ],
+   "objective": {
+    "en": "Find guessing that stays under a per-minute threshold by aggregating over a longer window and across accounts.",
+    "fr": "Trouve des tentatives qui restent sous un seuil par minute en agrégeant sur une fenêtre plus longue et entre comptes."
+   },
+   "steps": {
+    "en": [
+     "Count failures per source over the whole week",
+     "For the top sources, count distinct accounts and how the failures are spread in time",
+     "Which one looks like a person or a device, and which like deliberate guessing?"
+    ],
+    "fr": [
+     "Compte les échecs par source sur toute la semaine",
+     "Pour les sources en tête, compte les comptes distincts et la répartition dans le temps",
+     "Laquelle ressemble à une personne ou un appareil, laquelle à des essais délibérés ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "A rule tuned per minute is blind to one attempt per hour.",
+     "Distinct accounts per source is the key measure: a printer retries one account, people retry their own.",
+     "One source never succeeds, touches dozens of accounts, about once an hour, day and night."
+    ],
+    "fr": [
+     "Une règle réglée à la minute ne voit pas un essai par heure.",
+     "Les comptes distincts par source sont la bonne mesure : une imprimante réessaie un compte, les gens le leur.",
+     "Une source ne réussit jamais, touche des dizaines de comptes, environ une fois par heure, jour et nuit."
+    ]
+   },
+   "solution": {
+    "en": "203.0.113.80 fails 168 times over the week, once an hour, against 60 different accounts, never succeeding: password guessing paced to stay under the 10-per-minute rule and under account lockout (each account sees about three tries a week). 10.0.9.12 fails more in bursts but always on one service account: a misconfigured printer, fixed by IT, not an attack. Office addresses fail a few times on their own account and then succeed. Lesson: thresholds have blind spots; hunting with a longer window and distinct-entity counts finds what rules miss, and the result becomes a new rule (distinct accounts per source per day).",
+    "fr": "203.0.113.80 échoue 168 fois dans la semaine, une fois par heure, sur 60 comptes différents, sans jamais réussir : des essais cadencés pour rester sous la règle de 10 par minute et sous le verrouillage (chaque compte voit environ trois essais par semaine). 10.0.9.12 échoue davantage, par rafales, mais toujours sur un compte de service : une imprimante mal configurée. Les adresses du bureau échouent quelques fois sur leur propre compte puis réussissent. Leçon : les seuils ont des angles morts ; une fenêtre plus longue et le comptage d'entités distinctes trouvent ce que les règles manquent."
+   },
+   "flag_sha256": "022d25870b1c62632d0e610a11d7a6ff7abcc8eb38a60bb6ceab0ca4c9a44be6",
+   "archive": "labs/th-03.tar.gz",
+   "archive_sha256": "f81d3c0220e1f4a1f454aa1342afc4680d7d69c2b4cd36cd13362704b4d5ceb2",
+   "size_kb": 12.7
+  },
+  {
    "id": "vr-01",
    "title": {
     "en": "Read the patch",
@@ -4513,6 +4865,69 @@
    "archive": "labs/vr-01.tar.gz",
    "archive_sha256": "9a3868859520a13162d91d959d020e2dd79f40fdc5a3a6d6389ffc289732d322",
    "size_kb": 0.7
+  },
+  {
+   "id": "ad-03",
+   "title": {
+    "en": "Read the domain controller's log",
+    "fr": "Lire le journal du contrôleur de domaine"
+   },
+   "mode": "semi-guided",
+   "level": 6,
+   "skills": [
+    "logs",
+    "privesc"
+   ],
+   "tools": [
+    "jq"
+   ],
+   "minutes": 20,
+   "domain": "active-directory",
+   "env": "synthetic",
+   "concepts": [
+    "kerberos",
+    "event_ids",
+    "password_spraying",
+    "weak_service_tickets"
+   ],
+   "objective": {
+    "en": "Read Kerberos events and find two abnormal patterns: weak service-ticket requests in bulk, and one address trying every account.",
+    "fr": "Lis les événements Kerberos et trouve deux schémas anormaux : des demandes de tickets de service faibles en masse, et une adresse qui essaie tous les comptes."
+   },
+   "steps": {
+    "en": [
+     "cat event_ids.txt: what does each event mean?",
+     "jq -r 'select(.encryption==\"RC4\")' dc01_security.jsonl",
+     "Group failures (4771) by src_ip: does one address try many accounts?",
+     "Did that address get any success?"
+    ],
+    "fr": [
+     "cat event_ids.txt : que signifie chaque événement ?",
+     "jq -r 'select(.encryption==\"RC4\")' dc01_security.jsonl",
+     "Groupe les échecs (4771) par src_ip : une adresse essaie-t-elle beaucoup de comptes ?",
+     "Cette adresse a-t-elle réussi quelque part ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Normal tickets in this domain use AES256: what stands out?",
+     "Many different services, weak encryption, one account, two minutes: tickets requested for offline cracking.",
+     "Count distinct accounts per address among 4771 failures, then look for a 4768 from the same address."
+    ],
+    "fr": [
+     "Les tickets normaux de ce domaine sont en AES256 : qu'est-ce qui ressort ?",
+     "Beaucoup de services différents, chiffrement faible, un compte, deux minutes : des tickets demandés pour être cassés hors ligne.",
+     "Compte les comptes distincts par adresse parmi les échecs 4771, puis cherche un 4768 de la même adresse."
+    ]
+   },
+   "solution": {
+    "en": "k.osei requests nine service tickets for different services within two minutes, all with RC4. Ordinary users touch a few services with AES. Bulk RC4 service tickets are what an attacker requests to crack service-account passwords offline (an attack known as Kerberoasting); defences are long random service-account passwords (or managed service accounts), disabling RC4, and alerting on this pattern. At 02:00, 198.51.100.40 fails pre-authentication once on each account, seconds apart (password spraying), and gets a TGT for svc_backup. Response: reset svc_backup, find where it was used next, block the address, review k.osei's workstation.",
+    "fr": "k.osei demande neuf tickets de service pour des services différents en deux minutes, tous en RC4. Les utilisateurs ordinaires touchent quelques services en AES. Des tickets RC4 en masse, c'est ce qu'un attaquant demande pour casser hors ligne les mots de passe des comptes de service (le Kerberoasting) ; défenses : mots de passe longs et aléatoires (ou comptes de service gérés), RC4 désactivé, alerte sur ce schéma. À 02:00, 198.51.100.40 échoue une fois par compte, à quelques secondes d'écart (pulvérisation), et obtient un TGT pour svc_backup. Réponse : réinitialiser svc_backup, voir où il a servi ensuite, bloquer l'adresse, examiner le poste de k.osei."
+   },
+   "flag_sha256": "e7d8bba39efb0775926fb6a4142d55a7066a3c1f04a90b7548f028e6cc5783c2",
+   "archive": "labs/ad-03.tar.gz",
+   "archive_sha256": "51ab9705c734d91d95e85667d1d8e536e80cf6ee9aca57e7ce2379e929138238",
+   "size_kb": 2.9
   },
   {
    "id": "cdef-01",
@@ -4815,13 +5230,13 @@
       "en": [
        "Viewers stop at the image's end; the extra bytes stay invisible",
        "Machines on a schedule are regular in a way people are not, and a destination nobody else uses stands out",
-       "A baseline turns 'it grew' into 'these files appeared on this day', and the committed version shows what nobody reviewed",
+       "Cutting the shared step blocks every route at once; removing a session does not last",
        "Each mistake looks minor alone; chained they open the door"
       ],
       "fr": [
        "Les visionneuses s'arrêtent à la fin de l'image ; les octets en plus restent invisibles",
        "Une machine programmée est régulière comme aucun humain, et une destination que personne d'autre n'utilise ressort",
-       "Une ligne de base transforme « ça grossit » en « ces fichiers sont apparus ce jour-là », et la version enregistrée montre ce que personne n'a relu",
+       "Couper l'étape commune bloque toutes les routes ; retirer une session ne dure pas",
        "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte"
       ]
      },
@@ -4965,18 +5380,18 @@
      "options": {
       "en": [
        "The server trusts a session value the client controls (encoded, not signed)",
+       "A guessed service-account password and a forgotten delegation let an account add itself to a tier-0 group",
        "Look-alike identities; only a shared identifier links the accounts",
-       "Readable text stored inside the image file",
-       "One machine contacts a rare destination at a fixed interval, day and night, with near-identical requests"
+       "Readable text stored inside the image file"
       ],
       "fr": [
        "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)",
+       "Un mot de passe de compte de service deviné et une délégation oubliée ont permis à un compte de s'ajouter à un groupe tier 0",
        "Des identités ressemblantes ; seul un identifiant commun relie les comptes",
-       "Du texte lisible stocké dans le fichier image",
-       "Une machine contacte une destination rare à intervalle fixe, jour et nuit, avec des requêtes presque identiques"
+       "Du texte lisible stocké dans le fichier image"
       ]
      },
-     "answer": 2
+     "answer": 3
     },
     {
      "key": "approach",
@@ -5392,18 +5807,18 @@
      "options": {
       "en": [
        "A departed contractor's account, never disabled, was used at night to get in, keep a way back, and take source code out",
-       "A known-bad file must be found by its fingerprint, despite misleading names",
        "Look-alike identities; only a shared identifier links the accounts",
-       "Another file glued after the end of the image"
+       "Another file glued after the end of the image",
+       "One workstation keeps a scheduled program running that sends data out inside long encoded name lookups"
       ],
       "fr": [
        "Le compte d'un prestataire parti, jamais désactivé, a servi la nuit à entrer, garder un accès et sortir du code source",
-       "Un fichier connu mauvais se trouve par son empreinte, malgré des noms trompeurs",
        "Des identités ressemblantes ; seul un identifiant commun relie les comptes",
-       "Un autre fichier collé après la fin de l'image"
+       "Un autre fichier collé après la fin de l'image",
+       "Un poste fait tourner un programme planifié qui envoie des données dans de longues résolutions de noms encodées"
       ]
      },
-     "answer": 3
+     "answer": 2
     },
     {
      "key": "approach",
@@ -5414,18 +5829,18 @@
      "options": {
       "en": [
        "Compute every file's fingerprint and match it against the indicators",
-       "Walk back from the alert through every source, build one timeline, then decide containment and a detection for the persistence",
        "Look past the image's end for another file and extract it",
-       "Try each word of the list as the archive's password"
+       "Try each word of the list as the archive's password",
+       "Turn each behaviour in the note into a testable hypothesis, test it on each source, rule out the benign look-alikes"
       ],
       "fr": [
        "Calculer l'empreinte de chaque fichier et la comparer aux indicateurs",
-       "Remonter depuis l'alerte à travers chaque source, bâtir une chronologie, puis décider du confinement et d'une détection de la persistance",
        "Chercher un autre fichier après la fin de l'image et l'extraire",
-       "Essayer chaque mot de la liste comme mot de passe de l'archive"
+       "Essayer chaque mot de la liste comme mot de passe de l'archive",
+       "Transformer chaque comportement de la note en hypothèse testable, la tester sur chaque source, écarter les sosies bénins"
       ]
      },
-     "answer": 2
+     "answer": 1
     },
     {
      "key": "why",
@@ -5435,19 +5850,19 @@
      },
      "options": {
       "en": [
+       "Cutting the shared step blocks every route at once; removing a session does not last",
        "A service tells you what it expects once you talk to it",
        "Viewers stop at the image's end; the extra bytes stay invisible",
-       "Machines on a schedule are regular in a way people are not, and a destination nobody else uses stands out",
-       "Each step has an inverse, so the stored constants lead back to the password"
+       "Machines on a schedule are regular in a way people are not, and a destination nobody else uses stands out"
       ],
       "fr": [
+       "Couper l'étape commune bloque toutes les routes ; retirer une session ne dure pas",
        "Un service dit ce qu'il attend dès qu'on lui parle",
        "Les visionneuses s'arrêtent à la fin de l'image ; les octets en plus restent invisibles",
-       "Une machine programmée est régulière comme aucun humain, et une destination que personne d'autre n'utilise ressort",
-       "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe"
+       "Une machine programmée est régulière comme aucun humain, et une destination que personne d'autre n'utilise ressort"
       ]
      },
-     "answer": 1
+     "answer": 2
     },
     {
      "key": "tool",
@@ -5457,14 +5872,14 @@
      },
      "options": {
       "en": [
-       "base64",
        "sha256sum",
+       "jq, python3",
        "curl",
        "unzip"
       ],
       "fr": [
-       "base64",
        "sha256sum",
+       "jq, python3",
        "curl",
        "unzip"
       ]
@@ -5528,6 +5943,7 @@
   },
   {
    "id": "mal-02",
+   "reinstall_if_unmarked": true,
    "title": {
     "en": "Trust the hash, not the name",
     "fr": "Crois l'empreinte, pas le nom"
@@ -5568,9 +5984,9 @@
     "en": "sha256sum every file in quarantine/ and compare with the hashes in iocs.txt. Only sample_09.bin matches (LoaderDemo); invoice.pdf.exe looks scary but is not in the feed. strings sample_09.bin shows the marker line with the flag. Hash matching finds exact known files; it misses any modified variant, which is why analysts also use behaviour and fuzzy hashes.",
     "fr": "Calcule sha256sum de chaque fichier de quarantine/ et compare aux empreintes de iocs.txt. Seul sample_09.bin correspond (LoaderDemo) ; invoice.pdf.exe fait peur mais n'est pas dans le flux. strings sample_09.bin montre la ligne marker avec le drapeau. La comparaison d'empreintes trouve les fichiers connus exacts ; elle rate toute variante modifiée, c'est pourquoi les analystes utilisent aussi le comportement et les empreintes floues."
    },
-   "flag_sha256": "1c4b1f576afd81cf7428dd5020023788687c612fbdc7a81e34fc3f7e16369d43",
+   "flag_sha256": "ec4427c46db18485dbcbdf3017a209c9a21ee4000de371957e92e9dc0b3ace08",
    "archive": "labs/mal-02.tar.gz",
-   "archive_sha256": "bc8783f7ecd26e5d9e98d4e5739b14c42a5b451cacf7f94b765355e4e75256f7",
+   "archive_sha256": "22bbe2df9ad65b24fee9bfadd378862bed6a3d3dc6aa5da90f9450af6132de50",
    "size_kb": 7.3,
    "case": {
     "code": "case-a062",
@@ -5670,14 +6086,14 @@
       "en": [
        "Compute every file's fingerprint and match it against the indicators",
        "Read the code and apply each step backwards",
-       "Compare day by day to find the first difference, then compare the running script with its committed version",
-       "Baseline what is common, stack the rare, then test timing and size of the rare pairs"
+       "Enumerate every route through memberships, admin rights and sessions, then find the relationship they all share",
+       "Compare day by day to find the first difference, then compare the running script with its committed version"
       ],
       "fr": [
        "Calculer l'empreinte de chaque fichier et la comparer aux indicateurs",
        "Lire le code et appliquer chaque étape à l'envers",
-       "Comparer jour par jour pour trouver la première différence, puis comparer le script en service à sa version enregistrée",
-       "Établir la normale, empiler le rare, puis tester rythme et taille des paires rares"
+       "Énumérer chaque route par appartenances, droits admin et sessions, puis trouver le lien commun",
+       "Comparer jour par jour pour trouver la première différence, puis comparer le script en service à sa version enregistrée"
       ]
      },
      "answer": 0
@@ -5692,13 +6108,13 @@
       "en": [
        "A reused identifier is evidence; a similar name is not",
        "A fingerprint depends on content only, never on the name",
-       "Changing the last bit of a colour is invisible but carries one bit",
+       "Cutting the shared step blocks every route at once; removing a session does not last",
        "A service tells you what it expects once you talk to it"
       ],
       "fr": [
        "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas",
        "Une empreinte ne dépend que du contenu, jamais du nom",
-       "Changer le dernier bit d'une couleur est invisible mais porte un bit",
+       "Couper l'étape commune bloque toutes les routes ; retirer une session ne dure pas",
        "Un service dit ce qu'il attend dès qu'on lui parle"
       ]
      },
@@ -5980,13 +6396,13 @@
      },
      "options": {
       "en": [
-       "A service runs privileged and adds a powerful capability, breaking isolation",
+       "Two routes from a compromised account to the most powerful group share one over-broad local admin right",
        "A guessed password led into one account, whose backup holds that password's salted hash",
        "Several small mistakes that chain: an exposed backup with credentials and a trusted cookie",
        "Look-alike identities; only a shared identifier links the accounts"
       ],
       "fr": [
-       "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe",
+       "Deux routes d'un compte compromis vers le groupe le plus puissant partagent un droit d'admin local trop large",
        "Un mot de passe deviné a ouvert un compte, dont la sauvegarde contient l'empreinte salée de ce mot de passe",
        "Plusieurs petites erreurs qui s'enchaînent : une sauvegarde exposée avec des identifiants et un cookie cru",
        "Des identités ressemblantes ; seul un identifiant commun relie les comptes"
@@ -6004,13 +6420,13 @@
       "en": [
        "Explore forgotten paths, reuse what they leak, adjust what the client controls",
        "List listening ports, connect, read its greeting and answer it",
-       "Review each service's security settings in the configuration",
+       "Enumerate every route through memberships, admin rights and sessions, then find the relationship they all share",
        "Find the unexpected success after many failures, identify the backup's real format, test the list against the salted hash"
       ],
       "fr": [
        "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle",
        "Lister les ports en écoute, se connecter, lire son accueil et y répondre",
-       "Relire les réglages de sécurité de chaque service dans la configuration",
+       "Énumérer chaque route par appartenances, droits admin et sessions, puis trouver le lien commun",
        "Trouver la réussite inattendue après de nombreux échecs, identifier le vrai format de la sauvegarde, tester la liste contre l'empreinte salée"
       ]
      },
@@ -6025,14 +6441,14 @@
      "options": {
       "en": [
        "The log names the account, the file reveals the hash, the list holds the candidates",
+       "Cutting the shared step blocks every route at once; removing a session does not last",
        "Those settings give the service nearly the host's full power",
-       "A service tells you what it expects once you talk to it",
        "Each step has an inverse, so the stored constants lead back to the password"
       ],
       "fr": [
        "Le journal nomme le compte, le fichier livre l'empreinte, la liste contient les candidats",
+       "Couper l'étape commune bloque toutes les routes ; retirer une session ne dure pas",
        "Ces réglages donnent au service presque tout le pouvoir de l'hôte",
-       "Un service dit ce qu'il attend dès qu'on lui parle",
        "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe"
       ]
      },
@@ -6115,6 +6531,511 @@
    "archive": "labs/soc-01.tar.gz",
    "archive_sha256": "34e737828b81f0628b1f092085c40da3b16f37ce0cbec1f936f8a4906668aa3c",
    "size_kb": 1.3
+  },
+  {
+   "id": "ad-04",
+   "title": {
+    "en": "Cut one line",
+    "fr": "Couper un seul lien"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "privesc"
+   ],
+   "tools": [
+    "python3"
+   ],
+   "minutes": 25,
+   "domain": "active-directory",
+   "env": "synthetic",
+   "concepts": [
+    "attack_paths",
+    "graph_reasoning",
+    "tiering",
+    "admin_sessions"
+   ],
+   "objective": {
+    "en": "Find every path from a compromised account to tier 0 in a directory graph, and the single relationship whose removal cuts them all.",
+    "fr": "Trouve chaque chemin d'un compte compromis vers le tier 0 dans un graphe d'annuaire, et le seul lien dont la suppression les coupe tous."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Write down where j.diallo can go in one step, then from there, until you reach Domain Admins or a dead end.",
+     "A local admin of a computer can take over the sessions of anyone logged on there.",
+     "Two paths reach tier 0; look for the relationship both of them use."
+    ],
+    "fr": [
+     "Note où j.diallo peut aller en une étape, puis de là, jusqu'à Domain Admins ou une impasse.",
+     "Un admin local d'un ordinateur peut prendre les sessions de ceux qui y sont connectés.",
+     "Deux chemins atteignent le tier 0 ; cherche le lien qu'ils utilisent tous les deux."
+    ]
+   },
+   "solution": {
+    "en": "j.diallo is in Sales; Sales is local admin of WS-SALES-04; two Domain Admin accounts have sessions there (adm.amina and svc_report), so a Sales account can take over either session: two paths to tier 0. Both run through 'Sales AdminTo WS-SALES-04'; removing that one relationship cuts both (removing one session leaves the other path open, and sessions come back the next time an admin logs on). The deeper fix is tiering: tier-0 accounts must never log on to ordinary workstations. VPN Users and Marketing are dead ends. Attack-path tools compute exactly this for defenders.",
+    "fr": "j.diallo est dans Sales ; Sales est admin local de WS-SALES-04 ; deux comptes Domain Admins y ont une session (adm.amina et svc_report), donc un compte Sales peut prendre l'une ou l'autre : deux chemins vers le tier 0. Les deux passent par « Sales AdminTo WS-SALES-04 » ; supprimer ce lien les coupe (retirer une session laisse l'autre chemin, et les sessions reviennent à la prochaine connexion d'un admin). La vraie correction est le tiering : un compte tier 0 ne se connecte jamais sur un poste ordinaire. VPN Users et Marketing sont des impasses."
+   },
+   "flag_sha256": "d6317957b0627ef75e07f4844a13bae7cd569eb26e6b47ebc84d29796624f3db",
+   "archive": "labs/ad-04.tar.gz",
+   "archive_sha256": "3b3225d07bb3aaf1bf84ac7c3f7e4cb17722f30a1248d43050afb06a26d9f389",
+   "size_kb": 0.7,
+   "case": {
+    "code": "case-d946",
+    "title": {
+     "en": "Cut one line",
+     "fr": "Couper un seul lien"
+    },
+    "brief": {
+     "en": "Monday, one account was taken over (fictional). You have a read-only graph of the directory and one change you can make today. Which single relationship cuts every way from that account to the most powerful group? Flag: MOBSEC{<from>_<relation>_<to>}.",
+     "fr": "Lundi, un compte a été pris par un intrus (fictif). Tu as un graphe en lecture seule de l'annuaire et un seul changement possible aujourd'hui. Quel lien unique coupe tous les chemins de ce compte vers le groupe le plus puissant ? Drapeau : MOBSEC{<de>_<relation>_<vers>}."
+    },
+    "domains": [
+     "active-directory",
+     "privesc"
+    ],
+    "base_hints": {
+     "en": [
+      "Write down where j.diallo can go in one step, then from there, until you reach Domain Admins or a dead end.",
+      "A local admin of a computer can take over the sessions of anyone logged on there.",
+      "Two paths reach tier 0; look for the relationship both of them use."
+     ],
+     "fr": [
+      "Note où j.diallo peut aller en une étape, puis de là, jusqu'à Domain Admins ou une impasse.",
+      "Un admin local d'un ordinateur peut prendre les sessions de ceux qui y sont connectés.",
+      "Deux chemins atteignent le tier 0 ; cherche le lien qu'ils utilisent tous les deux."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "attack paths",
+      "graph traversal",
+      "admin sessions",
+      "tiering"
+     ],
+     "fr": [
+      "chemins d'attaque",
+      "parcours de graphe",
+      "sessions d'admin",
+      "tiering"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Path enumeration on a directory graph",
+      "Choke-point analysis: the edge on every path"
+     ],
+     "fr": [
+      "Énumération de chemins sur un graphe d'annuaire",
+      "Analyse de point d'étranglement : le lien de chaque chemin"
+     ]
+    },
+    "alternatives": {
+     "en": "Attack-path tools compute the same graph at scale; tiering (no tier-0 logons on workstations) removes the sessions for good.",
+     "fr": "Les outils de chemins d'attaque calculent le même graphe à grande échelle ; le tiering supprime les sessions durablement."
+    },
+    "steps": {
+     "en": [
+      "List where the account can go step by step",
+      "Keep the routes that reach the target group",
+      "Pick the relationship common to all of them"
+     ],
+     "fr": [
+      "Lister où le compte peut aller étape par étape",
+      "Garder les routes qui atteignent le groupe cible",
+      "Choisir le lien commun à toutes"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "Two routes from a compromised account to the most powerful group share one over-broad local admin right",
+       "A file whose name lies about its format",
+       "An intruder uploaded a disguised archive with an encoded script; the stolen data is protected by a one-byte key",
+       "Look-alike identities; only a shared identifier links the accounts"
+      ],
+      "fr": [
+       "Deux routes d'un compte compromis vers le groupe le plus puissant partagent un droit d'admin local trop large",
+       "Un fichier dont le nom ment sur son format",
+       "Un intrus a envoyé une archive déguisée avec un script encodé ; les données volées sont protégées par une clé d'un octet",
+       "Des identités ressemblantes ; seul un identifiant commun relie les comptes"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Look past the image's end for another file and extract it",
+       "Enumerate every route through memberships, admin rights and sessions, then find the relationship they all share",
+       "Try each word of the list as the archive's password",
+       "Identify the format from the content, then open it with the right tool"
+      ],
+      "fr": [
+       "Chercher un autre fichier après la fin de l'image et l'extraire",
+       "Énumérer chaque route par appartenances, droits admin et sessions, puis trouver le lien commun",
+       "Essayer chaque mot de la liste comme mot de passe de l'archive",
+       "Identifier le format par le contenu, puis l'ouvrir avec le bon outil"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Cutting the shared step blocks every route at once; removing a session does not last",
+       "A reused identifier is evidence; a similar name is not",
+       "The protocol sends credentials unencrypted; only the packet split hides them",
+       "A baseline turns 'it grew' into 'these files appeared on this day', and the committed version shows what nobody reviewed"
+      ],
+      "fr": [
+       "Couper l'étape commune bloque toutes les routes ; retirer une session ne dure pas",
+       "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas",
+       "Le protocole envoie les identifiants sans chiffrement ; seul le découpage les cache",
+       "Une ligne de base transforme « ça grossit » en « ces fichiers sont apparus ce jour-là », et la version enregistrée montre ce que personne n'a relu"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "awk",
+       "grep",
+       "nc",
+       "python3"
+      ],
+      "fr": [
+       "awk",
+       "grep",
+       "nc",
+       "python3"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Keep the routes that reach the target group → Pick the relationship common to all of them → List where the account can go step by step",
+       "List where the account can go step by step → Keep the routes that reach the target group → Pick the relationship common to all of them",
+       "Keep the routes that reach the target group → List where the account can go step by step → Pick the relationship common to all of them",
+       "Pick the relationship common to all of them → Keep the routes that reach the target group → List where the account can go step by step"
+      ],
+      "fr": [
+       "Garder les routes qui atteignent le groupe cible → Choisir le lien commun à toutes → Lister où le compte peut aller étape par étape",
+       "Lister où le compte peut aller étape par étape → Garder les routes qui atteignent le groupe cible → Choisir le lien commun à toutes",
+       "Garder les routes qui atteignent le groupe cible → Lister où le compte peut aller étape par étape → Choisir le lien commun à toutes",
+       "Choisir le lien commun à toutes → Garder les routes qui atteignent le groupe cible → Lister où le compte peut aller étape par étape"
+      ]
+     },
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "ad-05",
+   "title": {
+    "en": "Tuesday at the domain controller",
+    "fr": "Mardi au contrôleur de domaine"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "privesc",
+    "logs",
+    "networking",
+    "detection"
+   ],
+   "tools": [
+    "jq",
+    "python3"
+   ],
+   "minutes": 50,
+   "domain": "active-directory",
+   "env": "synthetic",
+   "mixed": true,
+   "simulation": true,
+   "concepts": [
+    "password_spraying",
+    "acl_abuse",
+    "group_membership_change",
+    "remediation_plan",
+    "detection_rule"
+   ],
+   "objective": {
+    "en": "Reconstruct an intrusion into tier 0 from DC events, flows, leases and an ACL export; write the remediation plan and a detection.",
+    "fr": "Reconstitue une intrusion dans le tier 0 à partir des événements du DC, des flux, des baux et d'un export d'ACL ; rédige le plan de remédiation et une détection."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Start from the unexpected logon and walk back: which account, from which address, how did it get rights there?",
+     "The address is a machine: the DHCP log names it. The account's rights are in the ACL export.",
+     "Your rule should catch membership changes to tier-0 groups made by accounts that are not tier 0."
+    ],
+    "fr": [
+     "Pars de la connexion inattendue et remonte : quel compte, depuis quelle adresse, comment a-t-il obtenu des droits ?",
+     "L'adresse est une machine : le journal DHCP la nomme. Les droits du compte sont dans l'export d'ACL.",
+     "Ta règle doit attraper les changements d'appartenance aux groupes tier 0 faits par des comptes qui ne sont pas tier 0."
+    ]
+   },
+   "solution": {
+    "en": "06:00 10.20.0.77 (WS-PRN-02, per DHCP) fails pre-authentication once on each account and gets a TGT for svc_print (spraying). 06:06 svc_print adds itself to Tier0-Servers (4728); the ACL export shows why: svc_print kept WriteMembers on that group from a 2021 migration. 06:07 svc_print logs on to DC01; the flows show Kerberos, LDAP and SMB from the same host. Plan: disable svc_print and isolate WS-PRN-02 (containment); remove it from Tier0-Servers and review DC01 for changes (eradication); remove the stale delegation, give service accounts long managed passwords (hardening); alert on tier-0 membership changes by non-tier-0 accounts (monitoring: where group in Tier0-Servers, Domain Admins, Backup Operators + where actor_tier != tier0); validate by replaying the events and checking the alert fires.",
+    "fr": "06:00 10.20.0.77 (WS-PRN-02 d'après le DHCP) échoue une fois par compte et obtient un TGT pour svc_print (pulvérisation). 06:06 svc_print s'ajoute à Tier0-Servers (4728) ; l'export d'ACL dit pourquoi : svc_print a gardé WriteMembers sur ce groupe depuis une migration de 2021. 06:07 svc_print se connecte à DC01 ; les flux montrent Kerberos, LDAP et SMB depuis la même machine. Plan : désactiver svc_print et isoler WS-PRN-02 ; le retirer de Tier0-Servers et vérifier DC01 ; supprimer la délégation périmée, mots de passe gérés pour les comptes de service ; alerter sur les changements d'appartenance tier 0 par des comptes non tier 0 ; valider en rejouant les événements."
+   },
+   "stages": [
+    {
+     "id": "host",
+     "q": {
+      "en": "Which machine did it come from? (host name)",
+      "fr": "De quelle machine est-ce venu ? (nom)"
+     },
+     "answers_sha256": [
+      "c992edf641054f8ebd4b6d47dc622fca66d901caf587d1f8d93f53b032bb2482"
+     ]
+    },
+    {
+     "id": "account",
+     "q": {
+      "en": "Which account got into tier 0?",
+      "fr": "Quel compte est entré dans le tier 0 ?"
+     },
+     "answers_sha256": [
+      "eb8b841cedea768f9f96a3dbe5d0ec25fcd14724d9de7874efddda610ab0285b"
+     ]
+    },
+    {
+     "id": "why",
+     "q": {
+      "en": "Which group change gave it that access? (group name)",
+      "fr": "Quel changement de groupe lui a donné cet accès ? (nom du groupe)"
+     },
+     "answers_sha256": [
+      "39f6eece313c660ad828d9fe203a0941bab82975553359df4d6fdc82b3aa4084"
+     ]
+    }
+   ],
+   "flag_sha256": "0fd47bfe344cf6d7b27cd0eadf7e2848b5d89b131c325606bda8f5997042986a",
+   "archive": "labs/ad-05.tar.gz",
+   "archive_sha256": "8839cce936ab96d519e85c854f9f122b1c00a2557214d4891385e84adca6aeb1",
+   "size_kb": 8.3,
+   "case": {
+    "code": "case-4e2d",
+    "title": {
+     "en": "Tuesday at the domain controller",
+     "fr": "Mardi au contrôleur de domaine"
+    },
+    "brief": {
+     "en": "Tuesday 07:30 (fictional domain). Overnight, an account nobody expected logged on to the domain controller. evidence/ holds what was collected. Find out how, answer the checkpoints, write remediation_plan.md and the rule the README asks for: its completion code is the flag.",
+     "fr": "Mardi 07:30 (domaine fictif). Cette nuit, un compte inattendu s'est connecté au contrôleur de domaine. evidence/ contient ce qui a été collecté. Trouve comment, réponds aux étapes, rédige remediation_plan.md et la règle demandée par le README : son code de fin est le drapeau."
+    },
+    "domains": [
+     "active-directory",
+     "logs",
+     "networking",
+     "detection"
+    ],
+    "base_hints": {
+     "en": [
+      "Start from the unexpected logon and walk back: which account, from which address, how did it get rights there?",
+      "The address is a machine: the DHCP log names it. The account's rights are in the ACL export.",
+      "Your rule should catch membership changes to tier-0 groups made by accounts that are not tier 0."
+     ],
+     "fr": [
+      "Pars de la connexion inattendue et remonte : quel compte, depuis quelle adresse, comment a-t-il obtenu des droits ?",
+      "L'adresse est une machine : le journal DHCP la nomme. Les droits du compte sont dans l'export d'ACL.",
+      "Ta règle doit attraper les changements d'appartenance aux groupes tier 0 faits par des comptes qui ne sont pas tier 0."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "password spraying",
+      "delegated rights",
+      "group membership events",
+      "remediation planning",
+      "detection engineering"
+     ],
+     "fr": [
+      "pulvérisation de mots de passe",
+      "droits délégués",
+      "événements d'appartenance",
+      "plan de remédiation",
+      "ingénierie de détection"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Backward timeline across four sources",
+      "Rights review to explain the change",
+      "A behaviour rule evaluated on held-out events"
+     ],
+     "fr": [
+      "Chronologie à rebours sur quatre sources",
+      "Revue des droits pour expliquer le changement",
+      "Une règle de comportement évaluée sur des événements tenus à part"
+     ]
+    },
+    "alternatives": {
+     "en": "A SIEM correlation of spraying followed by a group change; directory change auditing; managed service accounts.",
+     "fr": "Une corrélation SIEM pulvérisation puis changement de groupe ; l'audit des changements de l'annuaire ; des comptes de service gérés."
+    },
+    "steps": {
+     "en": [
+      "Find the unexpected logon and the account's first success",
+      "Name the source machine and the right that allowed the change",
+      "Write the plan and a rule for tier-0 membership changes by non-tier-0 accounts"
+     ],
+     "fr": [
+      "Trouver la connexion inattendue et le premier succès du compte",
+      "Nommer la machine source et le droit qui a permis le changement",
+      "Rédiger le plan et une règle pour les changements tier 0 par des comptes non tier 0"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "A guessed service-account password and a forgotten delegation let an account add itself to a tier-0 group",
+       "The server trusts a session value the client controls (encoded, not signed)",
+       "Another file glued after the end of the image",
+       "A service runs privileged and adds a powerful capability, breaking isolation"
+      ],
+      "fr": [
+       "Un mot de passe de compte de service deviné et une délégation oubliée ont permis à un compte de s'ajouter à un groupe tier 0",
+       "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)",
+       "Un autre fichier collé après la fin de l'image",
+       "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Decode the session value, change who you are, send it back",
+       "Review each service's security settings in the configuration",
+       "Explore forgotten paths, reuse what they leak, adjust what the client controls",
+       "Walk back from the logon through events, flows, leases and rights; plan containment to validation; detect the membership change"
+      ],
+      "fr": [
+       "Décoder la valeur de session, changer d'identité, la renvoyer",
+       "Relire les réglages de sécurité de chaque service dans la configuration",
+       "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle",
+       "Remonter depuis la connexion par événements, flux, baux et droits ; planifier du confinement à la validation ; détecter le changement d'appartenance"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Viewers stop at the image's end; the extra bytes stay invisible",
+       "Each source answers one question (who, from where, with which right); the plan and the rule close what they revealed",
+       "The salt is public and the hash is fast, so each guess costs one hash",
+       "Each mistake looks minor alone; chained they open the door"
+      ],
+      "fr": [
+       "Les visionneuses s'arrêtent à la fin de l'image ; les octets en plus restent invisibles",
+       "Chaque source répond à une question (qui, d'où, avec quel droit) ; le plan et la règle ferment ce qu'elles ont révélé",
+       "Le sel est public et l'empreinte rapide : chaque essai coûte un calcul",
+       "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "base64",
+       "unzip",
+       "python3",
+       "jq, python3"
+      ],
+      "fr": [
+       "base64",
+       "unzip",
+       "python3",
+       "jq, python3"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Write the plan and a rule for tier-0 membership changes by non-tier-0 accounts → Find the unexpected logon and the account's first success → Name the source machine and the right that allowed the change",
+       "Find the unexpected logon and the account's first success → Name the source machine and the right that allowed the change → Write the plan and a rule for tier-0 membership changes by non-tier-0 accounts",
+       "Name the source machine and the right that allowed the change → Write the plan and a rule for tier-0 membership changes by non-tier-0 accounts → Find the unexpected logon and the account's first success",
+       "Write the plan and a rule for tier-0 membership changes by non-tier-0 accounts → Name the source machine and the right that allowed the change → Find the unexpected logon and the account's first success"
+      ],
+      "fr": [
+       "Rédiger le plan et une règle pour les changements tier 0 par des comptes non tier 0 → Trouver la connexion inattendue et le premier succès du compte → Nommer la machine source et le droit qui a permis le changement",
+       "Trouver la connexion inattendue et le premier succès du compte → Nommer la machine source et le droit qui a permis le changement → Rédiger le plan et une règle pour les changements tier 0 par des comptes non tier 0",
+       "Nommer la machine source et le droit qui a permis le changement → Rédiger le plan et une règle pour les changements tier 0 par des comptes non tier 0 → Trouver la connexion inattendue et le premier succès du compte",
+       "Rédiger le plan et une règle pour les changements tier 0 par des comptes non tier 0 → Nommer la machine source et le droit qui a permis le changement → Trouver la connexion inattendue et le premier succès du compte"
+      ]
+     },
+     "answer": 1
+    }
+   ]
   },
   {
    "id": "adv-01",
@@ -6209,19 +7130,19 @@
      },
      "options": {
       "en": [
+       "Two routes from a compromised account to the most powerful group share one over-broad local admin right",
        "A service runs privileged and adds a powerful capability, breaking isolation",
        "A known-bad file must be found by its fingerprint, despite misleading names",
-       "A reversible transformation of the password, stored in the code",
-       "Several small mistakes that chain: an exposed backup with credentials and a trusted cookie"
+       "A reversible transformation of the password, stored in the code"
       ],
       "fr": [
+       "Deux routes d'un compte compromis vers le groupe le plus puissant partagent un droit d'admin local trop large",
        "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe",
        "Un fichier connu mauvais se trouve par son empreinte, malgré des noms trompeurs",
-       "Une transformation réversible du mot de passe, stockée dans le code",
-       "Plusieurs petites erreurs qui s'enchaînent : une sauvegarde exposée avec des identifiants et un cookie cru"
+       "Une transformation réversible du mot de passe, stockée dans le code"
       ]
      },
-     "answer": 2
+     "answer": 3
     },
     {
      "key": "approach",
@@ -6463,18 +7384,18 @@
      "options": {
       "en": [
        "The salt is public and the hash is fast, so each guess costs one hash",
+       "Each source answers one question (who, from where, with which right); the plan and the rule close what they revealed",
        "Changing the last bit of a colour is invisible but carries one bit",
-       "An archive can be tried offline, without any limit on attempts",
        "Encoding has no key: anyone with the files can reverse it"
       ],
       "fr": [
        "Le sel est public et l'empreinte rapide : chaque essai coûte un calcul",
+       "Chaque source répond à une question (qui, d'où, avec quel droit) ; le plan et la règle ferment ce qu'elles ont révélé",
        "Changer le dernier bit d'une couleur est invisible mais porte un bit",
-       "Une archive s'essaie hors ligne, sans limite de tentatives",
        "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse"
       ]
      },
-     "answer": 1
+     "answer": 2
     },
     {
      "key": "tool",
@@ -6641,14 +7562,14 @@
      },
      "options": {
       "en": [
+       "Walk back from the logon through events, flows, leases and rights; plan containment to validation; detect the membership change",
        "Pivot from the user name to an identifier it uses, then to what that identifier signed",
-       "Collect the lowest bit of each pixel byte and regroup them by 8",
        "Explore forgotten paths, reuse what they leak, adjust what the client controls",
        "List the readable text inside the file"
       ],
       "fr": [
+       "Remonter depuis la connexion par événements, flux, baux et droits ; planifier du confinement à la validation ; détecter le changement d'appartenance",
        "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé",
-       "Récupérer le bit faible de chaque octet de pixel et les regrouper par 8",
        "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle",
        "Lister le texte lisible dans le fichier"
       ]
@@ -6925,13 +7846,13 @@
       "en": [
        "Pivot from the user name to an identifier it uses, then to what that identifier signed",
        "Read the code and apply each step backwards",
-       "Review each service's security settings in the configuration",
+       "Enumerate every route through memberships, admin rights and sessions, then find the relationship they all share",
        "Trace the visitor in the log, identify their upload's real format, decode the script without running it, apply its key"
       ],
       "fr": [
        "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé",
        "Lire le code et appliquer chaque étape à l'envers",
-       "Relire les réglages de sécurité de chaque service dans la configuration",
+       "Énumérer chaque route par appartenances, droits admin et sessions, puis trouver le lien commun",
        "Suivre le visiteur dans le journal, identifier le vrai format de son envoi, décoder le script sans l'exécuter, appliquer sa clé"
       ]
      },
@@ -7280,6 +8201,278 @@
        "Depuis l'alerte, trouver qui était sur la machine et comment il est entré sur le réseau → Trouver ce qu'il a changé pour revenir et ce qu'il a pris → Rédiger le rapport et une règle pour ce changement fait par des non-admins",
        "Rédiger le rapport et une règle pour ce changement fait par des non-admins → Depuis l'alerte, trouver qui était sur la machine et comment il est entré sur le réseau → Trouver ce qu'il a changé pour revenir et ce qu'il a pris",
        "Rédiger le rapport et une règle pour ce changement fait par des non-admins → Trouver ce qu'il a changé pour revenir et ce qu'il a pris → Depuis l'alerte, trouver qui était sur la machine et comment il est entré sur le réseau"
+      ]
+     },
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "th-04",
+   "title": {
+    "en": "Hunt week",
+    "fr": "Semaine de chasse"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "logs",
+    "detection",
+    "networking"
+   ],
+   "tools": [
+    "python3"
+   ],
+   "minutes": 50,
+   "domain": "threat-hunting",
+   "env": "synthetic",
+   "mixed": true,
+   "simulation": true,
+   "concepts": [
+    "intel_driven_hunting",
+    "dns_tunnelling",
+    "scheduled_persistence",
+    "hunt_report",
+    "detection_rule"
+   ],
+   "objective": {
+    "en": "Turn an intelligence note into hypotheses, hunt across DNS and process events, report, and hand over a detection.",
+    "fr": "Transforme une note de renseignement en hypothèses, chasse dans les événements DNS et processus, rends compte et livre une détection."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Write the note's two behaviours as hypotheses you could test in the data you have.",
+     "One source shows which machine sends unusual queries; the other shows how something keeps running there.",
+     "TXT is also used legitimately (mail security records): your rule needs more than the query type."
+    ],
+    "fr": [
+     "Écris les deux comportements de la note comme des hypothèses testables avec tes données.",
+     "Une source montre quelle machine envoie des requêtes inhabituelles ; l'autre comment quelque chose continue d'y tourner.",
+     "TXT sert aussi légitimement (enregistrements de sécurité mail) : ta règle doit regarder plus que le type."
+    ]
+   },
+   "solution": {
+    "en": "Hypothesis 1 (DNS exfiltration): ws-19 sends 180 TXT queries with 40-character random labels under t.metrics-sync.example.invalid, every 160 s; the only other TXT queries are short DMARC lookups from the mail gateway. Hypothesis 2 (scheduled persistence): on ws-19, chloe's session wrote a crontab running /home/chloe/.local/bin/sysupd every three minutes, and sysupd started minutes before the queries began. Report both with evidence; rule out the DMARC lookups; detection: where qtype == TXT + where query matches ^[a-z0-9]{30,}\\. (long encoded first label), which ignores readable long CDN names on A records. Recommendations: isolate ws-19, remove the crontab and binary, block the domain, hunt for the same pattern under other parent domains.",
+    "fr": "Hypothèse 1 (exfiltration DNS) : ws-19 envoie 180 requêtes TXT avec des étiquettes aléatoires de 40 caractères sous t.metrics-sync.example.invalid, toutes les 160 s ; les seules autres requêtes TXT sont de courtes recherches DMARC de la passerelle mail. Hypothèse 2 (persistance planifiée) : sur ws-19, la session de chloe a écrit une crontab lançant /home/chloe/.local/bin/sysupd toutes les trois minutes, et sysupd a démarré juste avant les requêtes. Détection : where qtype == TXT + where query matches ^[a-z0-9]{30,}\\. ; elle ignore les longs noms lisibles de CDN en A. Recommandations : isoler ws-19, retirer la crontab et le binaire, bloquer le domaine, chasser le même motif ailleurs."
+   },
+   "stages": [
+    {
+     "id": "host",
+     "q": {
+      "en": "Which machine matches the note? (host name)",
+      "fr": "Quelle machine correspond à la note ? (nom)"
+     },
+     "answers_sha256": [
+      "3f19d4f47893f40b14fda737355bc6dd62277b33b17c8e9f3ce60fa83c5f2298"
+     ]
+    },
+    {
+     "id": "domain",
+     "q": {
+      "en": "Where do its queries go? (the domain under which the labels change)",
+      "fr": "Où vont ses requêtes ? (le domaine sous lequel les étiquettes changent)"
+     },
+     "answers_sha256": [
+      "5e407f528eeff680a4c3edbffdc1c0042fe478940af6502ff18d53066f023c56",
+      "6aa7b21d3d1ad8faec5c40cfa2ea760a5d19a036e8ae74a35b7ffa029c0aea2c"
+     ]
+    },
+    {
+     "id": "keep",
+     "q": {
+      "en": "What keeps it running? (full path of the program)",
+      "fr": "Qu'est-ce qui le fait tourner ? (chemin complet du programme)"
+     },
+     "answers_sha256": [
+      "5f00f1d8216df103a86052675777899df7534d5827c4fb753cbfb47c62990426"
+     ]
+    }
+   ],
+   "flag_sha256": "4edd286a8532b3d277dcc6811587e7de7af34a7baea44b5bc17f73b0fae0f451",
+   "archive": "labs/th-04.tar.gz",
+   "archive_sha256": "a9036d9766d1deae221f4c1d6ca082c2345a0604cc858d4cd6b9a9ef2c7d6d1f",
+   "size_kb": 22.8,
+   "case": {
+    "code": "case-3c93",
+    "title": {
+     "en": "Hunt week",
+     "fr": "Semaine de chasse"
+    },
+    "brief": {
+     "en": "A partner shared an intelligence note (intel.txt). Decide what to look for, search the collected data, answer the checkpoints, write hunt_report.md and the rule the README asks for: its completion code is the flag.",
+     "fr": "Un partenaire a partagé une note de renseignement (intel.txt). Décide quoi chercher, fouille les données collectées, réponds aux étapes, rédige hunt_report.md et la règle demandée par le README : son code de fin est le drapeau."
+    },
+    "domains": [
+     "threat-hunting",
+     "detection",
+     "networking",
+     "logs"
+    ],
+    "base_hints": {
+     "en": [
+      "Write the note's two behaviours as hypotheses you could test in the data you have.",
+      "One source shows which machine sends unusual queries; the other shows how something keeps running there.",
+      "TXT is also used legitimately (mail security records): your rule needs more than the query type."
+     ],
+     "fr": [
+      "Écris les deux comportements de la note comme des hypothèses testables avec tes données.",
+      "Une source montre quelle machine envoie des requêtes inhabituelles ; l'autre comment quelque chose continue d'y tourner.",
+      "TXT sert aussi légitimement (enregistrements de sécurité mail) : ta règle doit regarder plus que le type."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "intelligence-driven hunting",
+      "DNS tunnelling",
+      "scheduled persistence",
+      "hunt reporting"
+     ],
+     "fr": [
+      "chasse guidée par le renseignement",
+      "tunnel DNS",
+      "persistance planifiée",
+      "rapport de chasse"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Hypothesis per behaviour",
+      "Label length and query type as features",
+      "Handing a hunt over as a detection"
+     ],
+     "fr": [
+      "Une hypothèse par comportement",
+      "Longueur d'étiquette et type de requête comme caractéristiques",
+      "Transformer une chasse en détection"
+     ]
+    },
+    "alternatives": {
+     "en": "Entropy or length statistics per domain in a notebook; passive DNS; EDR queries for crontab changes.",
+     "fr": "Statistiques d'entropie ou de longueur par domaine ; DNS passif ; requêtes EDR sur les modifications de crontab."
+    },
+    "steps": {
+     "en": [
+      "Write hypotheses from the note",
+      "Find the machine and destination in one source, the persistence in the other",
+      "Report, then write a rule that ignores the legitimate look-alikes"
+     ],
+     "fr": [
+      "Écrire des hypothèses depuis la note",
+      "Trouver la machine et la destination dans une source, la persistance dans l'autre",
+      "Rendre compte, puis écrire une règle qui ignore les sosies légitimes"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "A known-bad file must be found by its fingerprint, despite misleading names",
+       "A password stored as a salted fast hash, chosen from a common list",
+       "One workstation keeps a scheduled program running that sends data out inside long encoded name lookups",
+       "Readable text stored inside the image file"
+      ],
+      "fr": [
+       "Un fichier connu mauvais se trouve par son empreinte, malgré des noms trompeurs",
+       "Un mot de passe stocké en empreinte rapide salée, choisi dans une liste courante",
+       "Un poste fait tourner un programme planifié qui envoie des données dans de longues résolutions de noms encodées",
+       "Du texte lisible stocké dans le fichier image"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Pivot from the user name to an identifier it uses, then to what that identifier signed",
+       "Turn each behaviour in the note into a testable hypothesis, test it on each source, rule out the benign look-alikes",
+       "Review each service's security settings in the configuration",
+       "Enumerate every route through memberships, admin rights and sessions, then find the relationship they all share"
+      ],
+      "fr": [
+       "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé",
+       "Transformer chaque comportement de la note en hypothèse testable, la tester sur chaque source, écarter les sosies bénins",
+       "Relire les réglages de sécurité de chaque service dans la configuration",
+       "Énumérer chaque route par appartenances, droits admin et sessions, puis trouver le lien commun"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "A file can carry text that the picture never shows",
+       "Viewers stop at the image's end; the extra bytes stay invisible",
+       "Intelligence says what to look for; only the data says where, and the benign cases decide how precise the rule must be",
+       "A name is a label; the first bytes say what a file is"
+      ],
+      "fr": [
+       "Un fichier peut porter du texte que l'image ne montre jamais",
+       "Les visionneuses s'arrêtent à la fin de l'image ; les octets en plus restent invisibles",
+       "Le renseignement dit quoi chercher ; seules les données disent où, et les cas bénins décident de la précision de la règle",
+       "Un nom est une étiquette ; les premiers octets disent ce qu'est un fichier"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "curl",
+       "python3",
+       "strings",
+       "unzip"
+      ],
+      "fr": [
+       "curl",
+       "python3",
+       "strings",
+       "unzip"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Find the machine and destination in one source, the persistence in the other → Report, then write a rule that ignores the legitimate look-alikes → Write hypotheses from the note",
+       "Write hypotheses from the note → Find the machine and destination in one source, the persistence in the other → Report, then write a rule that ignores the legitimate look-alikes",
+       "Write hypotheses from the note → Report, then write a rule that ignores the legitimate look-alikes → Find the machine and destination in one source, the persistence in the other",
+       "Find the machine and destination in one source, the persistence in the other → Write hypotheses from the note → Report, then write a rule that ignores the legitimate look-alikes"
+      ],
+      "fr": [
+       "Trouver la machine et la destination dans une source, la persistance dans l'autre → Rendre compte, puis écrire une règle qui ignore les sosies légitimes → Écrire des hypothèses depuis la note",
+       "Écrire des hypothèses depuis la note → Trouver la machine et la destination dans une source, la persistance dans l'autre → Rendre compte, puis écrire une règle qui ignore les sosies légitimes",
+       "Écrire des hypothèses depuis la note → Rendre compte, puis écrire une règle qui ignore les sosies légitimes → Trouver la machine et la destination dans une source, la persistance dans l'autre",
+       "Trouver la machine et la destination dans une source, la persistance dans l'autre → Écrire des hypothèses depuis la note → Rendre compte, puis écrire une règle qui ignore les sosies légitimes"
       ]
      },
      "answer": 1

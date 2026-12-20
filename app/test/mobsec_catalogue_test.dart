@@ -11,6 +11,15 @@ void main() {
   final evo = labs.where((l) => l.containsKey('domain')).toList();
   String h(String s) => sha256.convert(utf8.encode(s)).toString();
 
+  test('no two labs share a flag (a solve must never give away another lab)', () {
+    final seen = <String, String>{};
+    for (final l in labs) {
+      final h = l['flag_sha256'] as String;
+      expect(seen[h], isNull, reason: '${l['id']} has the same flag as ${seen[h]}');
+      seen[h] = l['id'] as String;
+    }
+  });
+
   test('four new families, two labs each, at more than one level', () {
     final byDomain = <String, List<String>>{};
     for (final l in evo.where((l) => const ['mobile', 'containers', 'malware', 'osint'].contains(l['domain']))) {

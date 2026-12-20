@@ -20,6 +20,7 @@ import shutil
 import tarfile
 
 import evolution_labs as ev
+import mixed_labs as mx
 import soc_labs as soc
 
 IDS = ("fnd-01", "mixf-01", "mixf-02", "mixf-03", "ad-01", "cloud-01", "cdef-01", "crt-01", "rt-01", "vr-01", "bx-01", "md-01")
@@ -90,7 +91,10 @@ def changed_site():
               ["Trois sources : les permissions du fichier, qui s'est connecté, ce qu'il a tapé.", "rw-rw-rw- vaut 666 : n'importe qui sur la machine peut l'écrire.", "La connexion de nuit et l'historique du même utilisateur disent qui ; celui de webadmin dit pourquoi c'était possible."]),
       solution=T("index.html is rw-rw-rw- (666): every account on the server can write it, unlike about.html (644). auth.log shows intern logging in with a password at 02:10, and intern's history shows the echo into index.html. webadmin made the file world-writable as a 'quick fix'. Root cause: excess permission (not a sophisticated attack); fix: 644 owned by the deploy account, and review why intern can log in to the web server at all.",
                  "index.html est rw-rw-rw- (666) : tous les comptes du serveur peuvent l'écrire, contrairement à about.html (644). auth.log montre intern connecté par mot de passe à 02:10, et son historique montre l'echo vers index.html. webadmin a rendu le fichier modifiable par tous en « correctif rapide ». Cause : une permission en trop (pas une attaque sophistiquée) ; correction : 644 pour le compte de déploiement, et se demander pourquoi intern peut se connecter au serveur web."),
-      flag="MOBSEC{intern-666}")
+      flag="MOBSEC{intern-666}", mixed=True,
+      stages=[mx.stage("mode", "What do the homepage's permissions allow? (octal mode)", "Que permettent les droits de la page d'accueil ? (mode octal)", ["666", "0666", "rw-rw-rw-"]),
+              mx.stage("who", "Which account changed it?", "Quel compte l'a modifiée ?", ["intern"]),
+              mx.stage("why", "Which account made that change possible?", "Quel compte a rendu ce changement possible ?", ["webadmin"])])
 
 
 def hosts_override():
@@ -119,7 +123,10 @@ def hosts_override():
               ["Le résolveur n'a jamais vu de requête pour le nom de la banque : la réponse venait d'ailleurs, en local.", "Avant de demander au DNS, Linux lit /etc/hosts.", "Un certificat non émis pour ce nom signifie que le serveur n'est pas la vraie banque."]),
       solution=T("app.log shows a connection to bank.example.invalid with a certificate not issued for that name, then the user continued and logged in. dns.log has no query for that name at all: the laptop never asked the resolver. /etc/hosts contains '203.0.113.66 bank.example.invalid', added on Saturday, which overrides DNS. The credentials went to 203.0.113.66. Lessons: an absent log entry is evidence too; a TLS warning on a known site means stop; remove the hosts entry, reset amina's password, and find out who edited /etc/hosts.",
                  "app.log montre une connexion à bank.example.invalid avec un certificat non émis pour ce nom, puis l'utilisateur a continué et s'est connecté. dns.log n'a aucune requête pour ce nom : la machine n'a jamais interrogé le résolveur. /etc/hosts contient « 203.0.113.66 bank.example.invalid », ajouté samedi, qui passe avant le DNS. Les identifiants sont partis vers 203.0.113.66. Leçons : une entrée absente est aussi une preuve ; un avertissement TLS sur un site connu veut dire stop ; retirer l'entrée, changer le mot de passe d'amina, chercher qui a modifié /etc/hosts."),
-      flag="MOBSEC{hosts_203.0.113.66}")
+      flag="MOBSEC{hosts_203.0.113.66}", mixed=True,
+      stages=[mx.stage("absent", "Which name never reached the company resolver?", "Quel nom n'a jamais atteint le résolveur de l'entreprise ?", ["bank.example.invalid"]),
+              mx.stage("file", "What answered instead? (file)", "Qu'est-ce qui a répondu à la place ? (fichier)", ["hosts", "/etc/hosts", "etc/hosts"]),
+              mx.stage("where", "Where did the login really go? (address)", "Où est vraiment allée la connexion ? (adresse)", ["203.0.113.66"])])
 
 
 def growing_backup():
@@ -148,7 +155,11 @@ def growing_backup():
                          "Compare le script à la copie du dépôt : qu'est-ce qui a été ajouté, et où envoie-t-il les données ?"]),
       solution=T("From 2026-12-07 every manifest contains three private SSH keys (/home/finance/.ssh, /home/hr/.ssh, /root/.ssh) that earlier days do not. diff backup.sh.git-HEAD backup.sh shows two unreviewed additions: the .ssh folders in the tar command, and an scp of each backup to sync@203.0.113.40. The 'growth' is the visible symptom of private keys being collected and copied off-site: configuration drift turned into data exfiltration. Response: stop the job, revoke and replace the keys, block the destination, find who changed the script (it is not in git).",
                  "Dès le 2026-12-07, chaque manifeste contient trois clés SSH privées (/home/finance/.ssh, /home/hr/.ssh, /root/.ssh) absentes avant. diff backup.sh.git-HEAD backup.sh montre deux ajouts non relus : les dossiers .ssh dans tar, et un scp de chaque sauvegarde vers sync@203.0.113.40. La « croissance » est le symptôme visible d'une collecte de clés privées copiées à l'extérieur : une dérive de configuration devenue exfiltration. Réponse : arrêter la tâche, révoquer et remplacer les clés, bloquer la destination, trouver qui a modifié le script (absent du dépôt)."),
-      flag="MOBSEC{2026-12-07_203.0.113.40}")
+      flag="MOBSEC{2026-12-07_203.0.113.40}", mixed=True,
+      stages=[mx.stage("when", "First day the saved files changed? (YYYY-MM-DD)", "Premier jour où les fichiers sauvés ont changé ? (AAAA-MM-JJ)", ["2026-12-07"]),
+              mx.stage("what", "What started being collected? (a kind of file)", "Qu'est-ce qui a commencé à être collecté ? (un type de fichier)",
+                       ["ssh keys", "private keys", "ssh private keys", ".ssh", "ssh", "keys", "id_ed25519", "clés ssh", "clés privées"]),
+              mx.stage("where", "Where do the copies go? (address)", "Où vont les copies ? (adresse)", ["203.0.113.40"])])
 
 
 # ------------------------------------------------------- specialization beginnings ----

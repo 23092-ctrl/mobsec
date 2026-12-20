@@ -67,8 +67,9 @@ def main():
     # A pristine copy of every lab, taken from what the app installed (reset between labs).
     # Per lab: a lab installed after the first run (new catalogue entries) gets its copy too.
     # Unguided cases live in /root/cases/<code> (labs/cases.py); their copy is keyed by that code.
+    # A copy is refreshed when its archive marker differs from the installed one (archive changed).
     proot("mkdir -p /root/.labs-pristine && for d in /root/labs/*/ /root/cases/*/; do [ -d $d ] || continue; n=$(basename $d); "
-          "[ -d /root/.labs-pristine/$n ] || cp -a $d /root/.labs-pristine/$n; done")
+          "cmp -s $d/.archive_sha256 /root/.labs-pristine/$n/.archive_sha256 || { rm -rf /root/.labs-pristine/$n; cp -a $d /root/.labs-pristine/$n; }; done")
     rows, ok = [], 0
     for lab in CAT:
         i = lab["id"]

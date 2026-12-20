@@ -38,8 +38,10 @@ void main() {
       for (final u in s.entry) {
         expect(path.byId, contains(u), reason: '${s.id} entry $u');
       }
-      final filled = s.stages.values.where((x) => x.implemented).length;
-      expect(s.status, filled == 5 ? 'implemented' : (filled > 0 ? 'partial' : 'planned'), reason: '${s.id}: status follows the content');
+      // Complete = a lesson that teaches the stage AND a practical activity.
+      final complete = s.stages.values.where((x) => x.complete).length;
+      final started = s.stages.values.where((x) => x.implemented).length;
+      expect(s.status, complete == 5 ? 'implemented' : (started > 0 ? 'partial' : 'planned'), reason: '${s.id}: status follows the content');
     }
   });
 
@@ -111,6 +113,29 @@ void main() {
     final e = Evidence(solvedAt: solveOne(['security-principles', 'linux-basics']), wrong: const {'ad-01': 1});
     expect(path.mastery(path.byId['ad-foundations']!, e, now), Mastery.practising);
     expect(path.ready(path.byId['ad-foundations']!, e, now), isFalse, reason: 'its entry needs permissions first');
+  });
+
+  test('stages open in order; an independent solve further on shows competence and opens up to it', () {
+    final ad = path.specializations.firstWhere((s) => s.id == 'active-directory');
+    final gateEv = {...solveOne(core), 'mixf-01': ago(1)};
+    expect(path.specStatus(ad, Evidence(solvedAt: gateEv), now).open, {'beginner'});
+    expect(path.specStatus(ad, Evidence(solvedAt: {...gateEv, 'ad-01': ago(1)}), now).open, {'beginner', 'developing'});
+    // An experienced learner solves the attack-path case directly, on their own.
+    final skip = Evidence(solvedAt: {...gateEv, 'ad-04': ago(1)}, cases: const {'ad-04': false},
+        reflections: const {'ad-04': {'problem': true, 'approach': true, 'tool': true, 'why': true, 'explain': true}});
+    expect(path.specStatus(ad, skip, now).open, containsAll(['beginner', 'developing', 'intermediate', 'advanced', 'professional']));
+    // The same flag without the post-solve questions is not independent: no skipping.
+    final guess = Evidence(solvedAt: {...gateEv, 'ad-04': ago(1)}, cases: const {'ad-04': false});
+    expect(path.specStatus(ad, guess, now).open, {'beginner'});
+  });
+
+  test('complete specializations really teach and practise every stage, with assistance decreasing', () {
+    for (final s in path.specializations.where((s) => s.status == 'implemented')) {
+      final modes = [for (final k in Specialization.stageIds) {for (final l in s.stages[k]!.labs) labs[l]!.mode}];
+      expect(modes.first, contains('guided'), reason: '${s.id}: guided start');
+      expect(modes.last.contains('unguided') || s.stages['professional']!.labs.any((l) => labs[l]!.simulation), isTrue, reason: '${s.id}: independent finish');
+    }
+    expect(path.specializations.where((s) => s.status == 'implemented').map((s) => s.id), containsAll(['active-directory', 'threat-hunting']));
   });
 
   test('specialization status: readiness, current stage, assisted vs independent', () {

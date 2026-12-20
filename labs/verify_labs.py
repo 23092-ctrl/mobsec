@@ -20,6 +20,15 @@ CAT = json.load(open(os.path.join(HERE, "..", "app", "assets", "mobsec", "labs.j
 
 # Each solver runs in the lab's files/ folder and prints something containing the flag.
 SOLVE = {
+    # Specialization batch 1 (labs/spec_labs.py).
+    "ad-02": "python3 -c \"\nimport json\nfor a in json.load(open('export/acl.json')):\n  if a['object']=='Domain Admins' and a['right']=='WriteMembers': print('MOBSEC{'+a['trustee']+'}')\"",
+    "ad-03": "python3 -c \"\nimport json\nE=[json.loads(l) for l in open('dc01_security.jsonl')]\nrc4={}\nfor e in E:\n  if e.get('encryption')=='RC4': rc4[e['account']]=rc4.get(e['account'],0)+1\nu=max(rc4,key=rc4.get)\nfails={}\nfor e in E:\n  if e['event_id']==4771: fails.setdefault(e['src_ip'],set()).add(e['account'])\nip=max(fails,key=lambda k:len(fails[k]))\nok=[e['account'] for e in E if e['event_id']==4768 and e['src_ip']==ip][0]\nprint('MOBSEC{'+u+'_'+ok+'}')\"",
+    "ad-04": "python3 -c \"\nimport csv\nE=list(csv.DictReader(open('graph/edges.csv')))\ndef nxt(n):\n  out=[]\n  for e in E:\n    if e['from']==n and e['relation'] in ('MemberOf','AdminTo'): out.append((e['to'],(e['from'],e['relation'],e['to'])))\n    if e['to']==n and e['relation']=='HasSession': out.append((e['from'],(e['from'],e['relation'],e['to'])))\n  return out\npaths=[]\ndef walk(n,used,seen):\n  if n=='Domain Admins': paths.append(used); return\n  for m,e in nxt(n):\n    if m not in seen: walk(m,used+[e],seen|{m})\nwalk('j.diallo',[],{'j.diallo'})\ncommon=set(paths[0]).intersection(*map(set,paths))\ncut=[e for e in common if e[0]!='j.diallo'][0]\nprint('MOBSEC{'+'_'.join(cut)+'}')\"",
+    "ad-05": "printf 'where group in Tier0-Servers, Domain Admins, Backup Operators\\nwhere actor_tier != tier0\\n' > /tmp/r6.txt; python3 mdetect.py check /tmp/r6.txt | grep -o 'MOBSEC{[^}]*}'",
+    "th-01": "h=$(awk -F, 'NR>1 && $4==\"NXDOMAIN\"{print $2}' dns.csv | sort | uniq -c | sort -n | tail -1 | awk '{print $2}'); echo \"MOBSEC{$h}\"",
+    "th-02": "p=$(tail -n +2 executions.csv | cut -d, -f2 | sort | uniq -c | awk '$1==1{print $2}' | grep -v -e /opt/profiler -e backup-tool); h=$(grep \",$p,\" executions.csv | cut -d, -f1); echo \"MOBSEC{${h}_$p}\"",
+    "th-03": "s=$(awk -F, 'NR>1 && $4==\"fail\"{k=$2\" \"$3; if(!(k in seen)){seen[k]=1; n[$2]++}} END{for(x in n) print n[x], x}' auth_week.csv | sort -n | tail -1 | cut -d' ' -f2); echo \"MOBSEC{$s}\"",
+    "th-04": "printf 'where qtype == TXT\\nwhere query matches ^[a-z0-9]{30,}\\\\.\\n' > /tmp/r7.txt; python3 mdetect.py check /tmp/r7.txt | grep -o 'MOBSEC{[^}]*}'",
     # Roadmap labs (labs/roadmap_labs.py): each derives its flag from the files.
     "fnd-01": "grep -n notes permissions.csv | grep -v -e patient -e doctor | cut -d: -f2 | tr , _ | sed 's/.*/MOBSEC{&}/'",
     "mixf-01": "u=$(grep -l index.html home/*/.bash_history | xargs grep -l echo | cut -d/ -f2); m=$(stat -c %a srv/www/index.html); echo \"MOBSEC{$u-$m}\"",

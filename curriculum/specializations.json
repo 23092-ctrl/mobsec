@@ -14,7 +14,7 @@
    "id": "web-api-pentest",
    "name": "Web application and API penetration testing",
    "side": "offensive",
-   "status": "implemented",
+   "status": "partial",
    "competencies": [
     "map an application and its API surface",
     "test authentication, sessions and access control",
@@ -78,7 +78,8 @@
       "web-03",
       "web-05"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": []
     },
     "developing": {
      "lessons": [
@@ -90,7 +91,8 @@
       "web-02",
       "web-04"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": []
     },
     "intermediate": {
      "lessons": [
@@ -103,21 +105,28 @@
       "web-10",
       "logs-02"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": []
     },
     "advanced": {
      "lessons": [],
      "labs": [
       "web-09"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "professional": {
      "lessons": [],
      "labs": [
       "adv-03"
      ],
-     "planned": "API engagement simulation: report graded on fields, fix verified by retest"
+     "planned": "API engagement simulation: report graded on fields, fix verified by retest",
+     "missing": [
+      "lesson"
+     ]
     }
    }
   },
@@ -186,31 +195,48 @@
       "l3-mobile"
      ],
      "labs": [],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "practice"
+     ]
     },
     "developing": {
      "lessons": [],
      "labs": [
       "mob-01"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "intermediate": {
      "lessons": [],
      "labs": [],
-     "planned": "dynamic testing of a purpose-built app on an emulator"
+     "planned": "dynamic testing of a purpose-built app on an emulator",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     },
     "advanced": {
      "lessons": [],
      "labs": [
       "mob-02"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "professional": {
      "lessons": [],
      "labs": [],
-     "planned": "full app assessment with remediation and verification"
+     "planned": "full app assessment with remediation and verification",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     }
    }
   },
@@ -279,7 +305,8 @@
      "labs": [
       "net-03"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": []
     },
     "developing": {
      "lessons": [
@@ -288,7 +315,8 @@
      "labs": [
       "net-04"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": []
     },
     "intermediate": {
      "lessons": [],
@@ -297,7 +325,10 @@
       "net-05",
       "prog-01"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "advanced": {
      "lessons": [],
@@ -305,12 +336,19 @@
       "net-01",
       "net-06"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "professional": {
      "lessons": [],
      "labs": [],
-     "planned": "multi-host assessment in an isolated lab network"
+     "planned": "multi-host assessment in an isolated lab network",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     }
    }
   },
@@ -378,7 +416,8 @@
       "linux-02",
       "linux-07"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": []
     },
     "developing": {
      "lessons": [
@@ -388,7 +427,8 @@
       "sys-01",
       "sys-04"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": []
     },
     "intermediate": {
      "lessons": [],
@@ -398,17 +438,28 @@
       "linux-08",
       "linux-09"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "advanced": {
      "lessons": [],
      "labs": [],
-     "planned": "Windows configuration and event exports with an unnamed weakness"
+     "planned": "Windows configuration and event exports with an unnamed weakness",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     },
     "professional": {
      "lessons": [],
      "labs": [],
-     "planned": "hardening assessment of a full system against a baseline"
+     "planned": "hardening assessment of a full system against a baseline",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     }
    }
   },
@@ -416,7 +467,7 @@
    "id": "active-directory",
    "name": "Active Directory security assessment",
    "side": "offensive",
-   "status": "partial",
+   "status": "implemented",
    "competencies": [
     "understand AD structure (domains, groups, ACLs, Kerberos)",
     "identify risky permissions and paths",
@@ -471,27 +522,48 @@
      "labs": [
       "ad-01"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": []
     },
     "developing": {
-     "lessons": [],
-     "labs": [],
-     "planned": "ACL and delegation review on a larger export"
+     "lessons": [
+      "l4-ad-acl"
+     ],
+     "labs": [
+      "ad-02"
+     ],
+     "planned": "",
+     "missing": []
     },
     "intermediate": {
-     "lessons": [],
-     "labs": [],
-     "planned": "Kerberos and authentication events in synthetic logs"
+     "lessons": [
+      "l4-ad-auth"
+     ],
+     "labs": [
+      "ad-03"
+     ],
+     "planned": "",
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
-     "labs": [],
-     "planned": "unguided attack-path case on a directory export"
+     "lessons": [
+      "l5-ad-paths"
+     ],
+     "labs": [
+      "ad-04"
+     ],
+     "planned": "",
+     "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "tiering remediation plan, then practice in an isolated Windows lab"
+     "lessons": [
+      "l5-ad-defense"
+     ],
+     "labs": [
+      "ad-05"
+     ],
+     "planned": "practice on a live domain needs an isolated Windows lab",
+     "missing": []
     }
    }
   },
@@ -556,27 +628,44 @@
      "labs": [
       "cloud-01"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": []
     },
     "developing": {
      "lessons": [],
      "labs": [],
-     "planned": "identity policies: effective permissions of a role"
+     "planned": "identity policies: effective permissions of a role",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     },
     "intermediate": {
      "lessons": [],
      "labs": [],
-     "planned": "network exposure and metadata services in simulated configs"
+     "planned": "network exposure and metadata services in simulated configs",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     },
     "advanced": {
      "lessons": [],
      "labs": [],
-     "planned": "unguided simulated account review"
+     "planned": "unguided simulated account review",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     },
     "professional": {
      "lessons": [],
      "labs": [],
-     "planned": "cloud audit findings with remediation, checked by re-evaluating the policies"
+     "planned": "cloud audit findings with remediation, checked by re-evaluating the policies",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     }
    }
   },
@@ -642,31 +731,48 @@
       "l4-containers"
      ],
      "labs": [],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "practice"
+     ]
     },
     "developing": {
      "lessons": [],
      "labs": [
       "cont-01"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "intermediate": {
      "lessons": [],
      "labs": [],
-     "planned": "Kubernetes manifests and RBAC review"
+     "planned": "Kubernetes manifests and RBAC review",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     },
     "advanced": {
      "lessons": [],
      "labs": [
       "cont-02"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "professional": {
      "lessons": [],
      "labs": [],
-     "planned": "cluster review with policies validated against test manifests"
+     "planned": "cluster review with policies validated against test manifests",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     }
    }
   },
@@ -728,27 +834,44 @@
      "labs": [
       "rt-01"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": []
     },
     "developing": {
      "lessons": [],
      "labs": [],
-     "planned": "writing rules of engagement for a fictional company"
+     "planned": "writing rules of engagement for a fictional company",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     },
     "intermediate": {
      "lessons": [],
      "labs": [],
-     "planned": "planning a campaign mapped to ATT&CK, reviewed against detections"
+     "planned": "planning a campaign mapped to ATT&CK, reviewed against detections",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     },
     "advanced": {
      "lessons": [],
      "labs": [],
-     "planned": "tabletop exercise with defender questions"
+     "planned": "tabletop exercise with defender questions",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     },
     "professional": {
      "lessons": [],
      "labs": [],
-     "planned": "execution only in an isolated lab, with a defender-facing report"
+     "planned": "execution only in an isolated lab, with a defender-facing report",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     }
    }
   },
@@ -811,27 +934,44 @@
      "labs": [
       "vr-01"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": []
     },
     "developing": {
      "lessons": [],
      "labs": [],
-     "planned": "severity scoring of several patches"
+     "planned": "severity scoring of several patches",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     },
     "intermediate": {
      "lessons": [],
      "labs": [],
-     "planned": "finding the same bug pattern in sibling functions"
+     "planned": "finding the same bug pattern in sibling functions",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     },
     "advanced": {
      "lessons": [],
      "labs": [],
-     "planned": "unguided patch whose bug class is not named"
+     "planned": "unguided patch whose bug class is not named",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     },
     "professional": {
      "lessons": [],
      "labs": [],
-     "planned": "written root-cause analysis and advisory"
+     "planned": "written root-cause analysis and advisory",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     }
    }
   },
@@ -889,27 +1029,44 @@
      "labs": [
       "bx-01"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": []
     },
     "developing": {
      "lessons": [],
      "labs": [],
-     "planned": "stack layout exercises on diagrams"
+     "planned": "stack layout exercises on diagrams",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     },
     "intermediate": {
      "lessons": [],
      "labs": [],
-     "planned": "purpose-built programs in an isolated VM with a debugger"
+     "planned": "purpose-built programs in an isolated VM with a debugger",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     },
     "advanced": {
      "lessons": [],
      "labs": [],
-     "planned": "mitigation bypass concepts, isolated VM"
+     "planned": "mitigation bypass concepts, isolated VM",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     },
     "professional": {
      "lessons": [],
      "labs": [],
-     "planned": "bug report with mitigation analysis"
+     "planned": "bug report with mitigation analysis",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     }
    }
   },
@@ -917,7 +1074,7 @@
    "id": "soc-analyst",
    "name": "SOC analyst training",
    "side": "defensive",
-   "status": "implemented",
+   "status": "partial",
    "competencies": [
     "alert triage with context",
     "log interpretation",
@@ -985,7 +1142,8 @@
      "labs": [
       "logs-01"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": []
     },
     "developing": {
      "lessons": [],
@@ -993,7 +1151,10 @@
       "soc-02",
       "logs-03"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "intermediate": {
      "lessons": [
@@ -1003,21 +1164,28 @@
       "soc-03",
       "soc-01"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": []
     },
     "advanced": {
      "lessons": [],
      "labs": [
       "soc-04"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "professional": {
      "lessons": [],
      "labs": [
       "sim-01"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     }
    }
   },
@@ -1083,7 +1251,8 @@
      "labs": [
       "logs-01"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": []
     },
     "developing": {
      "lessons": [
@@ -1093,26 +1262,37 @@
       "logs-03",
       "logs-02"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": []
     },
     "intermediate": {
      "lessons": [],
      "labs": [
       "soc-03"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "advanced": {
      "lessons": [],
      "labs": [
       "mix-02"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "professional": {
      "lessons": [],
      "labs": [],
-     "planned": "queries in a real SIEM query language on a larger dataset"
+     "planned": "queries in a real SIEM query language on a larger dataset",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     }
    }
   },
@@ -1120,7 +1300,7 @@
    "id": "threat-hunting",
    "name": "Threat hunting",
    "side": "defensive",
-   "status": "partial",
+   "status": "implemented",
    "competencies": [
     "form hypotheses",
     "baseline and stack rare values",
@@ -1169,32 +1349,53 @@
    "stages": {
     "beginner": {
      "lessons": [
-      "l2-approach"
+      "l3-hunting"
      ],
-     "labs": [],
-     "planned": "a lesson on hypothesis-driven hunting"
+     "labs": [
+      "th-01"
+     ],
+     "planned": "",
+     "missing": []
     },
     "developing": {
-     "lessons": [],
-     "labs": [],
-     "planned": "guided hunt with a stated hypothesis"
+     "lessons": [
+      "l4-hunting-stacking"
+     ],
+     "labs": [
+      "th-02"
+     ],
+     "planned": "",
+     "missing": []
     },
     "intermediate": {
-     "lessons": [],
-     "labs": [],
-     "planned": "prevalence and interval analysis on DNS data"
+     "lessons": [
+      "l4-hunting-timing"
+     ],
+     "labs": [
+      "th-03"
+     ],
+     "planned": "",
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
+     "lessons": [
+      "l5-hunting-repeatable"
+     ],
      "labs": [
       "det-03"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "hunt report turned into a detection"
+     "lessons": [
+      "l5-hunt-report"
+     ],
+     "labs": [
+      "th-04"
+     ],
+     "planned": "",
+     "missing": []
     }
    }
   },
@@ -1202,7 +1403,7 @@
    "id": "detection-engineering",
    "name": "Detection engineering",
    "side": "defensive",
-   "status": "implemented",
+   "status": "partial",
    "competencies": [
     "write behaviour-based rules",
     "thresholds and correlation",
@@ -1264,14 +1465,18 @@
      "labs": [
       "det-01"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": []
     },
     "developing": {
      "lessons": [],
      "labs": [
       "det-02"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "intermediate": {
      "lessons": [
@@ -1282,21 +1487,28 @@
       "cdef-01",
       "crt-01"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": []
     },
     "advanced": {
      "lessons": [],
      "labs": [
       "det-03"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "professional": {
      "lessons": [],
      "labs": [
       "sim-01"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     }
    }
   },
@@ -1362,33 +1574,49 @@
       "l4-malware-triage"
      ],
      "labs": [],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "practice"
+     ]
     },
     "developing": {
      "lessons": [],
      "labs": [
       "mal-01"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "intermediate": {
      "lessons": [],
      "labs": [],
-     "planned": "behaviour report from a synthetic sandbox run"
+     "planned": "behaviour report from a synthetic sandbox run",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     },
     "advanced": {
      "lessons": [],
      "labs": [
       "mal-02"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "professional": {
      "lessons": [],
      "labs": [
       "mix-01"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     }
    }
   },
@@ -1448,7 +1676,10 @@
       "l2-ciphers"
      ],
      "labs": [],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "practice"
+     ]
     },
     "developing": {
      "lessons": [],
@@ -1456,12 +1687,19 @@
       "crypto-03",
       "crypto-04"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "intermediate": {
      "lessons": [],
      "labs": [],
-     "planned": "bytecode reading exercises"
+     "planned": "bytecode reading exercises",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     },
     "advanced": {
      "lessons": [],
@@ -1469,12 +1707,19 @@
       "adv-01",
       "adv-02"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "professional": {
      "lessons": [],
      "labs": [],
-     "planned": "native binary analysis in an isolated lab"
+     "planned": "native binary analysis in an isolated lab",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     }
    }
   },
@@ -1482,7 +1727,7 @@
    "id": "advanced-forensics",
    "name": "Advanced digital forensics",
    "side": "defensive",
-   "status": "implemented",
+   "status": "partial",
    "competencies": [
     "file signatures and carving",
     "metadata",
@@ -1540,14 +1785,18 @@
      "labs": [
       "linux-05"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": []
     },
     "developing": {
      "lessons": [],
      "labs": [
       "forensics-03"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "intermediate": {
      "lessons": [
@@ -1556,7 +1805,8 @@
      "labs": [
       "osint-01"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": []
     },
     "advanced": {
      "lessons": [],
@@ -1565,14 +1815,20 @@
       "forensics-02",
       "forensics-04"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "professional": {
      "lessons": [],
      "labs": [
       "mix-02"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     }
    }
   },
@@ -1630,27 +1886,44 @@
      "labs": [
       "md-01"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": []
     },
     "developing": {
      "lessons": [],
      "labs": [],
-     "planned": "filesystem timeline from synthetic MAC times"
+     "planned": "filesystem timeline from synthetic MAC times",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     },
     "intermediate": {
      "lessons": [],
      "labs": [],
-     "planned": "small synthetic disk image"
+     "planned": "small synthetic disk image",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     },
     "advanced": {
      "lessons": [],
      "labs": [],
-     "planned": "memory and disk evidence joined to logs"
+     "planned": "memory and disk evidence joined to logs",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     },
     "professional": {
      "lessons": [],
      "labs": [],
-     "planned": "full images in an isolated analysis lab"
+     "planned": "full images in an isolated analysis lab",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     }
    }
   },
@@ -1658,7 +1931,7 @@
    "id": "incident-response",
    "name": "Incident response and recovery",
    "side": "defensive",
-   "status": "implemented",
+   "status": "partial",
    "competencies": [
     "classify and scope",
     "contain, eradicate, recover",
@@ -1711,21 +1984,30 @@
       "l4-ir"
      ],
      "labs": [],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "practice"
+     ]
     },
     "developing": {
      "lessons": [],
      "labs": [
       "soc-01"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "intermediate": {
      "lessons": [],
      "labs": [
       "soc-03"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "advanced": {
      "lessons": [],
@@ -1733,14 +2015,20 @@
       "soc-04",
       "mixf-03"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "professional": {
      "lessons": [],
      "labs": [
       "sim-01"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     }
    }
   },
@@ -1799,29 +2087,47 @@
       "l4-cloud-defense"
      ],
      "labs": [],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "practice"
+     ]
     },
     "developing": {
      "lessons": [],
      "labs": [
       "cdef-01"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "intermediate": {
      "lessons": [],
      "labs": [],
-     "planned": "identity misuse in simulated audit logs"
+     "planned": "identity misuse in simulated audit logs",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     },
     "advanced": {
      "lessons": [],
      "labs": [],
-     "planned": "unguided cloud audit case"
+     "planned": "unguided cloud audit case",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     },
     "professional": {
      "lessons": [],
      "labs": [],
-     "planned": "misconfiguration remediation and monitoring (purple)"
+     "planned": "misconfiguration remediation and monitoring (purple)",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     }
    }
   },
@@ -1882,29 +2188,47 @@
       "l4-container-runtime"
      ],
      "labs": [],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "practice"
+     ]
     },
     "developing": {
      "lessons": [],
      "labs": [
       "crt-01"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "intermediate": {
      "lessons": [],
      "labs": [],
-     "planned": "network and file events from containers"
+     "planned": "network and file events from containers",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     },
     "advanced": {
      "lessons": [],
      "labs": [],
-     "planned": "unguided runtime anomaly case"
+     "planned": "unguided runtime anomaly case",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     },
     "professional": {
      "lessons": [],
      "labs": [],
-     "planned": "runtime policy evaluated on held-out events"
+     "planned": "runtime policy evaluated on held-out events",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     }
    }
   },
@@ -1969,33 +2293,47 @@
      "labs": [
       "crypto-02"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": []
     },
     "developing": {
      "lessons": [],
      "labs": [],
-     "planned": "IOC types, confidence and decay"
+     "planned": "IOC types, confidence and decay",
+     "missing": [
+      "lesson",
+      "practice"
+     ]
     },
     "intermediate": {
      "lessons": [],
      "labs": [
       "soc-02"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "advanced": {
      "lessons": [],
      "labs": [
       "mal-02"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "professional": {
      "lessons": [],
      "labs": [
       "mix-01"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     }
    }
   },
@@ -2003,7 +2341,7 @@
    "id": "monitoring-triage",
    "name": "Security monitoring and alert triage",
    "side": "defensive",
-   "status": "implemented",
+   "status": "partial",
    "competencies": [
     "alert triage",
     "false-positive reasoning",
@@ -2053,35 +2391,50 @@
       "l3-soc"
      ],
      "labs": [],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "practice"
+     ]
     },
     "developing": {
      "lessons": [],
      "labs": [
       "soc-02"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "intermediate": {
      "lessons": [],
      "labs": [
       "soc-03"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "advanced": {
      "lessons": [],
      "labs": [
       "soc-04"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     },
     "professional": {
      "lessons": [],
      "labs": [
       "sim-01"
      ],
-     "planned": ""
+     "planned": "",
+     "missing": [
+      "lesson"
+     ]
     }
    }
   }

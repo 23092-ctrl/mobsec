@@ -1,0 +1,12 @@
+app        n=  2 mean=  0.0 ms max=  0.0 ms
+checker    n=  3 mean=  0.0 ms max=  0.0 ms
+diagnosis  n= 11 mean=  0.0 ms max=  0.0 ms
+guard      n=  2 mean=  0.0 ms max=  0.0 ms
+integrity  n= 22 mean=  0.0 ms max=  0.0 ms
+lesson     n= 53 mean=  6.5 ms max= 29.0 ms
+memory     n=  9 mean=  0.0 ms max=  0.0 ms
+progress   n= 19 mean=  0.8 ms max=  9.0 ms
+reasoning  n= 27 mean=  2.7 ms max=  8.0 ms
+reference  n= 17 mean=  6.9 ms max= 17.0 ms
+tutor      n= 19 mean=  0.0 ms max=  0.0 ms
+uncertain  n=  8 mean=  1.8 ms max= 10.0 ms

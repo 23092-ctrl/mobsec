@@ -1,0 +1,13 @@
+concise/en           accepted 0/7
+concise/fr           accepted 0/7
+connect/en           accepted 0/3
+connect/fr           accepted 0/3
+explain_term/en      accepted 0/7
+explain_term/fr      accepted 0/7
+rephrase/en          accepted 0/7
+rephrase/fr          accepted 0/7
+simplify/en          accepted 0/7
+simplify/fr          accepted 0/7
+summarize/en         accepted 0/10
+summarize/fr         accepted 0/10
+total                accepted 0/82

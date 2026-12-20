@@ -1,0 +1,18 @@
+# id	category	question
+D-R1	retrieval	Qu est-ce que le carving en investigation ?
+D-R2	retrieval	What is stacking in threat hunting?
+D-R3	retrieval	How do I check that every log source is sending data?
+D-H1	sha256sum	Why does comparing sha256sum outputs prove a file was not modified?
+D-R4	retrieval	What is quantum key distribution?
+D-R5	retrieval	What is a timeline?
+D-M1	memory	What is a stack canary?
+D-M2	memory	Explain that again.
+D-M3	memory	What is ASLR?
+D-M4	memory	How does this relate to what we discussed earlier?
+D-Q1	reasoning	base64 encrypts the data, so it is safe?
+D-M5	memory	What was my mistake?
+D-Q2	reasoning	I think the login succeeded because the log only shows failed passwords.
+D-M6	memory	Am I improving?
+D-M7	memory	What do you remember about me?
+D-M8	memory	Forget our conversation.
+D-M9	memory	What do you remember about me?

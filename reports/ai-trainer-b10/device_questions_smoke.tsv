@@ -1,0 +1,6 @@
+# id	category	question
+S-1	memory	Forget our conversation.
+S-2	retrieval	What is stacking in threat hunting?
+S-3	sha256sum	Is sha256sum installed?
+S-4	reasoning	I think the login succeeded because the log only shows failed passwords.
+S-5	memory	What do you remember about me?

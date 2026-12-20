@@ -1,0 +1,11 @@
+all              n=113 top1= 75.2% top3= 88.5% no_result=  8.0% wrong_or_unwanted= 16.8% final_ok= 81.4% mean_latency=4981us
+kind:abbrev      n= 13 top1= 92.3% top3=100.0% no_result=  0.0% wrong_or_unwanted=  7.7% final_ok= 92.3% mean_latency=5877us
+kind:ambiguous   n=  4 top1= 50.0% top3= 50.0% no_result= 25.0% wrong_or_unwanted= 25.0% final_ok= 75.0% mean_latency=9918us
+kind:direct      n= 11 top1= 81.8% top3=100.0% no_result=  0.0% wrong_or_unwanted= 18.2% final_ok= 81.8% mean_latency=4788us
+kind:fr          n= 24 top1= 79.2% top3=100.0% no_result=  0.0% wrong_or_unwanted= 20.8% final_ok= 79.2% mean_latency=3902us
+kind:fr-mixed    n=  3 top1=100.0% top3=100.0% no_result=  0.0% wrong_or_unwanted=  0.0% final_ok=100.0% mean_latency=6673us
+kind:missing     n=  6 top1=  0.0% top3=  0.0% no_result= 83.3% wrong_or_unwanted= 16.7% final_ok=100.0% mean_latency=493us
+kind:multiword   n=  4 top1=100.0% top3=100.0% no_result=  0.0% wrong_or_unwanted=  0.0% final_ok=100.0% mean_latency=5357us
+kind:paraphrase  n= 48 top1= 75.0% top3= 89.6% no_result=  6.2% wrong_or_unwanted= 18.8% final_ok= 75.0% mean_latency=5335us
+lang:en          n= 84 top1= 75.0% top3= 86.9% no_result=  8.3% wrong_or_unwanted= 16.7% final_ok= 82.1% mean_latency=5342us
+lang:fr          n= 29 top1= 75.9% top3= 93.1% no_result=  6.9% wrong_or_unwanted= 17.2% final_ok= 79.3% mean_latency=3935us

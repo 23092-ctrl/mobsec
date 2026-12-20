@@ -1,0 +1,10 @@
+## Batch 9 code
+all n=113 top1=60.2% top3=68.0% precision=75.9% recall=60.2% wrong_neighbour=24.1% no_answer=23.3% missing_abstained=5/6 final_ok=60.2% mean_latency=0.53ms
+en  n= 84 top1=60.5% top3=71.1% precision=73.4% recall=60.5% wrong_neighbour=26.6% no_answer=21.1% missing_abstained=4/5 final_ok=60.7% mean_latency=0.50ms
+fr  n= 29 top1=59.3% top3=59.3% precision=84.2% recall=59.3% wrong_neighbour=15.8% no_answer=29.6% missing_abstained=1/1 final_ok=58.6% mean_latency=0.63ms
+per specialization (correct/total): active-directory=2/4 advanced-forensics=2/5 binary-exploitation=4/6 cloud-defense=3/4 cloud-pentest=3/4 container-k8s=3/4 container-runtime=3/5 detection-engineering=2/5 incident-response=3/4 malware-analysis=4/4 memory-disk-forensics=3/5 mobile-app-testing=4/4 monitoring-triage=2/4 network-infra-pentest=3/4 red-team=3/4 reverse-engineering=4/4 siem-log-analysis=1/4 soc-analyst=3/4 system-assessment=1/4 threat-hunting=0/4 threat-intel=6/9 vuln-research=2/4 web-api-pentest=1/4
+## Batch 10 code
+all n=113 top1=80.6% top3=95.1% precision=83.2% recall=80.6% wrong_neighbour=16.8% no_answer=2.9% missing_abstained=6/6 final_ok=81.4% mean_latency=4.12ms
+en  n= 84 top1=80.3% top3=93.4% precision=83.8% recall=80.3% wrong_neighbour=16.2% no_answer=3.9% missing_abstained=5/5 final_ok=82.1% mean_latency=4.39ms
+fr  n= 29 top1=81.5% top3=100.0% precision=81.5% recall=81.5% wrong_neighbour=18.5% no_answer=0.0% missing_abstained=1/1 final_ok=79.3% mean_latency=3.35ms
+per specialization (correct/total): active-directory=2/4 advanced-forensics=3/5 binary-exploitation=6/6 cloud-defense=3/4 cloud-pentest=2/4 container-k8s=4/4 container-runtime=5/5 detection-engineering=5/5 incident-response=3/4 malware-analysis=2/4 memory-disk-forensics=5/5 mobile-app-testing=4/4 monitoring-triage=3/4 network-infra-pentest=3/4 red-team=4/4 reverse-engineering=4/4 siem-log-analysis=4/4 soc-analyst=4/4 system-assessment=2/4 threat-hunting=3/4 threat-intel=6/9 vuln-research=3/4 web-api-pentest=3/4

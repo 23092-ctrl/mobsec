@@ -1530,6 +1530,70 @@
    "size_kb": 0.8
   },
   {
+   "id": "cr-01",
+   "title": {
+    "en": "What is inside an image?",
+    "fr": "Qu'y a-t-il dans une image ?"
+   },
+   "mode": "guided",
+   "level": 3,
+   "skills": [
+    "containers"
+   ],
+   "tools": [
+    "jq"
+   ],
+   "minutes": 12,
+   "domain": "container-runtime",
+   "env": "static",
+   "concepts": [
+    "oci_layout",
+    "content_addressing",
+    "image_config",
+    "layers"
+   ],
+   "objective": {
+    "en": "Follow an image from its index to its manifest, configuration and layers, and check each blob against its digest.",
+    "fr": "Suis une image de son index à son manifeste, sa configuration et ses couches, et vérifie chaque blob face à son empreinte."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/cr-01/files/image && jq . index.json: which manifest does the tag point to?",
+     "jq . blobs/sha256/<manifest digest>: the config and the three layers",
+     "jq .config,.history blobs/sha256/<config digest>: which user runs it, what starts?",
+     "cd blobs/sha256 && sha256sum *: compare each result with the file's name",
+     "tar tzf the mismatching layer: what was added?"
+    ],
+    "fr": [
+     "cd /root/labs/cr-01/files/image && jq . index.json : vers quel manifeste pointe l'étiquette ?",
+     "jq . blobs/sha256/<empreinte du manifeste> : la config et les trois couches",
+     "jq .config,.history blobs/sha256/<empreinte de la config> : quel utilisateur, quel démarrage ?",
+     "cd blobs/sha256 && sha256sum * : compare chaque résultat au nom du fichier",
+     "tar tzf la couche discordante : qu'a-t-on ajouté ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Digests are written sha256:<hex>; the blob file name is the <hex> part.",
+     "An empty User in the config means the process runs as root.",
+     "The mismatch is one of the layers, not the manifest or the config."
+    ],
+    "fr": [
+     "Les empreintes s'écrivent sha256:<hex> ; le nom du blob est la partie <hex>.",
+     "Un User vide dans la config veut dire que le processus tourne en root.",
+     "La discordance est une des couches, ni le manifeste ni la config."
+    ]
+   },
+   "solution": {
+    "en": "index.json tags invoice-api:1.4 to one manifest; the manifest lists a config and three gzip layers by digest. The config runs /app/start.sh as root (User is empty) and exposes 8080; history says layer 2 is COPY app/. Hashing every blob shows that the second layer's content no longer matches its name: it contains an extra app/.sync.sh that the build never added. Content addressing makes tampering visible; a runtime or registry that verifies digests would refuse this blob. The fix: pull by digest from a trusted registry, verify signatures, and set a non-root User.",
+    "fr": "index.json associe invoice-api:1.4 à un manifeste ; il liste une config et trois couches gzip par empreinte. La config lance /app/start.sh en root (User vide) et expose 8080 ; l'historique dit que la couche 2 est COPY app/. Le calcul des empreintes montre que la deuxième couche ne correspond plus à son nom : elle contient un app/.sync.sh que le build n'a jamais ajouté. L'adressage par contenu rend la falsification visible ; un runtime qui vérifie les empreintes refuserait ce blob."
+   },
+   "flag_sha256": "5eb176b9353752acec6f7ce731f3f15874cdaa80f0355ba0046d04b84244b7e2",
+   "archive": "labs/cr-01.tar.gz",
+   "archive_sha256": "b67829dffdb8e43c4db87f9b7ee46213696688970e6adafc125470bd70cebe6e",
+   "size_kb": 2.2
+  },
+  {
    "id": "fd-01",
    "title": {
     "en": "Times on a filesystem",
@@ -2667,6 +2731,70 @@
    "size_kb": 1.1
   },
   {
+   "id": "cr-02",
+   "title": {
+    "en": "Where does isolation stop?",
+    "fr": "Où s'arrête l'isolation ?"
+   },
+   "mode": "semi-guided",
+   "level": 4,
+   "skills": [
+    "containers",
+    "linux"
+   ],
+   "tools": [
+    "jq",
+    "python3"
+   ],
+   "minutes": 20,
+   "domain": "container-runtime",
+   "env": "synthetic",
+   "concepts": [
+    "namespaces",
+    "capabilities",
+    "cgroups",
+    "mounts"
+   ],
+   "objective": {
+    "en": "Read namespaces, capabilities, mounts and resource limits from runtime state and decide what each workload can reach.",
+    "fr": "Lis namespaces, capacités, montages et limites depuis l'état d'exécution et décide ce que chaque charge peut atteindre."
+   },
+   "steps": {
+    "en": [
+     "For each workload: jq -c '[.linux.namespaces[].type]' state/<name>/config.json: which namespace is missing?",
+     "Decode CapEff: python3 -c 'v=0x<CapEff>; print([i for i in range(41) if v>>i&1])' and look the bits up in cap_bits.txt",
+     "Which extra capability lets a process read another process's memory, and which workload has it?",
+     "Does that workload share the host's process namespace?"
+    ],
+    "fr": [
+     "Pour chaque charge : jq -c '[.linux.namespaces[].type]' state/<nom>/config.json : quel namespace manque ?",
+     "Décode CapEff : python3 -c 'v=0x<CapEff>; print([i for i in range(41) if v>>i&1])' et cherche les bits dans cap_bits.txt",
+     "Quelle capacité en plus permet de lire la mémoire d'un autre processus, et quelle charge l'a ?",
+     "Cette charge partage-t-elle l'espace de processus de l'hôte ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Compare each CapEff with the default set: a8 04 25 fb.",
+     "Reading another process's memory needs ptrace rights over it.",
+     "A capability only matters for the processes the workload can see: check the pid namespace."
+    ],
+    "fr": [
+     "Compare chaque CapEff à l'ensemble par défaut : a8 04 25 fb.",
+     "Lire la mémoire d'un autre processus demande des droits ptrace sur lui.",
+     "Une capacité ne compte que pour les processus visibles : vérifie le namespace pid."
+    ]
+   },
+   "solution": {
+    "en": "metrics-agent has no pid namespace (it sees every host process) and its CapEff adds bit 19, cap_sys_ptrace, to the default set: together they let it attach to and read host processes. net-debug adds cap_net_admin but keeps its own network namespace (it can only reconfigure its own network). log-shipper shares the host network and has no pids limit (a resource risk) but no extra capability. payments-api runs as uid 0 without no_new_privs (worth fixing) yet stays isolated. web-frontend drops net_raw and runs as uid 1000: the best of the five. Isolation is the sum of namespaces, capabilities, mounts and limits, never one setting alone.",
+    "fr": "metrics-agent n'a pas de namespace pid (il voit tous les processus de l'hôte) et son CapEff ajoute le bit 19, cap_sys_ptrace : ensemble, ils lui permettent de lire les processus de l'hôte. net-debug ajoute cap_net_admin mais garde son propre réseau. log-shipper partage le réseau de l'hôte et n'a pas de limite de pids, sans capacité en plus. payments-api tourne en uid 0 sans no_new_privs mais reste isolé. L'isolation est la somme des namespaces, capacités, montages et limites."
+   },
+   "flag_sha256": "36e61b8d97b56435a4874d15ff550100960ecd622ca4b6465f6f37c05b19776f",
+   "archive": "labs/cr-02.tar.gz",
+   "archive_sha256": "295518aa4256ee46a82e25e352ad12fbe1bd1695e5cd2eac1a16e0533feae4b3",
+   "size_kb": 1.4
+  },
+  {
    "id": "det-01",
    "title": {
     "en": "Your first detection rule",
@@ -2944,6 +3072,69 @@
    "size_kb": 0.7
   },
   {
+   "id": "mt-01",
+   "title": {
+    "en": "The overnight queue",
+    "fr": "La file de la nuit"
+   },
+   "mode": "semi-guided",
+   "level": 4,
+   "skills": [
+    "soc",
+    "logs"
+   ],
+   "tools": [
+    "jq"
+   ],
+   "minutes": 20,
+   "domain": "soc",
+   "env": "synthetic",
+   "concepts": [
+    "enrichment",
+    "deduplication",
+    "prioritisation",
+    "escalation_criteria"
+   ],
+   "objective": {
+    "en": "Enrich, deduplicate and prioritise a queue of alerts with asset, identity, intelligence and change context.",
+    "fr": "Enrichis, dédoublonne et priorise une file d'alertes avec le contexte des actifs, des identités, du renseignement et des changements."
+   },
+   "steps": {
+    "en": [
+     "jq -r '[.rule,.host,.user] | @tsv' queue.jsonl | sort | uniq -c | sort -rn: what is noise, what is rare?",
+     "Merge repeats (same rule, host, user within 5 minutes)",
+     "For each item: does assets, users, intel or changes explain it?",
+     "Apply the escalation rule to what remains"
+    ],
+    "fr": [
+     "jq -r '[.rule,.host,.user] | @tsv' queue.jsonl | sort | uniq -c | sort -rn : qu'est-ce qui est du bruit, qu'est-ce qui est rare ?",
+     "Fusionne les répétitions (même règle, machine, utilisateur en 5 minutes)",
+     "Pour chaque élément : actifs, utilisateurs, renseignement ou changements l'expliquent-ils ?",
+     "Applique la règle d'escalade à ce qui reste"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Volume is not priority: the loudest rules here are explained.",
+     "An approved change covers the activity it describes, on its host and in its window: nothing else.",
+     "An indicator's status matters as much as its presence."
+    ],
+    "fr": [
+     "Le volume n'est pas la priorité : les règles les plus bruyantes sont expliquées.",
+     "Un changement approuvé couvre l'activité qu'il décrit, sur sa machine et dans sa fenêtre : rien d'autre.",
+     "Le statut d'un indicateur compte autant que sa présence."
+    ]
+   },
+   "solution": {
+    "en": "Noise first: the port scans come from SCAN-01, the scheduled scanner; the mass file reads are the backup job inside CHG-884; mei's failed-then-successful logins on low workstations are routine. ines is on call, so her 01:12 login is expected. farah is on leave, yet DB-01 (critical) sees her login at 02:40 and again at 02:41: one item, escalate. lucas's metrics-exporter on APP-03 is CHG-881; his 'updsvc' on FS-02 (high) at 03:20 and 03:22 has no change: one item, escalate. 198.51.100.4 is expired and benign. 203.0.113.99 is active: from WS-40 (low, staff) it is a tier-1 ticket; from SRV-PAY-01 (critical, service account) at 06:02 and 06:03: one item, escalate. Three escalations out of the whole night.",
+    "fr": "Le bruit d'abord : les scans viennent de SCAN-01, les lectures massives sont la sauvegarde dans CHG-884, les échecs puis succès de mei sont courants. ines est d'astreinte. farah est en congé, pourtant DB-01 (critique) voit sa connexion à 02:40 et 02:41 : un élément, à escalader. Le service 'updsvc' de lucas sur FS-02 (élevé) n'a pas de changement : à escalader. 198.51.100.4 est expiré. 203.0.113.99 est actif : depuis WS-40 (faible) c'est un ticket niveau 1 ; depuis SRV-PAY-01 (critique, compte de service) : à escalader."
+   },
+   "flag_sha256": "6b4aafed29c9ab28a927f916bdf98f818460dbd5eaecfbae5fd31a08dbade086",
+   "archive": "labs/mt-01.tar.gz",
+   "archive_sha256": "c13d3fa3e4ef61e8a2e01e7bd4ac7b765bff8e7e61e4c78a809bc1fe4a862464",
+   "size_kb": 1.5
+  },
+  {
    "id": "net-01",
    "title": {
     "en": "Talk to the service",
@@ -3040,17 +3231,17 @@
       "en": [
        "A rarely used third-party role changed a policy, and anonymous reads of the same data followed",
        "The real content is hidden under several layers of reversible transformations",
-       "An unknown local service that answers a simple text command",
-       "Look-alike identities; only a shared identifier links the accounts"
+       "A web request led to a shell in a service, which used the service's own identity to read stored keys and send data out",
+       "An unknown local service that answers a simple text command"
       ],
       "fr": [
        "Un rôle de prestataire rarement utilisé a changé une politique, puis des lectures anonymes des mêmes données ont suivi",
        "Le vrai contenu est caché sous plusieurs couches de transformations réversibles",
-       "Un service local inconnu qui répond à une commande texte simple",
-       "Des identités ressemblantes ; seul un identifiant commun relie les comptes"
+       "Une requête web a mené à un shell dans un service, qui a utilisé l'identité du service pour lire des clés stockées et envoyer des données",
+       "Un service local inconnu qui répond à une commande texte simple"
       ]
      },
-     "answer": 2
+     "answer": 3
     },
     {
      "key": "approach",
@@ -3104,13 +3295,13 @@
      },
      "options": {
       "en": [
-       "objdump",
+       "mdetect.py",
        "nc",
        "base64",
        "grep, file, gunzip, python3"
       ],
       "fr": [
-       "objdump",
+       "mdetect.py",
        "nc",
        "base64",
        "grep, file, gunzip, python3"
@@ -3371,19 +3562,19 @@
      },
      "options": {
       "en": [
+       "awk",
        "tcpdump",
        "jq",
-       "python3",
        "jq, python3"
       ],
       "fr": [
+       "awk",
        "tcpdump",
        "jq",
-       "python3",
        "jq, python3"
       ]
      },
-     "answer": 0
+     "answer": 1
     },
     {
      "key": "explain",
@@ -4707,14 +4898,14 @@
       "en": [
        "A baseline turns 'it grew' into 'these files appeared on this day', and the committed version shows what nobody reviewed",
        "Intelligence says what to look for; only the data says where, and the benign cases decide how precise the rule must be",
-       "Risk is credential weakness times reachable data, and indirect permissions count as much as direct ones",
-       "The configuration shows the hole, the audit trail shows who and what, the verification proves the fix, the rule prevents a repeat going unseen"
+       "The configuration shows the hole, the audit trail shows who and what, the verification proves the fix, the rule prevents a repeat going unseen",
+       "Resource use alone is ambiguous; process lineage and egress make it conclusive"
       ],
       "fr": [
        "Une ligne de base transforme « ça grossit » en « ces fichiers sont apparus ce jour-là », et la version enregistrée montre ce que personne n'a relu",
        "Le renseignement dit quoi chercher ; seules les données disent où, et les cas bénins décident de la précision de la règle",
-       "Le risque, c'est la faiblesse des identifiants fois les données atteignables, et les droits indirects comptent autant que les directs",
-       "La configuration montre le trou, l'audit qui et quoi, la vérification prouve la correction, la règle empêche une répétition invisible"
+       "La configuration montre le trou, l'audit qui et quoi, la vérification prouve la correction, la règle empêche une répétition invisible",
+       "L'usage des ressources seul est ambigu ; la lignée des processus et les sorties réseau le rendent concluant"
       ]
      },
      "answer": 0
@@ -4886,13 +5077,13 @@
      "options": {
       "en": [
        "A forgotten identity with an old unprotected key can reach sensitive data indirectly, by passing a powerful role",
-       "A reversible transformation of the password, stored in the code",
+       "A source has a gap, another is in local time, and a burst of failed sign-ins opened an account that then reached a server",
        "Secrets kept in the app's settings files, only encoded",
        "Several baseline controls fail, and one of the failures was already used to get in"
       ],
       "fr": [
        "Une identité oubliée avec une vieille clé non protégée atteint des données sensibles indirectement, en passant un rôle puissant",
-       "Une transformation réversible du mot de passe, stockée dans le code",
+       "Une source a un trou, une autre est en heure locale, et une rafale de connexions échouées a ouvert un compte qui a ensuite atteint un serveur",
        "Des secrets gardés dans les fichiers de réglages de l'app, seulement encodés",
        "Plusieurs contrôles du référentiel échouent, et l'un d'eux a déjà servi à entrer"
       ]
@@ -4929,15 +5120,15 @@
      },
      "options": {
       "en": [
-       "A new comparison and conditional jump before a copy is a new check",
-       "A reused identifier is evidence; a similar name is not",
+       "Documented behaviour generalises; a list copied from one day's events does not",
        "Each source shows one step; only the joined timeline shows intent, impact and what must be undone",
+       "Resource use alone is ambiguous; process lineage and egress make it conclusive",
        "Encoding has no key: anyone with the files can reverse it"
       ],
       "fr": [
-       "Une nouvelle comparaison et un saut conditionnel avant une copie sont un nouveau contrôle",
-       "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas",
+       "Le comportement documenté se généralise ; une liste copiée d'une journée d'événements non",
        "Chaque source montre une étape ; seule la chronologie jointe montre l'intention, l'impact et ce qu'il faut défaire",
+       "L'usage des ressources seul est ambigu ; la lignée des processus et les sorties réseau le rendent concluant",
        "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse"
       ]
      },
@@ -5131,15 +5322,15 @@
      },
      "options": {
       "en": [
+       "Explain each busy period with a ticket, then confirm the unexplained one with its processes and connections",
        "Start from the exposed workload, follow its identity's permissions, and check what those permissions reach indirectly",
        "Turn each behaviour in the note into a testable hypothesis, test it on each source, rule out the benign look-alikes",
-       "Trace the visitor in the log, identify their upload's real format, decode the script without running it, apply its key",
        "Pivot from the user name to an identifier it uses, then to what that identifier signed"
       ],
       "fr": [
+       "Expliquer chaque période chargée par un ticket, puis confirmer l'inexpliquée par ses processus et connexions",
        "Partir de la charge exposée, suivre les permissions de son identité, et vérifier ce qu'elles atteignent indirectement",
        "Transformer chaque comportement de la note en hypothèse testable, la tester sur chaque source, écarter les sosies bénins",
-       "Suivre le visiteur dans le journal, identifier le vrai format de son envoi, décoder le script sans l'exécuter, appliquer sa clé",
        "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé"
       ]
      },
@@ -5920,6 +6111,70 @@
    "size_kb": 0.9
   },
   {
+   "id": "cr-03",
+   "title": {
+    "en": "Which instance is not itself?",
+    "fr": "Quelle instance n'est plus elle-même ?"
+   },
+   "mode": "semi-guided",
+   "level": 6,
+   "skills": [
+    "containers",
+    "detection",
+    "logs"
+   ],
+   "tools": [
+    "jq"
+   ],
+   "minutes": 20,
+   "domain": "container-runtime",
+   "env": "synthetic",
+   "concepts": [
+    "runtime_events",
+    "baseline_deviation",
+    "change_correlation",
+    "instance_attribution"
+   ],
+   "objective": {
+    "en": "Correlate runtime events with inventory, baselines and change records to find the one instance whose behaviour is unexplained.",
+    "fr": "Corrèle les événements d'exécution avec l'inventaire, les lignes de base et les changements pour trouver l'instance au comportement inexpliqué."
+   },
+   "steps": {
+    "en": [
+     "Join events with inventory.json: jq -r '.cid' events.jsonl | sort | uniq -c, then look up each id",
+     "For each event, is the process or destination in the workload's baseline?",
+     "Remove what changes.txt explains",
+     "What is left: which instance, which sequence, which destination?"
+    ],
+    "fr": [
+     "Relie événements et inventory.json : jq -r '.cid' events.jsonl | sort | uniq -c, puis cherche chaque id",
+     "Pour chaque événement, le processus ou la destination est-il dans la ligne de base ?",
+     "Retire ce que changes.txt explique",
+     "Que reste-t-il : quelle instance, quelle séquence, quelle destination ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Two instances run the same image; only one misbehaves.",
+     "A file written and then executed in the same minute is a strong signal.",
+     "The recommendations differences start after the documented change."
+    ],
+    "fr": [
+     "Deux instances font tourner la même image ; une seule déraille.",
+     "Un fichier écrit puis exécuté dans la même minute est un signal fort.",
+     "Les écarts de recommendations commencent après le changement documenté."
+    ]
+   },
+   "solution": {
+    "en": "Most events match each workload's baseline. recommendations' warmup process and cache connections start after 14:00 and are explained by CHG-2291. ci-runner's shells are its baseline. Left over: instance c9f2e1a7 (pdf-render on node-b) at 15:12: node starts sh, sh writes /tmp/.r/kd, kd runs and connects to 203.0.113.140:8443. The other replica (c1a04b22) only runs gs as usual. The response targets that instance: isolate it, keep its filesystem diff and events, then replace it from the known image.",
+    "fr": "La plupart des événements suivent la ligne de base. Le processus warmup et le cache de recommendations commencent après 14:00 et sont expliqués par CHG-2291. Les shells de ci-runner sont normaux. Reste : l'instance c9f2e1a7 (pdf-render sur node-b) à 15:12 : node lance sh, sh écrit /tmp/.r/kd, kd tourne et se connecte à 203.0.113.140:8443. L'autre réplique ne lance que gs."
+   },
+   "flag_sha256": "408825b932dc6e15a0e743dc56866064255cf1d97ce6476abab8cd2f6ce5db92",
+   "archive": "labs/cr-03.tar.gz",
+   "archive_sha256": "fa6df27e283f0b5654679d953fdc692b68aaec6a7cb51f3c4d6a2aa8c84ddd61",
+   "size_kb": 2.7
+  },
+  {
    "id": "crt-01",
    "title": {
     "en": "A shell in the container",
@@ -6564,13 +6819,13 @@
      "options": {
       "en": [
        "Several baseline controls fail, and one of the failures was already used to get in",
-       "A password stored as a salted fast hash, chosen from a common list",
+       "One service uses its compute for an unauthorised program disguised with a system-like name",
        "Another app can read the notes, uploads travel unprotected, and a shared secret ships inside the app; the new version fixes two of the three",
        "A file whose name lies about its format"
       ],
       "fr": [
        "Plusieurs contrôles du référentiel échouent, et l'un d'eux a déjà servi à entrer",
-       "Un mot de passe stocké en empreinte rapide salée, choisi dans une liste courante",
+       "Un service utilise son calcul pour un programme non autorisé déguisé sous un nom d'allure système",
        "Une autre app peut lire les notes, les envois circulent sans protection et un secret partagé est livré dans l'app ; la nouvelle version en corrige deux sur trois",
        "Un fichier dont le nom ment sur son format"
       ]
@@ -6586,15 +6841,15 @@
      "options": {
       "en": [
        "Identify the format from the content, then open it with the right tool",
+       "Explain each busy period with a ticket, then confirm the unexplained one with its processes and connections",
        "Read the scope first, turn evidence into findings, then change the rules and verify needed and forbidden flows",
-       "Read the configuration and the audit trail together, fix with a verified change, then detect the change class",
-       "Score each identity on how easily its credentials can be abused and on what it reaches directly and indirectly"
+       "Read the configuration and the audit trail together, fix with a verified change, then detect the change class"
       ],
       "fr": [
        "Identifier le format par le contenu, puis l'ouvrir avec le bon outil",
+       "Expliquer chaque période chargée par un ticket, puis confirmer l'inexpliquée par ses processus et connexions",
        "Lire d'abord le périmètre, transformer les preuves en constats, puis changer les règles et vérifier flux nécessaires et interdits",
-       "Lire ensemble la configuration et la piste d'audit, corriger par un changement vérifié, puis détecter la classe de changement",
-       "Noter chaque identité sur la facilité d'abus de ses identifiants et sur ce qu'elle atteint directement et indirectement"
+       "Lire ensemble la configuration et la piste d'audit, corriger par un changement vérifié, puis détecter la classe de changement"
       ]
      },
      "answer": 0
@@ -7384,19 +7639,19 @@
      },
      "options": {
       "en": [
+       "One service uses its compute for an unauthorised program disguised with a system-like name",
        "Two routes from a compromised account to the most powerful group share one over-broad local admin right",
        "A guessed password led into one account, whose backup holds that password's salted hash",
-       "Another app can read the notes, uploads travel unprotected, and a shared secret ships inside the app; the new version fixes two of the three",
-       "Several small mistakes that chain: an exposed backup with credentials and a trusted cookie"
+       "Another app can read the notes, uploads travel unprotected, and a shared secret ships inside the app; the new version fixes two of the three"
       ],
       "fr": [
+       "Un service utilise son calcul pour un programme non autorisé déguisé sous un nom d'allure système",
        "Deux routes d'un compte compromis vers le groupe le plus puissant partagent un droit d'admin local trop large",
        "Un mot de passe deviné a ouvert un compte, dont la sauvegarde contient l'empreinte salée de ce mot de passe",
-       "Une autre app peut lire les notes, les envois circulent sans protection et un secret partagé est livré dans l'app ; la nouvelle version en corrige deux sur trois",
-       "Plusieurs petites erreurs qui s'enchaînent : une sauvegarde exposée avec des identifiants et un cookie cru"
+       "Une autre app peut lire les notes, les envois circulent sans protection et un secret partagé est livré dans l'app ; la nouvelle version en corrige deux sur trois"
       ]
      },
-     "answer": 1
+     "answer": 2
     },
     {
      "key": "approach",
@@ -7922,13 +8177,13 @@
      "options": {
       "en": [
        "Sign-ins, mailbox changes and outgoing mail share the account and the time: together they tell one story",
-       "Cutting the shared step blocks every route at once; removing a session does not last",
+       "Resource use alone is ambiguous; process lineage and egress make it conclusive",
        "A fingerprint depends on content only, never on the name",
        "Some times are writable by programs, others are kept by the system itself"
       ],
       "fr": [
        "Connexions, changements de boîte et mails sortants partagent le compte et l'heure : ensemble ils racontent une histoire",
-       "Couper l'étape commune bloque toutes les routes ; retirer une session ne dure pas",
+       "L'usage des ressources seul est ambigu ; la lignée des processus et les sorties réseau le rendent concluant",
        "Une empreinte ne dépend que du contenu, jamais du nom",
        "Certaines heures sont modifiables par les programmes, d'autres tenues par le système"
       ]
@@ -8104,18 +8359,18 @@
      "options": {
       "en": [
        "One timestamp was set on purpose to look old; independent records contradict it",
-       "A broad temporary rule lets a public-facing zone reach the database zone, against the policy",
        "A group-writable script runs every night as the administrator, and the service account is in that group",
-       "A departed contractor's account, never disabled, was used at night to get in, keep a way back, and take source code out"
+       "A departed contractor's account, never disabled, was used at night to get in, keep a way back, and take source code out",
+       "A source has a gap, another is in local time, and a burst of failed sign-ins opened an account that then reached a server"
       ],
       "fr": [
        "Un horodatage a été réglé exprès pour paraître ancien ; des enregistrements indépendants le contredisent",
-       "Une règle temporaire trop large permet à une zone exposée d'atteindre la zone base de données, contre la politique",
        "Un script modifiable par un groupe tourne chaque nuit en administrateur, et le compte de service est dans ce groupe",
-       "Le compte d'un prestataire parti, jamais désactivé, a servi la nuit à entrer, garder un accès et sortir du code source"
+       "Le compte d'un prestataire parti, jamais désactivé, a servi la nuit à entrer, garder un accès et sortir du code source",
+       "Une source a un trou, une autre est en heure locale, et une rafale de connexions échouées a ouvert un compte qui a ensuite atteint un serveur"
       ]
      },
-     "answer": 2
+     "answer": 1
     },
     {
      "key": "approach",
@@ -8333,13 +8588,13 @@
      },
      "options": {
       "en": [
-       "Another app can read the notes, uploads travel unprotected, and a shared secret ships inside the app; the new version fixes two of the three",
+       "A web request led to a shell in a service, which used the service's own identity to read stored keys and send data out",
        "Two routes from a compromised account to the most powerful group share one over-broad local admin right",
        "A file whose name lies about its format",
        "An intruder uploaded a disguised archive with an encoded script; the stolen data is protected by a one-byte key"
       ],
       "fr": [
-       "Une autre app peut lire les notes, les envois circulent sans protection et un secret partagé est livré dans l'app ; la nouvelle version en corrige deux sur trois",
+       "Une requête web a mené à un shell dans un service, qui a utilisé l'identité du service pour lire des clés stockées et envoyer des données",
        "Deux routes d'un compte compromis vers le groupe le plus puissant partagent un droit d'admin local trop large",
        "Un fichier dont le nom ment sur son format",
        "Un intrus a envoyé une archive déguisée avec un script encodé ; les données volées sont protégées par une clé d'un octet"
@@ -8378,15 +8633,15 @@
      "options": {
       "en": [
        "Cutting the shared step blocks every route at once; removing a session does not last",
-       "Behaviour comes from code, not from the datasheet",
-       "The protocol sends credentials unencrypted; only the packet split hides them",
-       "A baseline turns 'it grew' into 'these files appeared on this day', and the committed version shows what nobody reviewed"
+       "Documented behaviour generalises; a list copied from one day's events does not",
+       "Resource use alone is ambiguous; process lineage and egress make it conclusive",
+       "The protocol sends credentials unencrypted; only the packet split hides them"
       ],
       "fr": [
        "Couper l'étape commune bloque toutes les routes ; retirer une session ne dure pas",
-       "Le comportement vient du code, pas de la fiche",
-       "Le protocole envoie les identifiants sans chiffrement ; seul le découpage les cache",
-       "Une ligne de base transforme « ça grossit » en « ces fichiers sont apparus ce jour-là », et la version enregistrée montre ce que personne n'a relu"
+       "Le comportement documenté se généralise ; une liste copiée d'une journée d'événements non",
+       "L'usage des ressources seul est ambigu ; la lignée des processus et les sorties réseau le rendent concluant",
+       "Le protocole envoie les identifiants sans chiffrement ; seul le découpage les cache"
       ]
      },
      "answer": 0
@@ -8851,13 +9106,13 @@
       "en": [
        "Whoever can write what the administrator runs controls the administrator",
        "Each step has an inverse, so the stored constants lead back to the password",
-       "Encoding has no key: anyone with the files can reverse it",
+       "Resource use alone is ambiguous; process lineage and egress make it conclusive",
        "The log names the account, the file reveals the hash, the list holds the candidates"
       ],
       "fr": [
        "Qui peut écrire ce que l'administrateur exécute contrôle l'administrateur",
        "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe",
-       "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse",
+       "L'usage des ressources seul est ambigu ; la lignée des processus et les sorties réseau le rendent concluant",
        "Le journal nomme le compte, le fichier livre l'empreinte, la liste contient les candidats"
       ]
      },
@@ -9016,14 +9271,14 @@
       "en": [
        "One password tried against every account; one worked, and the intruder hid a forwarding rule to run invoice fraud",
        "A message hidden in the lowest bit of each colour byte",
-       "A service runs privileged and adds a powerful capability, breaking isolation",
-       "Secrets kept in the app's settings files, only encoded"
+       "A source has a gap, another is in local time, and a burst of failed sign-ins opened an account that then reached a server",
+       "A service runs privileged and adds a powerful capability, breaking isolation"
       ],
       "fr": [
        "Un mot de passe essayé sur chaque compte ; l'un a marché, et l'intrus a caché une règle de transfert pour une fraude au virement",
        "Un message caché dans le bit de poids faible de chaque octet de couleur",
-       "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe",
-       "Des secrets gardés dans les fichiers de réglages de l'app, seulement encodés"
+       "Une source a un trou, une autre est en heure locale, et une rafale de connexions échouées a ouvert un compte qui a ensuite atteint un serveur",
+       "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe"
       ]
      },
      "answer": 1
@@ -10053,6 +10308,503 @@
    ]
   },
   {
+   "id": "cr-04",
+   "title": {
+    "en": "Busy day",
+    "fr": "Journée chargée"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "containers",
+    "detection"
+   ],
+   "tools": [],
+   "minutes": 25,
+   "domain": "container-runtime",
+   "env": "synthetic",
+   "concepts": [
+    "resource_abuse",
+    "cgroup_throttling",
+    "process_masquerading",
+    "egress_baseline",
+    "ticket_correlation"
+   ],
+   "objective": {
+    "en": "Separate explained from unexplained resource use and confirm an anomaly with process and network evidence.",
+    "fr": "Sépare l'usage de ressources expliqué de l'inexpliqué et confirme une anomalie par les processus et le réseau."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Every busy period but one has a reason written somewhere.",
+     "A name that looks like part of the operating system can still be an ordinary program: look at how it was started.",
+     "Compare each service's connections with what it is allowed to reach."
+    ],
+    "fr": [
+     "Chaque période chargée sauf une a une raison écrite quelque part.",
+     "Un nom qui ressemble à une partie du système peut être un programme ordinaire : regarde comment il a été lancé.",
+     "Compare les connexions de chaque service à ce qu'il a le droit de joindre."
+    ]
+   },
+   "solution": {
+    "en": "Four services spike. report-batch at 02:00-03:00 (OPS-12), web at 10:00-10:30 (LT-55) and thumbnailer at 13:00 (OPS-19) are explained and return to normal. image-resizer sits at 97-100% of its CPU limit with growing throttling from 04:10 to midnight, with no ticket. Its process list shows sh starting ./kworkerd from /tmp with a remote pool argument: kernel worker threads never run from /tmp with arguments, so the name is a disguise. flows.csv shows a connection to 198.51.100.23:3333 from 04:09, outside its allowlist. Conclusion: unauthorised compute use in image-resizer through port 3333; contain the instance, keep its filesystem and logs, block the destination, and find how it got in (the resizer's upload path).",
+    "fr": "Quatre services montent. report-batch (OPS-12), web (LT-55) et thumbnailer (OPS-19) sont expliqués et redescendent. image-resizer reste à 97-100 % de sa limite CPU avec un étranglement croissant de 04:10 à minuit, sans ticket. Sa liste de processus montre sh lançant ./kworkerd depuis /tmp avec un argument de serveur distant : un vrai thread noyau ne tourne pas depuis /tmp avec des arguments. flows.csv montre une connexion vers 198.51.100.23:3333 dès 04:09, hors de sa liste autorisée."
+   },
+   "flag_sha256": "ec404bfdf512164600dbe3c20acb891f7d3a00ecdbf533549c7dd9ef3a5eb241",
+   "archive": "labs/cr-04.tar.gz",
+   "archive_sha256": "5e2386793d4a65cec5bb3d56381035824d4be270c87446fe09e113da9afb7de9",
+   "size_kb": 3.4,
+   "case": {
+    "code": "case-10ed",
+    "title": {
+     "en": "Busy day",
+     "fr": "Journée chargée"
+    },
+    "brief": {
+     "en": "Four services, one day of figures, process listings, network flows and tickets. Several were busy. Which one is doing something it should not, and on which remote port? Flag: MOBSEC{<service>_<port>}.",
+     "fr": "Quatre services, une journée de mesures, de listes de processus, de flux réseau et de tickets. Plusieurs ont été chargés. Lequel fait ce qu'il ne devrait pas, et sur quel port distant ? Drapeau : MOBSEC{<service>_<port>}."
+    },
+    "domains": [
+     "container-runtime",
+     "containers",
+     "detection"
+    ],
+    "base_hints": {
+     "en": [
+      "Every busy period but one has a reason written somewhere.",
+      "A name that looks like part of the operating system can still be an ordinary program: look at how it was started.",
+      "Compare each service's connections with what it is allowed to reach."
+     ],
+     "fr": [
+      "Chaque période chargée sauf une a une raison écrite quelque part.",
+      "Un nom qui ressemble à une partie du système peut être un programme ordinaire : regarde comment il a été lancé.",
+      "Compare les connexions de chaque service à ce qu'il a le droit de joindre."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "resource abuse",
+      "CPU throttling",
+      "process masquerading",
+      "egress baseline"
+     ],
+     "fr": [
+      "abus de ressources",
+      "étranglement CPU",
+      "processus déguisé",
+      "sorties autorisées"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Explain-then-confirm triage of anomalies"
+     ],
+     "fr": [
+      "Tri des anomalies : expliquer puis confirmer"
+     ]
+    },
+    "alternatives": {
+     "en": "Runtime sensors (Falco, Tetragon) alerting on processes started from /tmp and on new egress; cgroup metrics in the monitoring stack.",
+     "fr": "Des capteurs d'exécution (Falco, Tetragon) qui alertent sur les processus lancés depuis /tmp et les nouvelles sorties ; les métriques cgroup dans la supervision."
+    },
+    "steps": {
+     "en": [
+      "Find the busy periods and match them with tickets",
+      "Read the processes of the one left over",
+      "Confirm with its connections against what it may reach"
+     ],
+     "fr": [
+      "Trouver les périodes chargées et les relier aux tickets",
+      "Lire les processus de celle qui reste",
+      "Confirmer par ses connexions face à ce qu'elle peut joindre"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "One password tried against every account; one worked, and the intruder hid a forwarding rule to run invoice fraud",
+       "A clear-text login whose password was split across several packets",
+       "The server trusts a session value the client controls (encoded, not signed)",
+       "One service uses its compute for an unauthorised program disguised with a system-like name"
+      ],
+      "fr": [
+       "Un mot de passe essayé sur chaque compte ; l'un a marché, et l'intrus a caché une règle de transfert pour une fraude au virement",
+       "Une connexion en clair dont le mot de passe est coupé en plusieurs paquets",
+       "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)",
+       "Un service utilise son calcul pour un programme non autorisé déguisé sous un nom d'allure système"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Find the unexpected success after many failures, identify the backup's real format, test the list against the salted hash",
+       "Read the stored settings and decode their values",
+       "List what runs as the administrator, then who can change each item, through ownership or group",
+       "Explain each busy period with a ticket, then confirm the unexplained one with its processes and connections"
+      ],
+      "fr": [
+       "Trouver la réussite inattendue après de nombreux échecs, identifier le vrai format de la sauvegarde, tester la liste contre l'empreinte salée",
+       "Lire les réglages stockés et décoder leurs valeurs",
+       "Lister ce qui tourne en administrateur, puis qui peut modifier chaque élément, par propriété ou par groupe",
+       "Expliquer chaque période chargée par un ticket, puis confirmer l'inexpliquée par ses processus et connexions"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "A baseline turns opinions into checkable controls, and the evidence decides what is already an incident",
+       "Resource use alone is ambiguous; process lineage and egress make it conclusive",
+       "An archive can be tried offline, without any limit on attempts",
+       "Each layer only hides the next; none needs to run to be understood"
+      ],
+      "fr": [
+       "Un référentiel transforme les avis en contrôles vérifiables, et les preuves disent ce qui est déjà un incident",
+       "L'usage des ressources seul est ambigu ; la lignée des processus et les sorties réseau le rendent concluant",
+       "Une archive s'essaie hors ligne, sans limite de tentatives",
+       "Chaque couche ne fait que cacher la suivante ; aucune n'a besoin de tourner pour être comprise"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "grep, file, base64, python3",
+       "awk",
+       "strings, python3",
+       "unzip"
+      ],
+      "fr": [
+       "grep, file, base64, python3",
+       "awk",
+       "strings, python3",
+       "unzip"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Find the busy periods and match them with tickets → Read the processes of the one left over → Confirm with its connections against what it may reach",
+       "Confirm with its connections against what it may reach → Find the busy periods and match them with tickets → Read the processes of the one left over",
+       "Read the processes of the one left over → Confirm with its connections against what it may reach → Find the busy periods and match them with tickets",
+       "Read the processes of the one left over → Find the busy periods and match them with tickets → Confirm with its connections against what it may reach"
+      ],
+      "fr": [
+       "Trouver les périodes chargées et les relier aux tickets → Lire les processus de celle qui reste → Confirmer par ses connexions face à ce qu'elle peut joindre",
+       "Confirmer par ses connexions face à ce qu'elle peut joindre → Trouver les périodes chargées et les relier aux tickets → Lire les processus de celle qui reste",
+       "Lire les processus de celle qui reste → Confirmer par ses connexions face à ce qu'elle peut joindre → Trouver les périodes chargées et les relier aux tickets",
+       "Lire les processus de celle qui reste → Trouver les périodes chargées et les relier aux tickets → Confirmer par ses connexions face à ce qu'elle peut joindre"
+      ]
+     },
+     "answer": 0
+    }
+   ]
+  },
+  {
+   "id": "cr-05",
+   "title": {
+    "en": "After three o'clock",
+    "fr": "Après quinze heures"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "containers",
+    "detection",
+    "logs"
+   ],
+   "tools": [
+    "python3"
+   ],
+   "minutes": 50,
+   "domain": "container-runtime",
+   "env": "synthetic",
+   "simulation": true,
+   "concepts": [
+    "runtime_incident",
+    "allowlist_policy",
+    "held_out_validation",
+    "service_identity",
+    "containment_order"
+   ],
+   "objective": {
+    "en": "Investigate a runtime incident across services, report it, and write a runtime policy that holds on events it has never seen.",
+    "fr": "Enquête sur un incident d'exécution entre services, rends compte, et écris une politique qui tient sur des événements jamais vus."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Read what each service is supposed to do before reading what it did.",
+     "Labels tell you what was bad in dev; the expected-behaviour document tells you what is good everywhere.",
+     "A rule copied from dev's good events can still miss legitimate behaviour that dev never showed."
+    ],
+    "fr": [
+     "Lis ce que chaque service est censé faire avant de lire ce qu'il a fait.",
+     "Les étiquettes disent ce qui était mauvais en dev ; le document de comportement attendu dit ce qui est bon partout.",
+     "Une règle copiée des bons événements de dev peut manquer un comportement légitime que dev n'a jamais montré."
+    ]
+   },
+   "solution": {
+    "en": "15:02 three oversized POSTs to /api/render from 192.0.2.77, the last one succeeds; checkout-api then runs sh and curl (never part of its baseline), reads its service-account credential at /var/run/secrets/kubernetes.io/serviceaccount/token, calls the cluster API (10.96.0.1:443), where the audit log shows it listing secrets and reading payments-keys, and sends 4 KB to 203.0.113.66:443. Impact: the payments keys must be considered exposed. Order: isolate the instance with a network policy, keep its filesystem diff and events, rotate payments-keys and the service account, remove its secret-read permission and disable credential mounting (no service uses the API), patch the render endpoint, redeploy from the known image. Policy: allow exactly baseline.md (java; payments and db; reads under /app/, /etc/ssl/certs/, /tmp/render- for checkout-api, and the db-backup and search entries). Built only from dev it misses db-backup's gzip and backup reads and checkout's CA bundle in test (false positives), and allowing curl because it looked routine would miss the test intrusion, which moves to search.",
+    "fr": "15:02 trois POST surdimensionnés vers /api/render depuis 192.0.2.77, le dernier réussit ; checkout-api lance sh et curl, lit son identifiant de compte de service, appelle l'API du cluster où l'audit montre la liste des secrets et la lecture de payments-keys, et envoie 4 Ko vers 203.0.113.66:443. Les clés de paiement sont à considérer exposées. Ordre : isoler, garder le diff et les événements, renouveler les clés et le compte de service, retirer ses droits, corriger l'endpoint, redéployer. Politique : exactement baseline.md ; construite seulement depuis dev, elle crée des faux positifs en test."
+   },
+   "stages": [
+    {
+     "id": "entry",
+     "q": {
+      "en": "Which service was entered first? (name)",
+      "fr": "Quel service a été atteint en premier ? (nom)"
+     },
+     "answers_sha256": [
+      "d737056eff789f916ba6eed388879a67ea8ae501eb9ccdd185ddcc9cd7daafb3"
+     ]
+    },
+    {
+     "id": "cred",
+     "q": {
+      "en": "Which file did the intruder read to obtain more access? (full path)",
+      "fr": "Quel fichier l'intrus a-t-il lu pour obtenir plus d'accès ? (chemin complet)"
+     },
+     "answers_sha256": [
+      "ca72b599811baea7d69c597a2cf30c374f96c3c176ffdd653808c0f5f8b0b337"
+     ]
+    },
+    {
+     "id": "what",
+     "q": {
+      "en": "Which named item did that access reach? (name)",
+      "fr": "Quel élément nommé cet accès a-t-il atteint ? (nom)"
+     },
+     "answers_sha256": [
+      "2e3615582256b49804ccfd0da298e32b77bf62ee5e27a5a3039c588a66e9d4bc"
+     ]
+    }
+   ],
+   "flag_sha256": "341a176ddc5c6974b959aafb53ef49955aa9d5fe69e77477bedaaac42de7b7cf",
+   "archive": "labs/cr-05.tar.gz",
+   "archive_sha256": "835143dc487bc1ab2f42434962c07357cf8d5d7ec1d41223def26455ebf0e59a",
+   "size_kb": 4.4,
+   "case": {
+    "code": "case-9d6d",
+    "title": {
+     "en": "After three o'clock",
+     "fr": "Après quinze heures"
+    },
+    "brief": {
+     "en": "Tuesday 15:20. The shop's services behaved strangely after 15:00. Find out what happened, report it, and write rules that would have caught it, including on activity you have not seen. Follow the README.",
+     "fr": "Mardi 15:20. Les services de la boutique se sont comportés bizarrement après 15:00. Trouve ce qui s'est passé, rends compte, et écris des règles qui l'auraient repéré, y compris sur une activité que tu n'as pas vue. Suis le README."
+    },
+    "domains": [
+     "container-runtime",
+     "containers",
+     "detection",
+     "logs"
+    ],
+    "base_hints": {
+     "en": [
+      "Read what each service is supposed to do before reading what it did.",
+      "Labels tell you what was bad in dev; the expected-behaviour document tells you what is good everywhere.",
+      "A rule copied from dev's good events can still miss legitimate behaviour that dev never showed."
+     ],
+     "fr": [
+      "Lis ce que chaque service est censé faire avant de lire ce qu'il a fait.",
+      "Les étiquettes disent ce qui était mauvais en dev ; le document de comportement attendu dit ce qui est bon partout.",
+      "Une règle copiée des bons événements de dev peut manquer un comportement légitime que dev n'a jamais montré."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "runtime incident",
+      "allowlist policy",
+      "held-out validation",
+      "service identity",
+      "containment order"
+     ],
+     "fr": [
+      "incident d'exécution",
+      "politique par liste d'autorisation",
+      "validation sur données réservées",
+      "identité de service",
+      "ordre du confinement"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Behaviour allowlisting validated on unseen events"
+     ],
+     "fr": [
+      "Liste d'autorisation de comportement validée sur des événements inédits"
+     ]
+    },
+    "alternatives": {
+     "en": "Falco or Tetragon policies, Kubernetes audit logging, disabling service-account mounting where the API is not used.",
+     "fr": "Des politiques Falco ou Tetragon, l'audit Kubernetes, la désactivation du montage des comptes de service quand l'API n'est pas utilisée."
+    },
+    "steps": {
+     "en": [
+      "Read what each service should do",
+      "Follow the intrusion from the request to the data leaving",
+      "Write and validate the allowlist, then report in order of response"
+     ],
+     "fr": [
+      "Lire ce que chaque service doit faire",
+      "Suivre l'intrusion de la requête à la sortie des données",
+      "Écrire et valider la liste d'autorisation, puis rendre compte dans l'ordre de la réponse"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "A web request led to a shell in a service, which used the service's own identity to read stored keys and send data out",
+       "Secrets kept in the app's settings files, only encoded",
+       "A broad temporary rule lets a public-facing zone reach the database zone, against the policy",
+       "Look-alike identities; only a shared identifier links the accounts"
+      ],
+      "fr": [
+       "Une requête web a mené à un shell dans un service, qui a utilisé l'identité du service pour lire des clés stockées et envoyer des données",
+       "Des secrets gardés dans les fichiers de réglages de l'app, seulement encodés",
+       "Une règle temporaire trop large permet à une zone exposée d'atteindre la zone base de données, contre la politique",
+       "Des identités ressemblantes ; seul un identifiant commun relie les comptes"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Read the stored settings and decode their values",
+       "List the readable text inside the file",
+       "Pivot from the user name to an identifier it uses, then to what that identifier signed",
+       "Rebuild the chain across the sources, then write an allowlist from the documented behaviour and validate it on held-out events"
+      ],
+      "fr": [
+       "Lire les réglages stockés et décoder leurs valeurs",
+       "Lister le texte lisible dans le fichier",
+       "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé",
+       "Reconstruire la chaîne entre les sources, puis écrire une liste d'autorisation depuis le comportement documenté et la valider sur des événements réservés"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "The salt is public and the hash is fast, so each guess costs one hash",
+       "A baseline turns 'it grew' into 'these files appeared on this day', and the committed version shows what nobody reviewed",
+       "Documented behaviour generalises; a list copied from one day's events does not",
+       "Behaviour comes from code, not from the datasheet"
+      ],
+      "fr": [
+       "Le sel est public et l'empreinte rapide : chaque essai coûte un calcul",
+       "Une ligne de base transforme « ça grossit » en « ces fichiers sont apparus ce jour-là », et la version enregistrée montre ce que personne n'a relu",
+       "Le comportement documenté se généralise ; une liste copiée d'une journée d'événements non",
+       "Le comportement vient du code, pas de la fiche"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "awk",
+       "base64",
+       "policy_check.py",
+       "strings"
+      ],
+      "fr": [
+       "awk",
+       "base64",
+       "policy_check.py",
+       "strings"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Write and validate the allowlist, then report in order of response → Follow the intrusion from the request to the data leaving → Read what each service should do",
+       "Read what each service should do → Follow the intrusion from the request to the data leaving → Write and validate the allowlist, then report in order of response",
+       "Write and validate the allowlist, then report in order of response → Read what each service should do → Follow the intrusion from the request to the data leaving",
+       "Follow the intrusion from the request to the data leaving → Write and validate the allowlist, then report in order of response → Read what each service should do"
+      ],
+      "fr": [
+       "Écrire et valider la liste d'autorisation, puis rendre compte dans l'ordre de la réponse → Suivre l'intrusion de la requête à la sortie des données → Lire ce que chaque service doit faire",
+       "Lire ce que chaque service doit faire → Suivre l'intrusion de la requête à la sortie des données → Écrire et valider la liste d'autorisation, puis rendre compte dans l'ordre de la réponse",
+       "Écrire et valider la liste d'autorisation, puis rendre compte dans l'ordre de la réponse → Lire ce que chaque service doit faire → Suivre l'intrusion de la requête à la sortie des données",
+       "Suivre l'intrusion de la requête à la sortie des données → Écrire et valider la liste d'autorisation, puis rendre compte dans l'ordre de la réponse → Lire ce que chaque service doit faire"
+      ]
+     },
+     "answer": 1
+    }
+   ]
+  },
+  {
    "id": "fd-04",
    "title": {
     "en": "Older than it looks?",
@@ -10173,13 +10925,13 @@
       "en": [
        "One timestamp was set on purpose to look old; independent records contradict it",
        "The server trusts a session value the client controls (encoded, not signed)",
-       "The program collects more than its documentation declares",
+       "One service uses its compute for an unauthorised program disguised with a system-like name",
        "The real content is hidden under several layers of reversible transformations"
       ],
       "fr": [
        "Un horodatage a été réglé exprès pour paraître ancien ; des enregistrements indépendants le contredisent",
        "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)",
-       "Le programme collecte plus que ce que déclare sa documentation",
+       "Un service utilise son calcul pour un programme non autorisé déguisé sous un nom d'allure système",
        "Le vrai contenu est caché sous plusieurs couches de transformations réversibles"
       ]
      },
@@ -10193,19 +10945,19 @@
      },
      "options": {
       "en": [
+       "Rebuild the chain across the sources, then write an allowlist from the documented behaviour and validate it on held-out events",
        "Compare all timestamps of the file, then check them against independent records",
-       "Peel each layer statically into a file, check every result, then confirm with the timeline",
        "List what runs as the administrator, then who can change each item, through ownership or group",
        "Review each service's security settings in the configuration"
       ],
       "fr": [
+       "Reconstruire la chaîne entre les sources, puis écrire une liste d'autorisation depuis le comportement documenté et la valider sur des événements réservés",
        "Comparer tous les horodatages du fichier, puis les confronter à des enregistrements indépendants",
-       "Retirer chaque couche statiquement dans un fichier, vérifier chaque résultat, puis confirmer avec la chronologie",
        "Lister ce qui tourne en administrateur, puis qui peut modifier chaque élément, par propriété ou par groupe",
        "Relire les réglages de sécurité de chaque service dans la configuration"
       ]
      },
-     "answer": 0
+     "answer": 1
     },
     {
      "key": "why",
@@ -10215,15 +10967,15 @@
      },
      "options": {
       "en": [
-       "A finding is closed only when the new version is checked against the same evidence",
        "Each step has an inverse, so the stored constants lead back to the password",
        "A fingerprint depends on content only, never on the name",
+       "Searches are only as good as the data under them; a rule is only good if it holds on data it never saw",
        "Some times are writable by programs, others are kept by the system itself"
       ],
       "fr": [
-       "Un constat n'est clos que quand la nouvelle version est vérifiée sur les mêmes preuves",
        "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe",
        "Une empreinte ne dépend que du contenu, jamais du nom",
+       "Une recherche ne vaut que par les données dessous ; une règle ne vaut que si elle tient sur des données jamais vues",
        "Certaines heures sont modifiables par les programmes, d'autres tenues par le système"
       ]
      },
@@ -10482,18 +11234,18 @@
      "options": {
       "en": [
        "Each mistake looks minor alone; chained they open the door",
+       "Resource use alone is ambiguous; process lineage and egress make it conclusive",
        "Each source covers a different link; only together do they prove the chain",
-       "Whoever can write what the administrator runs controls the administrator",
        "Without a signature or server-side session, whatever the client sends is believed"
       ],
       "fr": [
        "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte",
+       "L'usage des ressources seul est ambigu ; la lignée des processus et les sorties réseau le rendent concluant",
        "Chaque source couvre un maillon différent ; ensemble seulement elles prouvent la chaîne",
-       "Qui peut écrire ce que l'administrateur exécute contrôle l'administrateur",
        "Sans signature ni session côté serveur, tout ce que le client envoie est cru"
       ]
      },
-     "answer": 1
+     "answer": 2
     },
     {
      "key": "tool",
@@ -10733,13 +11485,13 @@
       "en": [
        "python3",
        "sha256sum",
-       "curl",
+       "mdetect.py",
        "jq"
       ],
       "fr": [
        "python3",
        "sha256sum",
-       "curl",
+       "mdetect.py",
        "jq"
       ]
      },
@@ -11161,18 +11913,18 @@
      "options": {
       "en": [
        "Another file glued after the end of the image",
+       "A web request led to a shell in a service, which used the service's own identity to read stored keys and send data out",
        "The real content is hidden under several layers of reversible transformations",
-       "A file whose name lies about its format",
        "Secrets kept in the app's settings files, only encoded"
       ],
       "fr": [
        "Un autre fichier collé après la fin de l'image",
+       "Une requête web a mené à un shell dans un service, qui a utilisé l'identité du service pour lire des clés stockées et envoyer des données",
        "Le vrai contenu est caché sous plusieurs couches de transformations réversibles",
-       "Un fichier dont le nom ment sur son format",
        "Des secrets gardés dans les fichiers de réglages de l'app, seulement encodés"
       ]
      },
-     "answer": 1
+     "answer": 2
     },
     {
      "key": "approach",
@@ -11456,13 +12208,13 @@
      },
      "options": {
       "en": [
-       "Identify the format from the content, then open it with the right tool",
+       "Explain each busy period with a ticket, then confirm the unexplained one with its processes and connections",
        "Start from the claim, find the first sign-in that breaks the user's pattern, then what that session changed",
        "Score each identity on how easily its credentials can be abused and on what it reaches directly and indirectly",
        "Review components, transport settings and shipped files, confirm with device evidence, then diff the new version finding by finding"
       ],
       "fr": [
-       "Identifier le format par le contenu, puis l'ouvrir avec le bon outil",
+       "Expliquer chaque période chargée par un ticket, puis confirmer l'inexpliquée par ses processus et connexions",
        "Partir de l'affirmation, trouver la première connexion hors des habitudes, puis ce que cette session a changé",
        "Noter chaque identité sur la facilité d'abus de ses identifiants et sur ce qu'elle atteint directement et indirectement",
        "Revoir composants, réglages de transport et fichiers livrés, confirmer avec les traces de l'appareil, puis comparer la nouvelle version constat par constat"
@@ -11502,17 +12254,17 @@
       "en": [
        "jq, python3",
        "strings",
-       "unzip",
-       "grep, jq"
+       "grep, jq",
+       "awk"
       ],
       "fr": [
        "jq, python3",
        "strings",
-       "unzip",
-       "grep, jq"
+       "grep, jq",
+       "awk"
       ]
      },
-     "answer": 3
+     "answer": 2
     },
     {
      "key": "explain",
@@ -11760,19 +12512,19 @@
      },
      "options": {
       "en": [
+       "Resource use alone is ambiguous; process lineage and egress make it conclusive",
        "Each stage gives the input of the next: address → upload → script → key",
-       "Each step has an inverse, so the stored constants lead back to the password",
        "Those settings give the service nearly the host's full power",
        "Risks compound: one weak workload with a strong identity is worse than both apart"
       ],
       "fr": [
+       "L'usage des ressources seul est ambigu ; la lignée des processus et les sorties réseau le rendent concluant",
        "Chaque étape donne l'entrée de la suivante : adresse → envoi → script → clé",
-       "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe",
        "Ces réglages donnent au service presque tout le pouvoir de l'hôte",
        "Les risques s'additionnent : une charge faible avec une identité forte est pire que les deux séparées"
       ]
      },
-     "answer": 0
+     "answer": 1
     },
     {
      "key": "tool",
@@ -12019,13 +12771,13 @@
       "en": [
        "Start from the alert, decode what the program carries, follow host, account and network evidence, then order the response",
        "List what runs as the administrator, then who can change each item, through ownership or group",
-       "Review each service's security settings in the configuration",
+       "Explain each busy period with a ticket, then confirm the unexplained one with its processes and connections",
        "Start from the exposed workload, follow its identity's permissions, and check what those permissions reach indirectly"
       ],
       "fr": [
        "Partir de l'alerte, décoder ce que porte le programme, suivre machine, compte et réseau, puis ordonner la réponse",
        "Lister ce qui tourne en administrateur, puis qui peut modifier chaque élément, par propriété ou par groupe",
-       "Relire les réglages de sécurité de chaque service dans la configuration",
+       "Expliquer chaque période chargée par un ticket, puis confirmer l'inexpliquée par ses processus et connexions",
        "Partir de la charge exposée, suivre les permissions de son identité, et vérifier ce qu'elles atteignent indirectement"
       ]
      },
@@ -12041,17 +12793,17 @@
       "en": [
        "Encoding has no key: anyone with the files can reverse it",
        "A service tells you what it expects once you talk to it",
-       "The policy says what should happen, the records what did, the rule order why",
-       "Each source answers one question, and the response must not destroy evidence others still need"
+       "Each source answers one question, and the response must not destroy evidence others still need",
+       "Resource use alone is ambiguous; process lineage and egress make it conclusive"
       ],
       "fr": [
        "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse",
        "Un service dit ce qu'il attend dès qu'on lui parle",
-       "La politique dit ce qui devrait arriver, les enregistrements ce qui est arrivé, l'ordre des règles pourquoi",
-       "Chaque source répond à une question, et la réponse ne doit pas détruire des preuves encore utiles"
+       "Chaque source répond à une question, et la réponse ne doit pas détruire des preuves encore utiles",
+       "L'usage des ressources seul est ambigu ; la lignée des processus et les sorties réseau le rendent concluant"
       ]
      },
-     "answer": 3
+     "answer": 2
     },
     {
      "key": "tool",
@@ -12305,14 +13057,14 @@
      "options": {
       "en": [
        "The configuration shows the hole, the audit trail shows who and what, the verification proves the fix, the rule prevents a repeat going unseen",
+       "Searches are only as good as the data under them; a rule is only good if it holds on data it never saw",
        "A fingerprint depends on content only, never on the name",
-       "Behaviour comes from code, not from the datasheet",
        "A fix is proven by testing both what must work and what must be blocked"
       ],
       "fr": [
        "La configuration montre le trou, l'audit qui et quoi, la vérification prouve la correction, la règle empêche une répétition invisible",
+       "Une recherche ne vaut que par les données dessous ; une règle ne vaut que si elle tient sur des données jamais vues",
        "Une empreinte ne dépend que du contenu, jamais du nom",
-       "Le comportement vient du code, pas de la fiche",
        "Une correction se prouve en testant ce qui doit marcher et ce qui doit être bloqué"
       ]
      },
@@ -12553,13 +13305,13 @@
      },
      "options": {
       "en": [
-       "python3",
+       "policy_check.py",
        "grep, jq, python3",
        "awk",
        "diff"
       ],
       "fr": [
-       "python3",
+       "policy_check.py",
        "grep, jq, python3",
        "awk",
        "diff"
@@ -12772,13 +13524,13 @@
        "Map the functions from main, reconstruct what is assembled and where it goes, compare with the documentation",
        "Separate configuration changes from data access, then link them by resource and time",
        "Compare all timestamps of the file, then check them against independent records",
-       "Explore forgotten paths, reuse what they leak, adjust what the client controls"
+       "Explain each busy period with a ticket, then confirm the unexplained one with its processes and connections"
       ],
       "fr": [
        "Cartographier les fonctions depuis main, reconstruire ce qui est assemblé et où ça va, comparer à la documentation",
        "Séparer changements de configuration et accès aux données, puis les relier par ressource et par temps",
        "Comparer tous les horodatages du fichier, puis les confronter à des enregistrements indépendants",
-       "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle"
+       "Expliquer chaque période chargée par un ticket, puis confirmer l'inexpliquée par ses processus et connexions"
       ]
      },
      "answer": 0
@@ -13129,6 +13881,277 @@
       ]
      },
      "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "sl-01",
+   "title": {
+    "en": "Night and day on the platform",
+    "fr": "Nuit et jour sur la plateforme"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "logs",
+    "soc",
+    "detection"
+   ],
+   "tools": [
+    "jq",
+    "python3"
+   ],
+   "minutes": 55,
+   "domain": "logs",
+   "env": "synthetic",
+   "simulation": true,
+   "concepts": [
+    "source_health",
+    "time_normalisation",
+    "detection_validation",
+    "cross_source_correlation",
+    "shift_reporting"
+   ],
+   "objective": {
+    "en": "Run a shift on a log platform: check source health, normalise time, deploy a rule validated on held-out data, investigate across sources and hand over.",
+    "fr": "Tiens un poste sur une plateforme de journaux : santé des sources, normalisation des heures, règle validée sur données réservées, enquête entre sources, passation."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Before trusting a search, check that every source sent what it should, hour by hour.",
+     "Two sources that record the same moment can be lined up to measure an offset.",
+     "Something loud at 03:00 is documented; something slower may not be."
+    ],
+    "fr": [
+     "Avant de croire une recherche, vérifie que chaque source a envoyé ce qu'elle devait, heure par heure.",
+     "Deux sources qui notent le même instant permettent de mesurer un décalage.",
+     "Quelque chose de bruyant à 03:00 est documenté ; quelque chose de plus lent peut ne pas l'être."
+    ]
+   },
+   "solution": {
+    "en": "Health: counting events per hour shows proxy empty from 02:00 to 03:10 (collector outage: searches over that window are blind, say so). Normalisation: fw01 has no zone; hamid's VPN session gets 10.8.0.7 at 09:06:14Z and fw01 shows 10.8.0.7 at 10:06:54, so fw01 is UTC+1. Detection: the starting rule fires on the scanner and on svc-sync's slow retries; where result == failure, where src != 10.0.9.5, count by src >= 10 within 300 keeps the bursts only and holds on test. Investigation: at 09:00Z 198.51.100.61 fails against 80 accounts in five minutes, then succeeds as hamid; hamid's VPN session gets 10.8.0.7 and reaches 10.0.20.5 on 445 and 3389 (10:07 local = 09:07Z). Handover: reset hamid, review 10.0.20.5, ask for the proxy gap to be backfilled.",
+    "fr": "Santé : le comptage par heure montre proxy vide de 02:00 à 03:10 (panne du collecteur). Normalisation : fw01 n'a pas de fuseau ; la session VPN de hamid reçoit 10.8.0.7 à 09:06:14Z et fw01 voit 10.8.0.7 à 10:06:54 : fw01 est en UTC+1. Détection : exclure le scanner, seuil de 10 en 300 s par source. Enquête : à 09:00Z 198.51.100.61 échoue sur 80 comptes puis réussit en tant que hamid, dont la session VPN atteint 10.0.20.5 en 445 et 3389. Passation : réinitialiser hamid, examiner 10.0.20.5, combler le trou du proxy."
+   },
+   "stages": [
+    {
+     "id": "gap",
+     "q": {
+      "en": "Which source stopped sending data for a while? (source name)",
+      "fr": "Quelle source a cessé d'envoyer des données un moment ? (nom de la source)"
+     },
+     "answers_sha256": [
+      "1241936d4dd3aad68fe7bfbdfe854b935926bc678fc72377e15166078916227a"
+     ]
+    },
+    {
+     "id": "offset",
+     "q": {
+      "en": "By how many hours is fw01's clock ahead of UTC? (number)",
+      "fr": "De combien d'heures l'horloge de fw01 avance-t-elle sur UTC ? (nombre)"
+     },
+     "answers_sha256": [
+      "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b",
+      "c59dc4e44ff99288156d4dff2168f6ac7ddee6b1fc7ccc0754656ffaa6d351ea"
+     ]
+    },
+    {
+     "id": "who",
+     "q": {
+      "en": "Which account did the burst of failures finally open? (user name)",
+      "fr": "Quel compte la rafale d'échecs a-t-elle fini par ouvrir ? (utilisateur)"
+     },
+     "answers_sha256": [
+      "b36ffc3cea02a265926cab0e3bb647aace65345d7999c8604b2a3067fdc6f234"
+     ]
+    }
+   ],
+   "flag_sha256": "5bb0ac2642441793764714403a2243e888db755280a10cc8036b9435f98a5465",
+   "archive": "labs/sl-01.tar.gz",
+   "archive_sha256": "12a4d72cf0cc494cf4e6b3e039b4303236276591e9bfc3101d432306306bc480",
+   "size_kb": 118.1,
+   "case": {
+    "code": "case-0d17",
+    "title": {
+     "en": "Night and day on the platform",
+     "fr": "Nuit et jour sur la plateforme"
+    },
+    "brief": {
+     "en": "Your shift on the platform that collects the company's records. A day of four sources is waiting, with a short description of each. Make sure you can trust them, then find what matters and hand over. Follow the README.",
+     "fr": "Ton poste sur la plateforme qui collecte les enregistrements de l'entreprise. Une journée de quatre sources attend, avec une courte description de chacune. Assure-toi de pouvoir t'y fier, puis trouve ce qui compte et passe la main. Suis le README."
+    },
+    "domains": [
+     "logs",
+     "soc",
+     "detection"
+    ],
+    "base_hints": {
+     "en": [
+      "Before trusting a search, check that every source sent what it should, hour by hour.",
+      "Two sources that record the same moment can be lined up to measure an offset.",
+      "Something loud at 03:00 is documented; something slower may not be."
+     ],
+     "fr": [
+      "Avant de croire une recherche, vérifie que chaque source a envoyé ce qu'elle devait, heure par heure.",
+      "Deux sources qui notent le même instant permettent de mesurer un décalage.",
+      "Quelque chose de bruyant à 03:00 est documenté ; quelque chose de plus lent peut ne pas l'être."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "source health",
+      "time normalisation",
+      "rule validation",
+      "cross-source correlation",
+      "shift reporting"
+     ],
+     "fr": [
+      "santé des sources",
+      "normalisation des heures",
+      "validation de règle",
+      "corrélation entre sources",
+      "rapport de poste"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Data-health checks before searching",
+      "Offset measured from a shared event"
+     ],
+     "fr": [
+      "Contrôles de santé avant toute recherche",
+      "Décalage mesuré sur un événement commun"
+     ]
+    },
+    "alternatives": {
+     "en": "A SIEM's source-health dashboards and parsers with explicit time zones; Sigma rules tested in CI on labelled data.",
+     "fr": "Les tableaux de santé des sources et des analyseurs avec fuseau explicite d'un SIEM ; des règles Sigma testées en CI sur des données étiquetées."
+    },
+    "steps": {
+     "en": [
+      "Count events per source per hour",
+      "Measure the clock offset with an event seen by two sources",
+      "Validate a rule on held-out data, then investigate in UTC and hand over"
+     ],
+     "fr": [
+      "Compter les événements par source et par heure",
+      "Mesurer le décalage d'horloge avec un événement vu par deux sources",
+      "Valider une règle sur données réservées, puis enquêter en UTC et passer la main"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "Secrets kept in the app's settings files, only encoded",
+       "Two routes from a compromised account to the most powerful group share one over-broad local admin right",
+       "Another file glued after the end of the image",
+       "A source has a gap, another is in local time, and a burst of failed sign-ins opened an account that then reached a server"
+      ],
+      "fr": [
+       "Des secrets gardés dans les fichiers de réglages de l'app, seulement encodés",
+       "Deux routes d'un compte compromis vers le groupe le plus puissant partagent un droit d'admin local trop large",
+       "Un autre fichier collé après la fin de l'image",
+       "Une source a un trou, une autre est en heure locale, et une rafale de connexions échouées a ouvert un compte qui a ensuite atteint un serveur"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Check volume per source and hour, align clocks on a shared event, tune and validate a rule, then follow the account across sources",
+       "Score each identity on how easily its credentials can be abused and on what it reaches directly and indirectly",
+       "Collect the lowest bit of each pixel byte and regroup them by 8",
+       "Look past the image's end for another file and extract it"
+      ],
+      "fr": [
+       "Vérifier le volume par source et par heure, aligner les horloges sur un événement commun, régler et valider une règle, puis suivre le compte entre les sources",
+       "Noter chaque identité sur la facilité d'abus de ses identifiants et sur ce qu'elle atteint directement et indirectement",
+       "Récupérer le bit faible de chaque octet de pixel et les regrouper par 8",
+       "Chercher un autre fichier après la fin de l'image et l'extraire"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Searches are only as good as the data under them; a rule is only good if it holds on data it never saw",
+       "Permission to create workloads includes everything those workloads may use",
+       "A service tells you what it expects once you talk to it",
+       "The policy says what should happen, the records what did, the rule order why"
+      ],
+      "fr": [
+       "Une recherche ne vaut que par les données dessous ; une règle ne vaut que si elle tient sur des données jamais vues",
+       "Le droit de créer des charges inclut tout ce que ces charges peuvent utiliser",
+       "Un service dit ce qu'il attend dès qu'on lui parle",
+       "La politique dit ce qui devrait arriver, les enregistrements ce qui est arrivé, l'ordre des règles pourquoi"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "mdetect.py",
+       "awk",
+       "strings",
+       "tcpdump"
+      ],
+      "fr": [
+       "mdetect.py",
+       "awk",
+       "strings",
+       "tcpdump"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Count events per source per hour → Measure the clock offset with an event seen by two sources → Validate a rule on held-out data, then investigate in UTC and hand over",
+       "Count events per source per hour → Validate a rule on held-out data, then investigate in UTC and hand over → Measure the clock offset with an event seen by two sources",
+       "Validate a rule on held-out data, then investigate in UTC and hand over → Measure the clock offset with an event seen by two sources → Count events per source per hour",
+       "Measure the clock offset with an event seen by two sources → Validate a rule on held-out data, then investigate in UTC and hand over → Count events per source per hour"
+      ],
+      "fr": [
+       "Compter les événements par source et par heure → Mesurer le décalage d'horloge avec un événement vu par deux sources → Valider une règle sur données réservées, puis enquêter en UTC et passer la main",
+       "Compter les événements par source et par heure → Valider une règle sur données réservées, puis enquêter en UTC et passer la main → Mesurer le décalage d'horloge avec un événement vu par deux sources",
+       "Valider une règle sur données réservées, puis enquêter en UTC et passer la main → Mesurer le décalage d'horloge avec un événement vu par deux sources → Compter les événements par source et par heure",
+       "Mesurer le décalage d'horloge avec un événement vu par deux sources → Valider une règle sur données réservées, puis enquêter en UTC et passer la main → Compter les événements par source et par heure"
+      ]
+     },
+     "answer": 0
     }
    ]
   },

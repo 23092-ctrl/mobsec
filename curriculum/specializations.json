@@ -1209,7 +1209,7 @@
    "id": "siem-log-analysis",
    "name": "SIEM operations and log analysis",
    "side": "defensive",
-   "status": "partial",
+   "status": "implemented",
    "competencies": [
     "parse and normalise logs",
     "query and aggregate",
@@ -1303,13 +1303,14 @@
      "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "queries in a real SIEM query language on a larger dataset",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-siem-operations"
+     ],
+     "labs": [
+      "sl-01"
+     ],
+     "planned": "",
+     "missing": []
     }
    }
   },
@@ -2168,7 +2169,7 @@
    "id": "container-runtime",
    "name": "Container runtime security",
    "side": "defensive",
-   "status": "partial",
+   "status": "implemented",
    "competencies": [
     "runtime event monitoring",
     "detecting escapes and abuse",
@@ -2217,51 +2218,55 @@
    "stages": {
     "beginner": {
      "lessons": [
-      "l4-containers",
-      "l4-container-runtime"
+      "l3-oci-images",
+      "l4-containers"
      ],
-     "labs": [],
+     "labs": [
+      "cr-01"
+     ],
      "planned": "",
-     "missing": [
-      "practice"
-     ]
+     "missing": []
     },
     "developing": {
-     "lessons": [],
+     "lessons": [
+      "l4-container-isolation"
+     ],
      "labs": [
-      "crt-01"
+      "cr-02"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "intermediate": {
-     "lessons": [],
-     "labs": [],
-     "planned": "network and file events from containers",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l4-container-runtime"
+     ],
+     "labs": [
+      "crt-01",
+      "cr-03"
+     ],
+     "planned": "",
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
-     "labs": [],
-     "planned": "unguided runtime anomaly case",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-container-anomalies"
+     ],
+     "labs": [
+      "cr-04"
+     ],
+     "planned": "",
+     "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "runtime policy evaluated on held-out events",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-container-incident"
+     ],
+     "labs": [
+      "cr-05"
+     ],
+     "planned": "",
+     "missing": []
     }
    }
   },
@@ -2374,7 +2379,7 @@
    "id": "monitoring-triage",
    "name": "Security monitoring and alert triage",
    "side": "defensive",
-   "status": "partial",
+   "status": "implemented",
    "competencies": [
     "alert triage",
     "false-positive reasoning",
@@ -2430,13 +2435,14 @@
      "missing": []
     },
     "developing": {
-     "lessons": [],
-     "labs": [],
-     "planned": "triage at volume: a larger queue with enrichment and prioritisation",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l3-triage-enrichment"
+     ],
+     "labs": [
+      "mt-01"
+     ],
+     "planned": "",
+     "missing": []
     },
     "intermediate": {
      "lessons": [

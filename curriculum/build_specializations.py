@@ -308,7 +308,7 @@ PROGRESSION = {
    "advanced": st(["l5-soc-casework"], ["soc-04"]), "professional": st(["l5-soc-shift"], ["sim-01"])}),
  "siem-log-analysis": (["logs-analysis"], "Exploitation SIEM et analyse de journaux", {
    "beginner": st(["l2-logs"], ["logs-g1", "logs-01"]), "developing": st(["l2-sqli"], ["logs-02"]), "intermediate": st(["l4-soc-investigation"], ["soc-03", "logs-03"]),
-   "advanced": st(["l5-forensic-timeline"], ["mix-02"]), "professional": st(planned="queries in a real SIEM query language on a larger dataset")}),
+   "advanced": st(["l5-forensic-timeline"], ["mix-02"]), "professional": st(["l5-siem-operations"], ["sl-01"])}),
  "threat-hunting": (["soc-monitoring"], "Chasse aux menaces", {
    "beginner": st(["l3-hunting"], ["th-01"]), "developing": st(["l4-hunting-stacking"], ["th-02"]), "intermediate": st(["l4-hunting-timing"], ["th-03"]),
    "advanced": st(["l5-hunting-repeatable"], ["det-03"]), "professional": st(["l5-hunt-report"], ["th-04"])}),
@@ -334,13 +334,14 @@ PROGRESSION = {
    "beginner": st(["l3-cloud"], ["cloud-01"]), "developing": st(["l4-cloud-defense"], ["cdef-01"]), "intermediate": st(["l4-cloud-identity-threats"], ["cd-02"]),
    "advanced": st(["l5-cloud-detection"], ["cd-03"]), "professional": st(["l5-cloud-purple"], ["cl-05"])}),
  "container-runtime": (["containers", "soc-monitoring"], "Sécurité des conteneurs à l'exécution", {
-   "beginner": st(["l4-containers", "l4-container-runtime"]), "developing": st([], ["crt-01"]), "intermediate": st(planned="network and file events from containers"),
-   "advanced": st(planned="unguided runtime anomaly case"), "professional": st(planned="runtime policy evaluated on held-out events")}),
+   "beginner": st(["l3-oci-images", "l4-containers"], ["cr-01"]), "developing": st(["l4-container-isolation"], ["cr-02"]),
+   "intermediate": st(["l4-container-runtime"], ["crt-01", "cr-03"]), "advanced": st(["l5-container-anomalies"], ["cr-04"]),
+   "professional": st(["l5-container-incident"], ["cr-05"])}),
  "threat-intel": (["crypto-hashes", "logs-analysis"], "Renseignement sur les menaces et IOC", {
    "beginner": st(["l1-hashes", "l4-malware-triage"], ["crypto-02"]), "developing": st(planned="IOC types, confidence and decay"), "intermediate": st([], ["soc-02"]),
    "advanced": st([], ["mal-02"]), "professional": st([], ["mix-01"])}),
  "monitoring-triage": (["logs-analysis"], "Surveillance et tri des alertes", {
-   "beginner": st(["l3-soc"], ["soc-02"]), "developing": st(planned="triage at volume: a larger queue with enrichment and prioritisation"), "intermediate": st(["l4-soc-investigation"], ["soc-03"]),
+   "beginner": st(["l3-soc"], ["soc-02"]), "developing": st(["l3-triage-enrichment"], ["mt-01"]), "intermediate": st(["l4-soc-investigation"], ["soc-03"]),
    "advanced": st(["l5-soc-casework"], ["soc-04"]), "professional": st(["l5-soc-shift"], ["sim-01"])}),
 }
 STAGES = ["beginner", "developing", "intermediate", "advanced", "professional"]

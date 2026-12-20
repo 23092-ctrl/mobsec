@@ -138,6 +138,15 @@ void main() {
     expect(path.specializations.where((s) => s.status == 'implemented').map((s) => s.id), containsAll(['active-directory', 'threat-hunting']));
   });
 
+  test('batch 6: container runtime, monitoring/triage and SIEM complete; their final stages are independent', () {
+    final done = path.specializations.where((s) => s.status == 'implemented').map((s) => s.id);
+    expect(done, containsAll(['container-runtime', 'monitoring-triage', 'siem-log-analysis']));
+    for (final id in ['cr-04', 'cr-05', 'sl-01']) {
+      expect(labs[id]!.mode, 'unguided');
+    }
+    expect([labs['cr-05']!.simulation, labs['sl-01']!.simulation, labs['cr-05']!.stages.length >= 3, labs['sl-01']!.stages.length >= 3], [true, true, true, true]);
+  });
+
   test('batch 5: malware, reversing, memory/disk and incident response complete; the cross investigation is mixed and unguided', () {
     final done = path.specializations.where((s) => s.status == 'implemented').map((s) => s.id);
     expect(done, containsAll(['malware-analysis', 'reverse-engineering', 'memory-disk-forensics', 'incident-response']));
@@ -174,10 +183,12 @@ void main() {
     st = path.specStatus(soc, Evidence(solvedAt: {...gateEv, 'logs-g1': ago(1), 'logs-01': ago(1), 'soc-02': ago(1), 'logs-03': ago(1)}, hints: const {'soc-02': 2}), now);
     expect(st.current, 'intermediate');
     expect(st.perStage['developing'], (1, 0, 1), reason: 'soc-02 with hints is solved but not independent');
-    // A lesson-only beginner stage stays current until its lesson is read.
+    // Reading a stage's lessons is not enough while it has practice: the lab must be solved too.
     final crt = path.specializations.firstWhere((s) => s.id == 'container-runtime');
+    const read = {'l3-oci-images', 'l4-containers'};
     expect(path.specStatus(crt, Evidence(solvedAt: gateEv), now).current, 'beginner');
-    expect(path.specStatus(crt, Evidence(solvedAt: gateEv, lessons: const {'l4-containers', 'l4-container-runtime'}), now).current, 'developing');
+    expect(path.specStatus(crt, Evidence(solvedAt: gateEv, lessons: read), now).current, 'beginner');
+    expect(path.specStatus(crt, Evidence(solvedAt: {...gateEv, 'cr-01': ago(1)}, lessons: read), now).current, 'developing');
     final ad = path.specializations.firstWhere((s) => s.id == 'active-directory');
     expect(path.specStatus(ad, const Evidence(), now).ready, isFalse);
   });

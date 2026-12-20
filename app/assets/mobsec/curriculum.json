@@ -870,7 +870,8 @@
     "l4-container-runtime"
    ],
    "labs": [
-    "crt-01"
+    "crt-01",
+    "cr-03"
    ]
   },
   {
@@ -1723,6 +1724,147 @@
    "labs": [
     "mx-ir1"
    ]
+  },
+  {
+   "id": "cr-images",
+   "domain": "container-runtime",
+   "stage": "intermediate",
+   "skill": "containers",
+   "title": {
+    "en": "Reading container images",
+    "fr": "Lire des images de conteneur"
+   },
+   "objective": {
+    "en": "Follow an image from index to layers, read its configuration and verify its digests.",
+    "fr": "Suivre une image de l'index aux couches, lire sa configuration et vérifier ses empreintes."
+   },
+   "prerequisites": [
+    "linux-basics",
+    "crypto-hashes"
+   ],
+   "lessons": [
+    "l3-oci-images"
+   ],
+   "labs": [
+    "cr-01"
+   ]
+  },
+  {
+   "id": "cr-isolation",
+   "domain": "container-runtime",
+   "stage": "intermediate",
+   "skill": "containers",
+   "title": {
+    "en": "Isolation boundaries",
+    "fr": "Les limites de l'isolation"
+   },
+   "objective": {
+    "en": "Judge what a workload can reach from its namespaces, capabilities, mounts and limits.",
+    "fr": "Juger ce qu'une charge peut atteindre d'après ses namespaces, capacités, montages et limites."
+   },
+   "prerequisites": [
+    "cr-images",
+    "linux-processes"
+   ],
+   "lessons": [
+    "l4-container-isolation"
+   ],
+   "labs": [
+    "cr-02"
+   ]
+  },
+  {
+   "id": "cr-anomalies",
+   "domain": "container-runtime",
+   "stage": "advanced",
+   "skill": "containers",
+   "title": {
+    "en": "Runtime anomalies",
+    "fr": "Anomalies à l'exécution"
+   },
+   "objective": {
+    "en": "Separate explained from unexplained runtime behaviour and confirm with lineage and egress.",
+    "fr": "Séparer le comportement expliqué de l'inexpliqué et confirmer par la lignée et les sorties."
+   },
+   "prerequisites": [
+    "container-runtime"
+   ],
+   "lessons": [
+    "l5-container-anomalies"
+   ],
+   "labs": [
+    "cr-04"
+   ]
+  },
+  {
+   "id": "cr-capstone",
+   "domain": "container-runtime",
+   "stage": "expert",
+   "skill": "containers",
+   "title": {
+    "en": "Professional simulation: runtime incident",
+    "fr": "Simulation professionnelle : incident d'exécution"
+   },
+   "objective": {
+    "en": "Investigate a runtime incident, report it, and write a runtime policy validated on held-out events.",
+    "fr": "Enquêter sur un incident d'exécution, en rendre compte et écrire une politique validée sur des événements réservés."
+   },
+   "prerequisites": [
+    "cr-anomalies"
+   ],
+   "lessons": [
+    "l5-container-incident"
+   ],
+   "labs": [
+    "cr-05"
+   ]
+  },
+  {
+   "id": "soc-triage",
+   "domain": "soc",
+   "stage": "intermediate",
+   "skill": "soc",
+   "title": {
+    "en": "Triage at volume",
+    "fr": "Le tri en volume"
+   },
+   "objective": {
+    "en": "Deduplicate, enrich and prioritise an alert queue with written escalation criteria.",
+    "fr": "Dédoublonner, enrichir et prioriser une file d'alertes avec des critères d'escalade écrits."
+   },
+   "prerequisites": [
+    "soc-monitoring"
+   ],
+   "lessons": [
+    "l3-triage-enrichment"
+   ],
+   "labs": [
+    "mt-01"
+   ]
+  },
+  {
+   "id": "siem-capstone",
+   "domain": "logs",
+   "stage": "expert",
+   "skill": "logs",
+   "title": {
+    "en": "Professional simulation: a shift on the log platform",
+    "fr": "Simulation professionnelle : un poste sur la plateforme de journaux"
+   },
+   "objective": {
+    "en": "Check source health, normalise time, validate a rule on held-out data, investigate and hand over.",
+    "fr": "Vérifier la santé des sources, normaliser les heures, valider une règle sur données réservées, enquêter et passer la main."
+   },
+   "prerequisites": [
+    "soc-investigation",
+    "detection-engineering"
+   ],
+   "lessons": [
+    "l5-siem-operations"
+   ],
+   "labs": [
+    "sl-01"
+   ]
   }
  ],
  "tracks": [
@@ -1866,7 +2008,9 @@
    },
    "units": [
     "soc-capstone",
-    "ir-capstone"
+    "ir-capstone",
+    "cr-capstone",
+    "siem-capstone"
    ]
   }
  ],
@@ -2665,7 +2809,7 @@
   {
    "id": "siem-log-analysis",
    "side": "defensive",
-   "status": "partial",
+   "status": "implemented",
    "name": {
     "en": "SIEM operations and log analysis",
     "fr": "Exploitation SIEM et analyse de journaux"
@@ -2721,13 +2865,14 @@
      "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "queries in a real SIEM query language on a larger dataset",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-siem-operations"
+     ],
+     "labs": [
+      "sl-01"
+     ],
+     "planned": "",
+     "missing": []
     }
    }
   },
@@ -3299,7 +3444,7 @@
   {
    "id": "container-runtime",
    "side": "defensive",
-   "status": "partial",
+   "status": "implemented",
    "name": {
     "en": "Container runtime security",
     "fr": "Sécurité des conteneurs à l'exécution"
@@ -3315,51 +3460,55 @@
    "stages": {
     "beginner": {
      "lessons": [
-      "l4-containers",
-      "l4-container-runtime"
+      "l3-oci-images",
+      "l4-containers"
      ],
-     "labs": [],
+     "labs": [
+      "cr-01"
+     ],
      "planned": "",
-     "missing": [
-      "practice"
-     ]
+     "missing": []
     },
     "developing": {
-     "lessons": [],
+     "lessons": [
+      "l4-container-isolation"
+     ],
      "labs": [
-      "crt-01"
+      "cr-02"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "intermediate": {
-     "lessons": [],
-     "labs": [],
-     "planned": "network and file events from containers",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l4-container-runtime"
+     ],
+     "labs": [
+      "crt-01",
+      "cr-03"
+     ],
+     "planned": "",
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
-     "labs": [],
-     "planned": "unguided runtime anomaly case",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-container-anomalies"
+     ],
+     "labs": [
+      "cr-04"
+     ],
+     "planned": "",
+     "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "runtime policy evaluated on held-out events",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-container-incident"
+     ],
+     "labs": [
+      "cr-05"
+     ],
+     "planned": "",
+     "missing": []
     }
    }
   },
@@ -3435,7 +3584,7 @@
   {
    "id": "monitoring-triage",
    "side": "defensive",
-   "status": "partial",
+   "status": "implemented",
    "name": {
     "en": "Security monitoring and alert triage",
     "fr": "Surveillance et tri des alertes"
@@ -3459,13 +3608,14 @@
      "missing": []
     },
     "developing": {
-     "lessons": [],
-     "labs": [],
-     "planned": "triage at volume: a larger queue with enrichment and prioritisation",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l3-triage-enrichment"
+     ],
+     "labs": [
+      "mt-01"
+     ],
+     "planned": "",
+     "missing": []
     },
     "intermediate": {
      "lessons": [

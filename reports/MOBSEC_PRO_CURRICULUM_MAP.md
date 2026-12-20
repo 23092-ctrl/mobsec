@@ -10,31 +10,31 @@ Simulations and synthetic data teach the reasoning and the tools; they are **not
 
 | Specialization | Side | Status | Environments | Offline on the phone |
 |---|---|---|---|---|
-| Web application and API penetration testing | offensive | implemented | `alpine` | yes: local services in the app's Linux |
+| Web application and API penetration testing | offensive | partial | `alpine` | yes: local services in the app's Linux |
 | Android and mobile application security testing | offensive | partial | `static`, `alpine`, `emulator` | static parts yes; dynamic parts need an emulator or a second test app |
 | Network and infrastructure penetration testing | offensive | partial | `alpine`, `synthetic`, `isolated` | single-host parts yes; multi-host networks need an isolated VM lab |
 | Linux and Windows system security assessment | offensive | partial | `alpine`, `static` | Linux yes; Windows only as exported artifacts |
-| Active Directory security assessment | offensive | partial | `static`, `synthetic`, `isolated` | analysis of exports yes; live practice needs an isolated Windows lab |
+| Active Directory security assessment | offensive | implemented | `static`, `synthetic`, `isolated` | analysis of exports yes; live practice needs an isolated Windows lab |
 | Cloud penetration testing (AWS, Azure, GCP concepts) | offensive | partial | `synthetic`, `static`, `external` | simulations yes; real accounts only as an optional authorised external lab |
 | Container and Kubernetes security assessment | offensive | partial | `static`, `alpine`, `isolated` | static review yes; a live cluster needs an isolated environment |
 | Red team operations and adversary simulation | offensive | partial | `static`, `isolated` | planning and tabletop yes; execution only in an isolated lab |
 | Vulnerability research and analysis | offensive | partial | `static`, `alpine` | yes for small programs |
 | Binary exploitation fundamentals | offensive | partial | `isolated` | limited: needs a native toolchain and debugger in an isolated environment |
-| SOC analyst training | defensive | implemented | `alpine`, `synthetic` | yes |
+| SOC analyst training | defensive | partial | `alpine`, `synthetic` | yes |
 | SIEM operations and log analysis | defensive | partial | `alpine`, `synthetic` | yes; not a production SIEM |
-| Threat hunting | defensive | partial | `alpine`, `synthetic` | yes |
-| Detection engineering | defensive | implemented | `alpine`, `synthetic` | yes |
+| Threat hunting | defensive | implemented | `alpine`, `synthetic` | yes |
+| Detection engineering | defensive | partial | `alpine`, `synthetic` | yes |
 | Malware static and dynamic analysis | defensive | partial | `static`, `synthetic`, `isolated` | static yes; dynamic only with inert samples or in an isolated sandbox |
 | Reverse engineering | defensive | partial | `alpine`, `isolated` | scripts yes; native disassembly needs more tooling |
-| Advanced digital forensics | defensive | implemented | `static`, `alpine` | yes |
+| Advanced digital forensics | defensive | partial | `static`, `alpine` | yes |
 | Memory and disk forensics | defensive | partial | `static`, `isolated` | small images yes; realistic images exceed phone resources |
-| Incident response and recovery | defensive | implemented | `alpine`, `synthetic` | yes |
+| Incident response and recovery | defensive | partial | `alpine`, `synthetic` | yes |
 | Cloud security and defense | defensive | partial | `synthetic`, `alpine` | yes as simulation |
 | Container runtime security | defensive | partial | `synthetic`, `alpine` | yes as simulation |
 | Threat intelligence and IOC analysis | defensive | partial | `alpine`, `synthetic` | yes |
-| Security monitoring and alert triage | defensive | implemented | `alpine`, `synthetic` | yes |
+| Security monitoring and alert triage | defensive | partial | `alpine`, `synthetic` | yes |
 
-Implemented 6, partial 17, planned 0 (of 23).
+Implemented 2, partial 21, planned 0 (of 23).
 
 ## Purple team and integrated scenarios
 
@@ -62,7 +62,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 
 ## Offensive specializations
 
-### Web application and API penetration testing (implemented)
+### Web application and API penetration testing (partial)
 
 - **Competencies:** map an application and its API surface; test authentication, sessions and access control; find and confirm injection classes; write a vulnerability report with remediation and retest
 - **Prerequisites:** HTTP and web basics; Linux command line; scripting (python3, curl)
@@ -122,7 +122,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Environment:** app's Alpine Linux, static artifacts. Offline: Linux yes; Windows only as exported artifacts.
 - **Note:** Windows cannot run in the app; use exported, synthetic Windows artifacts and state it.
 
-### Active Directory security assessment (partial)
+### Active Directory security assessment (implemented)
 
 - **Competencies:** understand AD structure (domains, groups, ACLs, Kerberos); identify risky permissions and paths; recommend tiering and remediation
 - **Prerequisites:** Windows security model; authentication protocols
@@ -212,7 +212,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 
 ## Defensive specializations
 
-### SOC analyst training (implemented)
+### SOC analyst training (partial)
 
 - **Competencies:** alert triage with context; log interpretation; event correlation; incident classification; evidence gathering; timelines; incident reporting; containment reasoning
 - **Prerequisites:** Linux basics; reading logs
@@ -241,7 +241,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Artifacts and tools:** synthetic logs (JSON lines, syslog)
 - **Environment:** app's Alpine Linux, synthetic simulation. Offline: yes; not a production SIEM.
 
-### Threat hunting (partial)
+### Threat hunting (implemented)
 
 - **Competencies:** form hypotheses; baseline and stack rare values; timing and prevalence analysis; turn findings into detections
 - **Prerequisites:** log analysis; detection basics
@@ -255,7 +255,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Artifacts and tools:** synthetic proxy, DNS and process data
 - **Environment:** app's Alpine Linux, synthetic simulation. Offline: yes.
 
-### Detection engineering (implemented)
+### Detection engineering (partial)
 
 - **Competencies:** write behaviour-based rules; thresholds and correlation; tune for precision; evaluate on held-out data; explain matches
 - **Prerequisites:** reading logs; alert triage
@@ -299,7 +299,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Artifacts and tools:** small programs
 - **Environment:** app's Alpine Linux, isolated lab needed. Offline: scripts yes; native disassembly needs more tooling.
 
-### Advanced digital forensics (implemented)
+### Advanced digital forensics (partial)
 
 - **Competencies:** file signatures and carving; metadata; timelines; chain of custody
 - **Prerequisites:** Linux; file formats
@@ -328,7 +328,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Environment:** static artifacts, isolated lab needed. Offline: small images yes; realistic images exceed phone resources.
 - **Note:** Realistic images are gigabytes: use small synthetic images on the phone, larger ones in an isolated lab.
 
-### Incident response and recovery (implemented)
+### Incident response and recovery (partial)
 
 - **Competencies:** classify and scope; contain, eradicate, recover; report and lessons learned
 - **Prerequisites:** SOC triage; investigation
@@ -384,7 +384,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Artifacts and tools:** synthetic feeds
 - **Environment:** app's Alpine Linux, synthetic simulation. Offline: yes.
 
-### Security monitoring and alert triage (implemented)
+### Security monitoring and alert triage (partial)
 
 - **Competencies:** alert triage; false-positive reasoning; escalation
 - **Prerequisites:** reading logs

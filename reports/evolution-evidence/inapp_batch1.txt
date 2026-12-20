@@ -1,0 +1,11 @@
+PASS  mixf-01         0.3s  
+PASS  th-01           0.2s  
+PASS  ad-02           0.4s  
+PASS  th-02           0.3s  
+PASS  th-03           0.3s  
+PASS  ad-03           0.3s  
+PASS  mal-02          0.3s  
+PASS  ad-04           0.3s  
+PASS  ad-05           0.5s  
+PASS  th-04           0.4s  
+10/10 labs solved inside the app's Linux

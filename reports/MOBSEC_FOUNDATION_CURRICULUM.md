@@ -112,9 +112,9 @@ Every lesson ends with a knowledge check (quiz); its practice button opens a lab
 Solve problems that need several foundations at once, without being told which.
 
 - Lesson `l2-approach` Approaching a problem you have never seen
-- `mixf-01` The homepage changed overnight (guided, L3)
-- `mixf-02` The certificate warning (semi-guided, L4)
-- `mixf-03` The backup that grew (unguided, L5)
+- `mixf-01` The homepage changed overnight (mixed, guided, L3)
+- `mixf-02` The certificate warning (mixed, semi-guided, L4)
+- `mixf-03` The backup that grew (mixed, unguided, L5)
 
 ### Investigations (`investigations`)
 

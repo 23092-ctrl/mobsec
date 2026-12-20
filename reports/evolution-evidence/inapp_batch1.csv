@@ -1,0 +1,43 @@
+id,dir,title,level,mode,skills,tools,service,objective,solution,flag_matches_hash,result,seconds,stderr_tail
+mixf-01,/root/labs/mixf-01,The homepage changed overnight,3,guided,linux permissions logs,,no,"Use permissions, login logs and shell history together to explain an unauthorised change.","u=$(grep -l index.html home/*/.bash_history | xargs grep -l echo | cut -d/ -f2); m=$(stat -c %a srv/www/index.html); echo ""MOBSEC{$u-$m}""",yes,PASS,0.3,
+th-01,/root/labs/th-01,Your first hunt,4,guided,logs detection,,no,"Turn a hypothesis into a query, test it on DNS data, and separate a real outlier from a benign one.","h=$(awk -F, 'NR>1 && $4==""NXDOMAIN""{print $2}' dns.csv | sort | uniq -c | sort -n | tail -1 | awk '{print $2}'); echo ""MOBSEC{$h}""",yes,PASS,0.2,
+ad-02,/root/labs/ad-02,Who can change whom?,5,semi-guided,privesc,jq,no,Review delegated rights against a policy and find a delegation that leads straight to tier 0.,"python3 -c ""
+import json
+for a in json.load(open('export/acl.json')):
+  if a['object']=='Domain Admins' and a['right']=='WriteMembers': print('MOBSEC{'+a['trustee']+'}')""",yes,PASS,0.4,
+th-02,/root/labs/th-02,The long tail,5,semi-guided,logs detection,,no,"Stack executions across hosts, review the rare ones, and explain away the benign before escalating the suspicious one.","p=$(tail -n +2 executions.csv | cut -d, -f2 | sort | uniq -c | awk '$1==1{print $2}' | grep -v -e /opt/profiler -e backup-tool); h=$(grep "",$p,"" executions.csv | cut -d, -f1); echo ""MOBSEC{${h}_$p}""",yes,PASS,0.3,
+th-03,/root/labs/th-03,Too slow to alert,5,semi-guided,logs detection,python3,no,Find guessing that stays under a per-minute threshold by aggregating over a longer window and across accounts.,"s=$(awk -F, 'NR>1 && $4==""fail""{k=$2"" ""$3; if(!(k in seen)){seen[k]=1; n[$2]++}} END{for(x in n) print n[x], x}' auth_week.csv | sort -n | tail -1 | cut -d' ' -f2); echo ""MOBSEC{$s}""",yes,PASS,0.3,
+ad-03,/root/labs/ad-03,Read the domain controller's log,6,semi-guided,logs privesc,jq,no,"Read Kerberos events and find two abnormal patterns: weak service-ticket requests in bulk, and one address trying every account.","python3 -c ""
+import json
+E=[json.loads(l) for l in open('dc01_security.jsonl')]
+rc4={}
+for e in E:
+  if e.get('encryption')=='RC4': rc4[e['account']]=rc4.get(e['account'],0)+1
+u=max(rc4,key=rc4.get)
+fails={}
+for e in E:
+  if e['event_id']==4771: fails.setdefault(e['src_ip'],set()).add(e['account'])
+ip=max(fails,key=lambda k:len(fails[k]))
+ok=[e['account'] for e in E if e['event_id']==4768 and e['src_ip']==ip][0]
+print('MOBSEC{'+u+'_'+ok+'}')""",yes,PASS,0.3,
+mal-02,/root/cases/case-a062,"Trust the hash, not the name",6,unguided,malware crypto,,no,Match the quarantined files against the threat feed and identify the known-bad one.,sha256sum quarantine/* > /tmp/h.txt; grep -o '^[0-9a-f]\{64\}' iocs.txt | grep -F -f - /tmp/h.txt | awk '{print $2}' | xargs strings | grep -o 'MOBSEC{[^}]*}',yes,PASS,0.3,
+ad-04,/root/cases/case-d946,Cut one line,7,unguided,privesc,python3,no,"Find every path from a compromised account to tier 0 in a directory graph, and the single relationship whose removal cuts them all.","python3 -c ""
+import csv
+E=list(csv.DictReader(open('graph/edges.csv')))
+def nxt(n):
+  out=[]
+  for e in E:
+    if e['from']==n and e['relation'] in ('MemberOf','AdminTo'): out.append((e['to'],(e['from'],e['relation'],e['to'])))
+    if e['to']==n and e['relation']=='HasSession': out.append((e['from'],(e['from'],e['relation'],e['to'])))
+  return out
+paths=[]
+def walk(n,used,seen):
+  if n=='Domain Admins': paths.append(used); return
+  for m,e in nxt(n):
+    if m not in seen: walk(m,used+[e],seen|{m})
+walk('j.diallo',[],{'j.diallo'})
+common=set(paths[0]).intersection(*map(set,paths))
+cut=[e for e in common if e[0]!='j.diallo'][0]
+print('MOBSEC{'+'_'.join(cut)+'}')""",yes,PASS,0.3,
+ad-05,/root/cases/case-4e2d,Tuesday at the domain controller,7,unguided,privesc logs networking detection,jq python3,no,"Reconstruct an intrusion into tier 0 from DC events, flows, leases and an ACL export; write the remediation plan and a detection.","printf 'where group in Tier0-Servers, Domain Admins, Backup Operators\nwhere actor_tier != tier0\n' > /tmp/r6.txt; python3 mdetect.py check /tmp/r6.txt | grep -o 'MOBSEC{[^}]*}'",yes,PASS,0.5,
+th-04,/root/cases/case-3c93,Hunt week,7,unguided,logs detection networking,python3,no,"Turn an intelligence note into hypotheses, hunt across DNS and process events, report, and hand over a detection.","printf 'where qtype == TXT\nwhere query matches ^[a-z0-9]{30,}\\.\n' > /tmp/r7.txt; python3 mdetect.py check /tmp/r7.txt | grep -o 'MOBSEC{[^}]*}'",yes,PASS,0.4,

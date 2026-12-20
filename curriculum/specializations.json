@@ -571,7 +571,7 @@
    "id": "cloud-pentest",
    "name": "Cloud penetration testing (AWS, Azure, GCP concepts)",
    "side": "offensive",
-   "status": "partial",
+   "status": "implemented",
    "competencies": [
     "identity and permission review",
     "storage and network exposure review",
@@ -632,40 +632,44 @@
      "missing": []
     },
     "developing": {
-     "lessons": [],
-     "labs": [],
-     "planned": "identity policies: effective permissions of a role",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l4-cloud-iam"
+     ],
+     "labs": [
+      "cl-02"
+     ],
+     "planned": "",
+     "missing": []
     },
     "intermediate": {
-     "lessons": [],
-     "labs": [],
-     "planned": "network exposure and metadata services in simulated configs",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l4-cloud-network"
+     ],
+     "labs": [
+      "cl-03"
+     ],
+     "planned": "",
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
-     "labs": [],
-     "planned": "unguided simulated account review",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-cloud-review"
+     ],
+     "labs": [
+      "cl-04"
+     ],
+     "planned": "",
+     "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "cloud audit findings with remediation, checked by re-evaluating the policies",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-cloud-purple"
+     ],
+     "labs": [
+      "cl-05"
+     ],
+     "planned": "a real account assessment needs an authorised, isolated account",
+     "missing": []
     }
    }
   },
@@ -2036,7 +2040,7 @@
    "id": "cloud-defense",
    "name": "Cloud security and defense",
    "side": "defensive",
-   "status": "partial",
+   "status": "implemented",
    "competencies": [
     "cloud audit log analysis",
     "posture review",
@@ -2083,51 +2087,53 @@
    "stages": {
     "beginner": {
      "lessons": [
-      "l3-cloud",
-      "l4-cloud-defense"
+      "l3-cloud"
      ],
-     "labs": [],
+     "labs": [
+      "cloud-01"
+     ],
      "planned": "",
-     "missing": [
-      "practice"
-     ]
+     "missing": []
     },
     "developing": {
-     "lessons": [],
+     "lessons": [
+      "l4-cloud-defense"
+     ],
      "labs": [
       "cdef-01"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "intermediate": {
-     "lessons": [],
-     "labs": [],
-     "planned": "identity misuse in simulated audit logs",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l4-cloud-identity-threats"
+     ],
+     "labs": [
+      "cd-02"
+     ],
+     "planned": "",
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
-     "labs": [],
-     "planned": "unguided cloud audit case",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-cloud-detection"
+     ],
+     "labs": [
+      "cd-03"
+     ],
+     "planned": "",
+     "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "misconfiguration remediation and monitoring (purple)",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-cloud-purple"
+     ],
+     "labs": [
+      "cl-05"
+     ],
+     "planned": "",
+     "missing": []
     }
    }
   },

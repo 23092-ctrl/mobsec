@@ -289,8 +289,8 @@ PROGRESSION = {
    "beginner": st(["l3-ad"], ["ad-01"]), "developing": st(["l4-ad-acl"], ["ad-02"]), "intermediate": st(["l4-ad-auth"], ["ad-03"]),
    "advanced": st(["l5-ad-paths"], ["ad-04"]), "professional": st(["l5-ad-defense"], ["ad-05"], "practice on a live domain needs an isolated Windows lab")}),
  "cloud-pentest": (["security-principles", "web-http"], "Tests d'intrusion cloud", {
-   "beginner": st(["l3-cloud"], ["cloud-01"]), "developing": st(planned="identity policies: effective permissions of a role"), "intermediate": st(planned="network exposure and metadata services in simulated configs"),
-   "advanced": st(planned="unguided simulated account review"), "professional": st(planned="cloud audit findings with remediation, checked by re-evaluating the policies")}),
+   "beginner": st(["l3-cloud"], ["cloud-01"]), "developing": st(["l4-cloud-iam"], ["cl-02"]), "intermediate": st(["l4-cloud-network"], ["cl-03"]),
+   "advanced": st(["l5-cloud-review"], ["cl-04"]), "professional": st(["l5-cloud-purple"], ["cl-05"], "a real account assessment needs an authorised, isolated account")}),
  "container-k8s": (["linux-permissions", "linux-processes"], "Évaluation des conteneurs et de Kubernetes", {
    "beginner": st(["l4-containers"]), "developing": st([], ["cont-01"]), "intermediate": st(planned="Kubernetes manifests and RBAC review"),
    "advanced": st([], ["cont-02"]), "professional": st(planned="cluster review with policies validated against test manifests")}),
@@ -331,8 +331,8 @@ PROGRESSION = {
    "beginner": st(["l4-ir"]), "developing": st([], ["soc-01"]), "intermediate": st([], ["soc-03"]),
    "advanced": st([], ["soc-04", "mixf-03"]), "professional": st([], ["sim-01"])}),
  "cloud-defense": (["cloud-foundations", "soc-monitoring"], "Sécurité et défense du cloud", {
-   "beginner": st(["l3-cloud", "l4-cloud-defense"]), "developing": st([], ["cdef-01"]), "intermediate": st(planned="identity misuse in simulated audit logs"),
-   "advanced": st(planned="unguided cloud audit case"), "professional": st(planned="misconfiguration remediation and monitoring (purple)")}),
+   "beginner": st(["l3-cloud"], ["cloud-01"]), "developing": st(["l4-cloud-defense"], ["cdef-01"]), "intermediate": st(["l4-cloud-identity-threats"], ["cd-02"]),
+   "advanced": st(["l5-cloud-detection"], ["cd-03"]), "professional": st(["l5-cloud-purple"], ["cl-05"])}),
  "container-runtime": (["containers", "soc-monitoring"], "Sécurité des conteneurs à l'exécution", {
    "beginner": st(["l4-containers", "l4-container-runtime"]), "developing": st([], ["crt-01"]), "intermediate": st(planned="network and file events from containers"),
    "advanced": st(planned="unguided runtime anomaly case"), "professional": st(planned="runtime policy evaluated on held-out events")}),

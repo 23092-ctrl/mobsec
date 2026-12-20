@@ -783,15 +783,15 @@
      },
      "options": {
       "en": [
+       "Score each identity on how easily its credentials can be abused and on what it reaches directly and indirectly",
        "Review each service's security settings in the configuration",
        "Enumerate every route through memberships, admin rights and sessions, then find the relationship they all share",
-       "Walk back from the alert through every source, build one timeline, then decide containment and a detection for the persistence",
        "Hash every candidate with the same salt and compare"
       ],
       "fr": [
+       "Noter chaque identité sur la facilité d'abus de ses identifiants et sur ce qu'elle atteint directement et indirectement",
        "Relire les réglages de sécurité de chaque service dans la configuration",
        "Énumérer chaque route par appartenances, droits admin et sessions, puis trouver le lien commun",
-       "Remonter depuis l'alerte à travers chaque source, bâtir une chronologie, puis décider du confinement et d'une détection de la persistance",
        "Hacher chaque candidat avec le même sel et comparer"
       ]
      },
@@ -1170,13 +1170,13 @@
      },
      "options": {
       "en": [
-       "Several small mistakes that chain: an exposed backup with credentials and a trusted cookie",
+       "A forgotten identity with an old unprotected key can reach sensitive data indirectly, by passing a powerful role",
        "Another file glued after the end of the image",
        "An archive protected by a weak password taken from a list",
        "Readable text stored inside the image file"
       ],
       "fr": [
-       "Plusieurs petites erreurs qui s'enchaînent : une sauvegarde exposée avec des identifiants et un cookie cru",
+       "Une identité oubliée avec une vieille clé non protégée atteint des données sensibles indirectement, en passant un rôle puissant",
        "Un autre fichier collé après la fin de l'image",
        "Une archive protégée par un mot de passe faible tiré d'une liste",
        "Du texte lisible stocké dans le fichier image"
@@ -1215,15 +1215,15 @@
      "options": {
       "en": [
        "A reused identifier is evidence; a similar name is not",
-       "Intelligence says what to look for; only the data says where, and the benign cases decide how precise the rule must be",
+       "Risk is credential weakness times reachable data, and indirect permissions count as much as direct ones",
        "An archive can be tried offline, without any limit on attempts",
-       "A fingerprint depends on content only, never on the name"
+       "The configuration shows the hole, the audit trail shows who and what, the verification proves the fix, the rule prevents a repeat going unseen"
       ],
       "fr": [
        "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas",
-       "Le renseignement dit quoi chercher ; seules les données disent où, et les cas bénins décident de la précision de la règle",
+       "Le risque, c'est la faiblesse des identifiants fois les données atteignables, et les droits indirects comptent autant que les directs",
        "Une archive s'essaie hors ligne, sans limite de tentatives",
-       "Une empreinte ne dépend que du contenu, jamais du nom"
+       "La configuration montre le trou, l'audit qui et quoi, la vérification prouve la correction, la règle empêche une répétition invisible"
       ]
      },
      "answer": 2
@@ -2025,19 +2025,19 @@
      },
      "options": {
       "en": [
-       "Changing the last bit of a colour is invisible but carries one bit",
        "Without a signature or server-side session, whatever the client sends is believed",
+       "No single event is alarming; the sequence on one resource is",
        "Each source answers one question (who, from where, with which right); the plan and the rule close what they revealed",
        "Machines on a schedule are regular in a way people are not, and a destination nobody else uses stands out"
       ],
       "fr": [
-       "Changer le dernier bit d'une couleur est invisible mais porte un bit",
        "Sans signature ni session côté serveur, tout ce que le client envoie est cru",
+       "Aucun événement n'alarme seul ; la séquence sur une ressource, oui",
        "Chaque source répond à une question (qui, d'où, avec quel droit) ; le plan et la règle ferment ce qu'elles ont révélé",
        "Une machine programmée est régulière comme aucun humain, et une destination que personne d'autre n'utilise ressort"
       ]
      },
-     "answer": 1
+     "answer": 0
     },
     {
      "key": "tool",
@@ -2491,19 +2491,19 @@
      },
      "options": {
       "en": [
+       "A rarely used third-party role changed a policy, and anonymous reads of the same data followed",
        "One password tried against every account; one worked, and the intruder hid a forwarding rule to run invoice fraud",
        "An unknown local service that answers a simple text command",
-       "Look-alike identities; only a shared identifier links the accounts",
-       "A password stored as a salted fast hash, chosen from a common list"
+       "Look-alike identities; only a shared identifier links the accounts"
       ],
       "fr": [
+       "Un rôle de prestataire rarement utilisé a changé une politique, puis des lectures anonymes des mêmes données ont suivi",
        "Un mot de passe essayé sur chaque compte ; l'un a marché, et l'intrus a caché une règle de transfert pour une fraude au virement",
        "Un service local inconnu qui répond à une commande texte simple",
-       "Des identités ressemblantes ; seul un identifiant commun relie les comptes",
-       "Un mot de passe stocké en empreinte rapide salée, choisi dans une liste courante"
+       "Des identités ressemblantes ; seul un identifiant commun relie les comptes"
       ]
      },
-     "answer": 1
+     "answer": 2
     },
     {
      "key": "approach",
@@ -2513,13 +2513,13 @@
      },
      "options": {
       "en": [
-       "Find the unexpected success after many failures, identify the backup's real format, test the list against the salted hash",
+       "Read the configuration and the audit trail together, fix with a verified change, then detect the change class",
        "Start from the claim, find the first sign-in that breaks the user's pattern, then what that session changed",
        "List listening ports, connect, read its greeting and answer it",
        "Look past the image's end for another file and extract it"
       ],
       "fr": [
-       "Trouver la réussite inattendue après de nombreux échecs, identifier le vrai format de la sauvegarde, tester la liste contre l'empreinte salée",
+       "Lire ensemble la configuration et la piste d'audit, corriger par un changement vérifié, puis détecter la classe de changement",
        "Partir de l'affirmation, trouver la première connexion hors des habitudes, puis ce que cette session a changé",
        "Lister les ports en écoute, se connecter, lire son accueil et y répondre",
        "Chercher un autre fichier après la fin de l'image et l'extraire"
@@ -2782,14 +2782,14 @@
       "en": [
        "Read the recorded payloads in order and join the pieces",
        "Start from the claim, find the first sign-in that breaks the user's pattern, then what that session changed",
-       "Read the code and apply each step backwards",
-       "Review each service's security settings in the configuration"
+       "Score each identity on how easily its credentials can be abused and on what it reaches directly and indirectly",
+       "Read the code and apply each step backwards"
       ],
       "fr": [
        "Lire les contenus enregistrés dans l'ordre et recoller les morceaux",
        "Partir de l'affirmation, trouver la première connexion hors des habitudes, puis ce que cette session a changé",
-       "Lire le code et appliquer chaque étape à l'envers",
-       "Relire les réglages de sécurité de chaque service dans la configuration"
+       "Noter chaque identité sur la facilité d'abus de ses identifiants et sur ce qu'elle atteint directement et indirectement",
+       "Lire le code et appliquer chaque étape à l'envers"
       ]
      },
      "answer": 0
@@ -2804,13 +2804,13 @@
       "en": [
        "Without a signature or server-side session, whatever the client sends is believed",
        "A fingerprint depends on content only, never on the name",
-       "Cutting the shared step blocks every route at once; removing a session does not last",
+       "No single event is alarming; the sequence on one resource is",
        "The protocol sends credentials unencrypted; only the packet split hides them"
       ],
       "fr": [
        "Sans signature ni session côté serveur, tout ce que le client envoie est cru",
        "Une empreinte ne dépend que du contenu, jamais du nom",
-       "Couper l'étape commune bloque toutes les routes ; retirer une session ne dure pas",
+       "Aucun événement n'alarme seul ; la séquence sur une ressource, oui",
        "Le protocole envoie les identifiants sans chiffrement ; seul le découpage les cache"
       ]
      },
@@ -2824,19 +2824,19 @@
      },
      "options": {
       "en": [
-       "base64",
        "tcpdump",
-       "unzip",
-       "python3"
+       "jq",
+       "python3",
+       "jq, python3"
       ],
       "fr": [
-       "base64",
        "tcpdump",
-       "unzip",
-       "python3"
+       "jq",
+       "python3",
+       "jq, python3"
       ]
      },
-     "answer": 1
+     "answer": 0
     },
     {
      "key": "explain",
@@ -3169,6 +3169,66 @@
    "size_kb": 0.5
   },
   {
+   "id": "cl-02",
+   "title": {
+    "en": "What can this role really do?",
+    "fr": "Que peut vraiment faire ce rôle ?"
+   },
+   "mode": "semi-guided",
+   "level": 5,
+   "skills": [
+    "web"
+   ],
+   "tools": [
+    "jq"
+   ],
+   "minutes": 15,
+   "domain": "cloud",
+   "env": "synthetic",
+   "concepts": [
+    "effective_permissions",
+    "wildcards",
+    "explicit_deny",
+    "least_privilege"
+   ],
+   "objective": {
+    "en": "Evaluate role policies like the platform does and find an unintended permission hidden in a wildcard.",
+    "fr": "Évalue des politiques de rôles comme la plateforme et trouve un droit non voulu caché dans un joker."
+   },
+   "steps": {
+    "en": [
+     "Read rules.txt: how is a request decided?",
+     "For each role, ask: would secrets:GetSecretValue on * be allowed?",
+     "Watch the wildcards and the Deny"
+    ],
+    "fr": [
+     "Lis rules.txt : comment une requête est-elle décidée ?",
+     "Pour chaque rôle : secrets:GetSecretValue sur * serait-il autorisé ?",
+     "Attention aux jokers et au Deny"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Write the action you care about in full, then test it against each statement.",
+     "ci-deployer has secrets:* but also an explicit Deny.",
+     "'*:Get*' matches secrets:GetSecretValue."
+    ],
+    "fr": [
+     "Écris en entier l'action qui t'intéresse, puis teste-la contre chaque déclaration.",
+     "ci-deployer a secrets:* mais aussi un Deny explicite.",
+     "« *:Get* » correspond à secrets:GetSecretValue."
+    ]
+   },
+   "solution": {
+    "en": "Check secrets:GetSecretValue against each role. billing and support have no matching Allow. ci-deployer would be allowed by nothing here and is explicitly denied secrets:*: denied. analytics has Allow *:Get* on every resource, which matches secrets:GetSecretValue: the read-only analytics role can read every secret. Wildcards written for convenience ('read-only = Get and List') silently include sensitive actions. Fix: list the services analytics needs (storage:Get*, logs:Get*) and add an explicit Deny on secrets for every non-pipeline role; use a policy simulator before deploying changes.",
+    "fr": "Teste secrets:GetSecretValue contre chaque rôle. billing et support n'ont aucun Allow correspondant. ci-deployer n'en a pas non plus et a un Deny explicite sur secrets:* : refusé. analytics a Allow *:Get* sur toute ressource, qui correspond à secrets:GetSecretValue : le rôle « lecture seule » d'analytics peut lire tous les secrets. Les jokers écrits par commodité incluent en silence des actions sensibles. Correction : lister les services nécessaires (storage:Get*, logs:Get*) et ajouter un Deny explicite sur les secrets pour tout rôle hors pipeline."
+   },
+   "flag_sha256": "fe2901d041bbd2a989bca9f1cff97c4cf757006067a1229b0e9f28af1ed2bcbd",
+   "archive": "labs/cl-02.tar.gz",
+   "archive_sha256": "1fb00bff0c88e495c434ee0df68dcca9ffe494e47caa9be9711bfd24416c0a4a",
+   "size_kb": 0.7
+  },
+  {
    "id": "cloud-01",
    "title": {
     "en": "Who can read this bucket?",
@@ -3350,13 +3410,13 @@
       "en": [
        "An intruder uploaded a disguised archive with an encoded script; the stolen data is protected by a one-byte key",
        "A service runs privileged and adds a powerful capability, breaking isolation",
-       "Another file glued after the end of the image",
+       "A policy change opened confidential data to everyone and an outside address downloaded it",
        "A password stored as a salted fast hash, chosen from a common list"
       ],
       "fr": [
        "Un intrus a envoyé une archive déguisée avec un script encodé ; les données volées sont protégées par une clé d'un octet",
        "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe",
-       "Un autre fichier collé après la fin de l'image",
+       "Un changement de politique a ouvert des données confidentielles à tous et une adresse externe les a téléchargées",
        "Un mot de passe stocké en empreinte rapide salée, choisi dans une liste courante"
       ]
      },
@@ -3683,19 +3743,19 @@
      },
      "options": {
       "en": [
-       "The server trusts a session value the client controls (encoded, not signed)",
        "One machine contacts a rare destination at a fixed interval, day and night, with near-identical requests",
-       "Look-alike identities; only a shared identifier links the accounts",
-       "An unreviewed change makes the job collect private keys and copy them off-site"
+       "A rarely used third-party role changed a policy, and anonymous reads of the same data followed",
+       "An unreviewed change makes the job collect private keys and copy them off-site",
+       "A policy change opened confidential data to everyone and an outside address downloaded it"
       ],
       "fr": [
-       "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)",
        "Une machine contacte une destination rare à intervalle fixe, jour et nuit, avec des requêtes presque identiques",
-       "Des identités ressemblantes ; seul un identifiant commun relie les comptes",
-       "Un changement non relu fait collecter des clés privées par la tâche et les copie à l'extérieur"
+       "Un rôle de prestataire rarement utilisé a changé une politique, puis des lectures anonymes des mêmes données ont suivi",
+       "Un changement non relu fait collecter des clés privées par la tâche et les copie à l'extérieur",
+       "Un changement de politique a ouvert des données confidentielles à tous et une adresse externe les a téléchargées"
       ]
      },
-     "answer": 3
+     "answer": 2
     },
     {
      "key": "approach",
@@ -3727,19 +3787,19 @@
      },
      "options": {
       "en": [
-       "Sign-ins, mailbox changes and outgoing mail share the account and the time: together they tell one story",
-       "Encoding has no key: anyone with the files can reverse it",
        "A baseline turns 'it grew' into 'these files appeared on this day', and the committed version shows what nobody reviewed",
-       "Intelligence says what to look for; only the data says where, and the benign cases decide how precise the rule must be"
+       "Intelligence says what to look for; only the data says where, and the benign cases decide how precise the rule must be",
+       "Risk is credential weakness times reachable data, and indirect permissions count as much as direct ones",
+       "The configuration shows the hole, the audit trail shows who and what, the verification proves the fix, the rule prevents a repeat going unseen"
       ],
       "fr": [
-       "Connexions, changements de boîte et mails sortants partagent le compte et l'heure : ensemble ils racontent une histoire",
-       "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse",
        "Une ligne de base transforme « ça grossit » en « ces fichiers sont apparus ce jour-là », et la version enregistrée montre ce que personne n'a relu",
-       "Le renseignement dit quoi chercher ; seules les données disent où, et les cas bénins décident de la précision de la règle"
+       "Le renseignement dit quoi chercher ; seules les données disent où, et les cas bénins décident de la précision de la règle",
+       "Le risque, c'est la faiblesse des identifiants fois les données atteignables, et les droits indirects comptent autant que les directs",
+       "La configuration montre le trou, l'audit qui et quoi, la vérification prouve la correction, la règle empêche une répétition invisible"
       ]
      },
-     "answer": 2
+     "answer": 0
     },
     {
      "key": "tool",
@@ -3907,13 +3967,13 @@
      },
      "options": {
       "en": [
-       "An archive protected by a weak password taken from a list",
+       "A forgotten identity with an old unprotected key can reach sensitive data indirectly, by passing a powerful role",
        "A reversible transformation of the password, stored in the code",
        "Secrets kept in the app's settings files, only encoded",
        "A message hidden in the lowest bit of each colour byte"
       ],
       "fr": [
-       "Une archive protégée par un mot de passe faible tiré d'une liste",
+       "Une identité oubliée avec une vieille clé non protégée atteint des données sensibles indirectement, en passant un rôle puissant",
        "Une transformation réversible du mot de passe, stockée dans le code",
        "Des secrets gardés dans les fichiers de réglages de l'app, seulement encodés",
        "Un message caché dans le bit de poids faible de chaque octet de couleur"
@@ -3975,13 +4035,13 @@
       "en": [
        "python3",
        "base64",
-       "awk",
+       "jq",
        "grep"
       ],
       "fr": [
        "python3",
        "base64",
-       "awk",
+       "jq",
        "grep"
       ]
      },
@@ -4930,6 +4990,67 @@
    "size_kb": 2.9
   },
   {
+   "id": "cd-02",
+   "title": {
+    "en": "A key used at night",
+    "fr": "Une clé utilisée la nuit"
+   },
+   "mode": "semi-guided",
+   "level": 6,
+   "skills": [
+    "logs",
+    "detection"
+   ],
+   "tools": [
+    "jq"
+   ],
+   "minutes": 20,
+   "domain": "cloud-defense",
+   "env": "synthetic",
+   "concepts": [
+    "access_key_misuse",
+    "reconnaissance_calls",
+    "persistence_via_keys",
+    "logging_tampering"
+   ],
+   "objective": {
+    "en": "Recognise stolen-credential use in audit events: unusual origin, reconnaissance, new keys for others, logging turned off.",
+    "fr": "Reconnais l'usage d'identifiants volés dans l'audit : origine inhabituelle, reconnaissance, nouvelles clés pour d'autres, journalisation coupée."
+   },
+   "steps": {
+    "en": [
+     "Group events by key and origin (geo, src_ip): what is unusual?",
+     "Read that key's actions in order",
+     "Which action targets another identity?"
+    ],
+    "fr": [
+     "Groupe les événements par clé et origine (geo, src_ip) : qu'est-ce qui est inhabituel ?",
+     "Lis les actions de cette clé dans l'ordre",
+     "Quelle action vise une autre identité ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "A pipeline key normally acts from the office network during the day.",
+     "GetCallerIdentity and ListUsers are 'who am I, who else is here'.",
+     "CreateAccessKey for another user gives the intruder a second way in."
+    ],
+    "fr": [
+     "Une clé de pipeline agit normalement depuis le bureau en journée.",
+     "GetCallerIdentity et ListUsers, c'est « qui suis-je, qui d'autre est là ».",
+     "CreateAccessKey pour un autre utilisateur donne à l'intrus une seconde entrée."
+    ]
+   },
+   "solution": {
+    "en": "build-bot's key AK-02 is used at 02:14 from 203.0.113.150 (unusual country), not from the office: GetCallerIdentity and ListUsers (reconnaissance), CreateAccessKey for amina (a new key on another identity: persistence and escalation), StopLogging on the main trail (blinding defenders), then ListBuckets. Response: disable AK-02 and the key created for amina, re-enable logging, find where the pipeline key leaked (build logs, repository), rotate secrets. Detections: control-plane calls from new geographies, CreateAccessKey for another user, StopLogging at any time.",
+    "fr": "La clé AK-02 de build-bot est utilisée à 02:14 depuis 203.0.113.150 (pays inhabituel), pas depuis le bureau : GetCallerIdentity et ListUsers (reconnaissance), CreateAccessKey pour amina (une nouvelle clé sur une autre identité), StopLogging sur la trace principale (aveugler les défenseurs), puis ListBuckets. Réponse : désactiver AK-02 et la clé créée pour amina, réactiver la journalisation, trouver où la clé du pipeline a fui, changer les secrets."
+   },
+   "flag_sha256": "8b48de8913df91bc9c0d17b8f8a631ae4a572e4e7cd7d5ad4d98e3f13f7b378e",
+   "archive": "labs/cd-02.tar.gz",
+   "archive_sha256": "afd14dcbf0f5d6af7053df3ce7a732e4ac110d65e502e37500f8667b8a8ff80b",
+   "size_kb": 1.3
+  },
+  {
    "id": "cdef-01",
    "title": {
     "en": "Watch the control plane",
@@ -4990,6 +5111,67 @@
    "archive": "labs/cdef-01.tar.gz",
    "archive_sha256": "9ea3370178b5013e99e3d057f465c38420e55eaa44158cad7baec02d486b2640",
    "size_kb": 8.1
+  },
+  {
+   "id": "cl-03",
+   "title": {
+    "en": "Exposed, and too powerful",
+    "fr": "Exposée, et trop puissante"
+   },
+   "mode": "semi-guided",
+   "level": 6,
+   "skills": [
+    "web",
+    "networking"
+   ],
+   "tools": [
+    "jq"
+   ],
+   "minutes": 20,
+   "domain": "cloud",
+   "env": "synthetic",
+   "concepts": [
+    "security_groups",
+    "instance_metadata",
+    "instance_roles",
+    "risk_prioritisation"
+   ],
+   "objective": {
+    "en": "Combine network exposure, metadata settings and attached roles to rank which instance is riskiest.",
+    "fr": "Combine exposition réseau, réglages de métadonnées et rôles attachés pour classer l'instance la plus risquée."
+   },
+   "steps": {
+    "en": [
+     "Which instances have a public address and a rule open to 0.0.0.0/0?",
+     "Which of those still allow metadata v1?",
+     "What can their role do?"
+    ],
+    "fr": [
+     "Quelles instances ont une adresse publique et une règle ouverte à 0.0.0.0/0 ?",
+     "Lesquelles acceptent encore les métadonnées v1 ?",
+     "Que peut faire leur rôle ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Risk in the cloud is usually a combination, not one setting.",
+     "db-1 allows v1 but has no public address; web-1 is public but v2-only.",
+     "One instance is public on an app port, v1, with storage:* and iam:PassRole."
+    ],
+    "fr": [
+     "Le risque cloud est souvent une combinaison, pas un réglage.",
+     "db-1 accepte v1 mais n'a pas d'adresse publique ; web-1 est public mais en v2 seulement.",
+     "Une instance est publique sur un port applicatif, en v1, avec storage:* et iam:PassRole."
+    ]
+   },
+   "solution": {
+    "en": "web-1 is public on 443 but metadata v2-only and a narrow role. db-1 has v1 but no public address. bastion is reachable only from the office range and has no role. i-0b22 (report-gen) is open to the internet on 8080 and 22, still answers metadata v1, and carries reports-admin (storage:* and iam:PassRole): one request-forgery bug in the report app would hand out credentials able to read every bucket and pass roles. Fix order: require metadata v2, close 22 and restrict 8080, shrink the role. Combining findings into one prioritised risk is the core of a cloud assessment.",
+    "fr": "web-1 est public sur 443 mais en v2 seulement avec un rôle étroit. db-1 a v1 mais pas d'adresse publique. bastion n'est joignable que depuis le bureau et n'a pas de rôle. i-0b22 (report-gen) est ouverte à internet sur 8080 et 22, répond encore en v1 et porte reports-admin (storage:* et iam:PassRole) : un seul bogue de falsification de requête dans l'appli donnerait des identifiants capables de lire tous les buckets. Ordre de correction : imposer v2, fermer 22 et restreindre 8080, réduire le rôle."
+   },
+   "flag_sha256": "43d0fd5a1ba9422b402fa020eb87bdb8927f93ead7586ec0ab74ea398a89985b",
+   "archive": "labs/cl-03.tar.gz",
+   "archive_sha256": "68d6bd396b6750f2a0f7ff63f726bd25f006f9b633de3eacc249d020c44883de",
+   "size_kb": 0.9
   },
   {
    "id": "crt-01",
@@ -5209,13 +5391,13 @@
        "Pivot from the user name to an identifier it uses, then to what that identifier signed",
        "Review each service's security settings in the configuration",
        "Baseline what is common, stack the rare, then test timing and size of the rare pairs",
-       "Decode the session value, change who you are, send it back"
+       "Score each identity on how easily its credentials can be abused and on what it reaches directly and indirectly"
       ],
       "fr": [
        "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé",
        "Relire les réglages de sécurité de chaque service dans la configuration",
        "Établir la normale, empiler le rare, puis tester rythme et taille des paires rares",
-       "Décoder la valeur de session, changer d'identité, la renvoyer"
+       "Noter chaque identité sur la facilité d'abus de ses identifiants et sur ce qu'elle atteint directement et indirectement"
       ]
      },
      "answer": 2
@@ -5250,13 +5432,13 @@
      },
      "options": {
       "en": [
-       "unzip",
+       "jq",
        "awk",
        "sha256sum",
        "base64"
       ],
       "fr": [
-       "unzip",
+       "jq",
        "awk",
        "sha256sum",
        "base64"
@@ -5381,17 +5563,17 @@
       "en": [
        "The server trusts a session value the client controls (encoded, not signed)",
        "A guessed service-account password and a forgotten delegation let an account add itself to a tier-0 group",
-       "Look-alike identities; only a shared identifier links the accounts",
-       "Readable text stored inside the image file"
+       "Readable text stored inside the image file",
+       "A policy change opened confidential data to everyone and an outside address downloaded it"
       ],
       "fr": [
        "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)",
        "Un mot de passe de compte de service deviné et une délégation oubliée ont permis à un compte de s'ajouter à un groupe tier 0",
-       "Des identités ressemblantes ; seul un identifiant commun relie les comptes",
-       "Du texte lisible stocké dans le fichier image"
+       "Du texte lisible stocké dans le fichier image",
+       "Un changement de politique a ouvert des données confidentielles à tous et une adresse externe les a téléchargées"
       ]
      },
-     "answer": 3
+     "answer": 2
     },
     {
      "key": "approach",
@@ -5401,14 +5583,14 @@
      },
      "options": {
       "en": [
+       "Score each identity on how easily its credentials can be abused and on what it reaches directly and indirectly",
        "Compute every file's fingerprint and match it against the indicators",
-       "Explore forgotten paths, reuse what they leak, adjust what the client controls",
        "List the readable text inside the file",
        "Pivot from the user name to an identifier it uses, then to what that identifier signed"
       ],
       "fr": [
+       "Noter chaque identité sur la facilité d'abus de ses identifiants et sur ce qu'elle atteint directement et indirectement",
        "Calculer l'empreinte de chaque fichier et la comparer aux indicateurs",
-       "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle",
        "Lister le texte lisible dans le fichier",
        "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé"
       ]
@@ -5423,19 +5605,19 @@
      },
      "options": {
       "en": [
-       "Each mistake looks minor alone; chained they open the door",
        "A file can carry text that the picture never shows",
        "Each source shows one step; only the joined timeline shows intent, impact and what must be undone",
-       "Machines on a schedule are regular in a way people are not, and a destination nobody else uses stands out"
+       "Machines on a schedule are regular in a way people are not, and a destination nobody else uses stands out",
+       "The configuration shows the hole, the audit trail shows who and what, the verification proves the fix, the rule prevents a repeat going unseen"
       ],
       "fr": [
-       "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte",
        "Un fichier peut porter du texte que l'image ne montre jamais",
        "Chaque source montre une étape ; seule la chronologie jointe montre l'intention, l'impact et ce qu'il faut défaire",
-       "Une machine programmée est régulière comme aucun humain, et une destination que personne d'autre n'utilise ressort"
+       "Une machine programmée est régulière comme aucun humain, et une destination que personne d'autre n'utilise ressort",
+       "La configuration montre le trou, l'audit qui et quoi, la vérification prouve la correction, la règle empêche une répétition invisible"
       ]
      },
-     "answer": 1
+     "answer": 0
     },
     {
      "key": "tool",
@@ -5599,14 +5781,14 @@
       "en": [
        "Identify the format from the content, then open it with the right tool",
        "Start from the claim, find the first sign-in that breaks the user's pattern, then what that session changed",
-       "List listening ports, connect, read its greeting and answer it",
-       "Hash every candidate with the same salt and compare"
+       "Read the configuration and the audit trail together, fix with a verified change, then detect the change class",
+       "Score each identity on how easily its credentials can be abused and on what it reaches directly and indirectly"
       ],
       "fr": [
        "Identifier le format par le contenu, puis l'ouvrir avec le bon outil",
        "Partir de l'affirmation, trouver la première connexion hors des habitudes, puis ce que cette session a changé",
-       "Lister les ports en écoute, se connecter, lire son accueil et y répondre",
-       "Hacher chaque candidat avec le même sel et comparer"
+       "Lire ensemble la configuration et la piste d'audit, corriger par un changement vérifié, puis détecter la classe de changement",
+       "Noter chaque identité sur la facilité d'abus de ses identifiants et sur ce qu'elle atteint directement et indirectement"
       ]
      },
      "answer": 0
@@ -5641,19 +5823,19 @@
      },
      "options": {
       "en": [
+       "jq",
        "file",
-       "grep, jq, python3",
        "unzip",
        "base64"
       ],
       "fr": [
+       "jq",
        "file",
-       "grep, jq, python3",
        "unzip",
        "base64"
       ]
      },
-     "answer": 0
+     "answer": 1
     },
     {
      "key": "explain",
@@ -5807,18 +5989,18 @@
      "options": {
       "en": [
        "A departed contractor's account, never disabled, was used at night to get in, keep a way back, and take source code out",
-       "Look-alike identities; only a shared identifier links the accounts",
-       "Another file glued after the end of the image",
-       "One workstation keeps a scheduled program running that sends data out inside long encoded name lookups"
+       "A forgotten identity with an old unprotected key can reach sensitive data indirectly, by passing a powerful role",
+       "A policy change opened confidential data to everyone and an outside address downloaded it",
+       "Another file glued after the end of the image"
       ],
       "fr": [
        "Le compte d'un prestataire parti, jamais désactivé, a servi la nuit à entrer, garder un accès et sortir du code source",
-       "Des identités ressemblantes ; seul un identifiant commun relie les comptes",
-       "Un autre fichier collé après la fin de l'image",
-       "Un poste fait tourner un programme planifié qui envoie des données dans de longues résolutions de noms encodées"
+       "Une identité oubliée avec une vieille clé non protégée atteint des données sensibles indirectement, en passant un rôle puissant",
+       "Un changement de politique a ouvert des données confidentielles à tous et une adresse externe les a téléchargées",
+       "Un autre fichier collé après la fin de l'image"
       ]
      },
-     "answer": 2
+     "answer": 3
     },
     {
      "key": "approach",
@@ -5850,13 +6032,13 @@
      },
      "options": {
       "en": [
-       "Cutting the shared step blocks every route at once; removing a session does not last",
+       "The configuration shows the hole, the audit trail shows who and what, the verification proves the fix, the rule prevents a repeat going unseen",
        "A service tells you what it expects once you talk to it",
        "Viewers stop at the image's end; the extra bytes stay invisible",
        "Machines on a schedule are regular in a way people are not, and a destination nobody else uses stands out"
       ],
       "fr": [
-       "Couper l'étape commune bloque toutes les routes ; retirer une session ne dure pas",
+       "La configuration montre le trou, l'audit qui et quoi, la vérification prouve la correction, la règle empêche une répétition invisible",
        "Un service dit ce qu'il attend dès qu'on lui parle",
        "Les visionneuses s'arrêtent à la fin de l'image ; les octets en plus restent invisibles",
        "Une machine programmée est régulière comme aucun humain, et une destination que personne d'autre n'utilise ressort"
@@ -6062,19 +6244,19 @@
      },
      "options": {
       "en": [
-       "A message hidden in the lowest bit of each colour byte",
+       "A rarely used third-party role changed a policy, and anonymous reads of the same data followed",
+       "A forgotten identity with an old unprotected key can reach sensitive data indirectly, by passing a powerful role",
        "A known-bad file must be found by its fingerprint, despite misleading names",
-       "Readable text stored inside the image file",
-       "A clear-text login whose password was split across several packets"
+       "Readable text stored inside the image file"
       ],
       "fr": [
-       "Un message caché dans le bit de poids faible de chaque octet de couleur",
+       "Un rôle de prestataire rarement utilisé a changé une politique, puis des lectures anonymes des mêmes données ont suivi",
+       "Une identité oubliée avec une vieille clé non protégée atteint des données sensibles indirectement, en passant un rôle puissant",
        "Un fichier connu mauvais se trouve par son empreinte, malgré des noms trompeurs",
-       "Du texte lisible stocké dans le fichier image",
-       "Une connexion en clair dont le mot de passe est coupé en plusieurs paquets"
+       "Du texte lisible stocké dans le fichier image"
       ]
      },
-     "answer": 1
+     "answer": 2
     },
     {
      "key": "approach",
@@ -6106,19 +6288,19 @@
      },
      "options": {
       "en": [
-       "A reused identifier is evidence; a similar name is not",
        "A fingerprint depends on content only, never on the name",
        "Cutting the shared step blocks every route at once; removing a session does not last",
+       "Risk is credential weakness times reachable data, and indirect permissions count as much as direct ones",
        "A service tells you what it expects once you talk to it"
       ],
       "fr": [
-       "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas",
        "Une empreinte ne dépend que du contenu, jamais du nom",
        "Couper l'étape commune bloque toutes les routes ; retirer une session ne dure pas",
+       "Le risque, c'est la faiblesse des identifiants fois les données atteignables, et les droits indirects comptent autant que les directs",
        "Un service dit ce qu'il attend dès qu'on lui parle"
       ]
      },
-     "answer": 1
+     "answer": 0
     },
     {
      "key": "tool",
@@ -6418,15 +6600,15 @@
      },
      "options": {
       "en": [
+       "Score each identity on how easily its credentials can be abused and on what it reaches directly and indirectly",
        "Explore forgotten paths, reuse what they leak, adjust what the client controls",
        "List listening ports, connect, read its greeting and answer it",
-       "Enumerate every route through memberships, admin rights and sessions, then find the relationship they all share",
        "Find the unexpected success after many failures, identify the backup's real format, test the list against the salted hash"
       ],
       "fr": [
+       "Noter chaque identité sur la facilité d'abus de ses identifiants et sur ce qu'elle atteint directement et indirectement",
        "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle",
        "Lister les ports en écoute, se connecter, lire son accueil et y répondre",
-       "Énumérer chaque route par appartenances, droits admin et sessions, puis trouver le lien commun",
        "Trouver la réussite inattendue après de nombreux échecs, identifier le vrai format de la sauvegarde, tester la liste contre l'empreinte salée"
       ]
      },
@@ -6462,13 +6644,13 @@
      },
      "options": {
       "en": [
-       "python3",
+       "jq",
        "nc",
        "curl",
        "grep, file, gunzip, python3"
       ],
       "fr": [
-       "python3",
+       "jq",
        "nc",
        "curl",
        "grep, file, gunzip, python3"
@@ -6999,13 +7181,13 @@
      },
      "options": {
       "en": [
-       "base64",
+       "jq",
        "unzip",
        "python3",
        "jq, python3"
       ],
       "fr": [
-       "base64",
+       "jq",
        "unzip",
        "python3",
        "jq, python3"
@@ -7152,16 +7334,16 @@
      },
      "options": {
       "en": [
-       "Walk back from the alert through every source, build one timeline, then decide containment and a detection for the persistence",
+       "Separate configuration changes from data access, then link them by resource and time",
        "Read the code and apply each step backwards",
-       "Trace the visitor in the log, identify their upload's real format, decode the script without running it, apply its key",
-       "Find the unexpected success after many failures, identify the backup's real format, test the list against the salted hash"
+       "Find the unexpected success after many failures, identify the backup's real format, test the list against the salted hash",
+       "Score each identity on how easily its credentials can be abused and on what it reaches directly and indirectly"
       ],
       "fr": [
-       "Remonter depuis l'alerte à travers chaque source, bâtir une chronologie, puis décider du confinement et d'une détection de la persistance",
+       "Séparer changements de configuration et accès aux données, puis les relier par ressource et par temps",
        "Lire le code et appliquer chaque étape à l'envers",
-       "Suivre le visiteur dans le journal, identifier le vrai format de son envoi, décoder le script sans l'exécuter, appliquer sa clé",
-       "Trouver la réussite inattendue après de nombreux échecs, identifier le vrai format de la sauvegarde, tester la liste contre l'empreinte salée"
+       "Trouver la réussite inattendue après de nombreux échecs, identifier le vrai format de la sauvegarde, tester la liste contre l'empreinte salée",
+       "Noter chaque identité sur la facilité d'abus de ses identifiants et sur ce qu'elle atteint directement et indirectement"
       ]
      },
      "answer": 1
@@ -7383,14 +7565,14 @@
      },
      "options": {
       "en": [
-       "The salt is public and the hash is fast, so each guess costs one hash",
-       "Each source answers one question (who, from where, with which right); the plan and the rule close what they revealed",
+       "Risk is credential weakness times reachable data, and indirect permissions count as much as direct ones",
+       "No single event is alarming; the sequence on one resource is",
        "Changing the last bit of a colour is invisible but carries one bit",
        "Encoding has no key: anyone with the files can reverse it"
       ],
       "fr": [
-       "Le sel est public et l'empreinte rapide : chaque essai coûte un calcul",
-       "Chaque source répond à une question (qui, d'où, avec quel droit) ; le plan et la règle ferment ce qu'elles ont révélé",
+       "Le risque, c'est la faiblesse des identifiants fois les données atteignables, et les droits indirects comptent autant que les directs",
+       "Aucun événement n'alarme seul ; la séquence sur une ressource, oui",
        "Changer le dernier bit d'une couleur est invisible mais porte un bit",
        "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse"
       ]
@@ -7406,14 +7588,14 @@
      "options": {
       "en": [
        "unzip",
+       "jq",
        "grep",
-       "sha256sum",
        "python3"
       ],
       "fr": [
        "unzip",
+       "jq",
        "grep",
-       "sha256sum",
        "python3"
       ]
      },
@@ -7563,18 +7745,18 @@
      "options": {
       "en": [
        "Walk back from the logon through events, flows, leases and rights; plan containment to validation; detect the membership change",
-       "Pivot from the user name to an identifier it uses, then to what that identifier signed",
        "Explore forgotten paths, reuse what they leak, adjust what the client controls",
-       "List the readable text inside the file"
+       "List the readable text inside the file",
+       "Separate configuration changes from data access, then link them by resource and time"
       ],
       "fr": [
        "Remonter depuis la connexion par événements, flux, baux et droits ; planifier du confinement à la validation ; détecter le changement d'appartenance",
-       "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé",
        "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle",
-       "Lister le texte lisible dans le fichier"
+       "Lister le texte lisible dans le fichier",
+       "Séparer changements de configuration et accès aux données, puis les relier par ressource et par temps"
       ]
      },
-     "answer": 2
+     "answer": 1
     },
     {
      "key": "why",
@@ -7641,6 +7823,739 @@
       ]
      },
      "answer": 3
+    }
+   ]
+  },
+  {
+   "id": "cd-03",
+   "title": {
+    "en": "Did anything leave?",
+    "fr": "Quelque chose est-il sorti ?"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "logs",
+    "detection"
+   ],
+   "tools": [
+    "jq"
+   ],
+   "minutes": 25,
+   "domain": "cloud-defense",
+   "env": "synthetic",
+   "concepts": [
+    "event_correlation",
+    "third_party_roles",
+    "policy_change",
+    "data_exfiltration"
+   ],
+   "objective": {
+    "en": "Correlate control-plane and data events into a sequence that explains a data loss.",
+    "fr": "Corrèle des événements de contrôle et de données en une séquence qui explique une fuite."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Separate who changes configuration from who reads data; then look for one leading to the other.",
+     "A principal that is rarely used appears once, from outside, and changes a policy.",
+     "Right after that change, reads of the same bucket come from an address with no identity."
+    ],
+    "fr": [
+     "Sépare qui change la configuration de qui lit les données ; puis cherche l'un menant à l'autre.",
+     "Un principal rarement utilisé apparaît une fois, depuis l'extérieur, et change une politique.",
+     "Juste après, des lectures du même bucket viennent d'une adresse sans identité."
+    ]
+   },
+   "solution": {
+    "en": "At 10:02 role/vendor-support (a third-party support role) is assumed from 198.51.100.61, lists buckets, reads the backups policy and rewrites it at 10:04. From 10:06, an anonymous principal at 203.0.113.205 performs 40 GetObject calls on backups: the policy change made backups public and the data was taken. No single event is alarming alone; the sequence is. Response: revert the policy, revoke the vendor role's trust until the vendor explains, notify, and add correlation detections (policy change followed by anonymous reads of the same bucket).",
+    "fr": "À 10:02, role/vendor-support (rôle de support d'un prestataire) est assumé depuis 198.51.100.61, liste les buckets, lit la politique de backups et la réécrit à 10:04. Dès 10:06, un principal anonyme en 203.0.113.205 fait 40 GetObject sur backups : le changement a rendu backups public et les données sont parties. Aucun événement n'alarme seul ; la séquence oui. Réponse : rétablir la politique, suspendre la confiance du rôle prestataire, notifier, ajouter des corrélations (changement de politique suivi de lectures anonymes du même bucket)."
+   },
+   "flag_sha256": "6cfe635b3a691f50fa1272649f90ee4b092c299f2b28db5a55fb3ce1a4dc9412",
+   "archive": "labs/cd-03.tar.gz",
+   "archive_sha256": "0165bf07df6dce1b9dd38b646ad5f9459ecabb5dfceb21990bb7143c4b75f00d",
+   "size_kb": 2.0,
+   "case": {
+    "code": "case-2ccf",
+    "title": {
+     "en": "Did anything leave?",
+     "fr": "Quelque chose est-il sorti ?"
+    },
+    "brief": {
+     "en": "One day of simulated platform events for an account. Nothing alerted. Leadership asks whether anything left the account. Flag: MOBSEC{<address that took data>}.",
+     "fr": "Une journée d'événements simulés d'un compte. Rien n'a alerté. La direction demande si quelque chose est sorti du compte. Drapeau : MOBSEC{<adresse qui a pris des données>}."
+    },
+    "domains": [
+     "cloud-defense",
+     "logs",
+     "detection"
+    ],
+    "base_hints": {
+     "en": [
+      "Separate who changes configuration from who reads data; then look for one leading to the other.",
+      "A principal that is rarely used appears once, from outside, and changes a policy.",
+      "Right after that change, reads of the same bucket come from an address with no identity."
+     ],
+     "fr": [
+      "Sépare qui change la configuration de qui lit les données ; puis cherche l'un menant à l'autre.",
+      "Un principal rarement utilisé apparaît une fois, depuis l'extérieur, et change une politique.",
+      "Juste après, des lectures du même bucket viennent d'une adresse sans identité."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "event correlation",
+      "third-party access",
+      "policy changes",
+      "data loss"
+     ],
+     "fr": [
+      "corrélation d'événements",
+      "accès des prestataires",
+      "changements de politique",
+      "fuite de données"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Sequence analysis per resource"
+     ],
+     "fr": [
+      "Analyse de séquence par ressource"
+     ]
+    },
+    "alternatives": {
+     "en": "A SIEM correlation rule: policy change followed by anonymous reads within an hour.",
+     "fr": "Une règle de corrélation SIEM : changement de politique suivi de lectures anonymes dans l'heure."
+    },
+    "steps": {
+     "en": [
+      "List who changes configuration and from where",
+      "Find reads of the changed resource afterwards",
+      "Name the reader with no identity"
+     ],
+     "fr": [
+      "Lister qui change la configuration et d'où",
+      "Trouver les lectures de la ressource modifiée ensuite",
+      "Nommer le lecteur sans identité"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "A clear-text login whose password was split across several packets",
+       "The server trusts a session value the client controls (encoded, not signed)",
+       "Readable text stored inside the image file",
+       "A rarely used third-party role changed a policy, and anonymous reads of the same data followed"
+      ],
+      "fr": [
+       "Une connexion en clair dont le mot de passe est coupé en plusieurs paquets",
+       "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)",
+       "Du texte lisible stocké dans le fichier image",
+       "Un rôle de prestataire rarement utilisé a changé une politique, puis des lectures anonymes des mêmes données ont suivi"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Identify the format from the content, then open it with the right tool",
+       "Look past the image's end for another file and extract it",
+       "Enumerate every route through memberships, admin rights and sessions, then find the relationship they all share",
+       "Separate configuration changes from data access, then link them by resource and time"
+      ],
+      "fr": [
+       "Identifier le format par le contenu, puis l'ouvrir avec le bon outil",
+       "Chercher un autre fichier après la fin de l'image et l'extraire",
+       "Énumérer chaque route par appartenances, droits admin et sessions, puis trouver le lien commun",
+       "Séparer changements de configuration et accès aux données, puis les relier par ressource et par temps"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Viewers stop at the image's end; the extra bytes stay invisible",
+       "No single event is alarming; the sequence on one resource is",
+       "Each mistake looks minor alone; chained they open the door",
+       "A service tells you what it expects once you talk to it"
+      ],
+      "fr": [
+       "Les visionneuses s'arrêtent à la fin de l'image ; les octets en plus restent invisibles",
+       "Aucun événement n'alarme seul ; la séquence sur une ressource, oui",
+       "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte",
+       "Un service dit ce qu'il attend dès qu'on lui parle"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "grep",
+       "nc",
+       "jq",
+       "curl"
+      ],
+      "fr": [
+       "grep",
+       "nc",
+       "jq",
+       "curl"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Name the reader with no identity → List who changes configuration and from where → Find reads of the changed resource afterwards",
+       "List who changes configuration and from where → Find reads of the changed resource afterwards → Name the reader with no identity",
+       "List who changes configuration and from where → Name the reader with no identity → Find reads of the changed resource afterwards",
+       "Name the reader with no identity → Find reads of the changed resource afterwards → List who changes configuration and from where"
+      ],
+      "fr": [
+       "Nommer le lecteur sans identité → Lister qui change la configuration et d'où → Trouver les lectures de la ressource modifiée ensuite",
+       "Lister qui change la configuration et d'où → Trouver les lectures de la ressource modifiée ensuite → Nommer le lecteur sans identité",
+       "Lister qui change la configuration et d'où → Nommer le lecteur sans identité → Trouver les lectures de la ressource modifiée ensuite",
+       "Nommer le lecteur sans identité → Trouver les lectures de la ressource modifiée ensuite → Lister qui change la configuration et d'où"
+      ]
+     },
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "cl-04",
+   "title": {
+    "en": "One name before the audit",
+    "fr": "Un nom avant l'audit"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "web",
+    "privesc"
+   ],
+   "tools": [
+    "jq"
+   ],
+   "minutes": 25,
+   "domain": "cloud",
+   "env": "synthetic",
+   "concepts": [
+    "access_keys",
+    "mfa",
+    "pass_role",
+    "privilege_chains"
+   ],
+   "objective": {
+    "en": "Review identities, credentials and indirect permissions to find the shortest route to sensitive data.",
+    "fr": "Revois identités, identifiants et droits indirects pour trouver la route la plus courte vers les données sensibles."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Ask two questions for each identity: how easily can its credentials be abused, and what can it reach directly or indirectly?",
+     "Some permissions grant power through another role.",
+     "An old key without MFA, plus the right to start compute as a data role."
+    ],
+    "fr": [
+     "Pose deux questions pour chaque identité : avec quelle facilité ses identifiants peuvent-ils être abusés, et que peut-elle atteindre, directement ou non ?",
+     "Certains droits donnent du pouvoir à travers un autre rôle.",
+     "Une vieille clé sans MFA, plus le droit de lancer du calcul avec un rôle de données."
+    ]
+   },
+   "solution": {
+    "en": "old-migration has a 912-day-old access key, no MFA, and is in data-migration, which may pass the data-admin role and run instances: anyone holding that key can start an instance running as data-admin and read customer-exports and backups. Its direct permissions look harmless; the danger is indirect (PassRole). amina has broad compute rights but MFA and a recent key; build-bot can only write artifacts. Fix: delete the key and the user (the migration is over), restrict PassRole to specific roles and principals, alert on key age and on PassRole use.",
+    "fr": "old-migration a une clé de 912 jours, pas de MFA, et appartient à data-migration, qui peut passer le rôle data-admin et lancer des instances : qui détient cette clé peut démarrer une instance sous data-admin et lire customer-exports et les sauvegardes. Ses droits directs semblent anodins ; le danger est indirect (PassRole). amina a de larges droits de calcul mais la MFA et une clé récente ; build-bot n'écrit que des artefacts. Correction : supprimer la clé et l'utilisateur, restreindre PassRole, alerter sur l'âge des clés et l'usage de PassRole."
+   },
+   "flag_sha256": "3b11b3695d4368c50fda0aefde596fd9798a2057c7fcd3432e696ea3ea6a90f8",
+   "archive": "labs/cl-04.tar.gz",
+   "archive_sha256": "a62de7ba08643c2cdefd712ec3d0d20b8c855443015e0e4646f3e2c2d4caea9f",
+   "size_kb": 0.8,
+   "case": {
+    "code": "case-8286",
+    "title": {
+     "en": "One name before the audit",
+     "fr": "Un nom avant l'audit"
+    },
+    "brief": {
+     "en": "Before an audit, the security lead wants one name: which single identity, if its credentials leaked, would most easily reach the customer data, and why? You have a read-only export of identities and permissions. Flag: MOBSEC{<user>}.",
+     "fr": "Avant un audit, le responsable sécurité veut un nom : quelle identité, si ses identifiants fuyaient, atteindrait le plus facilement les données clients, et pourquoi ? Tu as un export en lecture seule des identités et des droits. Drapeau : MOBSEC{<utilisateur>}."
+    },
+    "domains": [
+     "cloud",
+     "privesc"
+    ],
+    "base_hints": {
+     "en": [
+      "Ask two questions for each identity: how easily can its credentials be abused, and what can it reach directly or indirectly?",
+      "Some permissions grant power through another role.",
+      "An old key without MFA, plus the right to start compute as a data role."
+     ],
+     "fr": [
+      "Pose deux questions pour chaque identité : avec quelle facilité ses identifiants peuvent-ils être abusés, et que peut-elle atteindre, directement ou non ?",
+      "Certains droits donnent du pouvoir à travers un autre rôle.",
+      "Une vieille clé sans MFA, plus le droit de lancer du calcul avec un rôle de données."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "access keys and MFA",
+      "indirect privilege (role passing)",
+      "risk prioritisation"
+     ],
+     "fr": [
+      "clés d'accès et MFA",
+      "privilège indirect (passage de rôle)",
+      "priorisation des risques"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Identity inventory review",
+      "Privilege-chain reasoning"
+     ],
+     "fr": [
+      "Revue de l'inventaire des identités",
+      "Raisonnement sur les chaînes de privilèges"
+     ]
+    },
+    "alternatives": {
+     "en": "A cloud posture tool's identity graph; the platform's access analyser.",
+     "fr": "Le graphe d'identités d'un outil de posture cloud ; l'analyseur d'accès de la plateforme."
+    },
+    "steps": {
+     "en": [
+      "List credentials, their age and second factor",
+      "Expand each identity's permissions, including roles it can hand to compute",
+      "Pick the weakest credential that reaches the most sensitive data"
+     ],
+     "fr": [
+      "Lister les identifiants, leur âge et le second facteur",
+      "Déplier les droits de chaque identité, y compris les rôles qu'elle peut confier au calcul",
+      "Choisir l'identifiant le plus faible qui atteint les données les plus sensibles"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "One machine contacts a rare destination at a fixed interval, day and night, with near-identical requests",
+       "A departed contractor's account, never disabled, was used at night to get in, keep a way back, and take source code out",
+       "Another file glued after the end of the image",
+       "A forgotten identity with an old unprotected key can reach sensitive data indirectly, by passing a powerful role"
+      ],
+      "fr": [
+       "Une machine contacte une destination rare à intervalle fixe, jour et nuit, avec des requêtes presque identiques",
+       "Le compte d'un prestataire parti, jamais désactivé, a servi la nuit à entrer, garder un accès et sortir du code source",
+       "Un autre fichier collé après la fin de l'image",
+       "Une identité oubliée avec une vieille clé non protégée atteint des données sensibles indirectement, en passant un rôle puissant"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Compute every file's fingerprint and match it against the indicators",
+       "Collect the lowest bit of each pixel byte and regroup them by 8",
+       "Score each identity on how easily its credentials can be abused and on what it reaches directly and indirectly",
+       "Pivot from the user name to an identifier it uses, then to what that identifier signed"
+      ],
+      "fr": [
+       "Calculer l'empreinte de chaque fichier et la comparer aux indicateurs",
+       "Récupérer le bit faible de chaque octet de pixel et les regrouper par 8",
+       "Noter chaque identité sur la facilité d'abus de ses identifiants et sur ce qu'elle atteint directement et indirectement",
+       "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Each mistake looks minor alone; chained they open the door",
+       "Risk is credential weakness times reachable data, and indirect permissions count as much as direct ones",
+       "Each step has an inverse, so the stored constants lead back to the password",
+       "Encoding has no key: anyone with the files can reverse it"
+      ],
+      "fr": [
+       "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte",
+       "Le risque, c'est la faiblesse des identifiants fois les données atteignables, et les droits indirects comptent autant que les directs",
+       "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe",
+       "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "python3",
+       "nc",
+       "base64",
+       "jq"
+      ],
+      "fr": [
+       "python3",
+       "nc",
+       "base64",
+       "jq"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Pick the weakest credential that reaches the most sensitive data → Expand each identity's permissions, including roles it can hand to compute → List credentials, their age and second factor",
+       "List credentials, their age and second factor → Expand each identity's permissions, including roles it can hand to compute → Pick the weakest credential that reaches the most sensitive data",
+       "Expand each identity's permissions, including roles it can hand to compute → Pick the weakest credential that reaches the most sensitive data → List credentials, their age and second factor",
+       "Expand each identity's permissions, including roles it can hand to compute → List credentials, their age and second factor → Pick the weakest credential that reaches the most sensitive data"
+      ],
+      "fr": [
+       "Choisir l'identifiant le plus faible qui atteint les données les plus sensibles → Déplier les droits de chaque identité, y compris les rôles qu'elle peut confier au calcul → Lister les identifiants, leur âge et le second facteur",
+       "Lister les identifiants, leur âge et le second facteur → Déplier les droits de chaque identité, y compris les rôles qu'elle peut confier au calcul → Choisir l'identifiant le plus faible qui atteint les données les plus sensibles",
+       "Déplier les droits de chaque identité, y compris les rôles qu'elle peut confier au calcul → Choisir l'identifiant le plus faible qui atteint les données les plus sensibles → Lister les identifiants, leur âge et le second facteur",
+       "Déplier les droits de chaque identité, y compris les rôles qu'elle peut confier au calcul → Lister les identifiants, leur âge et le second facteur → Choisir l'identifiant le plus faible qui atteint les données les plus sensibles"
+      ]
+     },
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "cl-05",
+   "title": {
+    "en": "The invoice link that worked for everyone",
+    "fr": "Le lien de facture ouvert à tous"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "web",
+    "logs",
+    "detection"
+   ],
+   "tools": [
+    "jq",
+    "python3"
+   ],
+   "minutes": 45,
+   "domain": "cloud",
+   "env": "synthetic",
+   "mixed": true,
+   "simulation": true,
+   "concepts": [
+    "public_exposure",
+    "audit_log_investigation",
+    "remediation_verification",
+    "detection_rule",
+    "purple_team"
+   ],
+   "objective": {
+    "en": "Find who exposed the data and who read it, fix the policy with a verified correction, and monitor for the same change.",
+    "fr": "Trouve qui a exposé les données et qui les a lues, corrige la politique avec une correction vérifiée, et surveille le même changement."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "The policy shows what is wrong now; the audit events show when it became wrong and what happened next.",
+     "Remove access for anyone without breaking the owner's access: run the checker after each edit.",
+     "Your rule should catch any policy or ACL change that grants access to everyone, not only this bucket."
+    ],
+    "fr": [
+     "La politique montre ce qui ne va pas ; les événements d'audit montrent quand c'est arrivé et la suite.",
+     "Retire l'accès de tous sans casser celui du propriétaire : lance le vérificateur après chaque modification.",
+     "Ta règle doit attraper tout changement de politique ou d'ACL qui donne accès à tous, pas seulement ce bucket."
+    ]
+   },
+   "solution": {
+    "en": "At 09:41 dev-chloe added a statement giving Principal \"*\" storage:GetObject on customer-exports; from 13:00, 198.51.100.200 downloaded 25 objects anonymously. Fix: delete the public statement and keep billing's (check_policy.py then reports anonymous denied, billing allowed to read and write). Monitor: where event in PutBucketPolicy, PutBucketAcl + where params contains \"Principal\": \"*\". Also: block public access at account level, notify the data-protection officer (personal data was read), review why a developer could change this policy.",
+    "fr": "À 09:41, dev-chloe a ajouté une déclaration donnant à Principal \"*\" storage:GetObject sur customer-exports ; dès 13:00, 198.51.100.200 a téléchargé 25 objets sans authentification. Correction : supprimer la déclaration publique et garder celle de billing (check_policy.py indique alors anonyme refusé, billing autorisé en lecture et écriture). Surveillance : where event in PutBucketPolicy, PutBucketAcl + where params contains \"Principal\": \"*\". Aussi : bloquer l'accès public au niveau du compte, prévenir le délégué à la protection des données, revoir pourquoi un développeur pouvait changer cette politique."
+   },
+   "stages": [
+    {
+     "id": "who",
+     "q": {
+      "en": "Which identity made the data public?",
+      "fr": "Quelle identité a rendu les données publiques ?"
+     },
+     "answers_sha256": [
+      "6de823c5a22fd5d87ddd10635f22689dcb01a489dee6f97cf9d651ab13eb1d83"
+     ]
+    },
+    {
+     "id": "read",
+     "q": {
+      "en": "Which address read the data without signing in?",
+      "fr": "Quelle adresse a lu les données sans connexion ?"
+     },
+     "answers_sha256": [
+      "fae7833f06e0b1d7a347165c251458b16d9224a7b411f0245eeb2e471db3e00e"
+     ]
+    },
+    {
+     "id": "fix",
+     "q": {
+      "en": "Verification code printed by check_policy.py for your fixed policy",
+      "fr": "Code de vérification affiché par check_policy.py pour ta politique corrigée"
+     },
+     "answers_sha256": [
+      "9b10e0b6f92a0f61190e7a73576fef76be2082637c7d712ba7e03a80a30a40e5"
+     ]
+    }
+   ],
+   "flag_sha256": "837cfc2c72fa9464a5f6a77663c3b129aeedeec1d9aafa42467edfac37cbdfd1",
+   "archive": "labs/cl-05.tar.gz",
+   "archive_sha256": "c8a5521315c825fb8267375598559e49b16874c3c1f627aa7ec6ae755802e1ac",
+   "size_kb": 9.6,
+   "case": {
+    "code": "case-7989",
+    "title": {
+     "en": "The invoice link that worked for everyone",
+     "fr": "Le lien de facture ouvert à tous"
+    },
+    "brief": {
+     "en": "A customer reported that an invoice link worked without signing in (simulated account). Find out how and who read what, correct the configuration so the owner keeps working, and add monitoring. Follow the README; the rule's completion code is the flag.",
+     "fr": "Un client a signalé qu'un lien de facture marchait sans connexion (compte simulé). Trouve comment et qui a lu quoi, corrige la configuration sans gêner le propriétaire, et ajoute une surveillance. Suis le README ; le code de fin de la règle est le drapeau."
+    },
+    "domains": [
+     "cloud",
+     "cloud-defense",
+     "logs",
+     "detection"
+    ],
+    "base_hints": {
+     "en": [
+      "The policy shows what is wrong now; the audit events show when it became wrong and what happened next.",
+      "Remove access for anyone without breaking the owner's access: run the checker after each edit.",
+      "Your rule should catch any policy or ACL change that grants access to everyone, not only this bucket."
+     ],
+     "fr": [
+      "La politique montre ce qui ne va pas ; les événements d'audit montrent quand c'est arrivé et la suite.",
+      "Retire l'accès de tous sans casser celui du propriétaire : lance le vérificateur après chaque modification.",
+      "Ta règle doit attraper tout changement de politique ou d'ACL qui donne accès à tous, pas seulement ce bucket."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "public exposure",
+      "audit trails",
+      "verified remediation",
+      "detection",
+      "purple teaming"
+     ],
+     "fr": [
+      "exposition publique",
+      "pistes d'audit",
+      "remédiation vérifiée",
+      "détection",
+      "purple teaming"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Configuration plus audit correlation",
+      "Policy evaluation as a test",
+      "A behaviour rule on held-out events"
+     ],
+     "fr": [
+      "Corrélation configuration et audit",
+      "Évaluer la politique comme un test",
+      "Une règle de comportement sur des événements tenus à part"
+     ]
+    },
+    "alternatives": {
+     "en": "Account-level public-access blocking; a policy simulator in the deployment pipeline.",
+     "fr": "Le blocage d'accès public au niveau du compte ; un simulateur de politiques dans le pipeline de déploiement."
+    },
+    "steps": {
+     "en": [
+      "Find the change and the outside reads in the audit trail",
+      "Edit the policy and verify it with the checker",
+      "Write a rule for any change granting access to everyone"
+     ],
+     "fr": [
+      "Trouver le changement et les lectures externes dans l'audit",
+      "Modifier la politique et la vérifier avec le vérificateur",
+      "Écrire une règle pour tout changement donnant accès à tous"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "An archive protected by a weak password taken from a list",
+       "A password stored as a salted fast hash, chosen from a common list",
+       "Another file glued after the end of the image",
+       "A policy change opened confidential data to everyone and an outside address downloaded it"
+      ],
+      "fr": [
+       "Une archive protégée par un mot de passe faible tiré d'une liste",
+       "Un mot de passe stocké en empreinte rapide salée, choisi dans une liste courante",
+       "Un autre fichier collé après la fin de l'image",
+       "Un changement de politique a ouvert des données confidentielles à tous et une adresse externe les a téléchargées"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Decode the session value, change who you are, send it back",
+       "Read the recorded payloads in order and join the pieces",
+       "Read the configuration and the audit trail together, fix with a verified change, then detect the change class",
+       "Explore forgotten paths, reuse what they leak, adjust what the client controls"
+      ],
+      "fr": [
+       "Décoder la valeur de session, changer d'identité, la renvoyer",
+       "Lire les contenus enregistrés dans l'ordre et recoller les morceaux",
+       "Lire ensemble la configuration et la piste d'audit, corriger par un changement vérifié, puis détecter la classe de changement",
+       "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "The protocol sends credentials unencrypted; only the packet split hides them",
+       "The configuration shows the hole, the audit trail shows who and what, the verification proves the fix, the rule prevents a repeat going unseen",
+       "Each step has an inverse, so the stored constants lead back to the password",
+       "The salt is public and the hash is fast, so each guess costs one hash"
+      ],
+      "fr": [
+       "Le protocole envoie les identifiants sans chiffrement ; seul le découpage les cache",
+       "La configuration montre le trou, l'audit qui et quoi, la vérification prouve la correction, la règle empêche une répétition invisible",
+       "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe",
+       "Le sel est public et l'empreinte rapide : chaque essai coûte un calcul"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "python3",
+       "curl",
+       "sha256sum",
+       "jq, python3"
+      ],
+      "fr": [
+       "python3",
+       "curl",
+       "sha256sum",
+       "jq, python3"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Edit the policy and verify it with the checker → Write a rule for any change granting access to everyone → Find the change and the outside reads in the audit trail",
+       "Write a rule for any change granting access to everyone → Find the change and the outside reads in the audit trail → Edit the policy and verify it with the checker",
+       "Find the change and the outside reads in the audit trail → Edit the policy and verify it with the checker → Write a rule for any change granting access to everyone",
+       "Write a rule for any change granting access to everyone → Edit the policy and verify it with the checker → Find the change and the outside reads in the audit trail"
+      ],
+      "fr": [
+       "Modifier la politique et la vérifier avec le vérificateur → Écrire une règle pour tout changement donnant accès à tous → Trouver le changement et les lectures externes dans l'audit",
+       "Écrire une règle pour tout changement donnant accès à tous → Trouver le changement et les lectures externes dans l'audit → Modifier la politique et la vérifier avec le vérificateur",
+       "Trouver le changement et les lectures externes dans l'audit → Modifier la politique et la vérifier avec le vérificateur → Écrire une règle pour tout changement donnant accès à tous",
+       "Écrire une règle pour tout changement donnant accès à tous → Modifier la politique et la vérifier avec le vérificateur → Trouver le changement et les lectures externes dans l'audit"
+      ]
+     },
+     "answer": 2
     }
    ]
   },
@@ -7824,13 +8739,13 @@
       "en": [
        "An intruder uploaded a disguised archive with an encoded script; the stolen data is protected by a one-byte key",
        "An archive protected by a weak password taken from a list",
-       "A service runs privileged and adds a powerful capability, breaking isolation",
+       "A forgotten identity with an old unprotected key can reach sensitive data indirectly, by passing a powerful role",
        "Look-alike identities; only a shared identifier links the accounts"
       ],
       "fr": [
        "Un intrus a envoyé une archive déguisée avec un script encodé ; les données volées sont protégées par une clé d'un octet",
        "Une archive protégée par un mot de passe faible tiré d'une liste",
-       "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe",
+       "Une identité oubliée avec une vieille clé non protégée atteint des données sensibles indirectement, en passant un rôle puissant",
        "Des identités ressemblantes ; seul un identifiant commun relie les comptes"
       ]
      },
@@ -7844,13 +8759,13 @@
      },
      "options": {
       "en": [
-       "Pivot from the user name to an identifier it uses, then to what that identifier signed",
+       "Score each identity on how easily its credentials can be abused and on what it reaches directly and indirectly",
        "Read the code and apply each step backwards",
        "Enumerate every route through memberships, admin rights and sessions, then find the relationship they all share",
        "Trace the visitor in the log, identify their upload's real format, decode the script without running it, apply its key"
       ],
       "fr": [
-       "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé",
+       "Noter chaque identité sur la facilité d'abus de ses identifiants et sur ce qu'elle atteint directement et indirectement",
        "Lire le code et appliquer chaque étape à l'envers",
        "Énumérer chaque route par appartenances, droits admin et sessions, puis trouver le lien commun",
        "Suivre le visiteur dans le journal, identifier le vrai format de son envoi, décoder le script sans l'exécuter, appliquer sa clé"
@@ -8126,13 +9041,13 @@
      "options": {
       "en": [
        "Decode the session value, change who you are, send it back",
-       "Read the stored settings and decode their values",
+       "Score each identity on how easily its credentials can be abused and on what it reaches directly and indirectly",
        "Hash every candidate with the same salt and compare",
        "Walk back from the alert through every source, build one timeline, then decide containment and a detection for the persistence"
       ],
       "fr": [
        "Décoder la valeur de session, changer d'identité, la renvoyer",
-       "Lire les réglages stockés et décoder leurs valeurs",
+       "Noter chaque identité sur la facilité d'abus de ses identifiants et sur ce qu'elle atteint directement et indirectement",
        "Hacher chaque candidat avec le même sel et comparer",
        "Remonter depuis l'alerte à travers chaque source, bâtir une chronologie, puis décider du confinement et d'une détection de la persistance"
       ]
@@ -8170,13 +9085,13 @@
      "options": {
       "en": [
        "grep, jq, python3",
-       "strings",
+       "jq",
        "sha256sum",
        "file"
       ],
       "fr": [
        "grep, jq, python3",
-       "strings",
+       "jq",
        "sha256sum",
        "file"
       ]
@@ -8444,13 +9359,13 @@
        "curl",
        "python3",
        "strings",
-       "unzip"
+       "jq"
       ],
       "fr": [
        "curl",
        "python3",
        "strings",
-       "unzip"
+       "jq"
       ]
      },
      "answer": 1

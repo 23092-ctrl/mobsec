@@ -20,6 +20,13 @@ CAT = json.load(open(os.path.join(HERE, "..", "app", "assets", "mobsec", "labs.j
 
 # Each solver runs in the lab's files/ folder and prints something containing the flag.
 SOLVE = {
+    # Specialization batch 2 (labs/spec_labs2.py).
+    "cl-02": "python3 -c \"\nimport json,glob,fnmatch,os\nfor f in sorted(glob.glob('roles/*.json')):\n  st=json.load(open(f))['Statements']\n  hit=lambda e:[s for s in st if s['Effect']==e and any(fnmatch.fnmatch('secrets:GetSecretValue',a) for a in s['Action'])]\n  if hit('Allow') and not hit('Deny'): print('MOBSEC{'+os.path.basename(f)[:-5]+'}')\"",
+    "cl-03": "python3 -c \"\nimport json\nI=json.load(open('instances.json'));G=json.load(open('security_groups.json'));R=json.load(open('roles.json'))\nfor i in I:\n  if i['public_ip'] and i['metadata']!='v2-only' and any(r['from']=='0.0.0.0/0' for r in G[i['security_group']]) and i['role'] and any('*' in p for p in R[i['role']]): print('MOBSEC{'+i['id']+'}')\"",
+    "cl-04": "python3 -c \"\nimport json\nU=json.load(open('export/users.json'));G=json.load(open('export/groups.json'))\nfor u in U:\n  if not u['mfa'] and any(k['age_days']>365 for k in u['keys']) and any('PassRole' in p for g in u['groups'] for p in G[g]): print('MOBSEC{'+u['user']+'}')\"",
+    "cl-05": "printf 'where event in PutBucketPolicy, PutBucketAcl\\nwhere params contains \"Principal\": \"*\"\\n' > /tmp/r8.txt; python3 mdetect.py check /tmp/r8.txt | grep -o 'MOBSEC{[^}]*}'",
+    "cd-02": "u=$(grep -h unusual-country audit.jsonl | grep -o '\"user\": \"[^\"]*' | head -1 | cut -d'\"' -f4); t=$(grep CreateAccessKey audit.jsonl | grep -o '\"target_user\": \"[^\"]*' | cut -d'\"' -f4); echo \"MOBSEC{${u}_$t}\"",
+    "cd-03": "ip=$(grep '\"principal\": \"anonymous\"' audit.jsonl | grep -o '\"src_ip\": \"[^\"]*' | sort -u | cut -d'\"' -f4); echo \"MOBSEC{$ip}\"",
     # Specialization batch 1 (labs/spec_labs.py).
     "ad-02": "python3 -c \"\nimport json\nfor a in json.load(open('export/acl.json')):\n  if a['object']=='Domain Admins' and a['right']=='WriteMembers': print('MOBSEC{'+a['trustee']+'}')\"",
     "ad-03": "python3 -c \"\nimport json\nE=[json.loads(l) for l in open('dc01_security.jsonl')]\nrc4={}\nfor e in E:\n  if e.get('encryption')=='RC4': rc4[e['account']]=rc4.get(e['account'],0)+1\nu=max(rc4,key=rc4.get)\nfails={}\nfor e in E:\n  if e['event_id']==4771: fails.setdefault(e['src_ip'],set()).add(e['account'])\nip=max(fails,key=lambda k:len(fails[k]))\nok=[e['account'] for e in E if e['event_id']==4768 and e['src_ip']==ip][0]\nprint('MOBSEC{'+u+'_'+ok+'}')\"",

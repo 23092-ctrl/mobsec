@@ -852,7 +852,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     await saveAll(quiet: true);
     if (!mounted) return;
     if (task.command == 'mobcode:serve') return _instantPreview(filePath ?? doc?.path);
-    final place = _launcher.placement(task);
+    final place = _launcher.placement(task, pluginId: plugin.id);
     if (place.error != null) return _snack(place.error!);
     ResolvedTask resolved;
     try {

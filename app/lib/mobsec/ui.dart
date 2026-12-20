@@ -150,8 +150,11 @@ class HomeTab extends StatelessWidget {
                   const Icon(Icons.download_outlined, color: Ide.warning),
                   const SizedBox(width: 12),
                   Expanded(
-                      child: Text(tr('Set up your Linux (Alpine, about 4 MB, once). Labs run inside it.',
-                          'Installe ton Linux (Alpine, environ 4 Mo, une fois). Les labs tournent dedans.'))),
+                      child: Text(LinuxEnv.instance.bundled
+                          ? tr('Set up your Linux (Alpine and the lab tools are included: no internet needed). Labs run inside it.',
+                              'Installe ton Linux (Alpine et les outils des labs sont inclus : sans internet). Les labs tournent dedans.')
+                          : tr('Set up your Linux (Alpine, about 4 MB download, once). Labs run inside it.',
+                              'Installe ton Linux (Alpine, environ 4 Mo à télécharger, une fois). Les labs tournent dedans.'))),
                 ]),
               ),
             // A new learner: offer the placement test before the first recommendation.
@@ -516,12 +519,24 @@ class _LabScreenState extends State<LabScreen> {
             Text(tr('Set up Linux from Home first.', 'Installe d\'abord Linux depuis l\'accueil.'), style: const TextStyle(color: Ide.warning))
           else
             Wrap(spacing: 8, runSpacing: 8, children: [
-              FilledButton.icon(
-                style: FilledButton.styleFrom(backgroundColor: Ms.green, foregroundColor: Colors.black),
-                onPressed: working ? null : () => _do(() async => log = await mgr.start(lab)),
-                icon: const Icon(Icons.play_arrow),
-                label: Text(mgr.installed(lab) ? tr('Start', 'Démarrer') : tr('Install & start', 'Installer et démarrer')),
-              ),
+              // One button: Start when the lab is stopped, Stop while it runs (its service is killed).
+              if (mgr.running == lab.id)
+                FilledButton.icon(
+                  style: FilledButton.styleFrom(backgroundColor: Ide.warning, foregroundColor: Colors.black),
+                  onPressed: working ? null : () => _do(() async {
+                    await mgr.stop(lab);
+                    message = tr('Lab stopped.', 'Lab arrêté.');
+                  }),
+                  icon: const Icon(Icons.stop),
+                  label: Text(tr('Stop', 'Arrêter')),
+                )
+              else
+                FilledButton.icon(
+                  style: FilledButton.styleFrom(backgroundColor: Ms.green, foregroundColor: Colors.black),
+                  onPressed: working ? null : () => _do(() async => log = await mgr.start(lab)),
+                  icon: const Icon(Icons.play_arrow),
+                  label: Text(mgr.installed(lab) ? tr('Start', 'Démarrer') : tr('Install & start', 'Installer et démarrer')),
+                ),
               OutlinedButton.icon(
                 onPressed: working || !mgr.installed(lab) ? null : () => Navigator.push(context, MaterialPageRoute(builder: (_) => LabTerminal(lab: lab))),
                 icon: const Icon(Icons.terminal),

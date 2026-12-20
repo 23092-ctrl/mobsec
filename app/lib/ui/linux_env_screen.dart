@@ -137,7 +137,7 @@ class _LinuxEnvScreenState extends State<LinuxEnvScreen> {
               style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(48)),
               onPressed: env.install,
               icon: const Icon(Icons.download_rounded),
-              label: Text(env.state == LinuxEnvState.failed ? tr('Retry installation', 'Réessayer l\'installation') : tr('Install Linux (3.8 MB)', 'Installer Linux (3,8 Mo)')),
+              label: Text(env.state == LinuxEnvState.failed ? tr('Retry installation', 'Réessayer l\'installation') : (env.bundled ? tr('Install Linux (no internet needed)', 'Installer Linux (sans internet)') : tr('Install Linux (3.8 MB download)', 'Installer Linux (3,8 Mo à télécharger)'))),
             ),
           if (env.isReady) ...[
             Text(tr('TOOLS', 'OUTILS'), style: Ide.label),

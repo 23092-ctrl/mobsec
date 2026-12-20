@@ -8,3 +8,7 @@ __pycache__/
 slm/runs/**/*.pt
 slm/runs/**/*.mbai
 labs/build/
+
+# Build caches; x86_64 Linux bundle is fetched only for emulator test builds (tools/fetch_offline_linux.py)
+/build/
+/app/assets/linux/x86_64/

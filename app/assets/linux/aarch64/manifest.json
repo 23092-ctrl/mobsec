@@ -1,0 +1,263 @@
+{
+ "alpine": "3.24.2",
+ "arch": "aarch64",
+ "rootfs_sha256": "9bf70a7f18ea44094cbb5f70c58f9af129c8214745743db0e68e5502cc2ce773",
+ "requested": [
+  "python3",
+  "jq",
+  "curl",
+  "binutils",
+  "unzip",
+  "file",
+  "xxd",
+  "netcat-openbsd",
+  "tcpdump"
+ ],
+ "packages": [
+  {
+   "name": "binutils",
+   "version": "2.45.1-r1",
+   "file": "binutils-2.45.1-r1.apk",
+   "size": 3321769,
+   "sha256": "bac4a00e73296dfebf5f587c2b304b7d110e7de658cd2b05491f87c2b228420c"
+  },
+  {
+   "name": "brotli-libs",
+   "version": "1.2.1-r0",
+   "file": "brotli-libs-1.2.1-r0.apk",
+   "size": 424994,
+   "sha256": "f802b9d5a329c216f02e73607cb8f662c434767e41686367ac0afcf6d0d45d64"
+  },
+  {
+   "name": "c-ares",
+   "version": "1.34.9-r0",
+   "file": "c-ares-1.34.9-r0.apk",
+   "size": 111041,
+   "sha256": "1bda7f36597a3f6d616b0c8bd25cd611299bf353ec5ee2ae102e97694885c2f1"
+  },
+  {
+   "name": "curl",
+   "version": "8.23.0-r0",
+   "file": "curl-8.23.0-r0.apk",
+   "size": 180122,
+   "sha256": "3748c544ab475033cb028e415858b8a671ca7d43756e0149732c860588882ced"
+  },
+  {
+   "name": "file",
+   "version": "5.47-r2",
+   "file": "file-5.47-r2.apk",
+   "size": 10233,
+   "sha256": "fb1ccc520c2e80cb1d3b739500826cedf4b35b8a43ff78aa683c6f6bd48dd3e5"
+  },
+  {
+   "name": "jansson",
+   "version": "2.15.0-r0",
+   "file": "jansson-2.15.0-r0.apk",
+   "size": 49825,
+   "sha256": "a13822f5ca1772cced4bb7d3d178ec5dee770d8accba5b4816b2ddc413e6f055"
+  },
+  {
+   "name": "jq",
+   "version": "1.8.2-r0",
+   "file": "jq-1.8.2-r0.apk",
+   "size": 151467,
+   "sha256": "1c146410d19ea643e81414352bc259ef9d2bf75d8c7208334614cca124a13f43"
+  },
+  {
+   "name": "libbsd",
+   "version": "0.12.2-r0",
+   "file": "libbsd-0.12.2-r0.apk",
+   "size": 31282,
+   "sha256": "1c4129bef0862afa2a7414217e8c3a50609abfe2e264b6f7ba6a5452ed6c3b35"
+  },
+  {
+   "name": "libbz2",
+   "version": "1.0.8-r6",
+   "file": "libbz2-1.0.8-r6.apk",
+   "size": 34259,
+   "sha256": "28cb76bb6d11d2a55c3061b5fcb2ab84996412a248b2c9fe52bb710d0a2a84e7"
+  },
+  {
+   "name": "libcurl",
+   "version": "8.23.0-r0",
+   "file": "libcurl-8.23.0-r0.apk",
+   "size": 365707,
+   "sha256": "64ae89f6e5d318ed5209778232191806ce49644ce9e09540b7d7830a5330d127"
+  },
+  {
+   "name": "libexpat",
+   "version": "2.11.0-r0",
+   "file": "libexpat-2.11.0-r0.apk",
+   "size": 65810,
+   "sha256": "cf19455af9c5c9dcd3915294d299f743553855519431bba38577b8c4a23c4373"
+  },
+  {
+   "name": "libffi",
+   "version": "3.8.3-r0",
+   "file": "libffi-3.8.3-r0.apk",
+   "size": 20727,
+   "sha256": "14553e261afcc113fef929b8bc18daa00b6e3291feec774e8503843068ebe3fd"
+  },
+  {
+   "name": "libgcc",
+   "version": "15.2.0-r5",
+   "file": "libgcc-15.2.0-r5.apk",
+   "size": 66323,
+   "sha256": "369aaa6e9d099a737bad6dd3e6c2fe7bb1547ca26d22b94ee0411228f709b403"
+  },
+  {
+   "name": "libidn2",
+   "version": "2.3.8-r0",
+   "file": "libidn2-2.3.8-r0.apk",
+   "size": 105430,
+   "sha256": "d02ffda4510652f89c5fb89cd2e7ff721afb0c74e7d75476ad60bebe7ac0ae20"
+  },
+  {
+   "name": "libmagic",
+   "version": "5.47-r2",
+   "file": "libmagic-5.47-r2.apk",
+   "size": 527434,
+   "sha256": "bcd233f28a6f1c07cd789c47df2234eb35d2bac295aa223ea2ccef17d75ce0f0"
+  },
+  {
+   "name": "libmd",
+   "version": "1.2.0-r0",
+   "file": "libmd-1.2.0-r0.apk",
+   "size": 26213,
+   "sha256": "cb94430ebc45dbd5dd6882bfd296bb73ea3c337691f469bd1438e696a6e867eb"
+  },
+  {
+   "name": "libncursesw",
+   "version": "6.6_p20260516-r0",
+   "file": "libncursesw-6.6_p20260516-r0.apk",
+   "size": 161906,
+   "sha256": "51a7aa4b3ec40b144d0801c0544e0a9f62e2a41d04b6067bb5e95786040741c6"
+  },
+  {
+   "name": "libpanelw",
+   "version": "6.6_p20260516-r0",
+   "file": "libpanelw-6.6_p20260516-r0.apk",
+   "size": 5903,
+   "sha256": "a6912c654c821db4f8a801321709205bd482b0e515b862f2d02045e21b73d97d"
+  },
+  {
+   "name": "libpcap",
+   "version": "1.10.7-r0",
+   "file": "libpcap-1.10.7-r0.apk",
+   "size": 111048,
+   "sha256": "e0bcd33b4cf451476abbf0b61725ab0a4b61465a5bd427c7e7cb4bdadf65cee2"
+  },
+  {
+   "name": "libpsl",
+   "version": "0.21.5-r3",
+   "file": "libpsl-0.21.5-r3.apk",
+   "size": 55302,
+   "sha256": "b31e91371425d5f80c1db5cba2a849956b65c802add0b49de844b2ca961aa8da"
+  },
+  {
+   "name": "libstdc++",
+   "version": "15.2.0-r5",
+   "file": "libstdc++-15.2.0-r5.apk",
+   "size": 908984,
+   "sha256": "2302e766d4e4926038ec166ecb85837ee884576115236ddb565e3a5fca4a11d7"
+  },
+  {
+   "name": "libunistring",
+   "version": "1.4.2-r0",
+   "file": "libunistring-1.4.2-r0.apk",
+   "size": 746169,
+   "sha256": "58abfcbce2459071c505771a572a79953d6043d72b643ed0d5285ca39cdaf85c"
+  },
+  {
+   "name": "mpdecimal",
+   "version": "4.0.1-r0",
+   "file": "mpdecimal-4.0.1-r0.apk",
+   "size": 81031,
+   "sha256": "358959600f99f58deee30ca9089c7f6f0f1bd73cc0021e321a7dbf6f735935c6"
+  },
+  {
+   "name": "ncurses-terminfo-base",
+   "version": "6.6_p20260516-r0",
+   "file": "ncurses-terminfo-base-6.6_p20260516-r0.apk",
+   "size": 22150,
+   "sha256": "e0c546b9461bdce206a90bc720cb69aa4628b5a5b8d908c3e5084e00f28f6a9d"
+  },
+  {
+   "name": "netcat-openbsd",
+   "version": "1.234.1-r0",
+   "file": "netcat-openbsd-1.234.1-r0.apk",
+   "size": 17624,
+   "sha256": "022716eb93bbe2419d85baba6cc5ff8d3b58575d1e94f28ced3b05f2dbb0ff72"
+  },
+  {
+   "name": "nghttp2-libs",
+   "version": "1.70.0-r0",
+   "file": "nghttp2-libs-1.70.0-r0.apk",
+   "size": 63644,
+   "sha256": "7ef451f4dcdc065aa872c2f3c78b9d9bb4348caa5bcc70dee0c9e1fcf8e4c1fd"
+  },
+  {
+   "name": "oniguruma",
+   "version": "6.9.10-r0",
+   "file": "oniguruma-6.9.10-r0.apk",
+   "size": 186461,
+   "sha256": "df2b17f23b16edb362db6cc4750c4e51afe91573616c2c123365b94fdec29036"
+  },
+  {
+   "name": "python3",
+   "version": "3.14.11-r0",
+   "file": "python3-3.14.11-r0.apk",
+   "size": 8525425,
+   "sha256": "430933ea0553f69f602f227f6784f80c3656277372b09db084c6a905dd403872"
+  },
+  {
+   "name": "readline",
+   "version": "8.3.3-r1",
+   "file": "readline-8.3.3-r1.apk",
+   "size": 129706,
+   "sha256": "9f0ae0923c02b0d6aba62e9173542b65396ba3f0efefcbf087ea32f1120e7b34"
+  },
+  {
+   "name": "sqlite-libs",
+   "version": "3.54.1-r1",
+   "file": "sqlite-libs-3.54.1-r1.apk",
+   "size": 866491,
+   "sha256": "16c0b81b2fc1ef923a95cdc483d938c6a0450c650b03f8c4d8ac313f2bf348d7"
+  },
+  {
+   "name": "tcpdump",
+   "version": "4.99.6-r1",
+   "file": "tcpdump-4.99.6-r1.apk",
+   "size": 374939,
+   "sha256": "33b5515b34ed595b47e7843dcda8e780682b5a1a162a0a38f1dcaf6ab9528791"
+  },
+  {
+   "name": "unzip",
+   "version": "6.0-r16",
+   "file": "unzip-6.0-r16.apk",
+   "size": 113488,
+   "sha256": "6a43fc32d5e173ebb9dccfd0f68b8c711d1008ebc166d81409f760b3d452d592"
+  },
+  {
+   "name": "xxd",
+   "version": "9.2.1547-r0",
+   "file": "xxd-9.2.1547-r0.apk",
+   "size": 10324,
+   "sha256": "a09c5e05105e36ed8e58412e5bd3a428f19cb375f0a746574fa33f529f9908e4"
+  },
+  {
+   "name": "xz-libs",
+   "version": "5.8.5-r0",
+   "file": "xz-libs-5.8.5-r0.apk",
+   "size": 122003,
+   "sha256": "1aeb4822fb375c07d32d35170993a31a1c533b270ee6f408eb0c117b65782476"
+  },
+  {
+   "name": "zstd-libs",
+   "version": "1.6.0-r1",
+   "file": "zstd-libs-1.6.0-r1.apk",
+   "size": 337611,
+   "sha256": "923a9b5fffbc8272ce65b67fa7f768a9e3ea55c395b36030dc11635f29645eae"
+  }
+ ]
+}

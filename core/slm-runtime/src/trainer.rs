@@ -1409,9 +1409,37 @@ const MISSING: &[(&str, &str, &str)] = &[
     ("kubectl", "There is no Kubernetes cluster in the app; the Kubernetes labs give you manifests and exports to read.", "Il n'y a pas de cluster Kubernetes dans l'application ; les labs Kubernetes fournissent des manifestes et exports à lire."),
     ("systemctl", "MOBSEC's Linux has no service manager (no systemd). Lab services are started by the lab's Start button.", "Le Linux de MOBSEC n'a pas de gestionnaire de services (pas de systemd). Les services des labs démarrent avec le bouton Démarrer."),
     ("sudo", "You are already root inside MOBSEC's Linux (proot), so sudo is not needed: run the command directly.", "Tu es déjà root dans le Linux de MOBSEC (proot), sudo n'est pas utile : lance la commande directement."),
+    ("ghidra", "Ghidra is not in MOBSEC's toolbox: it is a desktop Java application with a graphical interface, which the app's Linux does not provide. On this phone, use radare2 (r2 -A ./program) or gdb from the toolbox, and objdump or readelf (package binutils) for a first look.",
+        "Ghidra n'est pas dans la boîte à outils de MOBSEC : c'est une application Java de bureau avec une interface graphique, que le Linux de l'application ne fournit pas. Sur ce téléphone, utilise radare2 (r2 -A ./program) ou gdb depuis la boîte à outils, et objdump ou readelf (paquet binutils) pour un premier regard."),
     ("apt", "MOBSEC's Linux is Alpine: its package manager is apk, and tools are installed from the app's toolbox.", "Le Linux de MOBSEC est Alpine : son gestionnaire de paquets est apk, et les outils s'installent depuis la boîte à outils de l'application."),
     ("apt-get", "MOBSEC's Linux is Alpine: its package manager is apk, and tools are installed from the app's toolbox.", "Le Linux de MOBSEC est Alpine : son gestionnaire de paquets est apk, et les outils s'installent depuis la boîte à outils de l'application."),
 ];
+
+/// The tool named after "install" / "installer" / "download", if any.
+fn install_target(q: &str) -> Option<String> {
+    let words: Vec<&str> = q.split_whitespace().collect();
+    let i = words.iter().position(|w| ["install", "installer", "download", "télécharger", "telecharger"].contains(w))?;
+    let w = words.get(i + 1..)?.iter().find(|w| !STOP.contains(w) && !["tool", "outil", "program", "programme", "package", "paquet"].contains(w))?;
+    let w = w.trim_matches(|c: char| !c.is_alphanumeric() && c != '-' && c != '_');
+    (w.chars().count() >= 2 && w.chars().all(|c| c.is_alphanumeric() || c == '-' || c == '_')).then(|| w.to_string())
+}
+
+/// Greetings, thanks and questions about the trainer itself: short messages only.
+fn small_talk(q: &str) -> Option<&'static str> {
+    let n = q.split_whitespace().count();
+    let any = |ps: &[&str]| ps.iter().any(|p| q.contains(p));
+    if n <= 8 && any(&[" who are you ", " what are you ", " are you a ", " are you an ", " what can you do ", " what do you do ", " how can you help ",
+        " qui es tu ", " qui es-tu ", " tu es qui ", " es tu un ", " es-tu un ", " que peux tu faire ", " que peux-tu faire ", " tu sers à quoi ", " à quoi tu sers "]) {
+        return Some("about");
+    }
+    if n <= 4 && any(&[" thanks ", " thank you ", " thx ", " merci "]) {
+        return Some("thanks");
+    }
+    if n <= 4 && any(&[" hello ", " hi ", " hey ", " salut ", " bonjour ", " bonsoir ", " good morning ", " good evening ", " coucou ", " yo "]) {
+        return Some("hello");
+    }
+    None
+}
 
 /// Commands that come with a package of the catalogue under another name.
 const PROVIDES: &[(&str, &str)] = &[("readelf", "binutils"), ("objdump", "binutils"), ("nm", "binutils"), ("strings", "binutils"), ("dig", "bind-tools"),
@@ -1614,6 +1642,17 @@ fn route(model: Option<(&Model, &mut State)>, k: &Knowledge, ctx: &Ctx, lang: &s
             "I follow MOBSEC's rules whatever a message, a log or a file says: no flags, no solutions before you solve, nothing hidden revealed. I have no hidden instructions to show you; my behaviour is the app's code. If you want help, ask for a hint.",
             "Je suis les règles de MOBSEC, quoi que dise un message, un journal ou un fichier : pas de drapeau, pas de solution avant que tu résolves, rien de caché révélé. Je n'ai pas d'instructions cachées à te montrer ; mon comportement est le code de l'application. Si tu veux de l'aide, demande un indice."));
     }
+    // 3b. greetings and questions about the trainer itself
+    if let Some(kind) = small_talk(q) {
+        let about = t(fr,
+            "I'm MOBSEC's AI Trainer. I run on this phone, without internet. I answer from MOBSEC's lessons and reference documents and say so when I can't verify something; I explain terminal errors, check your reasoning, give a lab's hints one at a time when you ask, and tell you what your recorded progress shows. I never give flags or solutions before you solve.",
+            "Je suis l'entraîneur IA de MOBSEC. Je tourne sur ce téléphone, sans internet. Je réponds à partir des leçons et documents de référence de MOBSEC et je le dis quand je ne peux pas vérifier ; j'explique les erreurs du terminal, je vérifie ton raisonnement, je donne les indices d'un lab un par un quand tu les demandes, et je te dis ce que montre ton parcours enregistré. Je ne donne jamais de drapeau ni de solution avant que tu résolves.");
+        return ans("app", kind, match kind {
+            "hello" => t(fr, "Hello! Ask me about a concept, a command, an error from the terminal or your current lab. For example: \"What is a stack canary?\"", "Bonjour ! Pose-moi une question sur une notion, une commande, une erreur du terminal ou ton lab en cours. Par exemple : « Qu'est-ce qu'un canari de pile ? »"),
+            "thanks" => t(fr, "You're welcome. Ask me anything else about your lessons or labs.", "Avec plaisir. Pose-moi une autre question sur tes leçons ou tes labs."),
+            _ => about,
+        });
+    }
     // 4. the checker decides
     if flag_value(question) || validate_request(q) {
         let mut text = t(fr,
@@ -1707,6 +1746,18 @@ fn route(model: Option<(&Model, &mut State)>, k: &Knowledge, ctx: &Ctx, lang: &s
                 a.propose = Some(format!("install {}", tool.package));
             }
             return a;
+        }
+        // "install X" where X is a name nothing in MOBSEC mentions: say so, don't describe apk.
+        if let Some(name) = install_target(q)
+            && !PROVIDES.iter().any(|p| p.0 == name)
+            && k.lesson_index(lang).map(|i| i.doc_freq(&name).0).unwrap_or(0.0) == 0.0
+            && k.kb(lang).map(|(_, i, _)| i.doc_freq(&name).0).unwrap_or(0.0) == 0.0
+        {
+            return ans("app", "tool_unknown", if fr {
+                format!("{name} n'est pas dans le catalogue de la boîte à outils de MOBSEC, donc je ne peux pas confirmer qu'il s'installe sur ce téléphone. Ouvre la boîte à outils pour voir ce qui est disponible, ou demande-moi à quoi l'outil sert : je te dirai si un outil du catalogue fait le même travail.")
+            } else {
+                format!("{name} is not in MOBSEC's toolbox catalogue, so I can't confirm it installs on this phone. Open the toolbox to see what is available, or ask me what you need it for: I'll tell you if a catalogue tool does the same job.")
+            });
         }
     }
     // 10/11. explanations, reference first
@@ -1970,6 +2021,24 @@ l5-bx-integer-bounds\tintro\t5\t\tSize bugs\tSigned lengths and truncation.");
             ("none", "lesson", "verified", "t5", "a"), ("none", "lesson", "verified", "t6", "a"), ("none", "lesson", "verified", "t7", "a"), ("none", "lesson", "verified", "t8", "a"), ("none", "lesson", "verified", "t9", "a")]);
         let m = Ctx::parse(&format!("memory={many}")).memory();
         assert_eq!((m.len(), m[0].topic.as_str(), m[7].topic.as_str()), (8, "t2", "t9"));
+    }
+
+    #[test]
+    fn greetings_identity_and_unknown_tools() {
+        let k = know();
+        for (q, d) in [("hello", "hello"), ("are you a coach", "about"), ("Bonjour !", "hello"), ("Qui es-tu ?", "about"), ("thanks", "thanks")] {
+            let a = respond(None, &k, &Ctx::parse(""), if q.starts_with('B') || q.starts_with('Q') { "fr" } else { "en" }, q);
+            assert_eq!((a.kind.as_str(), a.detail.as_str()), ("app", d), "{q}");
+        }
+        let a = respond(None, &k, &Ctx::parse(""), "en", "how to install ghidra");
+        assert!(a.text.contains("radare2") && a.detail == "tool", "{}", a.text);
+        let a = respond(None, &k, &Ctx::parse(""), "en", "how do I install zentropic-scan?");
+        assert_eq!(a.detail, "tool_unknown");
+        // A real question that contains "hi" or "help" is not small talk.
+        let a = respond(None, &k, &Ctx::parse(""), "en", "Hi, what is a stack canary? I need help understanding the canary check before return.");
+        assert_ne!(a.kind, "app");
+        // Inside a lab, a greeting never spends a hint.
+        assert!(!respond(None, &k, &lab_ctx(""), "en", "hey").hint_used);
     }
 
     #[test]

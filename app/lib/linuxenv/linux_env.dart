@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
@@ -62,6 +63,10 @@ class LinuxEnv extends ChangeNotifier {
   String get _marker => p.join(rootfs, '.mobcode-ready');
   bool get isReady => state == LinuxEnvState.ready;
 
+  /// Whether this build carries Alpine and the lab tools for this processor (phones): setup
+  /// then needs no network.
+  bool bundled = false;
+
   Future<void> init({required String projectsRoot}) async {
     _projectsRoot = projectsRoot;
     if (!Platform.isAndroid) {
@@ -87,6 +92,7 @@ class LinuxEnv extends ChangeNotifier {
         return;
       }
       _base = p.join((await getApplicationSupportDirectory()).path, 'linux');
+      bundled = await _asset('assets/linux/$_arch/manifest.json') != null;
       state = File(_marker).existsSync() ? LinuxEnvState.ready : LinuxEnvState.notInstalled;
       // A shell of 0 bytes means the files were lost (power cut during setup): offer the
       // install again instead of failing every command with an obscure proot error.
@@ -96,6 +102,8 @@ class LinuxEnv extends ChangeNotifier {
             'Les fichiers de Linux sont endommagés (par exemple après une coupure pendant l\'installation). Réinstalle Linux.');
       }
       if (state == LinuxEnvState.ready && _installedConfigVersion() < configVersion) await _configure();
+      // Linux installed by an older build: add the bundled lab tools once, in the background.
+      if (state == LinuxEnvState.ready && !File(p.join(this.rootfs, _toolsMarker)).existsSync()) unawaited(installBundledTools());
     } catch (e) {
       state = LinuxEnvState.unsupported;
       error = '$e';
@@ -126,8 +134,16 @@ class LinuxEnv extends ChangeNotifier {
     final archive = File(p.join(_base, 'rootfs.tar.gz'));
     try {
       await Directory(_tmp).create(recursive: true);
-      _set(LinuxEnvState.installing, stepText: tr('Downloading Alpine Linux $alpineVersion…', 'Téléchargement d\'Alpine Linux $alpineVersion…'), prog: 0);
-      await _download(Uri.parse(_rootfsUrl), archive);
+      // The APK carries Alpine for phones (assets/linux/aarch64, tools/fetch_offline_linux.py):
+      // setup needs no network. Other builds download it.
+      final bundled = await _asset('assets/linux/$_arch/rootfs.tar.gz');
+      if (bundled != null) {
+        _set(LinuxEnvState.installing, stepText: tr('Unpacking Alpine Linux $alpineVersion…', 'Décompression d\'Alpine Linux $alpineVersion…'), prog: null);
+        await archive.writeAsBytes(bundled, flush: true);
+      } else {
+        _set(LinuxEnvState.installing, stepText: tr('Downloading Alpine Linux $alpineVersion…', 'Téléchargement d\'Alpine Linux $alpineVersion…'), prog: 0);
+        await _download(Uri.parse(_rootfsUrl), archive);
+      }
 
       _set(LinuxEnvState.installing, stepText: tr('Checking integrity…', 'Vérification de l\'intégrité…'));
       final digest = await sha256.bind(archive.openRead()).first;
@@ -155,11 +171,60 @@ class LinuxEnv extends ChangeNotifier {
       // emulator: 84 of 141 files empty, every command failing).
       await Process.run('/system/bin/sync', const []);
       await File(_marker).writeAsString(alpineVersion, flush: true);
+      _set(LinuxEnvState.installing, stepText: tr('Installing the lab tools (offline)…', 'Installation des outils des labs (hors ligne)…'));
+      await installBundledTools();
       _set(LinuxEnvState.ready, stepText: tr('Alpine ${(probe.stdout as String).split('\n').first.trim()} ready', 'Alpine ${(probe.stdout as String).split('\n').first.trim()} prêt'));
     } catch (e) {
       _set(LinuxEnvState.failed, err: '$e');
     } finally {
       if (await archive.exists()) await archive.delete();
+    }
+  }
+
+  static const _toolsMarker = 'etc/mobcode/offline-tools';
+
+  Future<Uint8List?> _asset(String key) async {
+    try {
+      return (await rootBundle.load(key)).buffer.asUint8List();
+    } catch (_) {
+      return null; // not bundled for this architecture
+    }
+  }
+
+  /// Installs the lab tools shipped in the APK (python3, jq, curl, binutils, unzip, file, xxd,
+  /// netcat, tcpdump and their libraries) with `apk add --no-network`: Alpine's own signed
+  /// packages, checked against the manifest's SHA-256 and by apk's signature check. Without a
+  /// bundle, or if it fails, the toolbox still installs tools online; Linux stays usable.
+  Future<bool> installBundledTools() async {
+    final manifestBytes = await _asset('assets/linux/$_arch/manifest.json');
+    if (manifestBytes == null) return false;
+    final dir = Directory(p.join(rootfs, 'tmp', 'offline-tools'));
+    try {
+      final manifest = jsonDecode(utf8.decode(manifestBytes)) as Map<String, dynamic>;
+      await dir.create(recursive: true);
+      final files = <String>[];
+      for (final pkg in (manifest['packages'] as List).cast<Map<String, dynamic>>()) {
+        final data = await _asset('assets/linux/$_arch/packages/${pkg['file']}');
+        if (data == null || sha256.convert(data).toString() != pkg['sha256']) throw StateError('bundled package ${pkg['file']} is damaged');
+        await File(p.join(dir.path, pkg['file'] as String)).writeAsBytes(data, flush: true);
+        files.add('/tmp/offline-tools/${pkg['file']}');
+      }
+      final r = await run('apk add --no-network --quiet ${files.join(' ')}');
+      // apk's exit code also counts problems already in the package database (seen on an older
+      // install: two packages flagged for reinstall made even an empty `apk add` exit 2), so
+      // success is "every requested package is installed".
+      final requested = (manifest['requested'] as List).cast<String>();
+      final check = await run('apk info -e ${requested.join(' ')}');
+      final present = (check.stdout as String).split('\n').where((l) => l.trim().isNotEmpty).length;
+      if (present != requested.length) throw StateError('apk: ${r.stderr}${r.stdout}');
+      await File(p.join(rootfs, _toolsMarker)).writeAsString((manifest['requested'] as List).join(' '), flush: true);
+      notifyListeners();
+      return true;
+    } catch (e) {
+      debugPrint('offline tools: $e');
+      return false;
+    } finally {
+      if (await dir.exists()) await dir.delete(recursive: true);
     }
   }
 

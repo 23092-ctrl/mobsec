@@ -404,7 +404,7 @@ class LabsTab extends StatelessWidget {
                 Wrap(spacing: 6, runSpacing: 4, children: [
                   _chip(lab.simulation ? tr('Professional simulation', 'Simulation professionnelle') : Ms.modeName(lab.mode), Ms.mode(lab.mode)),
                   _chip('${tr('level', 'niveau')} ${lab.level}', Ide.info),
-                  if (lab.mixed) _chip(tr('${lab.stages.length} checkpoints', '${lab.stages.length} étapes'), Ide.info),
+                  if (lab.stages.isNotEmpty) _chip(tr('${lab.stages.length} checkpoints', '${lab.stages.length} étapes'), Ide.info),
                   _chip('~${lab.minutes} min', Ide.textMuted),
                   _chip('${lab.sizeKb} KB', Ide.textMuted),
                   if (LabManager.instance.running == lab.id) _chip(tr('running', 'en marche'), Ms.green),
@@ -553,7 +553,7 @@ class _LabScreenState extends State<LabScreen> {
                 child: Text(tr('Show a hint', 'Voir un indice')),
               ),
           ],
-          if (lab.mixed) CheckpointsCard(lab: lab),
+          if (lab.stages.isNotEmpty) CheckpointsCard(lab: lab),
           if (lab.mode == 'unguided')
             Padding(
               padding: const EdgeInsets.only(top: 12),

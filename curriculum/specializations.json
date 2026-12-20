@@ -134,7 +134,7 @@
    "id": "mobile-app-testing",
    "name": "Android and mobile application security testing",
    "side": "offensive",
-   "status": "partial",
+   "status": "implemented",
    "competencies": [
     "static review of an APK (manifest, components, storage, network config)",
     "local data storage review",
@@ -194,49 +194,52 @@
      "lessons": [
       "l3-mobile"
      ],
-     "labs": [],
+     "labs": [
+      "mb-01"
+     ],
      "planned": "",
-     "missing": [
-      "practice"
-     ]
+     "missing": []
     },
     "developing": {
-     "lessons": [],
+     "lessons": [
+      "l4-mobile-components"
+     ],
      "labs": [
+      "mb-02",
       "mob-01"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "intermediate": {
-     "lessons": [],
-     "labs": [],
-     "planned": "dynamic testing of a purpose-built app on an emulator",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l4-mobile-auth-api"
+     ],
+     "labs": [
+      "mb-03"
+     ],
+     "planned": "",
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
+     "lessons": [
+      "l5-mobile-attack-surface"
+     ],
      "labs": [
       "mob-02"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "full app assessment with remediation and verification",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-mobile-assessment"
+     ],
+     "labs": [
+      "mb-04"
+     ],
+     "planned": "dynamic testing of a running app needs an emulator and a vendor test build; MOBSEC uses decoded files and device logs",
+     "missing": []
     }
    }
   },
@@ -244,7 +247,7 @@
    "id": "network-infra-pentest",
    "name": "Network and infrastructure penetration testing",
    "side": "offensive",
-   "status": "partial",
+   "status": "implemented",
    "competencies": [
     "service discovery and enumeration",
     "protocol analysis",
@@ -319,36 +322,38 @@
      "missing": []
     },
     "intermediate": {
-     "lessons": [],
+     "lessons": [
+      "l4-net-methodology"
+     ],
      "labs": [
       "net-02",
       "net-05",
       "prog-01"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
+     "lessons": [
+      "l5-net-segmentation"
+     ],
      "labs": [
       "net-01",
-      "net-06"
+      "net-06",
+      "nw-01"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "multi-host assessment in an isolated lab network",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-net-assessment"
+     ],
+     "labs": [
+      "nw-02"
+     ],
+     "planned": "multi-host live testing needs an isolated lab network; the professional stage uses synthetic evidence",
+     "missing": []
     }
    }
   },
@@ -356,7 +361,7 @@
    "id": "system-assessment",
    "name": "Linux and Windows system security assessment",
    "side": "offensive",
-   "status": "partial",
+   "status": "implemented",
    "competencies": [
     "Linux privilege and configuration review",
     "Windows configuration and event review",
@@ -431,7 +436,9 @@
      "missing": []
     },
     "intermediate": {
-     "lessons": [],
+     "lessons": [
+      "l4-sys-baselines"
+     ],
      "labs": [
       "sys-02",
       "sys-03",
@@ -439,27 +446,27 @@
       "linux-09"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
-     "labs": [],
-     "planned": "Windows configuration and event exports with an unnamed weakness",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-sys-hardening"
+     ],
+     "labs": [
+      "sy-01"
+     ],
+     "planned": "",
+     "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "hardening assessment of a full system against a baseline",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-sys-assessment"
+     ],
+     "labs": [
+      "sy-02"
+     ],
+     "planned": "Windows systems only as exported artefacts; a live audit needs an isolated VM",
+     "missing": []
     }
    }
   },
@@ -677,7 +684,7 @@
    "id": "container-k8s",
    "name": "Container and Kubernetes security assessment",
    "side": "offensive",
-   "status": "partial",
+   "status": "implemented",
    "competencies": [
     "image and layer review",
     "runtime privilege review",
@@ -732,51 +739,56 @@
    "stages": {
     "beginner": {
      "lessons": [
-      "l4-containers"
+      "l4-containers",
+      "l3-k8s-basics"
      ],
-     "labs": [],
+     "labs": [
+      "k8-01"
+     ],
      "planned": "",
-     "missing": [
-      "practice"
-     ]
+     "missing": []
     },
     "developing": {
-     "lessons": [],
+     "lessons": [
+      "l4-k8s-config"
+     ],
      "labs": [
+      "k8-02",
       "cont-01"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "intermediate": {
-     "lessons": [],
-     "labs": [],
-     "planned": "Kubernetes manifests and RBAC review",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
-    },
-    "advanced": {
-     "lessons": [],
+     "lessons": [
+      "l5-k8s-rbac-netpol"
+     ],
      "labs": [
-      "cont-02"
+      "k8-03"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
+    },
+    "advanced": {
+     "lessons": [
+      "l5-k8s-attack-surface"
+     ],
+     "labs": [
+      "cont-02",
+      "k8-04"
+     ],
+     "planned": "",
+     "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "cluster review with policies validated against test manifests",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-k8s-assessment"
+     ],
+     "labs": [
+      "k8-05"
+     ],
+     "planned": "static configuration review only: a live cluster needs an isolated lab",
+     "missing": []
     }
    }
   },

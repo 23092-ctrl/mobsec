@@ -276,15 +276,15 @@ PROGRESSION = {
    "intermediate": st(["l2-sqli"], ["web-06", "web-07", "web-08", "web-10", "logs-02"]), "advanced": st(["l5-web-auth-flaws"], ["web-09"]),
    "professional": st(["l5-web-chaining"], ["adv-03"], "an API engagement simulation with a report graded on fields and a fix verified by retest")}),
  "mobile-app-testing": (["linux-basics", "crypto-encoding"], "Tests de sécurité des applications mobiles", {
-   "beginner": st(["l3-mobile"]), "developing": st([], ["mob-01"]), "intermediate": st(planned="dynamic testing of a purpose-built app on an emulator"),
-   "advanced": st([], ["mob-02"]), "professional": st(planned="full app assessment with remediation and verification")}),
+   "beginner": st(["l3-mobile"], ["mb-01"]), "developing": st(["l4-mobile-components"], ["mb-02", "mob-01"]), "intermediate": st(["l4-mobile-auth-api"], ["mb-03"]),
+   "advanced": st(["l5-mobile-attack-surface"], ["mob-02"]), "professional": st(["l5-mobile-assessment"], ["mb-04"], "dynamic testing of a running app needs an emulator and a vendor test build; MOBSEC uses decoded files and device logs")}),
  "network-infra-pentest": (["net-basics"], "Tests d'intrusion réseau et infrastructure", {
-   "beginner": st(["l1-ports", "l1-dns"], ["net-03"]), "developing": st(["l4-traffic"], ["net-04"]), "intermediate": st([], ["net-02", "net-05", "prog-01"]),
-   "advanced": st([], ["net-01", "net-06"]), "professional": st(planned="multi-host assessment in an isolated lab network")}),
+   "beginner": st(["l1-ports", "l1-dns"], ["net-03"]), "developing": st(["l4-traffic"], ["net-04"]), "intermediate": st(["l4-net-methodology"], ["net-02", "net-05", "prog-01"]),
+   "advanced": st(["l5-net-segmentation"], ["net-01", "net-06", "nw-01"]), "professional": st(["l5-net-assessment"], ["nw-02"], "multi-host live testing needs an isolated lab network; the professional stage uses synthetic evidence")}),
  "system-assessment": (["linux-permissions", "linux-processes"], "Évaluation de la sécurité Linux et Windows", {
    "beginner": st(["l0-permissions", "l0-processes"], ["linux-02", "linux-07"]), "developing": st(["l3-linux-privilege"], ["sys-01", "sys-04"]),
-   "intermediate": st([], ["sys-02", "sys-03", "linux-08", "linux-09"]), "advanced": st(planned="Windows configuration and event exports with an unnamed weakness"),
-   "professional": st(planned="hardening assessment of a full system against a baseline")}),
+   "intermediate": st(["l4-sys-baselines"], ["sys-02", "sys-03", "linux-08", "linux-09"]), "advanced": st(["l5-sys-hardening"], ["sy-01"]),
+   "professional": st(["l5-sys-assessment"], ["sy-02"], "Windows systems only as exported artefacts; a live audit needs an isolated VM")}),
  "active-directory": (["security-principles", "linux-permissions"], "Évaluation d'Active Directory", {
    "beginner": st(["l3-ad"], ["ad-01"]), "developing": st(["l4-ad-acl"], ["ad-02"]), "intermediate": st(["l4-ad-auth"], ["ad-03"]),
    "advanced": st(["l5-ad-paths"], ["ad-04"]), "professional": st(["l5-ad-defense"], ["ad-05"], "practice on a live domain needs an isolated Windows lab")}),
@@ -292,8 +292,8 @@ PROGRESSION = {
    "beginner": st(["l3-cloud"], ["cloud-01"]), "developing": st(["l4-cloud-iam"], ["cl-02"]), "intermediate": st(["l4-cloud-network"], ["cl-03"]),
    "advanced": st(["l5-cloud-review"], ["cl-04"]), "professional": st(["l5-cloud-purple"], ["cl-05"], "a real account assessment needs an authorised, isolated account")}),
  "container-k8s": (["linux-permissions", "linux-processes"], "Évaluation des conteneurs et de Kubernetes", {
-   "beginner": st(["l4-containers"]), "developing": st([], ["cont-01"]), "intermediate": st(planned="Kubernetes manifests and RBAC review"),
-   "advanced": st([], ["cont-02"]), "professional": st(planned="cluster review with policies validated against test manifests")}),
+   "beginner": st(["l4-containers", "l3-k8s-basics"], ["k8-01"]), "developing": st(["l4-k8s-config"], ["k8-02", "cont-01"]), "intermediate": st(["l5-k8s-rbac-netpol"], ["k8-03"]),
+   "advanced": st(["l5-k8s-attack-surface"], ["cont-02", "k8-04"]), "professional": st(["l5-k8s-assessment"], ["k8-05"], "static configuration review only: a live cluster needs an isolated lab")}),
  "red-team": (["security-principles", "soc-monitoring"], "Opérations red team et simulation d'adversaire", {
    "beginner": st(["l3-redteam", "l0-safety"], ["rt-01"]), "developing": st(planned="writing rules of engagement for a fictional company"), "intermediate": st(planned="planning a campaign mapped to ATT&CK, reviewed against detections"),
    "advanced": st(planned="tabletop exercise with defender questions"), "professional": st(planned="execution only in an isolated lab, with a defender-facing report")}),

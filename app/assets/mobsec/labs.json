@@ -821,19 +821,19 @@
      },
      "options": {
       "en": [
-       "One password tried against every account; one worked, and the intruder hid a forwarding rule to run invoice fraud",
        "One machine contacts a rare destination at a fixed interval, day and night, with near-identical requests",
        "A password stored as a salted fast hash, chosen from a common list",
+       "One workload runs with the host's powers and an all-powerful identity, and one area has no default traffic restriction",
        "A message hidden in the lowest bit of each colour byte"
       ],
       "fr": [
-       "Un mot de passe essayé sur chaque compte ; l'un a marché, et l'intrus a caché une règle de transfert pour une fraude au virement",
        "Une machine contacte une destination rare à intervalle fixe, jour et nuit, avec des requêtes presque identiques",
        "Un mot de passe stocké en empreinte rapide salée, choisi dans une liste courante",
+       "Une charge tourne avec les pouvoirs de l'hôte et une identité toute-puissante, et une zone n'a pas de restriction de trafic par défaut",
        "Un message caché dans le bit de poids faible de chaque octet de couleur"
       ]
      },
-     "answer": 2
+     "answer": 1
     },
     {
      "key": "approach",
@@ -865,19 +865,19 @@
      },
      "options": {
       "en": [
-       "A baseline turns 'it grew' into 'these files appeared on this day', and the committed version shows what nobody reviewed",
        "The salt is public and the hash is fast, so each guess costs one hash",
+       "Whoever can write what the administrator runs controls the administrator",
        "A name is a label; the first bytes say what a file is",
        "A file can carry text that the picture never shows"
       ],
       "fr": [
-       "Une ligne de base transforme « ça grossit » en « ces fichiers sont apparus ce jour-là », et la version enregistrée montre ce que personne n'a relu",
        "Le sel est public et l'empreinte rapide : chaque essai coûte un calcul",
+       "Qui peut écrire ce que l'administrateur exécute contrôle l'administrateur",
        "Un nom est une étiquette ; les premiers octets disent ce qu'est un fichier",
        "Un fichier peut porter du texte que l'image ne montre jamais"
       ]
      },
-     "answer": 1
+     "answer": 0
     },
     {
      "key": "tool",
@@ -1052,6 +1052,66 @@
    "archive": "labs/logs-02.tar.gz",
    "archive_sha256": "f683e6581744fc6280b2d2a60fff1903e4076151ef768a4ef42305af95f826e2",
    "size_kb": 3.3
+  },
+  {
+   "id": "mb-01",
+   "title": {
+    "en": "Read the manifest",
+    "fr": "Lire le manifeste"
+   },
+   "mode": "guided",
+   "level": 2,
+   "skills": [
+    "mobile"
+   ],
+   "tools": [],
+   "minutes": 10,
+   "domain": "mobile",
+   "env": "files",
+   "concepts": [
+    "android_manifest",
+    "permissions",
+    "components",
+    "least_privilege"
+   ],
+   "objective": {
+    "en": "Read an Android manifest: its permissions and components, and judge them against what the app is for.",
+    "fr": "Lis un manifeste Android : ses permissions et composants, et juge-les face à la fonction de l'app."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/mb-01/files && cat store_listing.txt",
+     "grep uses-permission torchlight/AndroidManifest.xml",
+     "cat permissions.txt: what does each one allow?",
+     "Keep the permissions the listing does not explain; sort them, join with -"
+    ],
+    "fr": [
+     "cd /root/labs/mb-01/files && cat store_listing.txt",
+     "grep uses-permission torchlight/AndroidManifest.xml",
+     "cat permissions.txt : que permet chacune ?",
+     "Garde les permissions que la fiche n'explique pas ; trie-les, joins avec -"
+    ]
+   },
+   "hints": {
+    "en": [
+     "The manifest declares what the app asks for; the store listing says what it is for.",
+     "The camera gives the flash; the boot permission is explained as optional.",
+     "Two dangerous permissions have nothing to do with a torch."
+    ],
+    "fr": [
+     "Le manifeste déclare ce que l'app demande ; la fiche dit à quoi elle sert.",
+     "La caméra donne le flash ; le démarrage au boot est expliqué comme option.",
+     "Deux permissions dangereuses n'ont rien à voir avec une lampe."
+    ]
+   },
+   "solution": {
+    "en": "A torch needs the camera flash (CAMERA) and optionally starting on boot (RECEIVE_BOOT_COMPLETED), both explained. READ_SMS and ACCESS_FINE_LOCATION are dangerous permissions with no relation to the app's purpose: reading messages could capture one-time codes, precise location tracks the user. Over-requested permissions are a classic finding in a mobile review (and a privacy issue even without malice). Components: only MainActivity is exported, as a launcher must be.",
+    "fr": "Une lampe a besoin du flash (CAMERA) et éventuellement de démarrer au boot (RECEIVE_BOOT_COMPLETED), tous deux expliqués. READ_SMS et ACCESS_FINE_LOCATION sont des permissions dangereuses sans lien avec la fonction : lire les SMS peut capter des codes à usage unique, la localisation précise suit l'utilisateur. Les permissions excessives sont un constat classique d'une revue mobile. Composants : seule MainActivity est exportée, comme un lanceur doit l'être."
+   },
+   "flag_sha256": "0294b720aadc452c09607ba8e3be8e4c3b07f35438d61f8cea4c390f7278beeb",
+   "archive": "labs/mb-01.tar.gz",
+   "archive_sha256": "dbb9116af8b29fc25082fdc5c2e144e5fb4ffdbb495e38dc94552a32e0794991",
+   "size_kb": 0.8
   },
   {
    "id": "osint-01",
@@ -1314,19 +1374,19 @@
      },
      "options": {
       "en": [
-       "Read the stored settings and decode their values",
-       "Start from the claim, find the first sign-in that breaks the user's pattern, then what that session changed",
+       "Read the scope first, turn evidence into findings, then change the rules and verify needed and forbidden flows",
        "Pivot from the user name to an identifier it uses, then to what that identifier signed",
-       "Try each word of the list as the archive's password"
+       "Try each word of the list as the archive's password",
+       "List what runs as the administrator, then who can change each item, through ownership or group"
       ],
       "fr": [
-       "Lire les réglages stockés et décoder leurs valeurs",
-       "Partir de l'affirmation, trouver la première connexion hors des habitudes, puis ce que cette session a changé",
+       "Lire d'abord le périmètre, transformer les preuves en constats, puis changer les règles et vérifier flux nécessaires et interdits",
        "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé",
-       "Essayer chaque mot de la liste comme mot de passe de l'archive"
+       "Essayer chaque mot de la liste comme mot de passe de l'archive",
+       "Lister ce qui tourne en administrateur, puis qui peut modifier chaque élément, par propriété ou par groupe"
       ]
      },
-     "answer": 3
+     "answer": 2
     },
     {
      "key": "why",
@@ -1337,18 +1397,18 @@
      "options": {
       "en": [
        "A reused identifier is evidence; a similar name is not",
-       "Risk is credential weakness times reachable data, and indirect permissions count as much as direct ones",
        "An archive can be tried offline, without any limit on attempts",
-       "The configuration shows the hole, the audit trail shows who and what, the verification proves the fix, the rule prevents a repeat going unseen"
+       "The configuration shows the hole, the audit trail shows who and what, the verification proves the fix, the rule prevents a repeat going unseen",
+       "A baseline turns opinions into checkable controls, and the evidence decides what is already an incident"
       ],
       "fr": [
        "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas",
-       "Le risque, c'est la faiblesse des identifiants fois les données atteignables, et les droits indirects comptent autant que les directs",
        "Une archive s'essaie hors ligne, sans limite de tentatives",
-       "La configuration montre le trou, l'audit qui et quoi, la vérification prouve la correction, la règle empêche une répétition invisible"
+       "La configuration montre le trou, l'audit qui et quoi, la vérification prouve la correction, la règle empêche une répétition invisible",
+       "Un référentiel transforme les avis en contrôles vérifiables, et les preuves disent ce qui est déjà un incident"
       ]
      },
-     "answer": 2
+     "answer": 1
     },
     {
      "key": "tool",
@@ -1467,6 +1527,126 @@
    "flag_sha256": "0024b2d79436d59809aa77e831a29936c766b515577bdf4b02605cd83fcb4461",
    "archive": "labs/prog-01.tar.gz",
    "archive_sha256": "4921bf0e09aeff4ca9bb07faf0c02594313e958bd764c2d918d4606bc4503043",
+   "size_kb": 0.8
+  },
+  {
+   "id": "k8-01",
+   "title": {
+    "en": "Read a Dockerfile and a Deployment",
+    "fr": "Lire un Dockerfile et un Deployment"
+   },
+   "mode": "guided",
+   "level": 3,
+   "skills": [
+    "containers"
+   ],
+   "tools": [],
+   "minutes": 10,
+   "domain": "kubernetes",
+   "env": "files",
+   "concepts": [
+    "image",
+    "deployment",
+    "pod",
+    "security_context"
+   ],
+   "objective": {
+    "en": "Read an image definition and a Kubernetes Deployment and spot their basic security settings.",
+    "fr": "Lis une définition d'image et un Deployment Kubernetes et repère leurs réglages de sécurité de base."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/k8-01/files && cat glossary.txt",
+     "cat app/Dockerfile: which base image tag? which user runs the app?",
+     "cat app/deployment.yaml: list the containers and their securityContext",
+     "Which container is privileged?"
+    ],
+    "fr": [
+     "cd /root/labs/k8-01/files && cat glossary.txt",
+     "cat app/Dockerfile : quelle étiquette d'image ? quel utilisateur lance l'app ?",
+     "cat app/deployment.yaml : liste les conteneurs et leur securityContext",
+     "Quel conteneur est privilégié ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "A Deployment describes pods; each pod lists its containers.",
+     "Look for securityContext under each container.",
+     "privileged: true is the setting to look for."
+    ],
+    "fr": [
+     "Un Deployment décrit des pods ; chaque pod liste ses conteneurs.",
+     "Cherche securityContext sous chaque conteneur.",
+     "privileged: true est le réglage à chercher."
+    ]
+   },
+   "solution": {
+    "en": "The Dockerfile uses node:latest (an unpinned tag: builds change silently) and sets no USER, so the app would run as root inside the image. The Deployment fixes the user for the web container (runAsNonRoot, no privilege escalation) but its sidecar log-forwarder runs privileged with an unpinned :latest image: a compromise of that sidecar, or a malicious new image, reaches the node. Fixes: pin image tags (or digests), add USER in the Dockerfile, remove privileged and give the forwarder only what it needs.",
+    "fr": "Le Dockerfile utilise node:latest (étiquette non figée : les builds changent en silence) et ne fixe pas de USER : l'app tournerait en root dans l'image. Le Deployment corrige l'utilisateur du conteneur web, mais son sidecar log-forwarder tourne en privilégié avec une image :latest : sa compromission, ou une nouvelle image malveillante, atteint le nœud. Corrections : figer les étiquettes (ou empreintes), ajouter USER, retirer privileged."
+   },
+   "flag_sha256": "ea66aafbcf20a5a9a551048d7c669b7adb5ef17b06b78e2e7083ff5120e24df7",
+   "archive": "labs/k8-01.tar.gz",
+   "archive_sha256": "36b185e50fd4c5d8938f7e6fe10e074e829e6ce5f9da6dc822bcc9007e119233",
+   "size_kb": 0.8
+  },
+  {
+   "id": "mb-02",
+   "title": {
+    "en": "Allowed in clear",
+    "fr": "Autorisé en clair"
+   },
+   "mode": "guided",
+   "level": 3,
+   "skills": [
+    "mobile",
+    "networking"
+   ],
+   "tools": [],
+   "minutes": 10,
+   "domain": "mobile",
+   "env": "files",
+   "concepts": [
+    "network_security_config",
+    "cleartext_traffic",
+    "debug_overrides"
+   ],
+   "objective": {
+    "en": "Read an app's network security configuration and find where it allows unencrypted traffic.",
+    "fr": "Lis la configuration de sécurité réseau d'une app et trouve où elle autorise du trafic non chiffré."
+   },
+   "steps": {
+    "en": [
+     "cat app/AndroidManifest.xml: which file configures network security?",
+     "cat app/res/xml/network_security_config.xml",
+     "Default: cleartext allowed or not? Which domain overrides it?",
+     "cat app/endpoints.txt: what goes to that domain?"
+    ],
+    "fr": [
+     "cat app/AndroidManifest.xml : quel fichier configure la sécurité réseau ?",
+     "cat app/res/xml/network_security_config.xml",
+     "Par défaut : clair autorisé ou non ? Quel domaine change cela ?",
+     "cat app/endpoints.txt : qu'est-ce qui part vers ce domaine ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "base-config is the default; domain-config entries override it for specific hosts.",
+     "Look for cleartextTrafficPermitted=\"true\".",
+     "debug-overrides only apply to debug builds."
+    ],
+    "fr": [
+     "base-config est le défaut ; les domain-config le changent pour des hôtes précis.",
+     "Cherche cleartextTrafficPermitted=\"true\".",
+     "debug-overrides ne s'applique qu'aux builds de débogage."
+    ]
+   },
+   "solution": {
+    "en": "The base configuration forbids cleartext, but a domain-config re-allows it for legacy-sync.example.invalid (and its subdomains), and endpoints.txt shows the notes backup, including the session token, goes there over http: anyone on the same Wi-Fi can read or change it. The debug-overrides block trusting user certificates applies only to debug builds (fine for testing, a finding if it ever ships in release). Fix: move the backup to HTTPS and remove the exception.",
+    "fr": "La configuration de base interdit le clair, mais un domain-config le réautorise pour legacy-sync.example.invalid (et ses sous-domaines), et endpoints.txt montre que la sauvegarde des notes, jeton de session compris, y part en http : n'importe qui sur le même Wi-Fi peut la lire ou la modifier. Le bloc debug-overrides ne s'applique qu'aux builds de débogage. Correction : passer la sauvegarde en HTTPS et supprimer l'exception."
+   },
+   "flag_sha256": "a07cf90ff2609e6398e2866a8bc7588183e1f2bbdaddaecc1f764a22644c2bc8",
+   "archive": "labs/mb-02.tar.gz",
+   "archive_sha256": "f0b8ff2756e033a51e55ce3eb618557f176f79c249592d692d87f3abbf5b00a5",
    "size_kb": 0.8
   },
   {
@@ -2103,19 +2283,19 @@
      },
      "options": {
       "en": [
-       "A departed contractor's account, never disabled, was used at night to get in, keep a way back, and take source code out",
        "An archive protected by a weak password taken from a list",
-       "A guessed service-account password and a forgotten delegation let an account add itself to a tier-0 group",
-       "The server trusts a session value the client controls (encoded, not signed)"
+       "An exposed workload's identity may create workloads where the payment keys live, and new workloads can mount them",
+       "The server trusts a session value the client controls (encoded, not signed)",
+       "An administrative interface logs in without encryption and a forgotten rule lets the visitor network reach internal hosts"
       ],
       "fr": [
-       "Le compte d'un prestataire parti, jamais désactivé, a servi la nuit à entrer, garder un accès et sortir du code source",
        "Une archive protégée par un mot de passe faible tiré d'une liste",
-       "Un mot de passe de compte de service deviné et une délégation oubliée ont permis à un compte de s'ajouter à un groupe tier 0",
-       "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)"
+       "L'identité d'une charge exposée peut créer des charges là où vivent les clés de paiement, et une nouvelle charge peut les monter",
+       "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)",
+       "Une interface d'administration se connecte sans chiffrement et une règle oubliée laisse le réseau visiteur atteindre l'interne"
       ]
      },
-     "answer": 3
+     "answer": 2
     },
     {
      "key": "approach",
@@ -2125,16 +2305,16 @@
      },
      "options": {
       "en": [
-       "Enumerate every route through memberships, admin rights and sessions, then find the relationship they all share",
+       "Start from the exposed workload, follow its identity's permissions, and check what those permissions reach indirectly",
        "Decode the session value, change who you are, send it back",
-       "Review each service's security settings in the configuration",
-       "Baseline what is common, stack the rare, then test timing and size of the rare pairs"
+       "Baseline what is common, stack the rare, then test timing and size of the rare pairs",
+       "Turn the policy into allowed zone pairs, classify observed connections, then find the first rule matching the forbidden one"
       ],
       "fr": [
-       "Énumérer chaque route par appartenances, droits admin et sessions, puis trouver le lien commun",
+       "Partir de la charge exposée, suivre les permissions de son identité, et vérifier ce qu'elles atteignent indirectement",
        "Décoder la valeur de session, changer d'identité, la renvoyer",
-       "Relire les réglages de sécurité de chaque service dans la configuration",
-       "Établir la normale, empiler le rare, puis tester rythme et taille des paires rares"
+       "Établir la normale, empiler le rare, puis tester rythme et taille des paires rares",
+       "Transformer la politique en paires de zones permises, classer les connexions observées, puis trouver la première règle qui correspond à l'interdite"
       ]
      },
      "answer": 1
@@ -2147,19 +2327,19 @@
      },
      "options": {
       "en": [
+       "Risks compound: one weak workload with a strong identity is worse than both apart",
        "Without a signature or server-side session, whatever the client sends is believed",
-       "No single event is alarming; the sequence on one resource is",
-       "Each source answers one question (who, from where, with which right); the plan and the rule close what they revealed",
-       "Machines on a schedule are regular in a way people are not, and a destination nobody else uses stands out"
+       "A baseline turns opinions into checkable controls, and the evidence decides what is already an incident",
+       "No single event is alarming; the sequence on one resource is"
       ],
       "fr": [
+       "Les risques s'additionnent : une charge faible avec une identité forte est pire que les deux séparées",
        "Sans signature ni session côté serveur, tout ce que le client envoie est cru",
-       "Aucun événement n'alarme seul ; la séquence sur une ressource, oui",
-       "Chaque source répond à une question (qui, d'où, avec quel droit) ; le plan et la règle ferment ce qu'elles ont révélé",
-       "Une machine programmée est régulière comme aucun humain, et une destination que personne d'autre n'utilise ressort"
+       "Un référentiel transforme les avis en contrôles vérifiables, et les preuves disent ce qui est déjà un incident",
+       "Aucun événement n'alarme seul ; la séquence sur une ressource, oui"
       ]
      },
-     "answer": 0
+     "answer": 1
     },
     {
      "key": "tool",
@@ -2363,6 +2543,66 @@
    "archive": "labs/det-01.tar.gz",
    "archive_sha256": "efb622269c6eadaf37f96affdfabcf8d59dab4b104d4fe24dc6dc8e934cf4bfb",
    "size_kb": 15.5
+  },
+  {
+   "id": "k8-02",
+   "title": {
+    "en": "Configuration or secret?",
+    "fr": "Configuration ou secret ?"
+   },
+   "mode": "guided",
+   "level": 4,
+   "skills": [
+    "containers"
+   ],
+   "tools": [],
+   "minutes": 10,
+   "domain": "kubernetes",
+   "env": "files",
+   "concepts": [
+    "configmap",
+    "secret",
+    "resource_limits",
+    "base64"
+   ],
+   "objective": {
+    "en": "Separate configuration from secrets in Kubernetes manifests, and notice other common manifest weaknesses.",
+    "fr": "Sépare configuration et secrets dans des manifestes Kubernetes, et repère d'autres faiblesses courantes."
+   },
+   "steps": {
+    "en": [
+     "cat notes.txt",
+     "cat manifests/configmap.yaml: which value is sensitive?",
+     "cat manifests/secret.yaml: what does base64 -d show for API_TOKEN?",
+     "cat manifests/deployment.yaml: what is missing in resources?"
+    ],
+    "fr": [
+     "cat notes.txt",
+     "cat manifests/configmap.yaml : quelle valeur est sensible ?",
+     "cat manifests/secret.yaml : que montre base64 -d pour API_TOKEN ?",
+     "cat manifests/deployment.yaml : que manque-t-il dans resources ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Ask of each value: would I be comfortable if every developer could read it?",
+     "A password belongs in a Secret, not a ConfigMap.",
+     "Secrets are only base64: access control and encryption at rest still matter."
+    ],
+    "fr": [
+     "Demande pour chaque valeur : serais-je à l'aise si tous les développeurs la lisaient ?",
+     "Un mot de passe va dans un Secret, pas une ConfigMap.",
+     "Les Secrets ne sont que du base64 : contrôle d'accès et chiffrement au repos restent nécessaires."
+    ]
+   },
+   "solution": {
+    "en": "billing-config is a ConfigMap but holds DB_PASSWORD in clear: anyone with read access to configuration in the namespace can read it, and it ends up in deployment tooling and logs. It belongs in a Secret (with RBAC restricting who can read Secrets, and encryption at rest enabled). The Secret billing-api is only base64 (base64 -d shows the token): encoding, not protection. resources: {} sets no limits, so one pod can starve the node. Fixes: move the password, restrict Secret access, set requests and limits.",
+    "fr": "billing-config est une ConfigMap mais contient DB_PASSWORD en clair : quiconque peut lire la configuration du namespace le lit, et il finit dans les outils de déploiement et les journaux. Il doit aller dans un Secret (avec un RBAC qui limite la lecture des Secrets et le chiffrement au repos). Le Secret billing-api n'est que du base64 : un encodage, pas une protection. resources: {} ne fixe aucune limite. Corrections : déplacer le mot de passe, restreindre les Secrets, fixer requests et limits."
+   },
+   "flag_sha256": "ee6030af93ba84e8dc1e0d0892d58435eb1f95115116f3faec4f59431ce316c5",
+   "archive": "labs/k8-02.tar.gz",
+   "archive_sha256": "9687d809a8aa687ae5c7c4af96b0422bdbd98521eef11df16354a8fc714535d1",
+   "size_kb": 0.8
   },
   {
    "id": "mal-01",
@@ -2635,13 +2875,13 @@
      },
      "options": {
       "en": [
-       "Read the configuration and the audit trail together, fix with a verified change, then detect the change class",
+       "Assess control by control with configuration and evidence, plan, apply to copies, verify with the checker",
        "Start from the claim, find the first sign-in that breaks the user's pattern, then what that session changed",
        "List listening ports, connect, read its greeting and answer it",
        "Look past the image's end for another file and extract it"
       ],
       "fr": [
-       "Lire ensemble la configuration et la piste d'audit, corriger par un changement vérifié, puis détecter la classe de changement",
+       "Évaluer contrôle par contrôle avec configuration et preuves, planifier, appliquer aux copies, vérifier avec le vérificateur",
        "Partir de l'affirmation, trouver la première connexion hors des habitudes, puis ce que cette session a changé",
        "Lister les ports en écoute, se connecter, lire son accueil et y répondre",
        "Chercher un autre fichier après la fin de l'image et l'extraire"
@@ -2881,18 +3121,18 @@
      "options": {
       "en": [
        "A password stored as a salted fast hash, chosen from a common list",
-       "An archive protected by a weak password taken from a list",
        "A clear-text login whose password was split across several packets",
-       "Two routes from a compromised account to the most powerful group share one over-broad local admin right"
+       "Two routes from a compromised account to the most powerful group share one over-broad local admin right",
+       "An exposed workload's identity may create workloads where the payment keys live, and new workloads can mount them"
       ],
       "fr": [
        "Un mot de passe stocké en empreinte rapide salée, choisi dans une liste courante",
-       "Une archive protégée par un mot de passe faible tiré d'une liste",
        "Une connexion en clair dont le mot de passe est coupé en plusieurs paquets",
-       "Deux routes d'un compte compromis vers le groupe le plus puissant partagent un droit d'admin local trop large"
+       "Deux routes d'un compte compromis vers le groupe le plus puissant partagent un droit d'admin local trop large",
+       "L'identité d'une charge exposée peut créer des charges là où vivent les clés de paiement, et une nouvelle charge peut les monter"
       ]
      },
-     "answer": 2
+     "answer": 1
     },
     {
      "key": "approach",
@@ -2902,19 +3142,19 @@
      },
      "options": {
       "en": [
+       "Assess control by control with configuration and evidence, plan, apply to copies, verify with the checker",
        "Read the recorded payloads in order and join the pieces",
        "Start from the claim, find the first sign-in that breaks the user's pattern, then what that session changed",
-       "Score each identity on how easily its credentials can be abused and on what it reaches directly and indirectly",
        "Read the code and apply each step backwards"
       ],
       "fr": [
+       "Évaluer contrôle par contrôle avec configuration et preuves, planifier, appliquer aux copies, vérifier avec le vérificateur",
        "Lire les contenus enregistrés dans l'ordre et recoller les morceaux",
        "Partir de l'affirmation, trouver la première connexion hors des habitudes, puis ce que cette session a changé",
-       "Noter chaque identité sur la facilité d'abus de ses identifiants et sur ce qu'elle atteint directement et indirectement",
        "Lire le code et appliquer chaque étape à l'envers"
       ]
      },
-     "answer": 0
+     "answer": 1
     },
     {
      "key": "why",
@@ -3698,6 +3938,127 @@
    "size_kb": 8.3
   },
   {
+   "id": "k8-03",
+   "title": {
+    "en": "Who can read the secrets?",
+    "fr": "Qui peut lire les secrets ?"
+   },
+   "mode": "semi-guided",
+   "level": 5,
+   "skills": [
+    "containers"
+   ],
+   "tools": [
+    "jq"
+   ],
+   "minutes": 15,
+   "domain": "kubernetes",
+   "env": "files",
+   "concepts": [
+    "rbac",
+    "clusterrolebinding",
+    "wildcards",
+    "least_privilege"
+   ],
+   "objective": {
+    "en": "Follow RBAC bindings to roles and rules, and find an identity with far more access than it needs.",
+    "fr": "Suis les liaisons RBAC jusqu'aux rôles et règles, et trouve une identité avec bien plus d'accès que nécessaire."
+   },
+   "steps": {
+    "en": [
+     "Read rbac_notes.txt",
+     "For each binding: which subjects, which role, cluster-wide or one namespace?",
+     "Which role's rules match secrets with get or list, everywhere?"
+    ],
+    "fr": [
+     "Lis rbac_notes.txt",
+     "Pour chaque liaison : quels sujets, quel rôle, tout le cluster ou un namespace ?",
+     "Quel rôle correspond aux secrets en get ou list, partout ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Two things decide reach: the role's rules and the binding's scope.",
+     "A wildcard resource includes secrets.",
+     "The billing service reads one named secret in its own namespace: fine."
+    ],
+    "fr": [
+     "Deux choses décident de la portée : les règles du rôle et la portée de la liaison.",
+     "Une ressource joker inclut les secrets.",
+     "Le service billing lit un secret nommé dans son namespace : correct."
+    ]
+   },
+   "solution": {
+    "en": "metrics-all allows get/list/watch on resources [\"*\"], and the ClusterRoleBinding metrics gives it to monitoring/metrics-reader in every namespace: the metrics collector can read every Secret in the cluster. billing reads only its own named secret via a namespaced RoleBinding (least privilege done right); pipeline can update deployments cluster-wide (worth reviewing, but not secrets); developers can only view pods. Fix: give the collector a role listing only the metrics resources it needs, bound where needed.",
+    "fr": "metrics-all autorise get/list/watch sur resources [\"*\"], et la ClusterRoleBinding metrics le donne à monitoring/metrics-reader dans tous les namespaces : le collecteur de métriques peut lire tous les Secrets. billing ne lit que son secret nommé via une RoleBinding (moindre privilège réussi) ; pipeline peut modifier les deployments partout (à revoir, mais pas les secrets). Correction : un rôle qui liste seulement les ressources de métriques utiles."
+   },
+   "flag_sha256": "71ea541d07ce17120fd2d0902efba38b0a31f3ede755fffcecd1d898668ed56e",
+   "archive": "labs/k8-03.tar.gz",
+   "archive_sha256": "bbdb6ec1b1454ecfca28f9180b7f0e7c84ad4b4b0f0d0de066d047afa4e82694",
+   "size_kb": 0.8
+  },
+  {
+   "id": "mb-03",
+   "title": {
+    "en": "What the API trusts",
+    "fr": "Ce que l'API croit"
+   },
+   "mode": "semi-guided",
+   "level": 5,
+   "skills": [
+    "mobile",
+    "web"
+   ],
+   "tools": [
+    "jq"
+   ],
+   "minutes": 20,
+   "domain": "mobile",
+   "env": "files",
+   "concepts": [
+    "hardcoded_keys",
+    "api_authorization",
+    "client_vs_server_trust",
+    "har"
+   ],
+   "objective": {
+    "en": "Combine decompiled code, captured traffic and server logs to find an API endpoint that trusts the app instead of the user.",
+    "fr": "Combine code décompilé, trafic capturé et journaux serveur pour trouver un point d'API qui fait confiance à l'app plutôt qu'à l'utilisateur."
+   },
+   "steps": {
+    "en": [
+     "Read ApiClient.java: which headers prove what?",
+     "jq '.log.entries[] | {url: .request.url, status: .response.status}' traffic.har",
+     "Which request in api_access.log succeeds with no session?"
+    ],
+    "fr": [
+     "Lis ApiClient.java : quels en-têtes prouvent quoi ?",
+     "jq '.log.entries[] | {url: .request.url, status: .response.status}' traffic.har",
+     "Quelle requête de api_access.log réussit sans session ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "An app key is the same in every copy of the app: anyone who unpacks the app has it.",
+     "User endpoints reject requests without a session (401).",
+     "One method in the client is never called by the UI."
+    ],
+    "fr": [
+     "Une clé d'app est la même dans chaque copie : quiconque décompresse l'app l'a.",
+     "Les points utilisateurs refusent les requêtes sans session (401).",
+     "Une méthode du client n'est jamais appelée par l'interface."
+    ]
+   },
+   "solution": {
+    "en": "ApiClient sends X-App-Key (a constant in every installed copy) on all requests and a Bearer session only for user calls. The traffic and the access log show /v1/orders and /v1/profile return 401 without a session, so they check the user. /v1/admin/export returns 200 with only the app key: the server treats 'request from our app' as authorisation, and anyone who extracts the key can export everything. A key embedded in an app identifies the app at best; it never authenticates a user. Fix: require an admin session and role server-side, remove the admin call from the client, rotate the key.",
+    "fr": "ApiClient envoie X-App-Key (une constante dans chaque copie) sur toutes les requêtes et une session Bearer pour les appels utilisateur. Le trafic et le journal montrent que /v1/orders et /v1/profile renvoient 401 sans session : ils vérifient l'utilisateur. /v1/admin/export renvoie 200 avec la seule clé d'app : le serveur prend « requête venant de notre app » pour une autorisation, et quiconque extrait la clé exporte tout. Une clé embarquée identifie au mieux l'app ; elle n'authentifie jamais un utilisateur. Correction : exiger une session et un rôle admin côté serveur, retirer l'appel du client, changer la clé."
+   },
+   "flag_sha256": "15d54a060f86f3bb85521dc5c9cf200ceee0b27812773c523a4d4676fbe4d0c5",
+   "archive": "labs/mb-03.tar.gz",
+   "archive_sha256": "3201e5cbfdf84967a1386a7796977a09bea8491d5c9eb1f2e2b882c28aa2dc05",
+   "size_kb": 1.0
+  },
+  {
    "id": "mixf-03",
    "title": {
     "en": "The backup that grew",
@@ -3866,18 +4227,18 @@
      "options": {
       "en": [
        "One machine contacts a rare destination at a fixed interval, day and night, with near-identical requests",
-       "A rarely used third-party role changed a policy, and anonymous reads of the same data followed",
        "An unreviewed change makes the job collect private keys and copy them off-site",
-       "A policy change opened confidential data to everyone and an outside address downloaded it"
+       "A policy change opened confidential data to everyone and an outside address downloaded it",
+       "Several baseline controls fail, and one of the failures was already used to get in"
       ],
       "fr": [
        "Une machine contacte une destination rare à intervalle fixe, jour et nuit, avec des requêtes presque identiques",
-       "Un rôle de prestataire rarement utilisé a changé une politique, puis des lectures anonymes des mêmes données ont suivi",
        "Un changement non relu fait collecter des clés privées par la tâche et les copie à l'extérieur",
-       "Un changement de politique a ouvert des données confidentielles à tous et une adresse externe les a téléchargées"
+       "Un changement de politique a ouvert des données confidentielles à tous et une adresse externe les a téléchargées",
+       "Plusieurs contrôles du référentiel échouent, et l'un d'eux a déjà servi à entrer"
       ]
      },
-     "answer": 2
+     "answer": 1
     },
     {
      "key": "approach",
@@ -4092,13 +4453,13 @@
        "A forgotten identity with an old unprotected key can reach sensitive data indirectly, by passing a powerful role",
        "A reversible transformation of the password, stored in the code",
        "Secrets kept in the app's settings files, only encoded",
-       "A message hidden in the lowest bit of each colour byte"
+       "Several baseline controls fail, and one of the failures was already used to get in"
       ],
       "fr": [
        "Une identité oubliée avec une vieille clé non protégée atteint des données sensibles indirectement, en passant un rôle puissant",
        "Une transformation réversible du mot de passe, stockée dans le code",
        "Des secrets gardés dans les fichiers de réglages de l'app, seulement encodés",
-       "Un message caché dans le bit de poids faible de chaque octet de couleur"
+       "Plusieurs contrôles du référentiel échouent, et l'un d'eux a déjà servi à entrer"
       ]
      },
      "answer": 2
@@ -4133,14 +4494,14 @@
      },
      "options": {
       "en": [
+       "A fix is proven by testing both what must work and what must be blocked",
        "A reused identifier is evidence; a similar name is not",
-       "Viewers stop at the image's end; the extra bytes stay invisible",
        "Each source shows one step; only the joined timeline shows intent, impact and what must be undone",
        "Encoding has no key: anyone with the files can reverse it"
       ],
       "fr": [
+       "Une correction se prouve en testant ce qui doit marcher et ce qui doit être bloqué",
        "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas",
-       "Les visionneuses s'arrêtent à la fin de l'image ; les octets en plus restent invisibles",
        "Chaque source montre une étape ; seule la chronologie jointe montre l'intention, l'impact et ce qu'il faut défaire",
        "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse"
       ]
@@ -4313,19 +4674,19 @@
      },
      "options": {
       "en": [
-       "One machine contacts a rare destination at a fixed interval, day and night, with near-identical requests",
        "Look-alike identities; only a shared identifier links the accounts",
-       "A known-bad file must be found by its fingerprint, despite misleading names",
-       "Readable text stored inside the image file"
+       "One workload runs with the host's powers and an all-powerful identity, and one area has no default traffic restriction",
+       "Readable text stored inside the image file",
+       "An administrative interface logs in without encryption and a forgotten rule lets the visitor network reach internal hosts"
       ],
       "fr": [
-       "Une machine contacte une destination rare à intervalle fixe, jour et nuit, avec des requêtes presque identiques",
        "Des identités ressemblantes ; seul un identifiant commun relie les comptes",
-       "Un fichier connu mauvais se trouve par son empreinte, malgré des noms trompeurs",
-       "Du texte lisible stocké dans le fichier image"
+       "Une charge tourne avec les pouvoirs de l'hôte et une identité toute-puissante, et une zone n'a pas de restriction de trafic par défaut",
+       "Du texte lisible stocké dans le fichier image",
+       "Une interface d'administration se connecte sans chiffrement et une règle oubliée laisse le réseau visiteur atteindre l'interne"
       ]
      },
-     "answer": 1
+     "answer": 0
     },
     {
      "key": "approach",
@@ -4335,14 +4696,14 @@
      },
      "options": {
       "en": [
+       "Start from the exposed workload, follow its identity's permissions, and check what those permissions reach indirectly",
        "Turn each behaviour in the note into a testable hypothesis, test it on each source, rule out the benign look-alikes",
-       "Collect the lowest bit of each pixel byte and regroup them by 8",
        "Trace the visitor in the log, identify their upload's real format, decode the script without running it, apply its key",
        "Pivot from the user name to an identifier it uses, then to what that identifier signed"
       ],
       "fr": [
+       "Partir de la charge exposée, suivre les permissions de son identité, et vérifier ce qu'elles atteignent indirectement",
        "Transformer chaque comportement de la note en hypothèse testable, la tester sur chaque source, écarter les sosies bénins",
-       "Récupérer le bit faible de chaque octet de pixel et les regrouper par 8",
        "Suivre le visiteur dans le journal, identifier le vrai format de son envoi, décoder le script sans l'exécuter, appliquer sa clé",
        "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé"
       ]
@@ -5255,14 +5616,14 @@
      },
      "options": {
       "en": [
-       "The server trusts a session value the client controls (encoded, not signed)",
        "A reversible transformation of the password, stored in the code",
+       "One workload runs with the host's powers and an all-powerful identity, and one area has no default traffic restriction",
        "One machine contacts a rare destination at a fixed interval, day and night, with near-identical requests",
        "Another file glued after the end of the image"
       ],
       "fr": [
-       "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)",
        "Une transformation réversible du mot de passe, stockée dans le code",
+       "Une charge tourne avec les pouvoirs de l'hôte et une identité toute-puissante, et une zone n'a pas de restriction de trafic par défaut",
        "Une machine contacte une destination rare à intervalle fixe, jour et nuit, avec des requêtes presque identiques",
        "Un autre fichier collé après la fin de l'image"
       ]
@@ -5299,19 +5660,19 @@
      },
      "options": {
       "en": [
-       "Viewers stop at the image's end; the extra bytes stay invisible",
        "Machines on a schedule are regular in a way people are not, and a destination nobody else uses stands out",
        "Cutting the shared step blocks every route at once; removing a session does not last",
-       "Each mistake looks minor alone; chained they open the door"
+       "Each mistake looks minor alone; chained they open the door",
+       "Risks compound: one weak workload with a strong identity is worse than both apart"
       ],
       "fr": [
-       "Les visionneuses s'arrêtent à la fin de l'image ; les octets en plus restent invisibles",
        "Une machine programmée est régulière comme aucun humain, et une destination que personne d'autre n'utilise ressort",
        "Couper l'étape commune bloque toutes les routes ; retirer une session ne dure pas",
-       "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte"
+       "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte",
+       "Les risques s'additionnent : une charge faible avec une identité forte est pire que les deux séparées"
       ]
      },
-     "answer": 1
+     "answer": 0
     },
     {
      "key": "tool",
@@ -5453,13 +5814,13 @@
        "The server trusts a session value the client controls (encoded, not signed)",
        "A guessed service-account password and a forgotten delegation let an account add itself to a tier-0 group",
        "Readable text stored inside the image file",
-       "A policy change opened confidential data to everyone and an outside address downloaded it"
+       "One workload runs with the host's powers and an all-powerful identity, and one area has no default traffic restriction"
       ],
       "fr": [
        "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)",
        "Un mot de passe de compte de service deviné et une délégation oubliée ont permis à un compte de s'ajouter à un groupe tier 0",
        "Du texte lisible stocké dans le fichier image",
-       "Un changement de politique a ouvert des données confidentielles à tous et une adresse externe les a téléchargées"
+       "Une charge tourne avec les pouvoirs de l'hôte et une identité toute-puissante, et une zone n'a pas de restriction de trafic par défaut"
       ]
      },
      "answer": 2
@@ -5473,18 +5834,18 @@
      "options": {
       "en": [
        "Score each identity on how easily its credentials can be abused and on what it reaches directly and indirectly",
+       "Review components, transport settings and shipped files, confirm with device evidence, then diff the new version finding by finding",
        "Compute every file's fingerprint and match it against the indicators",
-       "List the readable text inside the file",
-       "Pivot from the user name to an identifier it uses, then to what that identifier signed"
+       "List the readable text inside the file"
       ],
       "fr": [
        "Noter chaque identité sur la facilité d'abus de ses identifiants et sur ce qu'elle atteint directement et indirectement",
+       "Revoir composants, réglages de transport et fichiers livrés, confirmer avec les traces de l'appareil, puis comparer la nouvelle version constat par constat",
        "Calculer l'empreinte de chaque fichier et la comparer aux indicateurs",
-       "Lister le texte lisible dans le fichier",
-       "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé"
+       "Lister le texte lisible dans le fichier"
       ]
      },
-     "answer": 2
+     "answer": 3
     },
     {
      "key": "why",
@@ -5646,15 +6007,15 @@
      },
      "options": {
       "en": [
-       "The server trusts a session value the client controls (encoded, not signed)",
-       "One password tried against every account; one worked, and the intruder hid a forwarding rule to run invoice fraud",
+       "Several baseline controls fail, and one of the failures was already used to get in",
        "A password stored as a salted fast hash, chosen from a common list",
+       "Another app can read the notes, uploads travel unprotected, and a shared secret ships inside the app; the new version fixes two of the three",
        "A file whose name lies about its format"
       ],
       "fr": [
-       "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)",
-       "Un mot de passe essayé sur chaque compte ; l'un a marché, et l'intrus a caché une règle de transfert pour une fraude au virement",
+       "Plusieurs contrôles du référentiel échouent, et l'un d'eux a déjà servi à entrer",
        "Un mot de passe stocké en empreinte rapide salée, choisi dans une liste courante",
+       "Une autre app peut lire les notes, les envois circulent sans protection et un secret partagé est livré dans l'app ; la nouvelle version en corrige deux sur trois",
        "Un fichier dont le nom ment sur son format"
       ]
      },
@@ -5669,13 +6030,13 @@
      "options": {
       "en": [
        "Identify the format from the content, then open it with the right tool",
-       "Start from the claim, find the first sign-in that breaks the user's pattern, then what that session changed",
+       "Read the scope first, turn evidence into findings, then change the rules and verify needed and forbidden flows",
        "Read the configuration and the audit trail together, fix with a verified change, then detect the change class",
        "Score each identity on how easily its credentials can be abused and on what it reaches directly and indirectly"
       ],
       "fr": [
        "Identifier le format par le contenu, puis l'ouvrir avec le bon outil",
-       "Partir de l'affirmation, trouver la première connexion hors des habitudes, puis ce que cette session a changé",
+       "Lire d'abord le périmètre, transformer les preuves en constats, puis changer les règles et vérifier flux nécessaires et interdits",
        "Lire ensemble la configuration et la piste d'audit, corriger par un changement vérifié, puis détecter la classe de changement",
        "Noter chaque identité sur la facilité d'abus de ses identifiants et sur ce qu'elle atteint directement et indirectement"
       ]
@@ -5712,19 +6073,19 @@
      },
      "options": {
       "en": [
+       "grep, jq",
        "jq",
        "file",
-       "unzip",
-       "base64"
+       "unzip"
       ],
       "fr": [
+       "grep, jq",
        "jq",
        "file",
-       "unzip",
-       "base64"
+       "unzip"
       ]
      },
-     "answer": 1
+     "answer": 2
     },
     {
      "key": "explain",
@@ -5924,13 +6285,13 @@
        "The configuration shows the hole, the audit trail shows who and what, the verification proves the fix, the rule prevents a repeat going unseen",
        "A service tells you what it expects once you talk to it",
        "Viewers stop at the image's end; the extra bytes stay invisible",
-       "Machines on a schedule are regular in a way people are not, and a destination nobody else uses stands out"
+       "A baseline turns opinions into checkable controls, and the evidence decides what is already an incident"
       ],
       "fr": [
        "La configuration montre le trou, l'audit qui et quoi, la vérification prouve la correction, la règle empêche une répétition invisible",
        "Un service dit ce qu'il attend dès qu'on lui parle",
        "Les visionneuses s'arrêtent à la fin de l'image ; les octets en plus restent invisibles",
-       "Une machine programmée est régulière comme aucun humain, et une destination que personne d'autre n'utilise ressort"
+       "Un référentiel transforme les avis en contrôles vérifiables, et les preuves disent ce qui est déjà un incident"
       ]
      },
      "answer": 2
@@ -5943,19 +6304,19 @@
      },
      "options": {
       "en": [
-       "sha256sum",
        "jq, python3",
        "curl",
-       "unzip"
+       "unzip",
+       "grep, jq"
       ],
       "fr": [
-       "sha256sum",
        "jq, python3",
        "curl",
-       "unzip"
+       "unzip",
+       "grep, jq"
       ]
      },
-     "answer": 3
+     "answer": 2
     },
     {
      "key": "explain",
@@ -6135,17 +6496,17 @@
       "en": [
        "A rarely used third-party role changed a policy, and anonymous reads of the same data followed",
        "A forgotten identity with an old unprotected key can reach sensitive data indirectly, by passing a powerful role",
-       "A known-bad file must be found by its fingerprint, despite misleading names",
-       "Readable text stored inside the image file"
+       "An administrative interface logs in without encryption and a forgotten rule lets the visitor network reach internal hosts",
+       "A known-bad file must be found by its fingerprint, despite misleading names"
       ],
       "fr": [
        "Un rôle de prestataire rarement utilisé a changé une politique, puis des lectures anonymes des mêmes données ont suivi",
        "Une identité oubliée avec une vieille clé non protégée atteint des données sensibles indirectement, en passant un rôle puissant",
-       "Un fichier connu mauvais se trouve par son empreinte, malgré des noms trompeurs",
-       "Du texte lisible stocké dans le fichier image"
+       "Une interface d'administration se connecte sans chiffrement et une règle oubliée laisse le réseau visiteur atteindre l'interne",
+       "Un fichier connu mauvais se trouve par son empreinte, malgré des noms trompeurs"
       ]
      },
-     "answer": 2
+     "answer": 3
     },
     {
      "key": "approach",
@@ -6178,14 +6539,14 @@
      "options": {
       "en": [
        "A fingerprint depends on content only, never on the name",
-       "Cutting the shared step blocks every route at once; removing a session does not last",
-       "Risk is credential weakness times reachable data, and indirect permissions count as much as direct ones",
+       "The policy says what should happen, the records what did, the rule order why",
+       "A finding is closed only when the new version is checked against the same evidence",
        "A service tells you what it expects once you talk to it"
       ],
       "fr": [
        "Une empreinte ne dépend que du contenu, jamais du nom",
-       "Couper l'étape commune bloque toutes les routes ; retirer une session ne dure pas",
-       "Le risque, c'est la faiblesse des identifiants fois les données atteignables, et les droits indirects comptent autant que les directs",
+       "La politique dit ce qui devrait arriver, les enregistrements ce qui est arrivé, l'ordre des règles pourquoi",
+       "Un constat n'est clos que quand la nouvelle version est vérifiée sur les mêmes preuves",
        "Un service dit ce qu'il attend dès qu'on lui parle"
       ]
      },
@@ -6469,14 +6830,14 @@
       "en": [
        "Two routes from a compromised account to the most powerful group share one over-broad local admin right",
        "A guessed password led into one account, whose backup holds that password's salted hash",
-       "Several small mistakes that chain: an exposed backup with credentials and a trusted cookie",
-       "Look-alike identities; only a shared identifier links the accounts"
+       "Another app can read the notes, uploads travel unprotected, and a shared secret ships inside the app; the new version fixes two of the three",
+       "Several small mistakes that chain: an exposed backup with credentials and a trusted cookie"
       ],
       "fr": [
        "Deux routes d'un compte compromis vers le groupe le plus puissant partagent un droit d'admin local trop large",
        "Un mot de passe deviné a ouvert un compte, dont la sauvegarde contient l'empreinte salée de ce mot de passe",
-       "Plusieurs petites erreurs qui s'enchaînent : une sauvegarde exposée avec des identifiants et un cookie cru",
-       "Des identités ressemblantes ; seul un identifiant commun relie les comptes"
+       "Une autre app peut lire les notes, les envois circulent sans protection et un secret partagé est livré dans l'app ; la nouvelle version en corrige deux sur trois",
+       "Plusieurs petites erreurs qui s'enchaînent : une sauvegarde exposée avec des identifiants et un cookie cru"
       ]
      },
      "answer": 1
@@ -6491,13 +6852,13 @@
       "en": [
        "Score each identity on how easily its credentials can be abused and on what it reaches directly and indirectly",
        "Explore forgotten paths, reuse what they leak, adjust what the client controls",
-       "List listening ports, connect, read its greeting and answer it",
+       "Turn the policy into allowed zone pairs, classify observed connections, then find the first rule matching the forbidden one",
        "Find the unexpected success after many failures, identify the backup's real format, test the list against the salted hash"
       ],
       "fr": [
        "Noter chaque identité sur la facilité d'abus de ses identifiants et sur ce qu'elle atteint directement et indirectement",
        "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle",
-       "Lister les ports en écoute, se connecter, lire son accueil et y répondre",
+       "Transformer la politique en paires de zones permises, classer les connexions observées, puis trouver la première règle qui correspond à l'interdite",
        "Trouver la réussite inattendue après de nombreux échecs, identifier le vrai format de la sauvegarde, tester la liste contre l'empreinte salée"
       ]
      },
@@ -6511,19 +6872,19 @@
      },
      "options": {
       "en": [
+       "Risks compound: one weak workload with a strong identity is worse than both apart",
        "The log names the account, the file reveals the hash, the list holds the candidates",
-       "Cutting the shared step blocks every route at once; removing a session does not last",
        "Those settings give the service nearly the host's full power",
        "Each step has an inverse, so the stored constants lead back to the password"
       ],
       "fr": [
+       "Les risques s'additionnent : une charge faible avec une identité forte est pire que les deux séparées",
        "Le journal nomme le compte, le fichier livre l'empreinte, la liste contient les candidats",
-       "Couper l'étape commune bloque toutes les routes ; retirer une session ne dure pas",
        "Ces réglages donnent au service presque tout le pouvoir de l'hôte",
        "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe"
       ]
      },
-     "answer": 0
+     "answer": 1
     },
     {
      "key": "tool",
@@ -6533,15 +6894,15 @@
      },
      "options": {
       "en": [
-       "jq",
-       "nc",
+       "jq, python3",
        "curl",
+       "grep, jq",
        "grep, file, gunzip, python3"
       ],
       "fr": [
-       "jq",
-       "nc",
+       "jq, python3",
        "curl",
+       "grep, jq",
        "grep, file, gunzip, python3"
       ]
      },
@@ -6568,6 +6929,234 @@
       ]
      },
      "answer": 3
+    }
+   ]
+  },
+  {
+   "id": "nw-01",
+   "title": {
+    "en": "The flow that should not exist",
+    "fr": "Le flux qui ne devrait pas exister"
+   },
+   "mode": "unguided",
+   "level": 6,
+   "skills": [
+    "networking"
+   ],
+   "tools": [],
+   "minutes": 20,
+   "domain": "network",
+   "env": "synthetic",
+   "concepts": [
+    "segmentation",
+    "firewall_rule_order",
+    "flow_logs",
+    "temporary_rules"
+   ],
+   "objective": {
+    "en": "Compare a segmentation policy, a ruleset and observed flows to find a crossing that should not exist and the rule that allows it.",
+    "fr": "Compare une politique de segmentation, des règles et des flux observés pour trouver un passage interdit et la règle qui l'autorise."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Turn the policy line into a list of allowed zone pairs and ports.",
+     "Classify each observed flow by zone: which pair is not on your list?",
+     "Rules apply top to bottom; find the first one that matches that flow."
+    ],
+    "fr": [
+     "Transforme la ligne de politique en liste de paires de zones et ports autorisés.",
+     "Classe chaque flux observé par zone : quelle paire n'est pas dans ta liste ?",
+     "Les règles s'appliquent de haut en bas ; trouve la première qui correspond à ce flux."
+    ]
+   },
+   "solution": {
+    "en": "The policy allows dmz→app on 8443, app→db on 5432 and admin SSH from the jump hosts. flows.csv shows 10.10.1.15 (a dmz web server) reaching the customer database 10.10.3.5 on 5432: a dmz→db crossing the policy forbids. The first matching rule is '-s 10.10.1.0/24 -d 10.10.0.0/16 ... tmp-migration -j ACCEPT', a broad temporary rule left after a migration. If a web server is compromised, the database is one hop away. Fix: delete the rule, add an expiry process for temporary rules, alert on dmz→db flows.",
+    "fr": "La politique autorise dmz→app en 8443, app→db en 5432 et le SSH d'admin depuis les rebonds. flows.csv montre 10.10.1.15 (un serveur web de la dmz) joindre la base clients 10.10.3.5 en 5432 : un passage dmz→db interdit. La première règle correspondante est « tmp-migration », large et temporaire, oubliée après une migration. Correction : supprimer la règle, prévoir une expiration des règles temporaires, alerter sur les flux dmz→db."
+   },
+   "flag_sha256": "eb2fad05ca87504d5c4bbcd67c9c0529df25c6fa7d991b2254fa54ebe0c99245",
+   "archive": "labs/nw-01.tar.gz",
+   "archive_sha256": "b57b6b9a7cf6bc05c603dc8de69d41619073fa79741822a98be433254a9b2798",
+   "size_kb": 1.0,
+   "case": {
+    "code": "case-82ab",
+    "title": {
+     "en": "The connection that should not exist",
+     "fr": "La connexion qui ne devrait pas exister"
+    },
+    "brief": {
+     "en": "A synthetic rule set, the intended zone policy and one day of accepted connections. One connection should never happen. Which rule lets it through? Flag: MOBSEC{<the rule's comment>}.",
+     "fr": "Un jeu de règles synthétique, la politique de zones voulue et une journée de connexions acceptées. Une connexion ne devrait jamais avoir lieu. Quelle règle la laisse passer ? Drapeau : MOBSEC{<le commentaire de la règle>}."
+    },
+    "domains": [
+     "networking",
+     "network"
+    ],
+    "base_hints": {
+     "en": [
+      "Turn the policy line into a list of allowed zone pairs and ports.",
+      "Classify each observed flow by zone: which pair is not on your list?",
+      "Rules apply top to bottom; find the first one that matches that flow."
+     ],
+     "fr": [
+      "Transforme la ligne de politique en liste de paires de zones et ports autorisés.",
+      "Classe chaque flux observé par zone : quelle paire n'est pas dans ta liste ?",
+      "Les règles s'appliquent de haut en bas ; trouve la première qui correspond à ce flux."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "segmentation",
+      "rule order",
+      "flow records",
+      "temporary rules"
+     ],
+     "fr": [
+      "segmentation",
+      "ordre des règles",
+      "enregistrements de flux",
+      "règles temporaires"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Policy-to-rule comparison",
+      "Flow classification by zone"
+     ],
+     "fr": [
+      "Comparaison politique-règles",
+      "Classement des flux par zone"
+     ]
+    },
+    "alternatives": {
+     "en": "A firewall analyser or policy compiler; alerts on flows between zones that the policy forbids.",
+     "fr": "Un analyseur de pare-feu ou un compilateur de politique ; des alertes sur les flux interdits entre zones."
+    },
+    "steps": {
+     "en": [
+      "List the allowed crossings from the policy",
+      "Find an observed crossing not on the list",
+      "Find the first rule that matches it"
+     ],
+     "fr": [
+      "Lister les passages permis par la politique",
+      "Trouver un passage observé absent de la liste",
+      "Trouver la première règle qui le laisse passer"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "An unreviewed change makes the job collect private keys and copy them off-site",
+       "A service runs privileged and adds a powerful capability, breaking isolation",
+       "A broad temporary rule lets a public-facing zone reach the database zone, against the policy",
+       "Secrets kept in the app's settings files, only encoded"
+      ],
+      "fr": [
+       "Un changement non relu fait collecter des clés privées par la tâche et les copie à l'extérieur",
+       "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe",
+       "Une règle temporaire trop large permet à une zone exposée d'atteindre la zone base de données, contre la politique",
+       "Des secrets gardés dans les fichiers de réglages de l'app, seulement encodés"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Read the configuration and the audit trail together, fix with a verified change, then detect the change class",
+       "Turn the policy into allowed zone pairs, classify observed connections, then find the first rule matching the forbidden one",
+       "Hash every candidate with the same salt and compare",
+       "Read the code and apply each step backwards"
+      ],
+      "fr": [
+       "Lire ensemble la configuration et la piste d'audit, corriger par un changement vérifié, puis détecter la classe de changement",
+       "Transformer la politique en paires de zones permises, classer les connexions observées, puis trouver la première règle qui correspond à l'interdite",
+       "Hacher chaque candidat avec le même sel et comparer",
+       "Lire le code et appliquer chaque étape à l'envers"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "A fingerprint depends on content only, never on the name",
+       "The policy says what should happen, the records what did, the rule order why",
+       "Each step has an inverse, so the stored constants lead back to the password",
+       "Those settings give the service nearly the host's full power"
+      ],
+      "fr": [
+       "Une empreinte ne dépend que du contenu, jamais du nom",
+       "La politique dit ce qui devrait arriver, les enregistrements ce qui est arrivé, l'ordre des règles pourquoi",
+       "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe",
+       "Ces réglages donnent au service presque tout le pouvoir de l'hôte"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "strings",
+       "curl",
+       "awk",
+       "python3"
+      ],
+      "fr": [
+       "strings",
+       "curl",
+       "awk",
+       "python3"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Find an observed crossing not on the list → List the allowed crossings from the policy → Find the first rule that matches it",
+       "Find the first rule that matches it → List the allowed crossings from the policy → Find an observed crossing not on the list",
+       "List the allowed crossings from the policy → Find an observed crossing not on the list → Find the first rule that matches it",
+       "List the allowed crossings from the policy → Find the first rule that matches it → Find an observed crossing not on the list"
+      ],
+      "fr": [
+       "Trouver un passage observé absent de la liste → Lister les passages permis par la politique → Trouver la première règle qui le laisse passer",
+       "Trouver la première règle qui le laisse passer → Lister les passages permis par la politique → Trouver un passage observé absent de la liste",
+       "Lister les passages permis par la politique → Trouver un passage observé absent de la liste → Trouver la première règle qui le laisse passer",
+       "Lister les passages permis par la politique → Trouver la première règle qui le laisse passer → Trouver un passage observé absent de la liste"
+      ]
+     },
+     "answer": 2
     }
    ]
   },
@@ -6799,18 +7388,18 @@
      "options": {
       "en": [
        "nc",
-       "python3",
        "grep",
-       "tcpdump"
+       "tcpdump",
+       "awk"
       ],
       "fr": [
        "nc",
-       "python3",
        "grep",
-       "tcpdump"
+       "tcpdump",
+       "awk"
       ]
      },
-     "answer": 2
+     "answer": 1
     },
     {
      "key": "explain",
@@ -6833,6 +7422,232 @@
       ]
      },
      "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "sy-01",
+   "title": {
+    "en": "From the web account to root",
+    "fr": "Du compte web à root"
+   },
+   "mode": "unguided",
+   "level": 6,
+   "skills": [
+    "privesc",
+    "linux"
+   ],
+   "tools": [],
+   "minutes": 20,
+   "domain": "system",
+   "env": "files",
+   "concepts": [
+    "privilege_boundary",
+    "group_permissions",
+    "cron",
+    "sudo_review"
+   ],
+   "objective": {
+    "en": "Connect group membership, file permissions and scheduled jobs to find how a service account reaches root.",
+    "fr": "Relie groupes, permissions de fichiers et tâches planifiées pour trouver comment un compte de service atteint root."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "List everything that runs as root, then ask who can change each of those things.",
+     "A group can grant write access as surely as ownership.",
+     "www-data belongs to a group that can write a program root runs every night."
+    ],
+    "fr": [
+     "Liste tout ce qui tourne en root, puis demande qui peut modifier chacun.",
+     "Un groupe peut donner l'écriture aussi sûrement que la propriété.",
+     "www-data appartient à un groupe qui peut modifier un programme lancé par root chaque nuit."
+    ]
+   },
+   "solution": {
+    "en": "Root runs /opt/report/run.sh every night (cron.d/nightly-report). The file is rwxrwxr-x root:deploy, and www-data is in deploy: the web account can edit a script root executes, so a compromise of the web app becomes root by the next night. The sudo rule for backup is NOPASSWD but backup.sh is root-owned and not writable, and www-data is not backup; logrotate's files are root-only. Fix: chmod 755 /opt/report/run.sh (or chown root:root), remove www-data from deploy, and review every root job's script permissions.",
+    "fr": "root lance /opt/report/run.sh chaque nuit. Le fichier est rwxrwxr-x root:deploy, et www-data est dans deploy : le compte web peut modifier un script exécuté par root, donc une compromission de l'appli web devient root la nuit suivante. La règle sudo de backup est NOPASSWD mais backup.sh n'est pas modifiable, et www-data n'est pas backup. Correction : chmod 755 sur le script (ou chown root:root), retirer www-data de deploy, revoir les droits des scripts de toutes les tâches root."
+   },
+   "flag_sha256": "93ba096caa4cc540988d69182b47d7a1d7efd9735371bc964f3d19d203e649ce",
+   "archive": "labs/sy-01.tar.gz",
+   "archive_sha256": "8a1124ffd6513607212e0d44a29f2509e6aa585736cf8a51472d6c64bbdfa35a",
+   "size_kb": 0.8,
+   "case": {
+    "code": "case-7f6d",
+    "title": {
+     "en": "The nightly job",
+     "fr": "La tâche de nuit"
+    },
+    "brief": {
+     "en": "A configuration export of a fictional server. Assume the website's service account is compromised. Which single file's permissions let it become the administrator account? Flag: MOBSEC{<full path>}.",
+     "fr": "Un export de configuration d'un serveur fictif. Suppose le compte de service du site compromis. Quel fichier unique, par ses permissions, lui permet de devenir le compte administrateur ? Drapeau : MOBSEC{<chemin complet>}."
+    },
+    "domains": [
+     "system",
+     "privesc",
+     "linux"
+    ],
+    "base_hints": {
+     "en": [
+      "List everything that runs as root, then ask who can change each of those things.",
+      "A group can grant write access as surely as ownership.",
+      "www-data belongs to a group that can write a program root runs every night."
+     ],
+     "fr": [
+      "Liste tout ce qui tourne en root, puis demande qui peut modifier chacun.",
+      "Un groupe peut donner l'écriture aussi sûrement que la propriété.",
+      "www-data appartient à un groupe qui peut modifier un programme lancé par root chaque nuit."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "privilege boundaries",
+      "group permissions",
+      "scheduled jobs"
+     ],
+     "fr": [
+      "frontières de privilège",
+      "permissions de groupe",
+      "tâches planifiées"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Boundary review: every path into the administrator's execution"
+     ],
+     "fr": [
+      "Revue des frontières : chaque chemin vers ce qu'exécute l'administrateur"
+     ]
+    },
+    "alternatives": {
+     "en": "Automated audit tools (lynis, linpeas in an authorised lab) find candidates; the reasoning confirms them.",
+     "fr": "Des outils d'audit (lynis, linpeas en labo autorisé) trouvent des candidats ; le raisonnement les confirme."
+    },
+    "steps": {
+     "en": [
+      "List the administrator's scheduled jobs",
+      "Check who can write each job's file",
+      "Match those writers with the service account's groups"
+     ],
+     "fr": [
+      "Lister les tâches planifiées de l'administrateur",
+      "Vérifier qui peut écrire chaque fichier",
+      "Croiser avec les groupes du compte de service"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "A broad temporary rule lets a public-facing zone reach the database zone, against the policy",
+       "A group-writable script runs every night as the administrator, and the service account is in that group",
+       "An intruder uploaded a disguised archive with an encoded script; the stolen data is protected by a one-byte key",
+       "A departed contractor's account, never disabled, was used at night to get in, keep a way back, and take source code out"
+      ],
+      "fr": [
+       "Une règle temporaire trop large permet à une zone exposée d'atteindre la zone base de données, contre la politique",
+       "Un script modifiable par un groupe tourne chaque nuit en administrateur, et le compte de service est dans ce groupe",
+       "Un intrus a envoyé une archive déguisée avec un script encodé ; les données volées sont protégées par une clé d'un octet",
+       "Le compte d'un prestataire parti, jamais désactivé, a servi la nuit à entrer, garder un accès et sortir du code source"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "List what runs as the administrator, then who can change each item, through ownership or group",
+       "List listening ports, connect, read its greeting and answer it",
+       "Compute every file's fingerprint and match it against the indicators",
+       "Hash every candidate with the same salt and compare"
+      ],
+      "fr": [
+       "Lister ce qui tourne en administrateur, puis qui peut modifier chaque élément, par propriété ou par groupe",
+       "Lister les ports en écoute, se connecter, lire son accueil et y répondre",
+       "Calculer l'empreinte de chaque fichier et la comparer aux indicateurs",
+       "Hacher chaque candidat avec le même sel et comparer"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Changing the last bit of a colour is invisible but carries one bit",
+       "Whoever can write what the administrator runs controls the administrator",
+       "Each stage gives the input of the next: address → upload → script → key",
+       "The log names the account, the file reveals the hash, the list holds the candidates"
+      ],
+      "fr": [
+       "Changer le dernier bit d'une couleur est invisible mais porte un bit",
+       "Qui peut écrire ce que l'administrateur exécute contrôle l'administrateur",
+       "Chaque étape donne l'entrée de la suivante : adresse → envoi → script → clé",
+       "Le journal nomme le compte, le fichier livre l'empreinte, la liste contient les candidats"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "tcpdump",
+       "grep, jq, python3",
+       "grep, file, gunzip, python3",
+       "grep"
+      ],
+      "fr": [
+       "tcpdump",
+       "grep, jq, python3",
+       "grep, file, gunzip, python3",
+       "grep"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Check who can write each job's file → List the administrator's scheduled jobs → Match those writers with the service account's groups",
+       "Match those writers with the service account's groups → List the administrator's scheduled jobs → Check who can write each job's file",
+       "List the administrator's scheduled jobs → Match those writers with the service account's groups → Check who can write each job's file",
+       "List the administrator's scheduled jobs → Check who can write each job's file → Match those writers with the service account's groups"
+      ],
+      "fr": [
+       "Vérifier qui peut écrire chaque fichier → Lister les tâches planifiées de l'administrateur → Croiser avec les groupes du compte de service",
+       "Croiser avec les groupes du compte de service → Lister les tâches planifiées de l'administrateur → Vérifier qui peut écrire chaque fichier",
+       "Lister les tâches planifiées de l'administrateur → Croiser avec les groupes du compte de service → Vérifier qui peut écrire chaque fichier",
+       "Lister les tâches planifiées de l'administrateur → Vérifier qui peut écrire chaque fichier → Croiser avec les groupes du compte de service"
+      ]
+     },
+     "answer": 3
     }
    ]
   },
@@ -6962,19 +7777,19 @@
      },
      "options": {
       "en": [
+       "Another app can read the notes, uploads travel unprotected, and a shared secret ships inside the app; the new version fixes two of the three",
        "Two routes from a compromised account to the most powerful group share one over-broad local admin right",
        "A file whose name lies about its format",
-       "An intruder uploaded a disguised archive with an encoded script; the stolen data is protected by a one-byte key",
-       "Look-alike identities; only a shared identifier links the accounts"
+       "An intruder uploaded a disguised archive with an encoded script; the stolen data is protected by a one-byte key"
       ],
       "fr": [
+       "Une autre app peut lire les notes, les envois circulent sans protection et un secret partagé est livré dans l'app ; la nouvelle version en corrige deux sur trois",
        "Deux routes d'un compte compromis vers le groupe le plus puissant partagent un droit d'admin local trop large",
        "Un fichier dont le nom ment sur son format",
-       "Un intrus a envoyé une archive déguisée avec un script encodé ; les données volées sont protégées par une clé d'un octet",
-       "Des identités ressemblantes ; seul un identifiant commun relie les comptes"
+       "Un intrus a envoyé une archive déguisée avec un script encodé ; les données volées sont protégées par une clé d'un octet"
       ]
      },
-     "answer": 0
+     "answer": 1
     },
     {
      "key": "approach",
@@ -7238,14 +8053,14 @@
      "options": {
       "en": [
        "A guessed service-account password and a forgotten delegation let an account add itself to a tier-0 group",
-       "The server trusts a session value the client controls (encoded, not signed)",
-       "Another file glued after the end of the image",
+       "A group-writable script runs every night as the administrator, and the service account is in that group",
+       "An exposed workload's identity may create workloads where the payment keys live, and new workloads can mount them",
        "A service runs privileged and adds a powerful capability, breaking isolation"
       ],
       "fr": [
        "Un mot de passe de compte de service deviné et une délégation oubliée ont permis à un compte de s'ajouter à un groupe tier 0",
-       "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)",
-       "Un autre fichier collé après la fin de l'image",
+       "Un script modifiable par un groupe tourne chaque nuit en administrateur, et le compte de service est dans ce groupe",
+       "L'identité d'une charge exposée peut créer des charges là où vivent les clés de paiement, et une nouvelle charge peut les monter",
        "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe"
       ]
      },
@@ -7281,16 +8096,16 @@
      },
      "options": {
       "en": [
-       "Viewers stop at the image's end; the extra bytes stay invisible",
+       "Permission to create workloads includes everything those workloads may use",
        "Each source answers one question (who, from where, with which right); the plan and the rule close what they revealed",
-       "The salt is public and the hash is fast, so each guess costs one hash",
-       "Each mistake looks minor alone; chained they open the door"
+       "Each mistake looks minor alone; chained they open the door",
+       "Whoever can write what the administrator runs controls the administrator"
       ],
       "fr": [
-       "Les visionneuses s'arrêtent à la fin de l'image ; les octets en plus restent invisibles",
+       "Le droit de créer des charges inclut tout ce que ces charges peuvent utiliser",
        "Chaque source répond à une question (qui, d'où, avec quel droit) ; le plan et la règle ferment ce qu'elles ont révélé",
-       "Le sel est public et l'empreinte rapide : chaque essai coûte un calcul",
-       "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte"
+       "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte",
+       "Qui peut écrire ce que l'administrateur exécute contrôle l'administrateur"
       ]
      },
      "answer": 1
@@ -7478,13 +8293,13 @@
      },
      "options": {
       "en": [
-       "The salt is public and the hash is fast, so each guess costs one hash",
+       "Whoever can write what the administrator runs controls the administrator",
        "Each step has an inverse, so the stored constants lead back to the password",
        "Encoding has no key: anyone with the files can reverse it",
        "The log names the account, the file reveals the hash, the list holds the candidates"
       ],
       "fr": [
-       "Le sel est public et l'empreinte rapide : chaque essai coûte un calcul",
+       "Qui peut écrire ce que l'administrateur exécute contrôle l'administrateur",
        "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe",
        "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse",
        "Le journal nomme le compte, le fichier livre l'empreinte, la liste contient les candidats"
@@ -7666,14 +8481,14 @@
      "options": {
       "en": [
        "Pivot from the user name to an identifier it uses, then to what that identifier signed",
-       "Explore forgotten paths, reuse what they leak, adjust what the client controls",
        "Decode the session value, change who you are, send it back",
+       "Review components, transport settings and shipped files, confirm with device evidence, then diff the new version finding by finding",
        "Collect the lowest bit of each pixel byte and regroup them by 8"
       ],
       "fr": [
        "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé",
-       "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle",
        "Décoder la valeur de session, changer d'identité, la renvoyer",
+       "Revoir composants, réglages de transport et fichiers livrés, confirmer avec les traces de l'appareil, puis comparer la nouvelle version constat par constat",
        "Récupérer le bit faible de chaque octet de pixel et les regrouper par 8"
       ]
      },
@@ -7845,18 +8660,18 @@
      "options": {
       "en": [
        "A password stored as a salted fast hash, chosen from a common list",
+       "An administrative interface logs in without encryption and a forgotten rule lets the visitor network reach internal hosts",
        "Several small mistakes that chain: an exposed backup with credentials and a trusted cookie",
-       "An unknown local service that answers a simple text command",
        "A message hidden in the lowest bit of each colour byte"
       ],
       "fr": [
        "Un mot de passe stocké en empreinte rapide salée, choisi dans une liste courante",
+       "Une interface d'administration se connecte sans chiffrement et une règle oubliée laisse le réseau visiteur atteindre l'interne",
        "Plusieurs petites erreurs qui s'enchaînent : une sauvegarde exposée avec des identifiants et un cookie cru",
-       "Un service local inconnu qui répond à une commande texte simple",
        "Un message caché dans le bit de poids faible de chaque octet de couleur"
       ]
      },
-     "answer": 1
+     "answer": 2
     },
     {
      "key": "approach",
@@ -7868,13 +8683,13 @@
       "en": [
        "Walk back from the logon through events, flows, leases and rights; plan containment to validation; detect the membership change",
        "Explore forgotten paths, reuse what they leak, adjust what the client controls",
-       "List the readable text inside the file",
+       "List what runs as the administrator, then who can change each item, through ownership or group",
        "Separate configuration changes from data access, then link them by resource and time"
       ],
       "fr": [
        "Remonter depuis la connexion par événements, flux, baux et droits ; planifier du confinement à la validation ; détecter le changement d'appartenance",
        "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle",
-       "Lister le texte lisible dans le fichier",
+       "Lister ce qui tourne en administrateur, puis qui peut modifier chaque élément, par propriété ou par groupe",
        "Séparer changements de configuration et accès aux données, puis les relier par ressource et par temps"
       ]
      },
@@ -8074,13 +8889,13 @@
      },
      "options": {
       "en": [
-       "A clear-text login whose password was split across several packets",
+       "A broad temporary rule lets a public-facing zone reach the database zone, against the policy",
        "The server trusts a session value the client controls (encoded, not signed)",
        "Readable text stored inside the image file",
        "A rarely used third-party role changed a policy, and anonymous reads of the same data followed"
       ],
       "fr": [
-       "Une connexion en clair dont le mot de passe est coupé en plusieurs paquets",
+       "Une règle temporaire trop large permet à une zone exposée d'atteindre la zone base de données, contre la politique",
        "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)",
        "Du texte lisible stocké dans le fichier image",
        "Un rôle de prestataire rarement utilisé a changé une politique, puis des lectures anonymes des mêmes données ont suivi"
@@ -8325,13 +9140,13 @@
      },
      "options": {
       "en": [
-       "Compute every file's fingerprint and match it against the indicators",
+       "Start from the exposed workload, follow its identity's permissions, and check what those permissions reach indirectly",
        "Collect the lowest bit of each pixel byte and regroup them by 8",
        "Score each identity on how easily its credentials can be abused and on what it reaches directly and indirectly",
        "Pivot from the user name to an identifier it uses, then to what that identifier signed"
       ],
       "fr": [
-       "Calculer l'empreinte de chaque fichier et la comparer aux indicateurs",
+       "Partir de la charge exposée, suivre les permissions de son identité, et vérifier ce qu'elles atteignent indirectement",
        "Récupérer le bit faible de chaque octet de pixel et les regrouper par 8",
        "Noter chaque identité sur la facilité d'abus de ses identifiants et sur ce qu'elle atteint directement et indirectement",
        "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé"
@@ -8350,13 +9165,13 @@
        "Each mistake looks minor alone; chained they open the door",
        "Risk is credential weakness times reachable data, and indirect permissions count as much as direct ones",
        "Each step has an inverse, so the stored constants lead back to the password",
-       "Encoding has no key: anyone with the files can reverse it"
+       "Permission to create workloads includes everything those workloads may use"
       ],
       "fr": [
        "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte",
        "Le risque, c'est la faiblesse des identifiants fois les données atteignables, et les droits indirects comptent autant que les directs",
        "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe",
-       "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse"
+       "Le droit de créer des charges inclut tout ce que ces charges peuvent utiliser"
       ]
      },
      "answer": 1
@@ -8577,19 +9392,19 @@
      },
      "options": {
       "en": [
-       "An archive protected by a weak password taken from a list",
-       "A password stored as a salted fast hash, chosen from a common list",
-       "Another file glued after the end of the image",
-       "A policy change opened confidential data to everyone and an outside address downloaded it"
+       "An administrative interface logs in without encryption and a forgotten rule lets the visitor network reach internal hosts",
+       "One workload runs with the host's powers and an all-powerful identity, and one area has no default traffic restriction",
+       "A policy change opened confidential data to everyone and an outside address downloaded it",
+       "A group-writable script runs every night as the administrator, and the service account is in that group"
       ],
       "fr": [
-       "Une archive protégée par un mot de passe faible tiré d'une liste",
-       "Un mot de passe stocké en empreinte rapide salée, choisi dans une liste courante",
-       "Un autre fichier collé après la fin de l'image",
-       "Un changement de politique a ouvert des données confidentielles à tous et une adresse externe les a téléchargées"
+       "Une interface d'administration se connecte sans chiffrement et une règle oubliée laisse le réseau visiteur atteindre l'interne",
+       "Une charge tourne avec les pouvoirs de l'hôte et une identité toute-puissante, et une zone n'a pas de restriction de trafic par défaut",
+       "Un changement de politique a ouvert des données confidentielles à tous et une adresse externe les a téléchargées",
+       "Un script modifiable par un groupe tourne chaque nuit en administrateur, et le compte de service est dans ce groupe"
       ]
      },
-     "answer": 3
+     "answer": 2
     },
     {
      "key": "approach",
@@ -8621,19 +9436,19 @@
      },
      "options": {
       "en": [
-       "The protocol sends credentials unencrypted; only the packet split hides them",
        "The configuration shows the hole, the audit trail shows who and what, the verification proves the fix, the rule prevents a repeat going unseen",
        "Each step has an inverse, so the stored constants lead back to the password",
+       "A finding is closed only when the new version is checked against the same evidence",
        "The salt is public and the hash is fast, so each guess costs one hash"
       ],
       "fr": [
-       "Le protocole envoie les identifiants sans chiffrement ; seul le découpage les cache",
        "La configuration montre le trou, l'audit qui et quoi, la vérification prouve la correction, la règle empêche une répétition invisible",
        "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe",
+       "Un constat n'est clos que quand la nouvelle version est vérifiée sur les mêmes preuves",
        "Le sel est public et l'empreinte rapide : chaque essai coûte un calcul"
       ]
      },
-     "answer": 1
+     "answer": 0
     },
     {
      "key": "tool",
@@ -8643,15 +9458,15 @@
      },
      "options": {
       "en": [
-       "python3",
        "curl",
        "sha256sum",
+       "grep, jq",
        "jq, python3"
       ],
       "fr": [
-       "python3",
        "curl",
        "sha256sum",
+       "grep, jq",
        "jq, python3"
       ]
      },
@@ -8678,6 +9493,777 @@
       ]
      },
      "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "k8-04",
+   "title": {
+    "en": "One permission too many",
+    "fr": "Une permission de trop"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "containers"
+   ],
+   "tools": [
+    "jq"
+   ],
+   "minutes": 20,
+   "domain": "kubernetes",
+   "env": "files",
+   "concepts": [
+    "rbac_pod_create",
+    "secret_mounting",
+    "network_policy",
+    "attack_surface"
+   ],
+   "objective": {
+    "en": "Combine workloads, RBAC and network policies to find how an exposed workload could reach another namespace's secrets.",
+    "fr": "Combine charges, RBAC et politiques réseau pour trouver comment une charge exposée pourrait atteindre les secrets d'un autre namespace."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Start from the exposed workload: what identity does it run as, and what can that identity do?",
+     "Creating a pod is more powerful than it sounds.",
+     "The network policy is not the weakest link here."
+    ],
+    "fr": [
+     "Pars de la charge exposée : sous quelle identité tourne-t-elle, et que peut faire cette identité ?",
+     "Créer un pod est plus puissant qu'il n'y paraît.",
+     "La politique réseau n'est pas le maillon faible ici."
+    ]
+   },
+   "solution": {
+    "en": "The internet-facing pod web-7d9 runs as frontend/web-sa, which may create pods in the payments namespace (a leftover from a March debug job). A pod created there can mount payment-keys, so a web compromise reaches the payment keys without touching the payments API. The network policy only allows traffic from frontend on 8080, which is normal; the agent's cluster-wide read of pods and nodes does not include secrets. Fix: remove web-sa's create-pods permission in payments (then enforce admission rules on which service accounts and secrets new pods may use).",
+    "fr": "Le pod exposé web-7d9 tourne sous frontend/web-sa, qui peut créer des pods dans le namespace payments (un reste d'une tâche de débogage de mars). Un pod créé là peut monter payment-keys : une compromission du web atteint les clés de paiement sans toucher l'API. La politique réseau n'autorise que frontend sur 8080, ce qui est normal ; la lecture des pods et nœuds par l'agent n'inclut pas les secrets. Correction : retirer à web-sa la création de pods dans payments."
+   },
+   "flag_sha256": "cadfd44672ce613d9c0f8998cb045266891305f0b799fd3575f43d3250c23430",
+   "archive": "labs/k8-04.tar.gz",
+   "archive_sha256": "1af9aa74eb98522b70aa590970dada26abb32446b90154f563e03ecffc3512f3",
+   "size_kb": 0.7,
+   "case": {
+    "code": "case-ee25",
+    "title": {
+     "en": "One permission too many",
+     "fr": "Une permission de trop"
+    },
+    "brief": {
+     "en": "An export of a fictional cluster's workloads and permissions; no live cluster. The internet-facing web workload is assumed compromised. Which identity's permission must go first to protect the payment keys? Flag: MOBSEC{<namespace>/<name>}.",
+     "fr": "Un export des charges et permissions d'un cluster fictif ; pas de cluster réel. La charge web exposée à internet est supposée compromise. Quelle identité doit perdre sa permission en premier pour protéger les clés de paiement ? Drapeau : MOBSEC{<namespace>/<nom>}."
+    },
+    "domains": [
+     "kubernetes",
+     "containers"
+    ],
+    "base_hints": {
+     "en": [
+      "Start from the exposed workload: what identity does it run as, and what can that identity do?",
+      "Creating a pod is more powerful than it sounds.",
+      "The network policy is not the weakest link here."
+     ],
+     "fr": [
+      "Pars de la charge exposée : sous quelle identité tourne-t-elle, et que peut faire cette identité ?",
+      "Créer un pod est plus puissant qu'il n'y paraît.",
+      "La politique réseau n'est pas le maillon faible ici."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "identity permissions",
+      "indirect access through new workloads",
+      "network policies",
+      "attack surface"
+     ],
+     "fr": [
+      "permissions d'identité",
+      "accès indirect par de nouvelles charges",
+      "politiques réseau",
+      "surface d'attaque"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Path reasoning from an exposed workload"
+     ],
+     "fr": [
+      "Raisonnement par chemins depuis une charge exposée"
+     ]
+    },
+    "alternatives": {
+     "en": "Cluster permission analysers; admission policies restricting which identities and secrets new workloads may use.",
+     "fr": "Les analyseurs de permissions de cluster ; des règles d'admission sur les identités et secrets des nouvelles charges."
+    },
+    "steps": {
+     "en": [
+      "Find the identity of the exposed workload",
+      "List what it may do, and where",
+      "Explain how that reaches the keys"
+     ],
+     "fr": [
+      "Trouver l'identité de la charge exposée",
+      "Lister ce qu'elle peut faire, et où",
+      "Expliquer comment cela atteint les clés"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "An exposed workload's identity may create workloads where the payment keys live, and new workloads can mount them",
+       "Another app can read the notes, uploads travel unprotected, and a shared secret ships inside the app; the new version fixes two of the three",
+       "Two routes from a compromised account to the most powerful group share one over-broad local admin right",
+       "A group-writable script runs every night as the administrator, and the service account is in that group"
+      ],
+      "fr": [
+       "L'identité d'une charge exposée peut créer des charges là où vivent les clés de paiement, et une nouvelle charge peut les monter",
+       "Une autre app peut lire les notes, les envois circulent sans protection et un secret partagé est livré dans l'app ; la nouvelle version en corrige deux sur trois",
+       "Deux routes d'un compte compromis vers le groupe le plus puissant partagent un droit d'admin local trop large",
+       "Un script modifiable par un groupe tourne chaque nuit en administrateur, et le compte de service est dans ce groupe"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Decode the session value, change who you are, send it back",
+       "Read the stored settings and decode their values",
+       "Start from the exposed workload, follow its identity's permissions, and check what those permissions reach indirectly",
+       "Look past the image's end for another file and extract it"
+      ],
+      "fr": [
+       "Décoder la valeur de session, changer d'identité, la renvoyer",
+       "Lire les réglages stockés et décoder leurs valeurs",
+       "Partir de la charge exposée, suivre les permissions de son identité, et vérifier ce qu'elles atteignent indirectement",
+       "Chercher un autre fichier après la fin de l'image et l'extraire"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Cutting the shared step blocks every route at once; removing a session does not last",
+       "The protocol sends credentials unencrypted; only the packet split hides them",
+       "The policy says what should happen, the records what did, the rule order why",
+       "Permission to create workloads includes everything those workloads may use"
+      ],
+      "fr": [
+       "Couper l'étape commune bloque toutes les routes ; retirer une session ne dure pas",
+       "Le protocole envoie les identifiants sans chiffrement ; seul le découpage les cache",
+       "La politique dit ce qui devrait arriver, les enregistrements ce qui est arrivé, l'ordre des règles pourquoi",
+       "Le droit de créer des charges inclut tout ce que ces charges peuvent utiliser"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "python3",
+       "sha256sum",
+       "curl",
+       "jq"
+      ],
+      "fr": [
+       "python3",
+       "sha256sum",
+       "curl",
+       "jq"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "List what it may do, and where → Find the identity of the exposed workload → Explain how that reaches the keys",
+       "Find the identity of the exposed workload → List what it may do, and where → Explain how that reaches the keys",
+       "List what it may do, and where → Explain how that reaches the keys → Find the identity of the exposed workload",
+       "Find the identity of the exposed workload → Explain how that reaches the keys → List what it may do, and where"
+      ],
+      "fr": [
+       "Lister ce qu'elle peut faire, et où → Trouver l'identité de la charge exposée → Expliquer comment cela atteint les clés",
+       "Trouver l'identité de la charge exposée → Lister ce qu'elle peut faire, et où → Expliquer comment cela atteint les clés",
+       "Lister ce qu'elle peut faire, et où → Expliquer comment cela atteint les clés → Trouver l'identité de la charge exposée",
+       "Trouver l'identité de la charge exposée → Expliquer comment cela atteint les clés → Lister ce qu'elle peut faire, et où"
+      ]
+     },
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "k8-05",
+   "title": {
+    "en": "Cluster configuration review",
+    "fr": "Revue de configuration du cluster"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "containers",
+    "privesc"
+   ],
+   "tools": [
+    "jq",
+    "python3"
+   ],
+   "minutes": 45,
+   "domain": "kubernetes",
+   "env": "files",
+   "simulation": true,
+   "concepts": [
+    "pod_security",
+    "rbac",
+    "network_policy",
+    "remediation_verification",
+    "scope_limits"
+   ],
+   "objective": {
+    "en": "Review exported workloads, RBAC and network policies, prioritise findings, fix the configuration and verify it against policy.",
+    "fr": "Revois charges, RBAC et politiques réseau exportées, priorise les constats, corrige la configuration et vérifie-la face à la politique."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Review in three passes: how workloads run, what their identities may do, what can talk to what.",
+     "One workload combines several of the worst settings, and its identity makes it worse.",
+     "Fix without breaking the storefront's traffic from the ingress; the checker lists what still fails."
+    ],
+    "fr": [
+     "Revois en trois passes : comment tournent les charges, ce que leurs identités peuvent faire, qui parle à qui.",
+     "Une charge cumule plusieurs des pires réglages, et son identité aggrave tout.",
+     "Corrige sans casser le trafic de la vitrine depuis l'ingress ; le vérificateur liste ce qui échoue encore."
+    ]
+   },
+   "solution": {
+    "en": "image-resizer (namespace shop) runs privileged, as root, with the host's root filesystem mounted (hostPath /), and its service account shop/resizer-sa is bound to cluster-admin: one bug in an image-processing library gives the attacker the node and the whole cluster. The shop namespace also lacks a default-deny network policy (orders has one). Fixes in fixed/: remove privileged and hostPath, set runAsNonRoot, replace cluster-admin with a namespaced role for what the resizer needs, add default-deny in shop while keeping allow-ingress. policy_check.py then passes. Limits: exported configuration only; a live review would also check admission control, node hardening and running pods.",
+    "fr": "image-resizer (namespace shop) tourne en privilégié, en root, avec la racine de l'hôte montée (hostPath /), et son compte shop/resizer-sa est lié à cluster-admin : un bogue dans une bibliothèque d'images donne le nœud et tout le cluster. Le namespace shop n'a pas non plus de politique réseau default-deny (orders en a une). Corrections : retirer privileged et hostPath, runAsNonRoot, remplacer cluster-admin par un rôle limité au namespace, ajouter default-deny dans shop en gardant allow-ingress. Limites : configuration exportée seulement."
+   },
+   "stages": [
+    {
+     "id": "worst",
+     "q": {
+      "en": "Which workload is the top priority? (deployment name)",
+      "fr": "Quelle charge est la priorité ? (nom du deployment)"
+     },
+     "answers_sha256": [
+      "9d777acfdc6edb11e5d6169fb2590f870639cf07447805f682b5667cf2e2ceed"
+     ]
+    },
+    {
+     "id": "who",
+     "q": {
+      "en": "Which service account holds cluster-wide admin rights it should not? (namespace/name)",
+      "fr": "Quel compte de service a des droits admin du cluster qu'il ne devrait pas ? (namespace/nom)"
+     },
+     "answers_sha256": [
+      "e0a6a2377187fdd6e94022f564f569d5c3c14650f2666ebeff9f49cec3632520"
+     ]
+    },
+    {
+     "id": "net",
+     "q": {
+      "en": "Which application namespace has no default-deny network policy?",
+      "fr": "Quel namespace applicatif n'a pas de politique réseau default-deny ?"
+     },
+     "answers_sha256": [
+      "8d9001d32c6a703d95921a77115050f33dd823d3f1730bd35215dcbecad6dc20"
+     ]
+    }
+   ],
+   "flag_sha256": "aa73155a89547fc8103bcdd2ef946f7774867e73fdc2a0d426d5c49f1ab54019",
+   "archive": "labs/k8-05.tar.gz",
+   "archive_sha256": "e5b7795f369b6fdf704ee597405546ed0e82339f72d84bf1e63e6360c01f2029",
+   "size_kb": 2.0,
+   "case": {
+    "code": "case-a27f",
+    "title": {
+     "en": "Cluster configuration review",
+     "fr": "Revue de configuration du cluster"
+    },
+    "brief": {
+     "en": "A review of a fictional cluster from exported settings; no live cluster. Prioritise what you find, correct the copies in fixed/, and verify them. Follow the README.",
+     "fr": "Une revue d'un cluster fictif à partir de réglages exportés ; pas de cluster réel. Priorise tes constats, corrige les copies dans fixed/, et vérifie-les. Suis le README."
+    },
+    "domains": [
+     "kubernetes",
+     "containers",
+     "privesc"
+    ],
+    "base_hints": {
+     "en": [
+      "Review in three passes: how workloads run, what their identities may do, what can talk to what.",
+      "One workload combines several of the worst settings, and its identity makes it worse.",
+      "Fix without breaking the storefront's traffic from the ingress; the checker lists what still fails."
+     ],
+     "fr": [
+      "Revois en trois passes : comment tournent les charges, ce que leurs identités peuvent faire, qui parle à qui.",
+      "Une charge cumule plusieurs des pires réglages, et son identité aggrave tout.",
+      "Corrige sans casser le trafic de la vitrine depuis l'ingress ; le vérificateur liste ce qui échoue encore."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "workload security settings",
+      "identity permissions",
+      "default-deny traffic policies",
+      "verification",
+      "scope limits"
+     ],
+     "fr": [
+      "réglages de sécurité des charges",
+      "permissions d'identité",
+      "politiques de trafic par défaut",
+      "vérification",
+      "limites du périmètre"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Three-pass configuration review",
+      "Policy check of the corrected configuration"
+     ],
+     "fr": [
+      "Revue de configuration en trois passes",
+      "Contrôle de politique de la configuration corrigée"
+     ]
+    },
+    "alternatives": {
+     "en": "kube-bench and policy engines (OPA Gatekeeper, Kyverno) on a live authorised cluster.",
+     "fr": "kube-bench et des moteurs de politique (OPA Gatekeeper, Kyverno) sur un cluster réel autorisé."
+    },
+    "steps": {
+     "en": [
+      "Rank workloads by how they run",
+      "Check the identities bound to powerful roles",
+      "Fix and verify without breaking the storefront's traffic"
+     ],
+     "fr": [
+      "Classer les charges par leur façon de tourner",
+      "Vérifier les identités liées à des rôles puissants",
+      "Corriger et vérifier sans casser le trafic de la vitrine"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "Another app can read the notes, uploads travel unprotected, and a shared secret ships inside the app; the new version fixes two of the three",
+       "Several small mistakes that chain: an exposed backup with credentials and a trusted cookie",
+       "One machine contacts a rare destination at a fixed interval, day and night, with near-identical requests",
+       "One workload runs with the host's powers and an all-powerful identity, and one area has no default traffic restriction"
+      ],
+      "fr": [
+       "Une autre app peut lire les notes, les envois circulent sans protection et un secret partagé est livré dans l'app ; la nouvelle version en corrige deux sur trois",
+       "Plusieurs petites erreurs qui s'enchaînent : une sauvegarde exposée avec des identifiants et un cookie cru",
+       "Une machine contacte une destination rare à intervalle fixe, jour et nuit, avec des requêtes presque identiques",
+       "Une charge tourne avec les pouvoirs de l'hôte et une identité toute-puissante, et une zone n'a pas de restriction de trafic par défaut"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Walk back from the logon through events, flows, leases and rights; plan containment to validation; detect the membership change",
+       "Review how workloads run, what identities may do and what may talk to what; fix the copies; verify against policy",
+       "Collect the lowest bit of each pixel byte and regroup them by 8",
+       "Read the stored settings and decode their values"
+      ],
+      "fr": [
+       "Remonter depuis la connexion par événements, flux, baux et droits ; planifier du confinement à la validation ; détecter le changement d'appartenance",
+       "Revoir comment tournent les charges, ce que peuvent les identités et qui parle à qui ; corriger les copies ; vérifier face à la politique",
+       "Récupérer le bit faible de chaque octet de pixel et les regrouper par 8",
+       "Lire les réglages stockés et décoder leurs valeurs"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Intelligence says what to look for; only the data says where, and the benign cases decide how precise the rule must be",
+       "Sign-ins, mailbox changes and outgoing mail share the account and the time: together they tell one story",
+       "A service tells you what it expects once you talk to it",
+       "Risks compound: one weak workload with a strong identity is worse than both apart"
+      ],
+      "fr": [
+       "Le renseignement dit quoi chercher ; seules les données disent où, et les cas bénins décident de la précision de la règle",
+       "Connexions, changements de boîte et mails sortants partagent le compte et l'heure : ensemble ils racontent une histoire",
+       "Un service dit ce qu'il attend dès qu'on lui parle",
+       "Les risques s'additionnent : une charge faible avec une identité forte est pire que les deux séparées"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "nc",
+       "tcpdump",
+       "jq, python3",
+       "grep"
+      ],
+      "fr": [
+       "nc",
+       "tcpdump",
+       "jq, python3",
+       "grep"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Fix and verify without breaking the storefront's traffic → Check the identities bound to powerful roles → Rank workloads by how they run",
+       "Rank workloads by how they run → Check the identities bound to powerful roles → Fix and verify without breaking the storefront's traffic",
+       "Rank workloads by how they run → Fix and verify without breaking the storefront's traffic → Check the identities bound to powerful roles",
+       "Fix and verify without breaking the storefront's traffic → Rank workloads by how they run → Check the identities bound to powerful roles"
+      ],
+      "fr": [
+       "Corriger et vérifier sans casser le trafic de la vitrine → Vérifier les identités liées à des rôles puissants → Classer les charges par leur façon de tourner",
+       "Classer les charges par leur façon de tourner → Vérifier les identités liées à des rôles puissants → Corriger et vérifier sans casser le trafic de la vitrine",
+       "Classer les charges par leur façon de tourner → Corriger et vérifier sans casser le trafic de la vitrine → Vérifier les identités liées à des rôles puissants",
+       "Corriger et vérifier sans casser le trafic de la vitrine → Classer les charges par leur façon de tourner → Vérifier les identités liées à des rôles puissants"
+      ]
+     },
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "mb-04",
+   "title": {
+    "en": "NotesPlus: assess, then retest",
+    "fr": "NotesPlus : évaluer, puis revérifier"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "mobile",
+    "networking",
+    "web"
+   ],
+   "tools": [
+    "jq"
+   ],
+   "minutes": 45,
+   "domain": "mobile",
+   "env": "files",
+   "mixed": true,
+   "simulation": true,
+   "concepts": [
+    "exported_provider",
+    "cleartext_traffic",
+    "embedded_secret",
+    "severity",
+    "retest"
+   ],
+   "objective": {
+    "en": "Assess an app version from static files and device evidence, report findings with severity and fixes, and retest the vendor's new version.",
+    "fr": "Évalue une version d'app à partir de fichiers statiques et de preuves de l'appareil, rédige les constats avec gravité et corrections, et revérifie la nouvelle version."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Look at what other apps can reach, what travels unprotected, and what is shipped inside the app.",
+     "The device log shows one of the findings being used by another app.",
+     "Compare each finding between the two versions, file by file."
+    ],
+    "fr": [
+     "Regarde ce que les autres apps peuvent atteindre, ce qui circule sans protection, et ce qui est livré dans l'app.",
+     "Le journal de l'appareil montre un des constats utilisé par une autre app.",
+     "Compare chaque constat entre les deux versions, fichier par fichier."
+    ]
+   },
+   "solution": {
+    "en": "Version 1.3 has three findings: the NotesProvider is exported with no permission, and the device log shows another app reading 37 notes through it (high); the network security config allows cleartext to sync.notesplus.example.invalid and uploads go over http (high on shared networks); BuildConfig ships SYNC_API_SECRET, identical in every copy (medium to high depending on what it unlocks). Version 1.4 un-exports the provider and removes the cleartext exception, but SYNC_API_SECRET is still in BuildConfig: that finding stays open. Report each with evidence, severity reasoning and a fix (server-side tokens instead of an embedded secret), and say what the retest proved.",
+    "fr": "La version 1.3 a trois constats : NotesProvider est exporté sans permission, et le journal montre une autre app y lire 37 notes (élevé) ; la configuration réseau autorise le clair vers sync.notesplus.example.invalid et les envois partent en http (élevé sur réseau partagé) ; BuildConfig embarque SYNC_API_SECRET, identique dans chaque copie (moyen à élevé selon ce qu'il ouvre). La 1.4 n'exporte plus le fournisseur et retire l'exception, mais SYNC_API_SECRET est toujours dans BuildConfig : ce constat reste ouvert."
+   },
+   "stages": [
+    {
+     "id": "reach",
+     "q": {
+      "en": "What can other apps on the device query? (its authority)",
+      "fr": "Qu'est-ce que les autres apps peuvent interroger ? (son autorité)"
+     },
+     "answers_sha256": [
+      "196e708473bc453a4dd2f2275cf30b0ecef786097ec5dad4ebe86688bb695b93"
+     ]
+    },
+    {
+     "id": "clear",
+     "q": {
+      "en": "Which host receives data without encryption in 1.3?",
+      "fr": "Quel hôte reçoit des données en clair en 1.3 ?"
+     },
+     "answers_sha256": [
+      "c4c8131ad41c20522f895077b72624a99556d33c39f7d7cfdb28c1ad08972959"
+     ]
+    },
+    {
+     "id": "fixed",
+     "q": {
+      "en": "How many of the three 1.3 findings does 1.4 fix?",
+      "fr": "Combien des trois constats de 1.3 la 1.4 corrige-t-elle ?"
+     },
+     "answers_sha256": [
+      "3fc4ccfe745870e2c0d99f71f30ff0656c8dedd41cc1d7d3d376b0dbe685e2f3",
+      "62007886b7f3c83235bfb71b2d5139a7df5bfbecff06be550c5e45ef9bcb509f",
+      "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+     ]
+    }
+   ],
+   "flag_sha256": "59987f7b88df302ea8c2db9b1d20d5878cc3349a1333b9abd5771ff81ea29af6",
+   "archive": "labs/mb-04.tar.gz",
+   "archive_sha256": "a39ddeefdeaad62a220729079579ace8af7226598fc447f81a3badc51fd5318f",
+   "size_kb": 1.9,
+   "case": {
+    "code": "case-cf8f",
+    "title": {
+     "en": "NotesPlus: assess, then retest",
+     "fr": "NotesPlus : évaluer, puis revérifier"
+    },
+    "brief": {
+     "en": "A vendor asked for an authorised review of their notes app, versions 1.3 and 1.4: decoded files and test-device records only. Report what you find, then check what 1.4 fixed. Follow the README; the flag names what 1.4 still exposes.",
+     "fr": "Un éditeur a demandé une revue autorisée de son app de notes, versions 1.3 et 1.4 : fichiers décodés et traces d'un appareil de test seulement. Rends compte de tes constats, puis vérifie ce que la 1.4 corrige. Suis le README ; le drapeau nomme ce que la 1.4 expose encore."
+    },
+    "domains": [
+     "mobile",
+     "networking",
+     "web"
+    ],
+    "base_hints": {
+     "en": [
+      "Look at what other apps can reach, what travels unprotected, and what is shipped inside the app.",
+      "The device log shows one of the findings being used by another app.",
+      "Compare each finding between the two versions, file by file."
+     ],
+     "fr": [
+      "Regarde ce que les autres apps peuvent atteindre, ce qui circule sans protection, et ce qui est livré dans l'app.",
+      "Le journal de l'appareil montre un des constats utilisé par une autre app.",
+      "Compare chaque constat entre les deux versions, fichier par fichier."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "exported content providers",
+      "cleartext exceptions",
+      "embedded secrets",
+      "severity reasoning",
+      "retesting"
+     ],
+     "fr": [
+      "fournisseurs de contenu exportés",
+      "exceptions en clair",
+      "secrets embarqués",
+      "raisonnement de gravité",
+      "revérification"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Static review of decoded files",
+      "Confirmation from device logs",
+      "Version-to-version retest"
+     ],
+     "fr": [
+      "Revue statique des fichiers décodés",
+      "Confirmation par les journaux de l'appareil",
+      "Revérification de version à version"
+     ]
+    },
+    "alternatives": {
+     "en": "MobSF-style automated scans, then manual confirmation; dynamic checks on an emulator with the vendor's test build.",
+     "fr": "Des analyses automatiques façon MobSF, puis confirmation manuelle ; des contrôles dynamiques sur émulateur avec la version de test."
+    },
+    "steps": {
+     "en": [
+      "Find the three weaknesses in 1.3 and confirm one with device evidence",
+      "Rate and report each with a fix",
+      "Retest each in 1.4 and name what remains"
+     ],
+     "fr": [
+      "Trouver les trois faiblesses de 1.3 et en confirmer une par les traces",
+      "Noter et rapporter chacune avec une correction",
+      "Revérifier chacune en 1.4 et nommer ce qui reste"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "Another app can read the notes, uploads travel unprotected, and a shared secret ships inside the app; the new version fixes two of the three",
+       "Look-alike identities; only a shared identifier links the accounts",
+       "Another file glued after the end of the image",
+       "A message hidden in the lowest bit of each colour byte"
+      ],
+      "fr": [
+       "Une autre app peut lire les notes, les envois circulent sans protection et un secret partagé est livré dans l'app ; la nouvelle version en corrige deux sur trois",
+       "Des identités ressemblantes ; seul un identifiant commun relie les comptes",
+       "Un autre fichier collé après la fin de l'image",
+       "Un message caché dans le bit de poids faible de chaque octet de couleur"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Identify the format from the content, then open it with the right tool",
+       "Start from the claim, find the first sign-in that breaks the user's pattern, then what that session changed",
+       "Score each identity on how easily its credentials can be abused and on what it reaches directly and indirectly",
+       "Review components, transport settings and shipped files, confirm with device evidence, then diff the new version finding by finding"
+      ],
+      "fr": [
+       "Identifier le format par le contenu, puis l'ouvrir avec le bon outil",
+       "Partir de l'affirmation, trouver la première connexion hors des habitudes, puis ce que cette session a changé",
+       "Noter chaque identité sur la facilité d'abus de ses identifiants et sur ce qu'elle atteint directement et indirectement",
+       "Revoir composants, réglages de transport et fichiers livrés, confirmer avec les traces de l'appareil, puis comparer la nouvelle version constat par constat"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "The log names the account, the file reveals the hash, the list holds the candidates",
+       "Sign-ins, mailbox changes and outgoing mail share the account and the time: together they tell one story",
+       "A finding is closed only when the new version is checked against the same evidence",
+       "A reused identifier is evidence; a similar name is not"
+      ],
+      "fr": [
+       "Le journal nomme le compte, le fichier livre l'empreinte, la liste contient les candidats",
+       "Connexions, changements de boîte et mails sortants partagent le compte et l'heure : ensemble ils racontent une histoire",
+       "Un constat n'est clos que quand la nouvelle version est vérifiée sur les mêmes preuves",
+       "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "jq, python3",
+       "strings",
+       "unzip",
+       "grep, jq"
+      ],
+      "fr": [
+       "jq, python3",
+       "strings",
+       "unzip",
+       "grep, jq"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Find the three weaknesses in 1.3 and confirm one with device evidence → Rate and report each with a fix → Retest each in 1.4 and name what remains",
+       "Rate and report each with a fix → Retest each in 1.4 and name what remains → Find the three weaknesses in 1.3 and confirm one with device evidence",
+       "Retest each in 1.4 and name what remains → Rate and report each with a fix → Find the three weaknesses in 1.3 and confirm one with device evidence",
+       "Rate and report each with a fix → Find the three weaknesses in 1.3 and confirm one with device evidence → Retest each in 1.4 and name what remains"
+      ],
+      "fr": [
+       "Trouver les trois faiblesses de 1.3 et en confirmer une par les traces → Noter et rapporter chacune avec une correction → Revérifier chacune en 1.4 et nommer ce qui reste",
+       "Noter et rapporter chacune avec une correction → Revérifier chacune en 1.4 et nommer ce qui reste → Trouver les trois faiblesses de 1.3 et en confirmer une par les traces",
+       "Revérifier chacune en 1.4 et nommer ce qui reste → Noter et rapporter chacune avec une correction → Trouver les trois faiblesses de 1.3 et en confirmer une par les traces",
+       "Noter et rapporter chacune avec une correction → Trouver les trois faiblesses de 1.3 et en confirmer une par les traces → Revérifier chacune en 1.4 et nommer ce qui reste"
+      ]
+     },
+     "answer": 0
     }
    ]
   },
@@ -8862,13 +10448,13 @@
        "An intruder uploaded a disguised archive with an encoded script; the stolen data is protected by a one-byte key",
        "An archive protected by a weak password taken from a list",
        "A forgotten identity with an old unprotected key can reach sensitive data indirectly, by passing a powerful role",
-       "Look-alike identities; only a shared identifier links the accounts"
+       "An exposed workload's identity may create workloads where the payment keys live, and new workloads can mount them"
       ],
       "fr": [
        "Un intrus a envoyé une archive déguisée avec un script encodé ; les données volées sont protégées par une clé d'un octet",
        "Une archive protégée par un mot de passe faible tiré d'une liste",
        "Une identité oubliée avec une vieille clé non protégée atteint des données sensibles indirectement, en passant un rôle puissant",
-       "Des identités ressemblantes ; seul un identifiant commun relie les comptes"
+       "L'identité d'une charge exposée peut créer des charges là où vivent les clés de paiement, et une nouvelle charge peut les monter"
       ]
      },
      "answer": 0
@@ -8881,14 +10467,14 @@
      },
      "options": {
       "en": [
-       "Score each identity on how easily its credentials can be abused and on what it reaches directly and indirectly",
-       "Read the code and apply each step backwards",
+       "Turn the policy into allowed zone pairs, classify observed connections, then find the first rule matching the forbidden one",
+       "Read the scope first, turn evidence into findings, then change the rules and verify needed and forbidden flows",
        "Enumerate every route through memberships, admin rights and sessions, then find the relationship they all share",
        "Trace the visitor in the log, identify their upload's real format, decode the script without running it, apply its key"
       ],
       "fr": [
-       "Noter chaque identité sur la facilité d'abus de ses identifiants et sur ce qu'elle atteint directement et indirectement",
-       "Lire le code et appliquer chaque étape à l'envers",
+       "Transformer la politique en paires de zones permises, classer les connexions observées, puis trouver la première règle qui correspond à l'interdite",
+       "Lire d'abord le périmètre, transformer les preuves en constats, puis changer les règles et vérifier flux nécessaires et interdits",
        "Énumérer chaque route par appartenances, droits admin et sessions, puis trouver le lien commun",
        "Suivre le visiteur dans le journal, identifier le vrai format de son envoi, décoder le script sans l'exécuter, appliquer sa clé"
       ]
@@ -8904,15 +10490,15 @@
      "options": {
       "en": [
        "Each stage gives the input of the next: address → upload → script → key",
-       "An archive can be tried offline, without any limit on attempts",
        "Each step has an inverse, so the stored constants lead back to the password",
-       "Those settings give the service nearly the host's full power"
+       "Those settings give the service nearly the host's full power",
+       "Risks compound: one weak workload with a strong identity is worse than both apart"
       ],
       "fr": [
        "Chaque étape donne l'entrée de la suivante : adresse → envoi → script → clé",
-       "Une archive s'essaie hors ligne, sans limite de tentatives",
        "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe",
-       "Ces réglages donnent au service presque tout le pouvoir de l'hôte"
+       "Ces réglages donnent au service presque tout le pouvoir de l'hôte",
+       "Les risques s'additionnent : une charge faible avec une identité forte est pire que les deux séparées"
       ]
      },
      "answer": 0
@@ -8960,6 +10546,271 @@
       ]
      },
      "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "nw-02",
+   "title": {
+    "en": "Branch office assessment",
+    "fr": "Évaluation de l'agence"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "networking"
+   ],
+   "tools": [
+    "python3"
+   ],
+   "minutes": 45,
+   "domain": "network",
+   "env": "synthetic",
+   "simulation": true,
+   "concepts": [
+    "scope",
+    "cleartext_management",
+    "guest_segmentation",
+    "remediation_verification"
+   ],
+   "objective": {
+    "en": "Work within a scope, turn synthetic evidence into findings, fix the segmentation and verify the fix.",
+    "fr": "Travaille dans un périmètre, transforme des preuves synthétiques en constats, corrige la segmentation et vérifie la correction."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Read the scope first: one host must not be tested.",
+     "Two findings are visible in the sessions; the rules explain one of them.",
+     "0.0.0.0/0 includes internal addresses too; the first matching rule (allow or deny) decides."
+    ],
+    "fr": [
+     "Lis d'abord le périmètre : un hôte ne doit pas être testé.",
+     "Deux constats apparaissent dans les sessions ; les règles en expliquent un.",
+     "0.0.0.0/0 inclut aussi les adresses internes ; la première règle qui correspond (allow ou deny) décide."
+    ]
+   },
+   "solution": {
+    "en": "Scope excludes 10.20.0.250: observe, do not test. Findings: the switch management interface 10.20.0.30 accepts telnet and the capture shows an admin login in clear (use SSH/HTTPS, change the password); the guest Wi-Fi reaches the internal network because of a 'temporary' allow-any rule, shown by an accepted RDP session from 10.30.0.57 to the reception PC (high). Fix: remove 'allow 10.30.0.0/24 10.20.0.0/24 any' and put 'deny 10.30.0.0/24 10.20.0.0/24 any' before the guest internet rule (0.0.0.0/0 also covers internal addresses); rule_check.py then passes every needed and blocked flow and prints the code. Limitations: synthetic scan output and session summaries are not a live test; the printer was not assessed.",
+    "fr": "Le périmètre exclut 10.20.0.250 : observer, pas tester. Constats : l'interface d'administration du commutateur 10.20.0.30 accepte telnet et la capture montre une connexion admin en clair (passer en SSH/HTTPS, changer le mot de passe) ; le Wi-Fi invité atteint le réseau interne à cause d'une règle « temporaire » tout autorisée, prouvée par une session RDP acceptée de 10.30.0.57 vers le PC d'accueil (élevé). Correction : supprimer cette règle et placer « deny 10.30.0.0/24 10.20.0.0/24 any » avant la règle internet invité (0.0.0.0/0 couvre aussi l'interne) ; rule_check.py valide alors tous les flux et affiche le code."
+   },
+   "stages": [
+    {
+     "id": "out",
+     "q": {
+      "en": "Which address must you not test?",
+      "fr": "Quelle adresse ne dois-tu pas tester ?"
+     },
+     "answers_sha256": [
+      "9d2a114c77f0620a5789a6f268bf8ea8ad03c88bb923c1a0af2a56de698cc314"
+     ]
+    },
+    {
+     "id": "clear",
+     "q": {
+      "en": "Which host's management login travels in clear? (address)",
+      "fr": "Sur quel hôte la connexion d'administration passe-t-elle en clair ? (adresse)"
+     },
+     "answers_sha256": [
+      "2fd0b624620b4667e486aba1782d5c10907694cd58f66b6d0b0e4518eabf39d7"
+     ]
+    },
+    {
+     "id": "guest",
+     "q": {
+      "en": "Which internal host did the guest Wi-Fi reach? (address)",
+      "fr": "Quel hôte interne le Wi-Fi invité a-t-il atteint ? (adresse)"
+     },
+     "answers_sha256": [
+      "0a7467431bc07401ee264ee4ae8cea7893e0ffb044e91d2ddee9131c50e5cecf"
+     ]
+    }
+   ],
+   "flag_sha256": "98cb7866854b2ed5ee8174afad90cfa024e3bc63d343c321f7a2364f8eba353d",
+   "archive": "labs/nw-02.tar.gz",
+   "archive_sha256": "8e1e0febdd64642cba36004f0cf09c91868ed5de3799b00830ba9d2d3e1c6a55",
+   "size_kb": 2.4,
+   "case": {
+    "code": "case-1e75",
+    "title": {
+     "en": "Branch office review",
+     "fr": "Revue de l'agence"
+    },
+    "brief": {
+     "en": "An authorised review of a fictional branch office from collected evidence; nothing is touched live. Respect the scope, report what you find, correct the access rules and verify them. Follow the README.",
+     "fr": "Une revue autorisée d'une agence fictive à partir de preuves collectées ; rien n'est touché en direct. Respecte le périmètre, rends compte, corrige les règles d'accès et vérifie-les. Suis le README."
+    },
+    "domains": [
+     "networking",
+     "network"
+    ],
+    "base_hints": {
+     "en": [
+      "Read the scope first: one host must not be tested.",
+      "Two findings are visible in the sessions; the rules explain one of them.",
+      "0.0.0.0/0 includes internal addresses too; the first matching rule (allow or deny) decides."
+     ],
+     "fr": [
+      "Lis d'abord le périmètre : un hôte ne doit pas être testé.",
+      "Deux constats apparaissent dans les sessions ; les règles en expliquent un.",
+      "0.0.0.0/0 inclut aussi les adresses internes ; la première règle qui correspond (allow ou deny) décide."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "scope and rules of engagement",
+      "clear-text management",
+      "visitor network isolation",
+      "verification"
+     ],
+     "fr": [
+      "périmètre et règles d'engagement",
+      "administration en clair",
+      "isolation du réseau visiteur",
+      "vérification"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Evidence-based findings",
+      "First-match rule design with explicit deny",
+      "Retest against needed and forbidden flows"
+     ],
+     "fr": [
+      "Constats fondés sur les preuves",
+      "Règles à première correspondance avec refus explicite",
+      "Revérification des flux nécessaires et interdits"
+     ]
+    },
+    "alternatives": {
+     "en": "A live assessment in an authorised lab network with a scanner and a capture; configuration audits of the real firewall.",
+     "fr": "Une évaluation en direct dans un réseau de labo autorisé ; l'audit de la configuration du vrai pare-feu."
+    },
+    "steps": {
+     "en": [
+      "Identify what is out of scope",
+      "Report the clear-text login and the visitor reach",
+      "Rewrite the rules so needed flows pass and the visitor network reaches nothing internal"
+     ],
+     "fr": [
+      "Identifier ce qui est hors périmètre",
+      "Rapporter la connexion en clair et l'accès visiteur",
+      "Réécrire les règles pour que les flux nécessaires passent et que le réseau visiteur n'atteigne rien d'interne"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "A service runs privileged and adds a powerful capability, breaking isolation",
+       "An administrative interface logs in without encryption and a forgotten rule lets the visitor network reach internal hosts",
+       "A reversible transformation of the password, stored in the code",
+       "A policy change opened confidential data to everyone and an outside address downloaded it"
+      ],
+      "fr": [
+       "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe",
+       "Une interface d'administration se connecte sans chiffrement et une règle oubliée laisse le réseau visiteur atteindre l'interne",
+       "Une transformation réversible du mot de passe, stockée dans le code",
+       "Un changement de politique a ouvert des données confidentielles à tous et une adresse externe les a téléchargées"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Separate configuration changes from data access, then link them by resource and time",
+       "Explore forgotten paths, reuse what they leak, adjust what the client controls",
+       "Collect the lowest bit of each pixel byte and regroup them by 8",
+       "Read the scope first, turn evidence into findings, then change the rules and verify needed and forbidden flows"
+      ],
+      "fr": [
+       "Séparer changements de configuration et accès aux données, puis les relier par ressource et par temps",
+       "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle",
+       "Récupérer le bit faible de chaque octet de pixel et les regrouper par 8",
+       "Lire d'abord le périmètre, transformer les preuves en constats, puis changer les règles et vérifier flux nécessaires et interdits"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "The configuration shows the hole, the audit trail shows who and what, the verification proves the fix, the rule prevents a repeat going unseen",
+       "A fingerprint depends on content only, never on the name",
+       "A fix is proven by testing both what must work and what must be blocked",
+       "Risk is credential weakness times reachable data, and indirect permissions count as much as direct ones"
+      ],
+      "fr": [
+       "La configuration montre le trou, l'audit qui et quoi, la vérification prouve la correction, la règle empêche une répétition invisible",
+       "Une empreinte ne dépend que du contenu, jamais du nom",
+       "Une correction se prouve en testant ce qui doit marcher et ce qui doit être bloqué",
+       "Le risque, c'est la faiblesse des identifiants fois les données atteignables, et les droits indirects comptent autant que les directs"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "grep, file, gunzip, python3",
+       "grep",
+       "python3",
+       "unzip"
+      ],
+      "fr": [
+       "grep, file, gunzip, python3",
+       "grep",
+       "python3",
+       "unzip"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Report the clear-text login and the visitor reach → Identify what is out of scope → Rewrite the rules so needed flows pass and the visitor network reaches nothing internal",
+       "Rewrite the rules so needed flows pass and the visitor network reaches nothing internal → Report the clear-text login and the visitor reach → Identify what is out of scope",
+       "Report the clear-text login and the visitor reach → Rewrite the rules so needed flows pass and the visitor network reaches nothing internal → Identify what is out of scope",
+       "Identify what is out of scope → Report the clear-text login and the visitor reach → Rewrite the rules so needed flows pass and the visitor network reaches nothing internal"
+      ],
+      "fr": [
+       "Rapporter la connexion en clair et l'accès visiteur → Identifier ce qui est hors périmètre → Réécrire les règles pour que les flux nécessaires passent et que le réseau visiteur n'atteigne rien d'interne",
+       "Réécrire les règles pour que les flux nécessaires passent et que le réseau visiteur n'atteigne rien d'interne → Rapporter la connexion en clair et l'accès visiteur → Identifier ce qui est hors périmètre",
+       "Rapporter la connexion en clair et l'accès visiteur → Réécrire les règles pour que les flux nécessaires passent et que le réseau visiteur n'atteigne rien d'interne → Identifier ce qui est hors périmètre",
+       "Identifier ce qui est hors périmètre → Rapporter la connexion en clair et l'accès visiteur → Réécrire les règles pour que les flux nécessaires passent et que le réseau visiteur n'atteigne rien d'interne"
+      ]
+     },
+     "answer": 3
     }
    ]
   },
@@ -9141,18 +10992,18 @@
      "options": {
       "en": [
        "Readable text stored inside the image file",
+       "One workload runs with the host's powers and an all-powerful identity, and one area has no default traffic restriction",
        "A file whose name lies about its format",
-       "A departed contractor's account, never disabled, was used at night to get in, keep a way back, and take source code out",
-       "Another file glued after the end of the image"
+       "A departed contractor's account, never disabled, was used at night to get in, keep a way back, and take source code out"
       ],
       "fr": [
        "Du texte lisible stocké dans le fichier image",
+       "Une charge tourne avec les pouvoirs de l'hôte et une identité toute-puissante, et une zone n'a pas de restriction de trafic par défaut",
        "Un fichier dont le nom ment sur son format",
-       "Le compte d'un prestataire parti, jamais désactivé, a servi la nuit à entrer, garder un accès et sortir du code source",
-       "Un autre fichier collé après la fin de l'image"
+       "Le compte d'un prestataire parti, jamais désactivé, a servi la nuit à entrer, garder un accès et sortir du code source"
       ]
      },
-     "answer": 2
+     "answer": 3
     },
     {
      "key": "approach",
@@ -9163,14 +11014,14 @@
      "options": {
       "en": [
        "Decode the session value, change who you are, send it back",
+       "Start from the exposed workload, follow its identity's permissions, and check what those permissions reach indirectly",
        "Score each identity on how easily its credentials can be abused and on what it reaches directly and indirectly",
-       "Hash every candidate with the same salt and compare",
        "Walk back from the alert through every source, build one timeline, then decide containment and a detection for the persistence"
       ],
       "fr": [
        "Décoder la valeur de session, changer d'identité, la renvoyer",
+       "Partir de la charge exposée, suivre les permissions de son identité, et vérifier ce qu'elles atteignent indirectement",
        "Noter chaque identité sur la facilité d'abus de ses identifiants et sur ce qu'elle atteint directement et indirectement",
-       "Hacher chaque candidat avec le même sel et comparer",
        "Remonter depuis l'alerte à travers chaque source, bâtir une chronologie, puis décider du confinement et d'une détection de la persistance"
       ]
      },
@@ -9206,19 +11057,19 @@
      },
      "options": {
       "en": [
+       "jq, python3",
        "grep, jq, python3",
        "jq",
-       "sha256sum",
-       "file"
+       "sha256sum"
       ],
       "fr": [
+       "jq, python3",
        "grep, jq, python3",
        "jq",
-       "sha256sum",
-       "file"
+       "sha256sum"
       ]
      },
-     "answer": 0
+     "answer": 1
     },
     {
      "key": "explain",
@@ -9241,6 +11092,276 @@
       ]
      },
      "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "sy-02",
+   "title": {
+    "en": "Server baseline review",
+    "fr": "Revue de référentiel serveur"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "privesc",
+    "linux",
+    "logs"
+   ],
+   "tools": [
+    "python3"
+   ],
+   "minutes": 45,
+   "domain": "system",
+   "env": "files",
+   "mixed": true,
+   "simulation": true,
+   "concepts": [
+    "security_baseline",
+    "ssh_hardening",
+    "sudo",
+    "service_exposure",
+    "verification"
+   ],
+   "objective": {
+    "en": "Assess a server against a baseline using configuration and logs, plan the hardening, apply it to local copies and verify it.",
+    "fr": "Évalue un serveur face à un référentiel avec sa configuration et ses journaux, planifie le durcissement, applique-le aux copies et vérifie-le."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Go control by control: what does the configuration say, and what does the evidence show happened?",
+     "One finding was already used: the log shows how.",
+     "Fix each control without breaking C6; the checker says which still fail."
+    ],
+    "fr": [
+     "Avance contrôle par contrôle : que dit la configuration, que montrent les preuves ?",
+     "Un constat a déjà été utilisé : le journal montre comment.",
+     "Corrige chaque contrôle sans casser C6 ; le vérificateur dit lesquels échouent encore."
+    ]
+   },
+   "solution": {
+    "en": "C1 and C2 fail (root may log in with a password) and auth.log shows 30 failures from 203.0.113.77 then 'Accepted password for root': the weakness was used, so this is also an incident (rotate root's password, investigate the host). C3 fails (ops has NOPASSWD: ALL), C4 fails (/etc/shadow 644), C5 fails (redis on 0.0.0.0 without a password). Changes: PermitRootLogin no, PasswordAuthentication no (keeping AllowGroups ops), a limited sudo rule for ops, chmod 640 /etc/shadow, bind redis to 127.0.0.1 and set a password. baseline_check.py then passes and prints the code. It checks configuration text only, not a running system.",
+    "fr": "C1 et C2 échouent (root peut se connecter par mot de passe) et auth.log montre 30 échecs depuis 203.0.113.77 puis « Accepted password for root » : la faiblesse a été utilisée, c'est donc aussi un incident. C3 échoue (ops a NOPASSWD: ALL), C4 (/etc/shadow en 644), C5 (redis sur 0.0.0.0 sans mot de passe). Changements : PermitRootLogin no, PasswordAuthentication no (en gardant AllowGroups ops), une règle sudo limitée pour ops, chmod 640 /etc/shadow, redis sur 127.0.0.1 avec mot de passe. Le vérificateur passe alors ; il ne lit que la configuration, pas un système en marche."
+   },
+   "stages": [
+    {
+     "id": "used",
+     "q": {
+      "en": "Which address got in over SSH?",
+      "fr": "Quelle adresse est entrée par SSH ?"
+     },
+     "answers_sha256": [
+      "0c25434b09c62046f88142b1412b949ea7e9bc61479d71b2b74ab8dbc3d2d946"
+     ]
+    },
+    {
+     "id": "sudo",
+     "q": {
+      "en": "Which account can run every command as root without a password?",
+      "fr": "Quel compte peut tout lancer en root sans mot de passe ?"
+     },
+     "answers_sha256": [
+      "a92c36e66a25ee99ff862faa8e87987be6c7cd13c3ee661c400a45b0f1e3b132"
+     ]
+    },
+    {
+     "id": "exposed",
+     "q": {
+      "en": "Which service listens on every interface without a password? (name)",
+      "fr": "Quel service écoute sur toutes les interfaces sans mot de passe ? (nom)"
+     },
+     "answers_sha256": [
+      "34fb46c847bb9df96e5205a39d382f648a6e8dce1e014cd85b4ca6a88d88ed03"
+     ]
+    }
+   ],
+   "flag_sha256": "d44461d121f0dcc6fbb66a60c114c294952f19228227c9a28b6c4e3a03aacc8e",
+   "archive": "labs/sy-02.tar.gz",
+   "archive_sha256": "1d5a6acae3662b60f6731ada04f9e5d8f38fc083c4635bbb38075fff05bda933",
+   "size_kb": 2.5,
+   "case": {
+    "code": "case-3524",
+    "title": {
+     "en": "Server baseline review",
+     "fr": "Revue de référentiel serveur"
+    },
+    "brief": {
+     "en": "A fictional server's settings (local copies; the real machine is untouched) and some evidence. Compare them with the organisation's baseline, plan and apply the fixes to the copies, and verify. Follow the README.",
+     "fr": "Les réglages d'un serveur fictif (copies locales ; le système réel n'est pas touché) et quelques preuves. Compare-les au référentiel, planifie et applique les corrections aux copies, et vérifie. Suis le README."
+    },
+    "domains": [
+     "system",
+     "privesc",
+     "logs"
+    ],
+    "base_hints": {
+     "en": [
+      "Go control by control: what does the configuration say, and what does the evidence show happened?",
+      "One finding was already used: the log shows how.",
+      "Fix each control without breaking C6; the checker says which still fail."
+     ],
+     "fr": [
+      "Avance contrôle par contrôle : que dit la configuration, que montrent les preuves ?",
+      "Un constat a déjà été utilisé : le journal montre comment.",
+      "Corrige chaque contrôle sans casser C6 ; le vérificateur dit lesquels échouent encore."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "security baselines",
+      "remote login hardening",
+      "delegated administration",
+      "service exposure",
+      "verification"
+     ],
+     "fr": [
+      "référentiels de sécurité",
+      "durcissement de la connexion à distance",
+      "administration déléguée",
+      "exposition des services",
+      "vérification"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Control-by-control assessment",
+      "Configuration fix and automated check"
+     ],
+     "fr": [
+      "Évaluation contrôle par contrôle",
+      "Correction de configuration et contrôle automatisé"
+     ]
+    },
+    "alternatives": {
+     "en": "CIS benchmarks with an automated scanner; configuration management to keep the baseline enforced.",
+     "fr": "Les benchmarks CIS avec un scanner ; la gestion de configuration pour maintenir le référentiel."
+    },
+    "steps": {
+     "en": [
+      "Check each control against the copies",
+      "Spot the control whose weakness was already used",
+      "Fix the copies without breaking access for the admin group, then verify"
+     ],
+     "fr": [
+      "Vérifier chaque contrôle sur les copies",
+      "Repérer le contrôle dont la faiblesse a déjà servi",
+      "Corriger les copies sans couper l'accès du groupe admin, puis vérifier"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "A clear-text login whose password was split across several packets",
+       "Secrets kept in the app's settings files, only encoded",
+       "A password stored as a salted fast hash, chosen from a common list",
+       "Several baseline controls fail, and one of the failures was already used to get in"
+      ],
+      "fr": [
+       "Une connexion en clair dont le mot de passe est coupé en plusieurs paquets",
+       "Des secrets gardés dans les fichiers de réglages de l'app, seulement encodés",
+       "Un mot de passe stocké en empreinte rapide salée, choisi dans une liste courante",
+       "Plusieurs contrôles du référentiel échouent, et l'un d'eux a déjà servi à entrer"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Turn the policy into allowed zone pairs, classify observed connections, then find the first rule matching the forbidden one",
+       "Assess control by control with configuration and evidence, plan, apply to copies, verify with the checker",
+       "Decode the session value, change who you are, send it back",
+       "Explore forgotten paths, reuse what they leak, adjust what the client controls"
+      ],
+      "fr": [
+       "Transformer la politique en paires de zones permises, classer les connexions observées, puis trouver la première règle qui correspond à l'interdite",
+       "Évaluer contrôle par contrôle avec configuration et preuves, planifier, appliquer aux copies, vérifier avec le vérificateur",
+       "Décoder la valeur de session, changer d'identité, la renvoyer",
+       "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "A baseline turns opinions into checkable controls, and the evidence decides what is already an incident",
+       "Encoding has no key: anyone with the files can reverse it",
+       "A fingerprint depends on content only, never on the name",
+       "Changing the last bit of a colour is invisible but carries one bit"
+      ],
+      "fr": [
+       "Un référentiel transforme les avis en contrôles vérifiables, et les preuves disent ce qui est déjà un incident",
+       "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse",
+       "Une empreinte ne dépend que du contenu, jamais du nom",
+       "Changer le dernier bit d'une couleur est invisible mais porte un bit"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "file",
+       "diff",
+       "curl",
+       "python3"
+      ],
+      "fr": [
+       "file",
+       "diff",
+       "curl",
+       "python3"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Spot the control whose weakness was already used → Fix the copies without breaking access for the admin group, then verify → Check each control against the copies",
+       "Fix the copies without breaking access for the admin group, then verify → Spot the control whose weakness was already used → Check each control against the copies",
+       "Check each control against the copies → Spot the control whose weakness was already used → Fix the copies without breaking access for the admin group, then verify",
+       "Check each control against the copies → Fix the copies without breaking access for the admin group, then verify → Spot the control whose weakness was already used"
+      ],
+      "fr": [
+       "Repérer le contrôle dont la faiblesse a déjà servi → Corriger les copies sans couper l'accès du groupe admin, puis vérifier → Vérifier chaque contrôle sur les copies",
+       "Corriger les copies sans couper l'accès du groupe admin, puis vérifier → Repérer le contrôle dont la faiblesse a déjà servi → Vérifier chaque contrôle sur les copies",
+       "Vérifier chaque contrôle sur les copies → Repérer le contrôle dont la faiblesse a déjà servi → Corriger les copies sans couper l'accès du groupe admin, puis vérifier",
+       "Vérifier chaque contrôle sur les copies → Corriger les copies sans couper l'accès du groupe admin, puis vérifier → Repérer le contrôle dont la faiblesse a déjà servi"
+      ]
+     },
+     "answer": 2
     }
    ]
   },
@@ -9457,18 +11578,18 @@
      "options": {
       "en": [
        "A file can carry text that the picture never shows",
-       "Viewers stop at the image's end; the extra bytes stay invisible",
        "Intelligence says what to look for; only the data says where, and the benign cases decide how precise the rule must be",
-       "A name is a label; the first bytes say what a file is"
+       "A name is a label; the first bytes say what a file is",
+       "Risks compound: one weak workload with a strong identity is worse than both apart"
       ],
       "fr": [
        "Un fichier peut porter du texte que l'image ne montre jamais",
-       "Les visionneuses s'arrêtent à la fin de l'image ; les octets en plus restent invisibles",
        "Le renseignement dit quoi chercher ; seules les données disent où, et les cas bénins décident de la précision de la règle",
-       "Un nom est une étiquette ; les premiers octets disent ce qu'est un fichier"
+       "Un nom est une étiquette ; les premiers octets disent ce qu'est un fichier",
+       "Les risques s'additionnent : une charge faible avec une identité forte est pire que les deux séparées"
       ]
      },
-     "answer": 2
+     "answer": 1
     },
     {
      "key": "tool",

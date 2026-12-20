@@ -165,9 +165,9 @@ void main() {
     expect(st.current, 'intermediate');
     expect(st.perStage['developing'], (1, 0, 1), reason: 'soc-02 with hints is solved but not independent');
     // A lesson-only beginner stage stays current until its lesson is read.
-    final k8s = path.specializations.firstWhere((s) => s.id == 'container-k8s');
-    expect(path.specStatus(k8s, Evidence(solvedAt: gateEv), now).current, 'beginner');
-    expect(path.specStatus(k8s, Evidence(solvedAt: gateEv, lessons: const {'l4-containers'}), now).current, 'developing');
+    final crt = path.specializations.firstWhere((s) => s.id == 'container-runtime');
+    expect(path.specStatus(crt, Evidence(solvedAt: gateEv), now).current, 'beginner');
+    expect(path.specStatus(crt, Evidence(solvedAt: gateEv, lessons: const {'l4-containers', 'l4-container-runtime'}), now).current, 'developing');
     final ad = path.specializations.firstWhere((s) => s.id == 'active-directory');
     expect(path.specStatus(ad, const Evidence(), now).ready, isFalse);
   });

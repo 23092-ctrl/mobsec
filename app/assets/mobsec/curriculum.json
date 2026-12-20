@@ -319,7 +319,8 @@
     "net-basics"
    ],
    "lessons": [
-    "l4-traffic"
+    "l4-traffic",
+    "l4-net-methodology"
    ],
    "labs": [
     "net-02",
@@ -424,10 +425,14 @@
     "crypto-encoding"
    ],
    "lessons": [
-    "l3-mobile"
+    "l3-mobile",
+    "l4-mobile-components",
+    "l5-mobile-attack-surface"
    ],
    "labs": [
+    "mb-01",
     "mob-01",
+    "mb-02",
     "mob-02"
    ],
    "skill": "mobile"
@@ -449,10 +454,14 @@
     "linux-processes"
    ],
    "lessons": [
-    "l4-containers"
+    "l4-containers",
+    "l3-k8s-basics",
+    "l4-k8s-config"
    ],
    "labs": [
+    "k8-01",
     "cont-01",
+    "k8-02",
     "cont-02"
    ],
    "skill": "containers"
@@ -499,7 +508,8 @@
     "linux-processes"
    ],
    "lessons": [
-    "l3-linux-privilege"
+    "l3-linux-privilege",
+    "l4-sys-baselines"
    ],
    "labs": [
     "sys-02",
@@ -1281,6 +1291,215 @@
    "labs": [
     "cd-03"
    ]
+  },
+  {
+   "id": "mobile-api",
+   "domain": "mobile",
+   "stage": "advanced",
+   "skill": "mobile",
+   "title": {
+    "en": "Mobile apps and their APIs",
+    "fr": "Apps mobiles et leurs API"
+   },
+   "objective": {
+    "en": "Combine decompiled code, traffic and server logs to judge what an API trusts.",
+    "fr": "Combiner code décompilé, trafic et journaux serveur pour juger ce que croit une API."
+   },
+   "prerequisites": [
+    "mobile",
+    "web-http"
+   ],
+   "lessons": [
+    "l4-mobile-auth-api"
+   ],
+   "labs": [
+    "mb-03"
+   ]
+  },
+  {
+   "id": "mobile-capstone",
+   "domain": "mobile",
+   "stage": "expert",
+   "skill": "mobile",
+   "title": {
+    "en": "Professional simulation: mobile assessment and retest",
+    "fr": "Simulation professionnelle : évaluation mobile et revérification"
+   },
+   "objective": {
+    "en": "Assess an app, report, and retest a new version.",
+    "fr": "Évaluer une app, rendre compte et revérifier une nouvelle version."
+   },
+   "prerequisites": [
+    "mobile-api"
+   ],
+   "lessons": [
+    "l5-mobile-assessment"
+   ],
+   "labs": [
+    "mb-04"
+   ]
+  },
+  {
+   "id": "net-segmentation",
+   "domain": "network",
+   "stage": "advanced",
+   "skill": "networking",
+   "title": {
+    "en": "Segmentation and firewall rules",
+    "fr": "Segmentation et règles de pare-feu"
+   },
+   "objective": {
+    "en": "Compare policy, rules and flows to find crossings that should not exist.",
+    "fr": "Comparer politique, règles et flux pour trouver des passages interdits."
+   },
+   "prerequisites": [
+    "net-traffic"
+   ],
+   "lessons": [
+    "l5-net-segmentation"
+   ],
+   "labs": [
+    "nw-01"
+   ]
+  },
+  {
+   "id": "net-capstone",
+   "domain": "network",
+   "stage": "expert",
+   "skill": "networking",
+   "title": {
+    "en": "Professional simulation: branch office assessment",
+    "fr": "Simulation professionnelle : évaluation d'agence"
+   },
+   "objective": {
+    "en": "Assess within scope, fix the rules and verify.",
+    "fr": "Évaluer dans le périmètre, corriger les règles et vérifier."
+   },
+   "prerequisites": [
+    "net-segmentation"
+   ],
+   "lessons": [
+    "l5-net-assessment"
+   ],
+   "labs": [
+    "nw-02"
+   ]
+  },
+  {
+   "id": "sys-hardening",
+   "domain": "system",
+   "stage": "advanced",
+   "skill": "privesc",
+   "title": {
+    "en": "Hardening interacting privilege boundaries",
+    "fr": "Durcir des frontières de privilège liées"
+   },
+   "objective": {
+    "en": "Find how several moderate weaknesses combine into a path to root.",
+    "fr": "Trouver comment des faiblesses moyennes se combinent en chemin vers root."
+   },
+   "prerequisites": [
+    "linux-privesc"
+   ],
+   "lessons": [
+    "l5-sys-hardening"
+   ],
+   "labs": [
+    "sy-01"
+   ]
+  },
+  {
+   "id": "sys-capstone",
+   "domain": "system",
+   "stage": "expert",
+   "skill": "privesc",
+   "title": {
+    "en": "Professional simulation: server baseline review",
+    "fr": "Simulation professionnelle : revue de référentiel serveur"
+   },
+   "objective": {
+    "en": "Assess against a baseline, plan, apply to copies and verify.",
+    "fr": "Évaluer face à un référentiel, planifier, appliquer aux copies et vérifier."
+   },
+   "prerequisites": [
+    "sys-hardening",
+    "logs-analysis"
+   ],
+   "lessons": [
+    "l5-sys-assessment"
+   ],
+   "labs": [
+    "sy-02"
+   ]
+  },
+  {
+   "id": "k8s-rbac",
+   "domain": "kubernetes",
+   "stage": "advanced",
+   "skill": "containers",
+   "title": {
+    "en": "Kubernetes RBAC and network policies",
+    "fr": "RBAC et politiques réseau Kubernetes"
+   },
+   "objective": {
+    "en": "Trace who can do what in a cluster, and what may talk to what.",
+    "fr": "Suivre qui peut faire quoi dans un cluster, et qui parle à qui."
+   },
+   "prerequisites": [
+    "containers"
+   ],
+   "lessons": [
+    "l5-k8s-rbac-netpol"
+   ],
+   "labs": [
+    "k8-03"
+   ]
+  },
+  {
+   "id": "k8s-attack-surface",
+   "domain": "kubernetes",
+   "stage": "advanced",
+   "skill": "containers",
+   "title": {
+    "en": "Cluster attack surface",
+    "fr": "Surface d'attaque du cluster"
+   },
+   "objective": {
+    "en": "Follow exposed workloads' identities to sensitive assets.",
+    "fr": "Suivre les identités des charges exposées jusqu'aux actifs sensibles."
+   },
+   "prerequisites": [
+    "k8s-rbac"
+   ],
+   "lessons": [
+    "l5-k8s-attack-surface"
+   ],
+   "labs": [
+    "k8-04"
+   ]
+  },
+  {
+   "id": "k8s-capstone",
+   "domain": "kubernetes",
+   "stage": "expert",
+   "skill": "containers",
+   "title": {
+    "en": "Professional simulation: cluster configuration review",
+    "fr": "Simulation professionnelle : revue de configuration du cluster"
+   },
+   "objective": {
+    "en": "Review, prioritise, fix and verify a cluster's configuration.",
+    "fr": "Revoir, prioriser, corriger et vérifier la configuration d'un cluster."
+   },
+   "prerequisites": [
+    "k8s-attack-surface"
+   ],
+   "lessons": [
+    "l5-k8s-assessment"
+   ],
+   "labs": [
+    "k8-05"
+   ]
   }
  ],
  "tracks": [
@@ -1525,7 +1744,7 @@
   {
    "id": "mobile-app-testing",
    "side": "offensive",
-   "status": "partial",
+   "status": "implemented",
    "name": {
     "en": "Android and mobile application security testing",
     "fr": "Tests de sécurité des applications mobiles"
@@ -1544,56 +1763,59 @@
      "lessons": [
       "l3-mobile"
      ],
-     "labs": [],
+     "labs": [
+      "mb-01"
+     ],
      "planned": "",
-     "missing": [
-      "practice"
-     ]
+     "missing": []
     },
     "developing": {
-     "lessons": [],
+     "lessons": [
+      "l4-mobile-components"
+     ],
      "labs": [
+      "mb-02",
       "mob-01"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "intermediate": {
-     "lessons": [],
-     "labs": [],
-     "planned": "dynamic testing of a purpose-built app on an emulator",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l4-mobile-auth-api"
+     ],
+     "labs": [
+      "mb-03"
+     ],
+     "planned": "",
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
+     "lessons": [
+      "l5-mobile-attack-surface"
+     ],
      "labs": [
       "mob-02"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "full app assessment with remediation and verification",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-mobile-assessment"
+     ],
+     "labs": [
+      "mb-04"
+     ],
+     "planned": "dynamic testing of a running app needs an emulator and a vendor test build; MOBSEC uses decoded files and device logs",
+     "missing": []
     }
    }
   },
   {
    "id": "network-infra-pentest",
    "side": "offensive",
-   "status": "partial",
+   "status": "implemented",
    "name": {
     "en": "Network and infrastructure penetration testing",
     "fr": "Tests d'intrusion réseau et infrastructure"
@@ -1629,43 +1851,45 @@
      "missing": []
     },
     "intermediate": {
-     "lessons": [],
+     "lessons": [
+      "l4-net-methodology"
+     ],
      "labs": [
       "net-02",
       "net-05",
       "prog-01"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
+     "lessons": [
+      "l5-net-segmentation"
+     ],
      "labs": [
       "net-01",
-      "net-06"
+      "net-06",
+      "nw-01"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "multi-host assessment in an isolated lab network",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-net-assessment"
+     ],
+     "labs": [
+      "nw-02"
+     ],
+     "planned": "multi-host live testing needs an isolated lab network; the professional stage uses synthetic evidence",
+     "missing": []
     }
    }
   },
   {
    "id": "system-assessment",
    "side": "offensive",
-   "status": "partial",
+   "status": "implemented",
    "name": {
     "en": "Linux and Windows system security assessment",
     "fr": "Évaluation de la sécurité Linux et Windows"
@@ -1703,7 +1927,9 @@
      "missing": []
     },
     "intermediate": {
-     "lessons": [],
+     "lessons": [
+      "l4-sys-baselines"
+     ],
      "labs": [
       "sys-02",
       "sys-03",
@@ -1711,27 +1937,27 @@
       "linux-09"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
-     "labs": [],
-     "planned": "Windows configuration and event exports with an unnamed weakness",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-sys-hardening"
+     ],
+     "labs": [
+      "sy-01"
+     ],
+     "planned": "",
+     "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "hardening assessment of a full system against a baseline",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-sys-assessment"
+     ],
+     "labs": [
+      "sy-02"
+     ],
+     "planned": "Windows systems only as exported artefacts; a live audit needs an isolated VM",
+     "missing": []
     }
    }
   },
@@ -1878,7 +2104,7 @@
   {
    "id": "container-k8s",
    "side": "offensive",
-   "status": "partial",
+   "status": "implemented",
    "name": {
     "en": "Container and Kubernetes security assessment",
     "fr": "Évaluation des conteneurs et de Kubernetes"
@@ -1895,51 +2121,56 @@
    "stages": {
     "beginner": {
      "lessons": [
-      "l4-containers"
+      "l4-containers",
+      "l3-k8s-basics"
      ],
-     "labs": [],
+     "labs": [
+      "k8-01"
+     ],
      "planned": "",
-     "missing": [
-      "practice"
-     ]
+     "missing": []
     },
     "developing": {
-     "lessons": [],
+     "lessons": [
+      "l4-k8s-config"
+     ],
      "labs": [
+      "k8-02",
       "cont-01"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "intermediate": {
-     "lessons": [],
-     "labs": [],
-     "planned": "Kubernetes manifests and RBAC review",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
-    },
-    "advanced": {
-     "lessons": [],
+     "lessons": [
+      "l5-k8s-rbac-netpol"
+     ],
      "labs": [
-      "cont-02"
+      "k8-03"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
+    },
+    "advanced": {
+     "lessons": [
+      "l5-k8s-attack-surface"
+     ],
+     "labs": [
+      "cont-02",
+      "k8-04"
+     ],
+     "planned": "",
+     "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "cluster review with policies validated against test manifests",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-k8s-assessment"
+     ],
+     "labs": [
+      "k8-05"
+     ],
+     "planned": "static configuration review only: a live cluster needs an isolated lab",
+     "missing": []
     }
    }
   },

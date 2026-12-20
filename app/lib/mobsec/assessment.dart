@@ -37,7 +37,8 @@ List<Criterion> unguidedRubric(String lab, Evidence e, {int stages = 0}) {
   final r = e.reflections[lab];
   bool? q(String k) => r == null ? null : (r[k] ?? false);
   final unaided = (e.hints[lab] ?? 0) == 0;
-  final mixed = e.cases[lab] == true;
+  // Checkpoints (mixed investigations and professional simulations) measure connected evidence.
+  final mixed = e.cases[lab] == true || (e.stageCount[lab] ?? 0) > 0;
   bool? connect;
   if (mixed) {
     final ok = e.stageOk[lab] ?? const <String>{};

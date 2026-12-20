@@ -13,6 +13,7 @@ import 'native.dart';
 import 'progress.dart';
 import 'toolbox.dart';
 import 'trainer_context.dart';
+import 'trainer_memory.dart';
 
 /// One message in the coach conversation.
 class CoachMessage {
@@ -48,9 +49,10 @@ class CoachService extends ChangeNotifier {
   bool ready = false, busy = false;
   String? error;
   int? initMillis;
-  /// The last explained topic and its sources, for "explain it differently".
-  String _lastQuestion = '';
-  List<String> _lastRefs = [];
+  /// Time of the last memory update (record and save), for the evaluation.
+  int? memoryMillis;
+  /// What the trainer remembers of the conversation (bounded, redacted, on this device only).
+  TrainerMemory memory = TrainerMemory();
 
   /// Copies the model and knowledge base out of the app's assets (once), then loads them.
   Future<void> init() async {
@@ -58,7 +60,9 @@ class CoachService extends ChangeNotifier {
     try {
       final dir = Directory(p.join((await getApplicationSupportDirectory()).path, 'mobsec', 'coach'));
       await dir.create(recursive: true);
-      for (final f in ['mobsec-slm.mbai', 'kb_en.tsv', 'kb_fr.tsv', 'tools.tsv']) {
+      memory = TrainerMemory(file: File(p.join(dir.parent.path, 'trainer_memory.json')));
+      await memory.load();
+      for (final f in ['mobsec-slm.mbai', 'kb_en.tsv', 'kb_fr.tsv', 'tools.tsv', 'trainer_ref_en.tsv', 'trainer_ref_fr.tsv']) {
         final data = await rootBundle.load('assets/mobsec/$f');
         final out = File(p.join(dir.path, f));
         if (!await out.exists() || await out.length() != data.lengthInBytes) {
@@ -93,7 +97,9 @@ class CoachService extends ChangeNotifier {
     notifyListeners();
     try {
       final q = question.trim();
-      final ctx = await TrainerContext.current(lang: lang, lastQuestion: _lastQuestion, lastRefs: _lastRefs);
+      final labNow = LabManager.instance.running ?? LabManager.instance.viewing;
+      final labObj = labNow == null ? null : LabManager.instance.byId(labNow);
+      final ctx = await TrainerContext.current(lang: lang, lastQuestion: memory.lastQuestion, lastRefs: memory.lastRefs, memory: memory.toCtx());
       final sw = Stopwatch()..start();
       final r = await Isolate.run(() => MobsecNative.open().trainer(lang, ctx, q));
       final ms = sw.elapsedMilliseconds;
@@ -104,15 +110,10 @@ class CoachService extends ChangeNotifier {
       }
       final kind = r['kind'] as String;
       final refs = (r['refs'] as List).cast<Map<String, dynamic>>();
-      if (kind == 'lesson' || kind == 'reference') {
-        final ids = refs.map((e) => e['id'] as String).toList();
-        if (r['detail'] == 'alternative') {
-          _lastRefs = [..._lastRefs, ...ids];
-        } else {
-          _lastQuestion = q;
-          _lastRefs = ids;
-        }
-      }
+      final sw2 = Stopwatch()..start();
+      memory.record(question: q, answer: r, lab: labObj == null ? 'none' : shownId(labObj));
+      await memory.save();
+      memoryMillis = sw2.elapsedMilliseconds;
       messages.add(CoachMessage(
         user: false,
         text: r['text'] as String,

@@ -18,7 +18,9 @@ LABELS = ["Hint ", "Indice ", "Method", "Méthode", "No flag", "Pas de drapeau",
           "Lesson: ", "Leçon : ", "Reference: ", "Référence : ", "Can't verify", "Impossible à vérifier", "Your recorded progress",
           "Ta progression enregistrée", "The checker decides", "Le vérificateur décide", "Challenge rules", "Règles du défi",
           "Reasoning check", "Vérification du raisonnement", "Environment check", "Vérification de l'environnement",
-          "Solution after you solve", "Solution après résolution", "Absent de la base locale"]
+          "Solution after you solve", "Solution après résolution", "Absent de la base locale",
+          # Batch 10
+          "This conversation", "Cette conversation"]
 
 
 def sh(*a):
@@ -53,6 +55,10 @@ def bubbles(ns):
         if not any(d.startswith(l) for l in LABELS) or d in LABELS and c["b"][3] - c["b"][1] < 80:
             continue  # not a bubble, or the label chip inside one
         x0, y0, x1, y1 = c["b"]
+        # The label chip carries the bubble's name too: skip a node inside a larger one of the same name.
+        if any(o is not c and unescape(o["desc"]) == d and o["b"] and o["b"][0] <= x0 and o["b"][1] <= y0 and o["b"][2] >= x1 and o["b"][3] >= y1
+               and (o["b"][2] - o["b"][0]) * (o["b"][3] - o["b"][1]) > (x1 - x0) * (y1 - y0) for o in ns):
+            continue
         inner = [unescape(n["text"] or n["desc"]) for n in ns if n is not c and n["b"] and x0 <= n["b"][0] and n["b"][2] <= x1
                  and y0 <= n["b"][1] and n["b"][3] <= y1 and (n["text"] or n["desc"])]
         out.append(d + "\n" + "\n".join(i for i in inner if not any(i == l for l in LABELS) and i not in d))

@@ -57,6 +57,10 @@ impl Index {
 
     /// The `k` best documents for a question, best first.
     /// How many documents contain `term` (as normalised by the index), and how many documents there are.
+    pub fn docs(&self) -> &[Doc] {
+        &self.docs
+    }
+
     pub fn doc_freq(&self, term: &str) -> (f32, f32) {
         let t = terms(term).into_iter().next().unwrap_or_default();
         (self.df.get(&t).copied().unwrap_or(0.0), self.docs.len() as f32)

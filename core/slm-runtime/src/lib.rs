@@ -8,6 +8,7 @@
 pub mod coach;
 pub mod grounding;
 pub mod tutor;
+pub mod thesaurus;
 pub mod trainer;
 pub mod retrieve;
 

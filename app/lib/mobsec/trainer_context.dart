@@ -22,6 +22,7 @@ class TrainerContext {
     String arch = '',
     String lastQuestion = '',
     List<String> lastRefs = const [],
+    String memory = '',
     Lab? Function(String id)? labById,
   }) {
     final byId = labById ?? LabManager.instance.byId;
@@ -63,6 +64,11 @@ class TrainerContext {
       ];
       return lang == 'fr' ? '${e.key} : ${parts.join(', ')} sur ${labs.length} lab${labs.length > 1 ? 's' : ''}' : '${e.key}: ${parts.join(', ')} over ${labs.length} lab${labs.length > 1 ? 's' : ''}';
     }).join('|'));
+    // Trend: independent solves among the 5 most recent solved labs, and among the 5 before.
+    final bySolve = [...solved]..sort((a, b) => p.solvedAt[a]!.compareTo(p.solvedAt[b]!));
+    bool independent(String id) => (p.hints[id] ?? 0) == 0 && (p.wrong[id] ?? 0) < 3;
+    final recent = bySolve.reversed.take(5).toList(), earlier = bySolve.reversed.skip(5).take(5).toList();
+    put('progress_trend', '${recent.where(independent).length}/${recent.length};${earlier.where(independent).length}/${earlier.length}');
     put('progress_demonstrated', p.skill.entries.where((e) => !e.value.uncertain && e.value.pKnown >= 0.85).map((e) => e.key).join('|'));
 
     // The open lab.
@@ -89,11 +95,12 @@ class TrainerContext {
     put('arch', arch);
     put('last_question', lastQuestion);
     put('last_refs', lastRefs.join('|'));
+    put('memory', memory);
     return out.join('\n');
   }
 
   /// The live context: the lab running or last opened, installed tools, the processor.
-  static Future<String> current({required String lang, String lastQuestion = '', List<String> lastRefs = const []}) async {
+  static Future<String> current({required String lang, String lastQuestion = '', List<String> lastRefs = const [], String memory = ''}) async {
     final lm = LabManager.instance;
     final id = lm.running ?? lm.viewing;
     final lab = id == null ? null : lm.byId(id);
@@ -108,6 +115,6 @@ class TrainerContext {
         if (a.isNotEmpty) _arch = a;
       } catch (_) {}
     }
-    return build(p: Progress.instance, lang: lang, lab: lab, installed: installed, arch: _arch ?? '', lastQuestion: lastQuestion, lastRefs: lastRefs);
+    return build(p: Progress.instance, lang: lang, lab: lab, installed: installed, arch: _arch ?? '', lastQuestion: lastQuestion, lastRefs: lastRefs, memory: memory);
   }
 }

@@ -62,6 +62,8 @@ CoachView present({required String source, required String text, String? docId, 
       return CoachView('uncertain', t('Can\'t verify', 'Impossible à vérifier'), notice, text, null);
     case 'progress':
       return CoachView('progress', t('Your recorded progress', 'Ta progression enregistrée'), notice, text, null);
+    case 'memory':
+      return CoachView('memory', t('This conversation · kept on this device', 'Cette conversation · gardée sur cet appareil'), notice, text, null);
     case 'checker':
       return CoachView('checker', t('The checker decides', 'Le vérificateur décide'), notice, text, null);
     case 'integrity':
@@ -74,6 +76,10 @@ CoachView present({required String source, required String text, String? docId, 
         'partial' => t('partly supported', 'en partie appuyé'),
         'correct_with_limits' => t('holds, with limits', 'tient, avec des limites'),
         'possible_mistake' => t('possible common mistake', 'erreur fréquente possible'),
+        'contradictory' => t('evidence contradicts the claim', 'la preuve contredit l\'affirmation'),
+        'missing_evidence' => t('no evidence given', 'aucune preuve donnée'),
+        'ambiguous' => t('claim unclear', 'affirmation peu claire'),
+        'unguided_neutral' => t('no verdict in an unguided case', 'pas de verdict dans un cas non guidé'),
         _ => t('cannot judge', 'impossible à juger'),
       };
       return CoachView('reasoning', t('Reasoning check · $v', 'Vérification du raisonnement · $v'), notice, text, null);

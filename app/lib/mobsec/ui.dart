@@ -914,7 +914,7 @@ class _CoachTabState extends State<CoachTab> {
       'guard' => Ide.warning,
       'none' => Ide.textMuted,
       'lesson' || 'reference' => Ide.info,
-      'progress' => Ms.green,
+      'progress' || 'memory' => Ms.green,
       'reasoning' => Ide.accent,
       'uncertain' => Ide.textMuted,
       _ => Ide.warning,

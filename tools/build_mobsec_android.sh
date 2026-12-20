@@ -8,6 +8,8 @@ NDK="${ANDROID_NDK_HOME:-$(ls -d "$HOME"/Android/ndk/* | sort -V | tail -1)}"
 BIN="$NDK/toolchains/llvm/prebuilt/linux-x86_64/bin"
 API=24
 export PATH="$HOME/.cargo/bin:$PATH"
+# Keep machine paths (home directory, toolchain location) out of the shipped library.
+export RUSTFLAGS="${RUSTFLAGS:-} --remap-path-prefix=$HOME=~"
 cd "$ROOT/core"
 for pair in "aarch64-linux-android:arm64-v8a" "x86_64-linux-android:x86_64"; do
   target="${pair%%:*}"; abi="${pair##*:}"

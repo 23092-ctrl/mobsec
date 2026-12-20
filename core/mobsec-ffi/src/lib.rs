@@ -175,7 +175,10 @@ pub unsafe extern "C" fn ms_init(model_path: *const c_char, kb_dir: *const c_cha
         }
         let mut knowledge = Knowledge::new();
         for lang in ["en", "fr"] {
-            knowledge.add_kb(lang, &std::fs::read_to_string(format!("{dir}/kb_{lang}.tsv")).map_err(|e| e.to_string())?);
+            // The reference documents and the trainer's small authored reference (trainer_ref_<lang>.tsv).
+            let kb = std::fs::read_to_string(format!("{dir}/kb_{lang}.tsv")).map_err(|e| e.to_string())?;
+            let extra = std::fs::read_to_string(format!("{dir}/trainer_ref_{lang}.tsv")).unwrap_or_default();
+            knowledge.add_kb(lang, &format!("{kb}\n{extra}"));
         }
         knowledge.add_tools(&std::fs::read_to_string(format!("{dir}/tools.tsv")).unwrap_or_default());
         let state = State::new(&model);

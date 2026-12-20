@@ -63,3 +63,38 @@ reference-first explanations from the 119 lessons (indexed at start-up from the 
 `lesson_index.dart`) and the reference documents. The model only rewords a reference document,
 and its text is shown, apart and labelled, only if it stays within the excerpt. The
 `<ctx>/<doc>/<call>` protocol above is what that rewording uses.
+
+## Since Batch 10: retrieval, memory, reasoning
+
+- **Retrieval** (`thesaurus.rs`, `trainer.rs::evidence_min`): a curated EN/FR thesaurus (92
+  concepts: words, abbreviations, multi-word expressions, accents and French elisions tolerated)
+  adds `cx_<concept>` tokens to questions and sources. Each lesson section is searched in its
+  lesson's context (id words, concepts of title and explanation). Order: share of the weighted
+  question covered (in quarters), then a title naming the subject, then the section's own text,
+  then the kind of section. Answers are graded: `verified` (≥ 75 %), `related` (60–75 %, with a
+  notice), `ambiguous` (a clarifying question when a one-subject question fits lessons of several
+  fields; never inside a lab), `not_covered` (weak match and the question names something no source
+  mentions), none. `trainer_ref_<lang>.tsv` holds three short authored references (what a hash
+  comparison proves; sha256sum input and output; md5sum, sha1sum, sha256sum), loaded with the
+  reference documents, not by the model.
+- **Memory** (`trainer_memory.dart`): three things kept apart. The *conversation* (at most 8
+  turns, 7 days, on this device: redacted topic of at most 160 characters, kind, source ids,
+  reasoning verdict; never pastes, files, flags, keys or passwords; never integrity, checker, hint,
+  progress or memory turns); the *recorded progress* (`progress.json`, unchanged, read fresh every
+  question); *derived observations* (trend, weak areas: computed per question, never stored).
+  Context key `memory`: turns separated by U+001E, fields by U+001F (age in minutes, lab, kind,
+  detail, topic, refs). The core reads remembered text only as data (quoted, or a search topic).
+  New answers: `memory/view`, `memory/forget` (the app clears the conversation, not the record),
+  `memory/relate` (what both sources say, from the thesaurus, or "same source"), `memory/mistake`
+  (the last flawed reasoning verdict, never one from the unsolved unguided case you are in),
+  `progress/trend` (from `progress_trend`, recent 5 solves versus the 5 before; at least 3 each),
+  `progress/prereq` (the lesson's own links and the reading record), `lesson|reference/again`.
+- **Credentials** (`strip_secrets`): cloud key ids, GitHub tokens, private keys, long random strings
+  and `password: value` values are removed from the question before anything else; flags stay so
+  the checker rule still sees them.
+- **Reasoning**: verdicts only from the misconception bank and lessons' common mistakes; structure
+  added around them (contradiction between claim and evidence, overreach words, assumption, related
+  lesson on a strong match only). Without a rule: `contradictory`, `ambiguous`, `missing_evidence`
+  or `cannot_judge` (insufficient material: abstain). The unguided-case neutrality check comes first.
+- **Model**: no rewording at run time (`MODEL_EXPLANATIONS = false`): 0 of 46 candidates in Batch 9
+  and 0 of 82 controlled-task outputs in Batch 10 passed the grounding filter.

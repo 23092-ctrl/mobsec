@@ -1,0 +1,84 @@
+id,dir,title,level,mode,skills,tools,service,objective,solution,flag_matches_hash,result,seconds,stderr_tail
+ti-01,/root/labs/ti-01,"Three feeds, one block list",3,semi-guided,soc malware,jq,no,"Normalise indicators from several sources and keep only those a written policy supports: reliable, recent, corroborated and not allowlisted.","python3 -c ""
+import csv,json,datetime
+today=datetime.date(2026,12,16);allow={l.split()[0] for l in open('allowlist.txt') if l.strip()}
+def norm(v):
+  v=v.strip().lower().replace('[.]','.').replace('hxxp','http').rstrip('.')
+  if '://' in v: v=v.split('://')[1].split('/')[0]
+  return v
+rep={}
+def add(v,src,score,seen,sink=False):
+  v=norm(v); rep.setdefault(v,[]).append((src,score,seen,sink))
+for r in csv.DictReader(open('feeds/partner_cert.csv')): add(r['value'],'A',int(r['confidence']),r['last_seen'])
+for r in json.load(open('feeds/vendor.json')): add(r['indicator'],'B',r['score'],r['seen'],'sinkhole' in r.get('note',''))
+for l in open('feeds/community_paste.txt'):
+  if l.strip() and not l.startswith('#'): add(l,'E',0,None)
+keep=[]
+for v,rs in rep.items():
+  if v in allow or any(s for *_,s in rs): continue
+  seen=[datetime.date.fromisoformat(x[2]) for x in rs if x[2]]
+  if seen and (today-max(seen)).days>30: continue
+  if any(x[0] in 'AB' and x[1]>=70 for x in rs) or len({x[0] for x in rs})>=2: keep.append(v)
+open('actionable.txt','w').write(chr(10).join(keep)+chr(10))""; python3 list_code.py actionable.txt | grep -o 'MOBSEC{[^}]*}' ",yes,PASS,0.5,
+bx-02,/root/labs/bx-02,Draw the frame,5,semi-guided,programming reversing,strings,no,"Reconstruct a function's stack frame from its disassembly: arguments, locals, saved frame pointer and return address.","python3 -c ""
+import re
+t=open('listing_format_badge.txt').read()
+nb=int(re.search(r'lea\s+rax,\[rbp-0x([0-9a-f]+)\]\s*\n.*\n.*\n.*\n.*strncpy',t).group(1),16)
+slots={int(o,16):w for w,o in re.findall(r'mov\s+(QWORD|DWORD) PTR \[rbp-0x([0-9a-f]+)\],',t)}
+o=max(x for x in slots if x<nb)
+print('MOBSEC{%s_%d}'%('count' if slots[o]=='DWORD' else 'id',nb+8))""",yes,PASS,0.3,
+rt-02,/root/labs/rt-02,What can they see from outside?,5,semi-guided,soc networking,,no,"Map an organisation's external surface from passive sources, apply the engagement scope strictly, and find the exposure that matters.","python3 -c ""
+import ipaddress
+net=ipaddress.ip_network('198.51.100.0/26'); excl=('pay.northwind.example.invalid',); 
+names={}
+for f in ('dns.txt','resolved.txt'):
+  for l in open(f):
+    if l.startswith('#') or not l.strip(): continue
+    n,_,ip=l.split()[:3]; names[n]=ip
+svc=[l.split(None,2) for l in open('services.txt') if l[0].isdigit()]
+for n,ip in names.items():
+  if not n.endswith('.northwind.example.invalid') or n in excl or ipaddress.ip_address(ip) not in net: continue
+  for a,p,b in svc:
+    if a==ip and 'administrat' in b.lower(): print('MOBSEC{%s_%s}'%(n,p))""",yes,PASS,0.3,
+vr-02,/root/labs/vr-02,Where does each field end?,5,semi-guided,programming reversing,python3,no,"Compare each length check with the space its field really has, and reproduce the mismatch with a bounded test input.","python3 -c ""
+import subprocess
+base=subprocess.run(['python3','badge_record.py','samples/ok.bin'],capture_output=True,text=True).stdout.split('owner:')[1]
+for n in range(1,65):
+  open('/tmp/t.bin','wb').write(bytes([1,1])+b'x'+bytes([n])+b'A'*n)
+  r=subprocess.run(['python3','badge_record.py','/tmp/t.bin'],capture_output=True,text=True)
+  if r.returncode==0 and r.stdout.split('owner:')[1]!=base: print('MOBSEC{note_%d}'%n);break""",yes,PASS,2.4,
+bx-03,/root/labs/bx-03,The check that looks right,6,semi-guided,programming reversing,python3,no,"Find how a signed length and an off-by-one defeat a bounds check, and what each does to adjacent data and program behaviour.","python3 -c ""
+import subprocess
+run=lambda v: subprocess.run(['python3','record_model.py','%02x%02x'%(v&255,v>>8)],capture_output=True,text=True).stdout
+f=next(v for v in range(0x7ff0,0x8100) if 'FAULT' in run(v))
+l=next(v for v in range(64,-1,-1) if 'REQUIRE_PIN lost' in run(v))
+print('MOBSEC{%04x_%d}'%(f,l))""",yes,PASS,1.5,
+rt-03,/root/labs/rt-03,The way to the finance database,6,semi-guided,soc privesc,python3,no,"Build attack paths from relationships, remove those that deployed controls break, and choose the shortest usable one.","python3 -c ""
+import csv,collections
+E=[r for r in csv.DictReader(open('relationships.csv')) if r['relation']!='same_local_admin_password' and not (r['relation']=='session' and r['from']=='WS-12')]
+g=collections.defaultdict(list)
+for r in E: g[r['from']].append(r['to'])
+q=collections.deque([['WS-07']]);seen={'WS-07'}
+while q:
+  p=q.popleft()
+  if p[-1]=='DB-FIN': print('MOBSEC{'+'-'.join(x for x in p if x.isupper() or '-' in x and x[:2] in ('WS','DB'))+'}');break
+  for n in g[p[-1]]:
+    if n not in seen: seen.add(n);q.append(p+[n])""",yes,PASS,0.3,
+vr-03,/root/labs/vr-03,The input the fuzzer lost,6,semi-guided,programming reversing,,no,"Map a sanitizer report to the code path, derive the input condition that triggers it, and identify the reproducing input.","for f in corpus/*; do v=$(cut -d= -f2 $f | tr -d '\n'); [ $(( ${#v} % 2 )) -eq 1 ] && echo ""MOBSEC{$(basename $f)}""; done",yes,PASS,0.3,
+bx-04,/root/cases/case-117c,"Four builds, one bug",7,unguided,programming reversing,strings,no,"Read the mitigations of several builds from the binaries themselves, match them with crash and address evidence, and judge which combination leaves the bug most usable.","for b in builds/*; do f=$b/greet; t=$(readelf -h $f | awk '/Type:/{print $2}'); c=$(readelf -sW $f | grep -c __stack_chk_fail); if [ ""$t"" = EXEC ] && [ ""$c"" = 0 ]; then a=$(readelf -sW $f | awk '$8==""main""{print $2}' | sed 's/^0*//'); echo ""MOBSEC{$(basename $b)_$a}""; fi; done",yes,PASS,0.4,
+bx-05,/root/cases/case-ed3e,Readers that crash,7,unguided,programming reversing,strings,no,"Investigate field crashes in a hardened build: root cause, what the overflow reaches, which protections apply, and a remediation plan supported by evidence.","printf 'M01\nM02\nM03\nM04\n' >> remediation_plan.txt; c=$(python3 remediation_check.py | grep -o 'code: [0-9a-f]*' | cut -d' ' -f2); echo ""MOBSEC{bx05_$c}""",yes,PASS,0.4,
+rt-04,/root/cases/case-3138,What did they miss?,7,unguided,soc detection,,no,"Compare an operator log with alerts, raw records, coverage and change records to separate visibility gaps, detection gaps and misattributed activity.","python3 -c ""
+import csv,json
+A=[json.loads(l) for l in open('alerts.jsonl')];Tm=[json.loads(l) for l in open('telemetry.jsonl')]
+C=list(csv.DictReader(open('changes.csv')))
+gap=[s['step'] for s in csv.DictReader(open('operator_log.csv')) if any(t['host']==s['host'] and t['time']==s['time'] for t in Tm) and not any(a['host']==s['host'] for a in A)]
+wrong=[a['id'] for a in A if a.get('tagged')=='exercise' and any(c['host']==a['host'] and c['window'] if 'window' in c else c['host']==a['host'] for c in C)]
+print('MOBSEC{%s_%s}'%(gap[0],wrong[0]))""",yes,PASS,0.3,
+rt-05,/root/cases/case-d142,Writing it up for Northwind,7,unguided,soc networking detection,,no,"Validate an engagement against its rules, document the path with evidence, keep only supported findings, rate them and choose remediation that breaks the path.","printf 'R01\nR02\nR03\nR04\nR05\n' >> remediation_plan.txt; c=$(python3 remediation_check.py | grep -o 'code: [0-9a-f]*' | cut -d' ' -f2); echo ""MOBSEC{rt05_$c}""",yes,PASS,0.4,
+vr-04,/root/cases/case-4bd6,"Closed, they said",7,unguided,programming reversing,python3,no,"Compare a fix with the root cause across components, find the conditions under which the defect is still reachable, and reproduce it safely.","echo '{""count"": 64, ""size"": 1024}' > /tmp/req.json; c=$(python3 run.py /tmp/req.json | grep -o 'code: [0-9a-f]*' | cut -d' ' -f2); echo ""MOBSEC{vr4_$c}""",yes,PASS,0.4,
+vr-05,/root/cases/case-b9f6,Report B,7,unguided,programming reversing,python3,no,"Analyse two crash reports against a patched library, explain each root cause and the patch's limits, fix and verify, and write an advisory.","python3 - <<'EOF'
+s=open('tlv_model.py').read()
+s=s.replace(""    n = buf[3]\n"",""    n = buf[3]\n    if 4 + n > length:\n        return -1\n"",1)
+open('tlv_model.py','w').write(s)
+EOF
+c=$(python3 verify.py | grep -o 'code: [0-9a-f]*' | cut -d' ' -f2); echo ""MOBSEC{vr5_$c}""",yes,PASS,0.4,

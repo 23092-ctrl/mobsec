@@ -136,6 +136,17 @@ flowchart LR
   soc_monitoring --> soc_triage
   soc_investigation --> siem_capstone
   detection_engineering --> siem_capstone
+  redteam_foundations --> rt_recon
+  rt_recon --> rt_paths
+  rt_paths --> rt_capstone
+  vulnresearch_foundations --> vr_boundaries
+  vr_boundaries --> vr_analysis
+  vr_analysis --> vr_capstone
+  memsafety_foundations --> bx_frames
+  bx_frames --> bx_mitigations
+  bx_mitigations --> bx_capstone
+  crypto_hashes --> ti_feeds
+  logs_analysis --> ti_feeds
 ```
 
 ## Layers
@@ -143,7 +154,7 @@ flowchart LR
 - **Foundations**: The concepts and practical skills every specialization builds on. Units: security-principles, linux-basics, linux-permissions, linux-processes, net-basics, crypto-encoding, crypto-hashes, logs-analysis, web-http, net-programming.
 - **Mixed foundation practice**: Problems that combine foundations, without saying which ones apply. Units: foundation-mixed, investigations.
 - **Specializations**: 23 professional fields, each from a beginner entry to a professional stage. Units: the 23 specializations below.
-- **Professional simulations**: Long scenarios assessed through deliverables. Units: soc-capstone, ir-capstone, cr-capstone, siem-capstone.
+- **Professional simulations**: Long scenarios assessed through deliverables. Units: soc-capstone, ir-capstone, cr-capstone, siem-capstone, rt-capstone, vr-capstone, bx-capstone.
 
 ## Specializations at a glance
 
@@ -156,9 +167,9 @@ flowchart LR
 | Active Directory security assessment | offensive | security-principles, linux-permissions | 1L 1P | 1L 1P | 1L 1P | 1L 1P | 1L 1P | implemented |
 | Cloud penetration testing (AWS, Azure, GCP concepts) | offensive | security-principles, web-http | 1L 1P | 1L 1P | 1L 1P | 1L 1P | 1L 1P | implemented |
 | Container and Kubernetes security assessment | offensive | linux-permissions, linux-processes | 2L 1P | 1L 2P | 1L 1P | 1L 2P | 1L 1P | implemented |
-| Red team operations and adversary simulation | offensive | security-principles, soc-monitoring | 2L 1P | planned | planned | planned | planned | partial |
-| Vulnerability research and analysis | offensive | net-programming | 1L 1P | planned | planned | planned | planned | partial |
-| Binary exploitation fundamentals | offensive | vulnresearch-foundations | 1L 1P | planned | planned | planned | planned | partial |
+| Red team operations and adversary simulation | offensive | security-principles, soc-monitoring | 2L 1P | 1L 1P | 1L 1P | 1L 1P | 1L 1P | implemented |
+| Vulnerability research and analysis | offensive | net-programming | 1L 1P | 1L 1P | 1L 1P | 1L 1P | 1L 1P | implemented |
+| Binary exploitation fundamentals | offensive | vulnresearch-foundations | 1L 1P | 1L 1P | 1L 1P | 1L 1P | 1L 1P | implemented |
 | SOC analyst training | defensive | logs-analysis | 1L 2P | 1L 1P | 1L 3P | 1L 1P | 1L 1P | implemented |
 | SIEM operations and log analysis | defensive | logs-analysis | 1L 2P | 1L 1P | 1L 2P | 1L 1P | 1L 1P | implemented |
 | Threat hunting | defensive | soc-monitoring | 1L 1P | 1L 1P | 1L 1P | 1L 1P | 1L 1P | implemented |
@@ -170,7 +181,7 @@ flowchart LR
 | Incident response and recovery | defensive | soc-monitoring | 1L 1P | 1L 1P | 1L 1P | 1L 3P | 2L 2P | implemented |
 | Cloud security and defense | defensive | cloud-foundations, soc-monitoring | 1L 1P | 1L 1P | 1L 1P | 1L 1P | 1L 1P | implemented |
 | Container runtime security | defensive | containers, soc-monitoring | 2L 1P | 1L 1P | 1L 2P | 1L 1P | 1L 1P | implemented |
-| Threat intelligence and IOC analysis | defensive | crypto-hashes, logs-analysis | 2L 1P | planned | 0L 1P | 0L 1P | 0L 1P | partial |
+| Threat intelligence and IOC analysis | defensive | crypto-hashes, logs-analysis | 2L 1P | 1L 1P | 1L 1P | 1L 1P | 1L 1P | implemented |
 | Security monitoring and alert triage | defensive | logs-analysis | 1L 1P | 1L 1P | 1L 1P | 1L 1P | 1L 1P | implemented |
 
 L = lessons, P = practical labs (any format). Details: `MOBSEC_SPECIALIZATION_LEARNING_PATHS.md`; environments and offline feasibility: `MOBSEC_PRO_CURRICULUM_MAP.md`.

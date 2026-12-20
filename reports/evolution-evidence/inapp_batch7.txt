@@ -1,0 +1,14 @@
+PASS  ti-01           0.5s  
+PASS  bx-02           0.3s  
+PASS  rt-02           0.3s  
+PASS  vr-02           2.4s  
+PASS  bx-03           1.5s  
+PASS  rt-03           0.3s  
+PASS  vr-03           0.3s  
+PASS  bx-04           0.4s  
+PASS  bx-05           0.4s  
+PASS  rt-04           0.3s  
+PASS  rt-05           0.4s  
+PASS  vr-04           0.4s  
+PASS  vr-05           0.4s  
+13/13 labs solved inside the app's Linux

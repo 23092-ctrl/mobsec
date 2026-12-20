@@ -17,9 +17,9 @@ Simulations and synthetic data teach the reasoning and the tools; they are **not
 | Active Directory security assessment | offensive | implemented | `static`, `synthetic`, `isolated` | analysis of exports yes; live practice needs an isolated Windows lab |
 | Cloud penetration testing (AWS, Azure, GCP concepts) | offensive | implemented | `synthetic`, `static`, `external` | simulations yes; real accounts only as an optional authorised external lab |
 | Container and Kubernetes security assessment | offensive | implemented | `static`, `alpine`, `isolated` | static review yes; a live cluster needs an isolated environment |
-| Red team operations and adversary simulation | offensive | partial | `static`, `isolated` | planning and tabletop yes; execution only in an isolated lab |
-| Vulnerability research and analysis | offensive | partial | `static`, `alpine` | yes for small programs |
-| Binary exploitation fundamentals | offensive | partial | `isolated` | limited: needs a native toolchain and debugger in an isolated environment |
+| Red team operations and adversary simulation | offensive | implemented | `static`, `isolated` | planning and tabletop yes; execution only in an isolated lab |
+| Vulnerability research and analysis | offensive | implemented | `static`, `alpine` | yes for small programs |
+| Binary exploitation fundamentals | offensive | implemented | `isolated` | limited: needs a native toolchain and debugger in an isolated environment |
 | SOC analyst training | defensive | implemented | `alpine`, `synthetic` | yes |
 | SIEM operations and log analysis | defensive | implemented | `alpine`, `synthetic` | yes; not a production SIEM |
 | Threat hunting | defensive | implemented | `alpine`, `synthetic` | yes |
@@ -31,10 +31,10 @@ Simulations and synthetic data teach the reasoning and the tools; they are **not
 | Incident response and recovery | defensive | implemented | `alpine`, `synthetic` | yes |
 | Cloud security and defense | defensive | implemented | `synthetic`, `alpine` | yes as simulation |
 | Container runtime security | defensive | implemented | `synthetic`, `alpine` | yes as simulation |
-| Threat intelligence and IOC analysis | defensive | partial | `alpine`, `synthetic` | yes |
+| Threat intelligence and IOC analysis | defensive | implemented | `alpine`, `synthetic` | yes |
 | Security monitoring and alert triage | defensive | implemented | `alpine`, `synthetic` | yes |
 
-Implemented 19, partial 4, planned 0 (of 23).
+Implemented 23, partial 0, planned 0 (of 23).
 
 ## Purple team and integrated scenarios
 
@@ -166,7 +166,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Artifacts and tools:** image tarballs; manifests
 - **Environment:** static artifacts, app's Alpine Linux, isolated lab needed. Offline: static review yes; a live cluster needs an isolated environment.
 
-### Red team operations and adversary simulation (partial)
+### Red team operations and adversary simulation (implemented)
 
 - **Competencies:** plan an engagement with rules of engagement; map activity to ATT&CK; report for defenders
 - **Prerequisites:** several offensive and defensive tracks
@@ -181,7 +181,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Environment:** static artifacts, isolated lab needed. Offline: planning and tabletop yes; execution only in an isolated lab.
 - **Note:** Distinct from SOC work: a red team plays the adversary in authorised exercises.
 
-### Vulnerability research and analysis (partial)
+### Vulnerability research and analysis (implemented)
 
 - **Competencies:** read advisories and patches; reason about root causes; assess severity and exploitability
 - **Prerequisites:** programming; reversing basics
@@ -195,7 +195,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Artifacts and tools:** small source programs and diffs
 - **Environment:** static artifacts, app's Alpine Linux. Offline: yes for small programs.
 
-### Binary exploitation fundamentals (partial)
+### Binary exploitation fundamentals (implemented)
 
 - **Competencies:** memory layout and calling conventions; classic memory-safety bug classes; mitigations (ASLR, NX, canaries)
 - **Prerequisites:** C basics; reversing basics
@@ -370,7 +370,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Artifacts and tools:** synthetic runtime telemetry
 - **Environment:** synthetic simulation, app's Alpine Linux. Offline: yes as simulation.
 
-### Threat intelligence and IOC analysis (partial)
+### Threat intelligence and IOC analysis (implemented)
 
 - **Competencies:** IOC extraction and matching; enrichment; intelligence reporting
 - **Prerequisites:** hashes; log analysis

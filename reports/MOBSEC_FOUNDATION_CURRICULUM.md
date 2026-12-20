@@ -122,6 +122,7 @@ Solve problems that need several foundations at once, without being told which.
 Connect findings from several disciplines in one realistic case, with no category given.
 
 - Lesson `l5-forensic-timeline` Building and defending a forensic timeline
+- Lesson `l5-ti-reporting` Producing intelligence: facts, judgements and actionable reports
 - `mix-02` The gateway session (mixed, unguided, L6)
 - `mix-01` Saturday night at the shop (mixed, unguided, L7)
 

@@ -28,7 +28,7 @@ void main() {
   String visible(String s) => s.toLowerCase().split(RegExp(r'\s+')).where((w) => !w.contains('.') && !w.contains('/')).join(' ');
 
   test('every unguided lab is a case: unique neutral code, scenario title and brief (EN/FR), 5 questions, a debrief', () {
-    expect(cases.length, 43);
+    expect(cases.length, 49);
     final codes = cases.map((l) => l.code).toSet();
     expect(codes.length, cases.length);
     for (final l in cases) {

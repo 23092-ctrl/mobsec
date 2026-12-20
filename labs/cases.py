@@ -621,6 +621,78 @@ CASES = {
         concepts=t(['source health', 'time normalisation', 'rule validation', 'cross-source correlation', 'shift reporting'], ['santé des sources', 'normalisation des heures', 'validation de règle', 'corrélation entre sources', 'rapport de poste']),
         techniques=t(['Data-health checks before searching', 'Offset measured from a shared event'], ['Contrôles de santé avant toute recherche', 'Décalage mesuré sur un événement commun']),
         alternatives=t("A SIEM's source-health dashboards and parsers with explicit time zones; Sigma rules tested in CI on labelled data.", "Les tableaux de santé des sources et des analyseurs avec fuseau explicite d'un SIEM ; des règles Sigma testées en CI sur des données étiquetées.")),
+    "rt-04": dict(
+        title=t('What did they miss?', "Qu'ont-ils manqué ?"),
+        brief=t("An authorised exercise is over. The client wants to know what their team missed and what they got wrong. You have the operator's log and everything the client recorded. Flag format in the README.", "Un exercice autorisé est terminé. Le client veut savoir ce que son équipe a manqué et ce qu'elle a mal compris. Tu as le journal de l'opérateur et tout ce que le client a enregistré. Format du drapeau dans le README."),
+        domains=['red-team', 'soc', 'detection'], hint0=None,
+        problem=t('One step left records but raised nothing, one step ran where nothing records, and one alert credited to the exercise was approved administration', "Une étape a laissé des traces sans rien déclencher, une autre a tourné là où rien n'enregistre, et une alerte attribuée à l'exercice était de l'administration approuvée"),
+        approach=t('For each step check whether anything was recorded and whether anything fired; check every exercise-tagged alert against changes', 'Pour chaque étape, vérifier si quelque chose a été enregistré et si quelque chose a sonné ; confronter chaque alerte étiquetée exercice aux changements'),
+        tool='grep',
+        why=t('Missing records, missing alerts and wrong attribution need different fixes', "Absence d'enregistrement, absence d'alerte et mauvaise attribution demandent des corrections différentes"),
+        steps=t(['Line up each step with records and alerts', 'Separate missing records from missing alerts', 'Check exercise-tagged alerts against approved changes'], ['Aligner chaque étape avec enregistrements et alertes', "Séparer l'absence d'enregistrement de l'absence d'alerte", 'Confronter les alertes étiquetées exercice aux changements approuvés']),
+        concepts=t(['detection gap', 'visibility gap', 'attribution', 'purple review'], ['trou de détection', 'trou de visibilité', 'attribution', 'revue purple']),
+        techniques=t(['Step-by-step exercise review'], ["Revue de l'exercice étape par étape"]),
+        alternatives=t('A purple-team platform that replays each technique and records which sensor and rule saw it.', "Une plateforme purple team qui rejoue chaque technique et note quel capteur et quelle règle l'ont vue.")),
+    "rt-05": dict(
+        title=t('Writing it up for Northwind', 'Le rapport pour Northwind'),
+        brief=t("An authorised engagement for a fictional client is over. Turn the operator's log and evidence into the report the client will act on. Follow the README.", "Une mission autorisée pour un client fictif est terminée. Transforme le journal de l'opérateur et les preuves en rapport sur lequel le client agira. Suis le README."),
+        domains=['red-team', 'soc', 'networking', 'detection'], hint0=None,
+        problem=t('The report must respect the agreed rules, keep only findings the evidence supports, and fix the weaknesses the path used', 'Le rapport doit respecter les règles convenues, ne garder que les constats appuyés et corriger les faiblesses du chemin'),
+        approach=t('Check every action against the rules, follow the path through the evidence, keep supported findings, then choose remediation that breaks the path', 'Confronter chaque action aux règles, suivre le chemin dans les preuves, garder les constats appuyés, puis choisir des remèdes qui cassent le chemin'),
+        tool='remediation_check.py',
+        why=t('A client acts on what the report proves; unsupported claims and useless fixes waste their effort', 'Un client agit sur ce que le rapport prouve ; affirmations non appuyées et remèdes inutiles gaspillent ses efforts'),
+        steps=t(['Read the rules, then the log', 'Rebuild the path with evidence and drop unsupported findings', 'Rate the findings and choose remediation'], ['Lire les règles, puis le journal', 'Reconstruire le chemin avec les preuves et retirer les constats non appuyés', 'Noter les constats et choisir les remèdes']),
+        concepts=t(['rules of engagement', 'attack path', 'evidence support', 'risk rating', 'remediation'], ["règles d'engagement", "chemin d'attaque", 'appui des preuves', 'notation du risque', 'remédiation']),
+        techniques=t(['Evidence-referenced engagement reporting'], ['Rapport de mission référencé par les preuves']),
+        alternatives=t("Report templates from the PTES or a firm's own methodology; a retest after remediation.", 'Des modèles de rapport PTES ou ceux du cabinet ; un retest après remédiation.')),
+    "vr-04": dict(
+        title=t('Closed, they said', 'Fermé, disaient-ils'),
+        brief=t("Two versions of a small service. The maintainers say the second one closes last month's crash report. Is that true? Follow the README.", "Deux versions d'un petit service. Les mainteneurs disent que la seconde règle le rapport de plantage du mois dernier. Est-ce vrai ? Suis le README."),
+        domains=['vuln-research', 'programming', 'reversing'], hint0=None,
+        problem=t('The fix blocks the reported input but not the cause: a total truncated to 16 bits', "La correction bloque l'entrée signalée mais pas la cause : un total tronqué à 16 bits"),
+        approach=t("Find the real cause of the crash, list which inputs still reach it through every component's limits, then reproduce on the fixed version", "Trouver la vraie cause du plantage, lister les entrées qui l'atteignent encore à travers les limites de chaque composant, puis reproduire sur la version corrigée"),
+        tool='run.py',
+        why=t('A fix is only complete if it removes the condition, not one example of it', "Une correction n'est complète que si elle supprime la condition, pas un exemple"),
+        steps=t(['Reproduce the original report', 'Compare what the fix checks with what caused the crash', 'Find an input within the limits that still reaches the cause'], ["Reproduire le rapport d'origine", 'Comparer ce que vérifie la correction et ce qui a causé le plantage', 'Trouver une entrée dans les limites qui atteint encore la cause']),
+        concepts=t(['incomplete fix', 'integer truncation', 'reachability', 'fix comparison'], ['correction incomplète', 'troncature entière', 'atteignabilité', 'comparaison de correctifs']),
+        techniques=t(['Root-cause-driven fix review'], ['Revue de correctif guidée par la cause racine']),
+        alternatives=t('Fuzzing the fixed version with boundary-aware inputs; static checks for arithmetic on narrow types.', "Fuzzer la version corrigée avec des entrées aux frontières ; contrôles statiques de l'arithmétique sur types étroits.")),
+    "vr-05": dict(
+        title=t('Report B', 'Le rapport B'),
+        brief=t('Maintainers of a small library shipped a second version after report A. Report B arrived since. Find out what is wrong, fix it, prove the fix, and write the notice users will read. Follow the README.', "Les mainteneurs d'une petite bibliothèque ont publié une seconde version après le rapport A. Le rapport B est arrivé depuis. Trouve ce qui ne va pas, corrige, prouve la correction et rédige l'avis que liront les utilisateurs. Suis le README."),
+        domains=['vuln-research', 'programming', 'reversing'], hint0=None,
+        problem=t('The patch fixed one function; a neighbouring function trusts a count from the input and reads past the buffer', "Le correctif a réparé une fonction ; une fonction voisine fait confiance à un compteur de l'entrée et lit au-delà du tampon"),
+        approach=t('Read each report against the version it concerns, find the unprotected path, fix the model and verify against crashes and regressions', 'Lire chaque rapport face à sa version, trouver le chemin non protégé, corriger le modèle et vérifier sur plantages et régressions'),
+        tool='verify.py',
+        why=t('A fix is proven when the crash inputs are rejected and normal inputs still work', 'Une correction est prouvée quand les entrées de plantage sont refusées et que les entrées normales marchent'),
+        steps=t(['Match each report to its version and function', 'Find the condition the second function never checks', 'Fix, verify, then write the notice'], ['Relier chaque rapport à sa version et sa fonction', 'Trouver la condition que la seconde fonction ne vérifie jamais', "Corriger, vérifier, puis rédiger l'avis"]),
+        concepts=t(['root cause analysis', 'patch review', 'reproduction', 'impact', 'fix verification'], ['analyse de cause racine', 'revue de correctif', 'reproduction', 'impact', 'vérification de correction']),
+        techniques=t(['Variant analysis after a patch', 'Regression-backed fix verification'], ['Analyse de variantes après un correctif', 'Vérification de correction par tests de régression']),
+        alternatives=t('Fuzzing each parser function separately with sanitizers in CI; a coordinated disclosure process with a CVE.', 'Fuzzer chaque fonction séparément avec sanitizers en CI ; une divulgation coordonnée avec un CVE.')),
+    "bx-04": dict(
+        title=t('Four builds, one bug', 'Quatre builds, un bogue'),
+        brief=t('One small program, built four different ways. An auditor asks which build leaves the known bug most usable to someone who learned one address in the program. Flag format in the README.', "Un petit programme, compilé de quatre façons. Un auditeur demande quel build laisse le bogue connu le plus utilisable par quelqu'un qui a appris une adresse du programme. Format du drapeau dans le README."),
+        domains=['binary-exploitation', 'programming', 'reversing'], hint0=None,
+        problem=t('Builds differ in stack protection, fixed addresses and executable memory; one has neither protection nor moving addresses', "Les builds diffèrent par la protection de pile, les adresses fixes et la mémoire exécutable ; l'un n'a ni protection ni adresses mobiles"),
+        approach=t('Read each protection from the files themselves, match crash and address records to builds, then judge the combination', 'Lire chaque protection dans les fichiers eux-mêmes, relier plantages et adresses aux builds, puis juger la combinaison'),
+        tool='readelf',
+        why=t('Each protection leaves a trace in the binary; behaviour records only confirm it', 'Chaque protection laisse une trace dans le binaire ; les comportements ne font que confirmer'),
+        steps=t(['Read the file type, symbols and program headers of each build', 'Match crash and address records to builds', 'Pick the build with no overwrite check and fixed addresses'], ['Lire type, symboles et en-têtes de programme de chaque build', 'Relier plantages et adresses aux builds', "Choisir le build sans contrôle d'écrasement et à adresses fixes"]),
+        concepts=t(['stack canary', 'non-executable memory', 'position independence and ASLR', 'code reuse'], ['canari de pile', 'mémoire non exécutable', 'indépendance de position et ASLR', 'réutilisation de code']),
+        techniques=t(['Mitigation audit from the binary'], ['Audit des protections depuis le binaire']),
+        alternatives=t('checksec or similar scripts automate these readelf checks in CI.', 'checksec ou des scripts semblables automatisent ces vérifications readelf en CI.')),
+    "bx-05": dict(
+        title=t('Readers that crash', 'Des lecteurs qui plantent'),
+        brief=t('Door badge readers crash in the field. The vendor says the build is hardened, so it is only a stability problem. Find out whether that is true and what should be done. Follow the README.', "Des lecteurs de badges plantent sur le terrain. L'éditeur dit que le build est durci, donc que c'est un simple problème de stabilité. Vérifie si c'est vrai et ce qu'il faut faire. Suis le README."),
+        domains=['binary-exploitation', 'programming', 'reversing'], hint0=None,
+        problem=t('An unbounded copy into a heap object overwrites the function pointer stored right after the buffer, which is then called', 'Une copie non bornée dans un objet du tas écrase le pointeur de fonction juste après le tampon, appelé ensuite'),
+        approach=t('Locate the copy and the memory it writes, list what lies after the buffer, check which protections cover that memory, then plan the fix', 'Localiser la copie et la mémoire écrite, lister ce qui suit le tampon, vérifier quelles protections couvrent cette mémoire, puis planifier la correction'),
+        tool='readelf',
+        why=t("Protections only matter for the memory they guard; the overwritten pointer is outside the stack protector's reach", "Les protections ne valent que pour la mémoire qu'elles gardent ; le pointeur écrasé échappe à la protection de pile"),
+        steps=t(['Find the copy and where the buffer lives', 'Find what follows the buffer and when it is used', 'Check each protection against that memory, then plan'], ['Trouver la copie et où vit le tampon', 'Trouver ce qui suit le tampon et quand il est utilisé', 'Confronter chaque protection à cette mémoire, puis planifier']),
+        concepts=t(['heap object overflow', 'function pointer corruption', 'mitigation limits', 'exploitability assessment'], ["débordement d'objet du tas", 'corruption de pointeur de fonction', 'limites des protections', "évaluation de l'exploitabilité"]),
+        techniques=t(['Memory-location-driven exploitability assessment'], ["Évaluation guidée par l'emplacement mémoire"]),
+        alternatives=t('Fuzzing the keypad parser; control-flow integrity in the build; a memory-safe rewrite of the parser.', "Fuzzer l'analyseur du clavier ; intégrité du flot de contrôle ; réécriture de l'analyseur en langage sûr.")),
 }
 
 QUESTIONS = {
@@ -663,9 +735,34 @@ def assess(lab_id, c):
     return out
 
 
+LOCK = os.path.join(os.path.dirname(os.path.abspath(__file__)), "case_assess_lock.json")
+
+
+def rights(c):
+    """The correct option of each reflection question, as assess() builds them."""
+    en, fr = c["steps"]["en"], c["steps"]["fr"]
+    return {"problem": c["problem"], "approach": c["approach"], "why": c["why"], "tool": t(c["tool"], c["tool"]),
+            "explain": t(" → ".join(en), " → ".join(fr))}
+
+
+def locked_assess(lab_id, c, lock, changed):
+    """Distractors are drawn from the other cases, so adding a case could reshuffle the wrong options of
+    existing ones. Each case's questions are generated once and kept in case_assess_lock.json; they are
+    regenerated only when the case's own correct answers change (reported), never because others were added."""
+    want = rights(c)
+    old = lock.get(lab_id)
+    if old is not None and all(q["key"] in want and {"en": q["options"]["en"][q["answer"]], "fr": q["options"]["fr"][q["answer"]]} == want[q["key"]] for q in old):
+        return old
+    lock[lab_id] = assess(lab_id, c)
+    changed.append(lab_id + (" (own answers changed)" if old is not None else " (new)"))
+    return lock[lab_id]
+
+
 def main():
     path = os.path.join(ASSETS, "labs.json")
     cat = json.load(open(path, encoding="utf-8"))
+    lock = json.load(open(LOCK, encoding="utf-8")) if os.path.exists(LOCK) else {}
+    changed = []
     unguided = {m["id"] for m in cat["labs"] if m["mode"] == "unguided"}
     missing, extra = unguided - set(CASES), set(CASES) - unguided
     assert not missing and not extra, (missing, extra)
@@ -686,12 +783,18 @@ def main():
         m["case"] = {"code": code(m["id"]), "title": c["title"], "brief": c["brief"], "domains": c["domains"], "base_hints": base}
         m["debrief"] = {"concepts": c["concepts"], "techniques": c["techniques"], "alternatives": c["alternatives"],
                         "steps": c["steps"]}
-        m["assess"] = assess(m["id"], c)
+        m["assess"] = locked_assess(m["id"], c, lock, changed)
     codes = [m["case"]["code"] for m in cat["labs"] if "case" in m]
     assert len(codes) == len(set(codes)), "case codes collide"
     with open(path, "w", encoding="utf-8") as fh:
         json.dump(cat, fh, ensure_ascii=False, indent=1)
     print(f"{len(codes)} unguided cases: {', '.join(sorted(codes))}")
+    for k in [k for k in lock if k not in CASES]:
+        del lock[k]
+    with open(LOCK, "w", encoding="utf-8") as fh:
+        json.dump(dict(sorted(lock.items())), fh, ensure_ascii=False, indent=1)
+        fh.write("\n")
+    print("reflection questions generated:", ", ".join(changed) if changed else "none (all from case_assess_lock.json)")
 
 
 if __name__ == "__main__":

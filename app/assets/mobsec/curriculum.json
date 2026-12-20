@@ -484,7 +484,8 @@
    ],
    "lessons": [
     "l4-malware-triage",
-    "l4-malware-formats"
+    "l4-malware-formats",
+    "l5-ti-campaigns"
    ],
    "labs": [
     "ma-01",
@@ -642,7 +643,8 @@
     "malware"
    ],
    "lessons": [
-    "l5-forensic-timeline"
+    "l5-forensic-timeline",
+    "l5-ti-reporting"
    ],
    "labs": [
     "mix-02",
@@ -666,7 +668,8 @@
     "logs-analysis"
    ],
    "lessons": [
-    "l3-soc"
+    "l3-soc",
+    "l4-ti-correlation"
    ],
    "labs": [
     "soc-02"
@@ -1865,6 +1868,243 @@
    "labs": [
     "sl-01"
    ]
+  },
+  {
+   "id": "rt-recon",
+   "domain": "red-team",
+   "stage": "intermediate",
+   "skill": "soc",
+   "title": {
+    "en": "Reconnaissance within scope",
+    "fr": "La reconnaissance dans le périmètre"
+   },
+   "objective": {
+    "en": "Map an external surface from passive sources and apply scope strictly.",
+    "fr": "Cartographier une surface externe depuis des sources passives et appliquer strictement le périmètre."
+   },
+   "prerequisites": [
+    "redteam-foundations"
+   ],
+   "lessons": [
+    "l4-rt-recon"
+   ],
+   "labs": [
+    "rt-02"
+   ]
+  },
+  {
+   "id": "rt-paths",
+   "domain": "red-team",
+   "stage": "advanced",
+   "skill": "soc",
+   "title": {
+    "en": "Attack paths and exercise review",
+    "fr": "Chemins d'attaque et revue d'exercice"
+   },
+   "objective": {
+    "en": "Chain relationships into usable paths and review an exercise for detection and visibility gaps.",
+    "fr": "Enchaîner des relations en chemins utilisables et revoir un exercice pour ses trous de détection et de visibilité."
+   },
+   "prerequisites": [
+    "rt-recon"
+   ],
+   "lessons": [
+    "l5-rt-attack-paths",
+    "l5-rt-detection-gaps"
+   ],
+   "labs": [
+    "rt-03",
+    "rt-04"
+   ]
+  },
+  {
+   "id": "rt-capstone",
+   "domain": "red-team",
+   "stage": "expert",
+   "skill": "soc",
+   "title": {
+    "en": "Professional simulation: engagement report",
+    "fr": "Simulation professionnelle : rapport de mission"
+   },
+   "objective": {
+    "en": "Validate an engagement against its rules and report a supported path, findings and remediation.",
+    "fr": "Valider une mission face à ses règles et rapporter chemin, constats et remèdes appuyés."
+   },
+   "prerequisites": [
+    "rt-paths"
+   ],
+   "lessons": [
+    "l5-rt-engagement-report"
+   ],
+   "labs": [
+    "rt-05"
+   ]
+  },
+  {
+   "id": "vr-boundaries",
+   "domain": "vuln-research",
+   "stage": "intermediate",
+   "skill": "programming",
+   "title": {
+    "en": "Boundaries and flawed assumptions",
+    "fr": "Frontières et hypothèses fausses"
+   },
+   "objective": {
+    "en": "Compare checks with real capacities and reproduce with bounded inputs.",
+    "fr": "Comparer contrôles et capacités réelles et reproduire avec des entrées bornées."
+   },
+   "prerequisites": [
+    "vulnresearch-foundations"
+   ],
+   "lessons": [
+    "l4-vr-boundaries"
+   ],
+   "labs": [
+    "vr-02"
+   ]
+  },
+  {
+   "id": "vr-analysis",
+   "domain": "vuln-research",
+   "stage": "advanced",
+   "skill": "programming",
+   "title": {
+    "en": "Root causes and fix review",
+    "fr": "Causes racines et revue de correctifs"
+   },
+   "objective": {
+    "en": "Turn crash reports into root causes and judge whether fixes remove the condition.",
+    "fr": "Transformer des rapports de plantage en causes racines et juger si les corrections suppriment la condition."
+   },
+   "prerequisites": [
+    "vr-boundaries"
+   ],
+   "lessons": [
+    "l5-vr-root-cause",
+    "l5-vr-fix-review"
+   ],
+   "labs": [
+    "vr-03",
+    "vr-04"
+   ]
+  },
+  {
+   "id": "vr-capstone",
+   "domain": "vuln-research",
+   "stage": "expert",
+   "skill": "programming",
+   "title": {
+    "en": "Professional simulation: research case and advisory",
+    "fr": "Simulation professionnelle : cas de recherche et avis"
+   },
+   "objective": {
+    "en": "Reproduce, fix, verify and advise on a library defect.",
+    "fr": "Reproduire, corriger, vérifier et publier un avis sur un défaut de bibliothèque."
+   },
+   "prerequisites": [
+    "vr-analysis"
+   ],
+   "lessons": [
+    "l5-vr-advisory"
+   ],
+   "labs": [
+    "vr-05"
+   ]
+  },
+  {
+   "id": "bx-frames",
+   "domain": "binary-exploitation",
+   "stage": "advanced",
+   "skill": "programming",
+   "title": {
+    "en": "Frames and size bugs",
+    "fr": "Cadres de pile et bogues de taille"
+   },
+   "objective": {
+    "en": "Reconstruct stack frames and trace signedness and off-by-one bugs into adjacent data.",
+    "fr": "Reconstruire des cadres de pile et suivre les bogues de signe et d'un octet dans les données voisines."
+   },
+   "prerequisites": [
+    "memsafety-foundations"
+   ],
+   "lessons": [
+    "l4-bx-stack-frames",
+    "l5-bx-integer-bounds"
+   ],
+   "labs": [
+    "bx-02",
+    "bx-03"
+   ]
+  },
+  {
+   "id": "bx-mitigations",
+   "domain": "binary-exploitation",
+   "stage": "advanced",
+   "skill": "programming",
+   "title": {
+    "en": "Mitigations from the binary",
+    "fr": "Les protections lues dans le binaire"
+   },
+   "objective": {
+    "en": "Read mitigations from binaries and judge what each stops.",
+    "fr": "Lire les protections dans les binaires et juger ce que chacune arrête."
+   },
+   "prerequisites": [
+    "bx-frames"
+   ],
+   "lessons": [
+    "l5-bx-mitigations"
+   ],
+   "labs": [
+    "bx-04"
+   ]
+  },
+  {
+   "id": "bx-capstone",
+   "domain": "binary-exploitation",
+   "stage": "expert",
+   "skill": "programming",
+   "title": {
+    "en": "Professional simulation: binary security investigation",
+    "fr": "Simulation professionnelle : enquête de sécurité binaire"
+   },
+   "objective": {
+    "en": "Assess a crash in a hardened build and report exploitability and remediation.",
+    "fr": "Évaluer un plantage dans un build durci et rapporter exploitabilité et remédiation."
+   },
+   "prerequisites": [
+    "bx-mitigations"
+   ],
+   "lessons": [
+    "l5-bx-exploitability"
+   ],
+   "labs": [
+    "bx-05"
+   ]
+  },
+  {
+   "id": "ti-feeds",
+   "domain": "threat-intel",
+   "stage": "intermediate",
+   "skill": "soc",
+   "title": {
+    "en": "Indicators, sources and confidence",
+    "fr": "Indicateurs, sources et confiance"
+   },
+   "objective": {
+    "en": "Normalise feeds and keep the indicators a written policy supports.",
+    "fr": "Normaliser des flux et garder les indicateurs qu'une politique écrite justifie."
+   },
+   "prerequisites": [
+    "crypto-hashes",
+    "logs-analysis"
+   ],
+   "lessons": [
+    "l3-ti-foundations"
+   ],
+   "labs": [
+    "ti-01"
+   ]
   }
  ],
  "tracks": [
@@ -2010,7 +2250,10 @@
     "soc-capstone",
     "ir-capstone",
     "cr-capstone",
-    "siem-capstone"
+    "siem-capstone",
+    "rt-capstone",
+    "vr-capstone",
+    "bx-capstone"
    ]
   }
  ],
@@ -2545,7 +2788,7 @@
   {
    "id": "red-team",
    "side": "offensive",
-   "status": "partial",
+   "status": "implemented",
    "name": {
     "en": "Red team operations and adversary simulation",
     "fr": "Opérations red team et simulation d'adversaire"
@@ -2571,47 +2814,51 @@
      "missing": []
     },
     "developing": {
-     "lessons": [],
-     "labs": [],
-     "planned": "writing rules of engagement for a fictional company",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l4-rt-recon"
+     ],
+     "labs": [
+      "rt-02"
+     ],
+     "planned": "",
+     "missing": []
     },
     "intermediate": {
-     "lessons": [],
-     "labs": [],
-     "planned": "planning a campaign mapped to ATT&CK, reviewed against detections",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-rt-attack-paths"
+     ],
+     "labs": [
+      "rt-03"
+     ],
+     "planned": "",
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
-     "labs": [],
-     "planned": "tabletop exercise with defender questions",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-rt-detection-gaps"
+     ],
+     "labs": [
+      "rt-04"
+     ],
+     "planned": "",
+     "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "execution only in an isolated lab, with a defender-facing report",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-rt-engagement-report"
+     ],
+     "labs": [
+      "rt-05"
+     ],
+     "planned": "",
+     "missing": []
     }
    }
   },
   {
    "id": "vuln-research",
    "side": "offensive",
-   "status": "partial",
+   "status": "implemented",
    "name": {
     "en": "Vulnerability research and analysis",
     "fr": "Recherche et analyse de vulnérabilités"
@@ -2635,47 +2882,51 @@
      "missing": []
     },
     "developing": {
-     "lessons": [],
-     "labs": [],
-     "planned": "severity scoring of several patches",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l4-vr-boundaries"
+     ],
+     "labs": [
+      "vr-02"
+     ],
+     "planned": "",
+     "missing": []
     },
     "intermediate": {
-     "lessons": [],
-     "labs": [],
-     "planned": "finding the same bug pattern in sibling functions",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-vr-root-cause"
+     ],
+     "labs": [
+      "vr-03"
+     ],
+     "planned": "",
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
-     "labs": [],
-     "planned": "unguided patch whose bug class is not named",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-vr-fix-review"
+     ],
+     "labs": [
+      "vr-04"
+     ],
+     "planned": "",
+     "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "written root-cause analysis and advisory",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-vr-advisory"
+     ],
+     "labs": [
+      "vr-05"
+     ],
+     "planned": "",
+     "missing": []
     }
    }
   },
   {
    "id": "binary-exploitation",
    "side": "offensive",
-   "status": "partial",
+   "status": "implemented",
    "name": {
     "en": "Binary exploitation fundamentals",
     "fr": "Fondamentaux de l'exploitation binaire"
@@ -2698,40 +2949,44 @@
      "missing": []
     },
     "developing": {
-     "lessons": [],
-     "labs": [],
-     "planned": "stack layout exercises on diagrams",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l4-bx-stack-frames"
+     ],
+     "labs": [
+      "bx-02"
+     ],
+     "planned": "",
+     "missing": []
     },
     "intermediate": {
-     "lessons": [],
-     "labs": [],
-     "planned": "purpose-built programs in an isolated VM with a debugger",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-bx-integer-bounds"
+     ],
+     "labs": [
+      "bx-03"
+     ],
+     "planned": "",
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
-     "labs": [],
-     "planned": "mitigation bypass concepts, isolated VM",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-bx-mitigations"
+     ],
+     "labs": [
+      "bx-04"
+     ],
+     "planned": "",
+     "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "bug report with mitigation analysis",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-bx-exploitability"
+     ],
+     "labs": [
+      "bx-05"
+     ],
+     "planned": "",
+     "missing": []
     }
    }
   },
@@ -3515,7 +3770,7 @@
   {
    "id": "threat-intel",
    "side": "defensive",
-   "status": "partial",
+   "status": "implemented",
    "name": {
     "en": "Threat intelligence and IOC analysis",
     "fr": "Renseignement sur les menaces et IOC"
@@ -3541,43 +3796,44 @@
      "missing": []
     },
     "developing": {
-     "lessons": [],
-     "labs": [],
-     "planned": "IOC types, confidence and decay",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l3-ti-foundations"
+     ],
+     "labs": [
+      "ti-01"
+     ],
+     "planned": "",
+     "missing": []
     },
     "intermediate": {
-     "lessons": [],
+     "lessons": [
+      "l4-ti-correlation"
+     ],
      "labs": [
       "soc-02"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
+     "lessons": [
+      "l5-ti-campaigns"
+     ],
      "labs": [
       "mal-02"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "professional": {
-     "lessons": [],
+     "lessons": [
+      "l5-ti-reporting"
+     ],
      "labs": [
       "mix-01"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     }
    }
   },

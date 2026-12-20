@@ -138,6 +138,24 @@ void main() {
     expect(path.specializations.where((s) => s.status == 'implemented').map((s) => s.id), containsAll(['active-directory', 'threat-hunting']));
   });
 
+  test('batch 7: every specialization complete; red team, research and binary paths end independent', () {
+    expect(path.specializations.where((s) => s.status != 'implemented').map((s) => s.id), isEmpty);
+    for (final id in ['rt-05', 'vr-05', 'bx-05']) {
+      final l = labs[id]!;
+      expect([l.mode, l.simulation, l.stages.length >= 3], ['unguided', true, true], reason: id);
+    }
+    for (final id in ['rt-04', 'vr-04', 'bx-04']) {
+      expect(labs[id]!.mode, 'unguided', reason: id);
+    }
+    // Binary exploitation has its own labs, not relabelled reverse-engineering ones.
+    final bx = path.specializations.firstWhere((s) => s.id == 'binary-exploitation');
+    final re = path.specializations.firstWhere((s) => s.id == 'reverse-engineering');
+    final reLabs = {for (final st in re.stages.values) ...st.labs};
+    for (final st in bx.stages.values) {
+      expect(st.labs.toSet().intersection(reLabs), isEmpty);
+    }
+  });
+
   test('batch 6: container runtime, monitoring/triage and SIEM complete; their final stages are independent', () {
     final done = path.specializations.where((s) => s.status == 'implemented').map((s) => s.id);
     expect(done, containsAll(['container-runtime', 'monitoring-triage', 'siem-log-analysis']));

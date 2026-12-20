@@ -295,14 +295,14 @@ PROGRESSION = {
    "beginner": st(["l4-containers", "l3-k8s-basics"], ["k8-01"]), "developing": st(["l4-k8s-config"], ["k8-02", "cont-01"]), "intermediate": st(["l5-k8s-rbac-netpol"], ["k8-03"]),
    "advanced": st(["l5-k8s-attack-surface"], ["cont-02", "k8-04"]), "professional": st(["l5-k8s-assessment"], ["k8-05"], "static configuration review only: a live cluster needs an isolated lab")}),
  "red-team": (["security-principles", "soc-monitoring"], "Opérations red team et simulation d'adversaire", {
-   "beginner": st(["l3-redteam", "l0-safety"], ["rt-01"]), "developing": st(planned="writing rules of engagement for a fictional company"), "intermediate": st(planned="planning a campaign mapped to ATT&CK, reviewed against detections"),
-   "advanced": st(planned="tabletop exercise with defender questions"), "professional": st(planned="execution only in an isolated lab, with a defender-facing report")}),
+   "beginner": st(["l3-redteam", "l0-safety"], ["rt-01"]), "developing": st(["l4-rt-recon"], ["rt-02"]), "intermediate": st(["l5-rt-attack-paths"], ["rt-03"]),
+   "advanced": st(["l5-rt-detection-gaps"], ["rt-04"]), "professional": st(["l5-rt-engagement-report"], ["rt-05"])}),
  "vuln-research": (["net-programming"], "Recherche et analyse de vulnérabilités", {
-   "beginner": st(["l3-vulnresearch"], ["vr-01"]), "developing": st(planned="severity scoring of several patches"), "intermediate": st(planned="finding the same bug pattern in sibling functions"),
-   "advanced": st(planned="unguided patch whose bug class is not named"), "professional": st(planned="written root-cause analysis and advisory")}),
+   "beginner": st(["l3-vulnresearch"], ["vr-01"]), "developing": st(["l4-vr-boundaries"], ["vr-02"]), "intermediate": st(["l5-vr-root-cause"], ["vr-03"]),
+   "advanced": st(["l5-vr-fix-review"], ["vr-04"]), "professional": st(["l5-vr-advisory"], ["vr-05"])}),
  "binary-exploitation": (["vulnresearch-foundations"], "Fondamentaux de l'exploitation binaire", {
-   "beginner": st(["l3-memory-safety"], ["bx-01"]), "developing": st(planned="stack layout exercises on diagrams"), "intermediate": st(planned="purpose-built programs in an isolated VM with a debugger"),
-   "advanced": st(planned="mitigation bypass concepts, isolated VM"), "professional": st(planned="bug report with mitigation analysis")}),
+   "beginner": st(["l3-memory-safety"], ["bx-01"]), "developing": st(["l4-bx-stack-frames"], ["bx-02"]), "intermediate": st(["l5-bx-integer-bounds"], ["bx-03"]),
+   "advanced": st(["l5-bx-mitigations"], ["bx-04"]), "professional": st(["l5-bx-exploitability"], ["bx-05"])}),
  "soc-analyst": (["logs-analysis"], "Analyste SOC", {
    "beginner": st(["l2-logs"], ["logs-g1", "logs-01"]), "developing": st(["l3-soc"], ["soc-02"]), "intermediate": st(["l4-soc-investigation"], ["soc-03", "soc-01", "logs-03"]),
    "advanced": st(["l5-soc-casework"], ["soc-04"]), "professional": st(["l5-soc-shift"], ["sim-01"])}),
@@ -338,8 +338,8 @@ PROGRESSION = {
    "intermediate": st(["l4-container-runtime"], ["crt-01", "cr-03"]), "advanced": st(["l5-container-anomalies"], ["cr-04"]),
    "professional": st(["l5-container-incident"], ["cr-05"])}),
  "threat-intel": (["crypto-hashes", "logs-analysis"], "Renseignement sur les menaces et IOC", {
-   "beginner": st(["l1-hashes", "l4-malware-triage"], ["crypto-02"]), "developing": st(planned="IOC types, confidence and decay"), "intermediate": st([], ["soc-02"]),
-   "advanced": st([], ["mal-02"]), "professional": st([], ["mix-01"])}),
+   "beginner": st(["l1-hashes", "l4-malware-triage"], ["crypto-02"]), "developing": st(["l3-ti-foundations"], ["ti-01"]), "intermediate": st(["l4-ti-correlation"], ["soc-02"]),
+   "advanced": st(["l5-ti-campaigns"], ["mal-02"]), "professional": st(["l5-ti-reporting"], ["mix-01"])}),
  "monitoring-triage": (["logs-analysis"], "Surveillance et tri des alertes", {
    "beginner": st(["l3-soc"], ["soc-02"]), "developing": st(["l3-triage-enrichment"], ["mt-01"]), "intermediate": st(["l4-soc-investigation"], ["soc-03"]),
    "advanced": st(["l5-soc-casework"], ["soc-04"]), "professional": st(["l5-soc-shift"], ["sim-01"])}),

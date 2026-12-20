@@ -796,7 +796,7 @@
    "id": "red-team",
    "name": "Red team operations and adversary simulation",
    "side": "offensive",
-   "status": "partial",
+   "status": "implemented",
    "competencies": [
     "plan an engagement with rules of engagement",
     "map activity to ATT&CK",
@@ -854,40 +854,44 @@
      "missing": []
     },
     "developing": {
-     "lessons": [],
-     "labs": [],
-     "planned": "writing rules of engagement for a fictional company",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l4-rt-recon"
+     ],
+     "labs": [
+      "rt-02"
+     ],
+     "planned": "",
+     "missing": []
     },
     "intermediate": {
-     "lessons": [],
-     "labs": [],
-     "planned": "planning a campaign mapped to ATT&CK, reviewed against detections",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-rt-attack-paths"
+     ],
+     "labs": [
+      "rt-03"
+     ],
+     "planned": "",
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
-     "labs": [],
-     "planned": "tabletop exercise with defender questions",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-rt-detection-gaps"
+     ],
+     "labs": [
+      "rt-04"
+     ],
+     "planned": "",
+     "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "execution only in an isolated lab, with a defender-facing report",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-rt-engagement-report"
+     ],
+     "labs": [
+      "rt-05"
+     ],
+     "planned": "",
+     "missing": []
     }
    }
   },
@@ -895,7 +899,7 @@
    "id": "vuln-research",
    "name": "Vulnerability research and analysis",
    "side": "offensive",
-   "status": "partial",
+   "status": "implemented",
    "competencies": [
     "read advisories and patches",
     "reason about root causes",
@@ -954,40 +958,44 @@
      "missing": []
     },
     "developing": {
-     "lessons": [],
-     "labs": [],
-     "planned": "severity scoring of several patches",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l4-vr-boundaries"
+     ],
+     "labs": [
+      "vr-02"
+     ],
+     "planned": "",
+     "missing": []
     },
     "intermediate": {
-     "lessons": [],
-     "labs": [],
-     "planned": "finding the same bug pattern in sibling functions",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-vr-root-cause"
+     ],
+     "labs": [
+      "vr-03"
+     ],
+     "planned": "",
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
-     "labs": [],
-     "planned": "unguided patch whose bug class is not named",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-vr-fix-review"
+     ],
+     "labs": [
+      "vr-04"
+     ],
+     "planned": "",
+     "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "written root-cause analysis and advisory",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-vr-advisory"
+     ],
+     "labs": [
+      "vr-05"
+     ],
+     "planned": "",
+     "missing": []
     }
    }
   },
@@ -995,7 +1003,7 @@
    "id": "binary-exploitation",
    "name": "Binary exploitation fundamentals",
    "side": "offensive",
-   "status": "partial",
+   "status": "implemented",
    "competencies": [
     "memory layout and calling conventions",
     "classic memory-safety bug classes",
@@ -1049,40 +1057,44 @@
      "missing": []
     },
     "developing": {
-     "lessons": [],
-     "labs": [],
-     "planned": "stack layout exercises on diagrams",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l4-bx-stack-frames"
+     ],
+     "labs": [
+      "bx-02"
+     ],
+     "planned": "",
+     "missing": []
     },
     "intermediate": {
-     "lessons": [],
-     "labs": [],
-     "planned": "purpose-built programs in an isolated VM with a debugger",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-bx-integer-bounds"
+     ],
+     "labs": [
+      "bx-03"
+     ],
+     "planned": "",
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
-     "labs": [],
-     "planned": "mitigation bypass concepts, isolated VM",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-bx-mitigations"
+     ],
+     "labs": [
+      "bx-04"
+     ],
+     "planned": "",
+     "missing": []
     },
     "professional": {
-     "lessons": [],
-     "labs": [],
-     "planned": "bug report with mitigation analysis",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l5-bx-exploitability"
+     ],
+     "labs": [
+      "bx-05"
+     ],
+     "planned": "",
+     "missing": []
     }
    }
   },
@@ -2274,7 +2286,7 @@
    "id": "threat-intel",
    "name": "Threat intelligence and IOC analysis",
    "side": "defensive",
-   "status": "partial",
+   "status": "implemented",
    "competencies": [
     "IOC extraction and matching",
     "enrichment",
@@ -2335,43 +2347,44 @@
      "missing": []
     },
     "developing": {
-     "lessons": [],
-     "labs": [],
-     "planned": "IOC types, confidence and decay",
-     "missing": [
-      "lesson",
-      "practice"
-     ]
+     "lessons": [
+      "l3-ti-foundations"
+     ],
+     "labs": [
+      "ti-01"
+     ],
+     "planned": "",
+     "missing": []
     },
     "intermediate": {
-     "lessons": [],
+     "lessons": [
+      "l4-ti-correlation"
+     ],
      "labs": [
       "soc-02"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
+     "lessons": [
+      "l5-ti-campaigns"
+     ],
      "labs": [
       "mal-02"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "professional": {
-     "lessons": [],
+     "lessons": [
+      "l5-ti-reporting"
+     ],
      "labs": [
       "mix-01"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     }
    }
   },

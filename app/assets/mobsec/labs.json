@@ -2123,6 +2123,70 @@
    "size_kb": 1.8
   },
   {
+   "id": "ti-01",
+   "title": {
+    "en": "Three feeds, one block list",
+    "fr": "Trois flux, une liste de blocage"
+   },
+   "mode": "semi-guided",
+   "level": 3,
+   "skills": [
+    "soc",
+    "malware"
+   ],
+   "tools": [
+    "jq"
+   ],
+   "minutes": 20,
+   "domain": "threat-intel",
+   "env": "synthetic",
+   "concepts": [
+    "normalisation",
+    "source_reliability",
+    "confidence",
+    "indicator_decay",
+    "allowlisting"
+   ],
+   "objective": {
+    "en": "Normalise indicators from several sources and keep only those a written policy supports: reliable, recent, corroborated and not allowlisted.",
+    "fr": "Normalise les indicateurs de plusieurs sources et garde seulement ceux qu'une politique écrite justifie : fiables, récents, corroborés et non autorisés."
+   },
+   "steps": {
+    "en": [
+     "List every indicator from the three feeds in one form (refang, lower case, host of each URL)",
+     "Remove allowlisted, older than 30 days and sinkholed entries",
+     "For each remaining entry: which sources report it, with which rating and score?",
+     "Keep what rule 4 allows; write actionable.txt and run python3 list_code.py"
+    ],
+    "fr": [
+     "Liste chaque indicateur des trois flux sous une seule forme (refangé, minuscules, hôte de chaque URL)",
+     "Retire les entrées autorisées, plus vieilles que 30 jours et neutralisées",
+     "Pour chaque entrée restante : quelles sources, quelle cote, quel score ?",
+     "Garde ce que la règle 4 permet ; écris actionable.txt et lance python3 list_code.py"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Invoice-Check.example.invalid and invoice-check.example.invalid. are the same domain.",
+     "A single unknown source is never enough on its own.",
+     "Two sources agreeing can lift an entry below the score threshold."
+    ],
+    "fr": [
+     "Invoice-Check.example.invalid et invoice-check.example.invalid. sont le même domaine.",
+     "Une seule source inconnue ne suffit jamais seule.",
+     "Deux sources d'accord peuvent retenir une entrée sous le seuil de score."
+    ]
+   },
+   "solution": {
+    "en": "After normalisation: invoice-check.example.invalid (A 90, B 80: keep), 203.0.113.99 (A 85: keep), old-c2 (last seen August: stale, drop), cdn.example.invalid (A 40, one source: drop), pay-portal.example.invalid (A 75 and the paste: keep), 198.51.100.4 (sinkholed: drop), files.example.invalid (allowlisted, the company's own service: drop even though two sources list it), 198.51.100.77 (B 55 but also in the paste: two sources, keep), stats-sync (paste only, unknown source: drop). Four entries. Reliability, recency and corroboration are separate questions; an allowlist protects against blocking yourself. Evidence note: the feeds, sources and ratings are fictional.",
+    "fr": "Après normalisation : invoice-check (A 90, B 80 : garder), 203.0.113.99 (A 85 : garder), old-c2 (août : périmé), cdn (A 40, une source : retirer), pay-portal (A 75 et la copie : garder), 198.51.100.4 (neutralisé : retirer), files.example.invalid (autorisé : retirer malgré deux sources), 198.51.100.77 (B 55 mais aussi dans la copie : deux sources, garder), stats-sync (copie seule : retirer). Quatre entrées. Note sur les preuves : les flux, sources et cotes sont fictifs."
+   },
+   "flag_sha256": "3302f01010e1129bfcbe7c1899c607c63c675360a934b9d0cefadec514e5a541",
+   "archive": "labs/ti-01.tar.gz",
+   "archive_sha256": "69960bc4d15d80c696061eba9d6c1b275d1b37c62ab7c851f83204032bb7dcb4",
+   "size_kb": 1.4
+  },
+  {
    "id": "web-01",
    "title": {
     "en": "Hidden admin page",
@@ -3970,6 +4034,69 @@
    "size_kb": 0.5
   },
   {
+   "id": "bx-02",
+   "title": {
+    "en": "Draw the frame",
+    "fr": "Dessine le cadre"
+   },
+   "mode": "semi-guided",
+   "level": 5,
+   "skills": [
+    "programming",
+    "reversing"
+   ],
+   "tools": [
+    "strings"
+   ],
+   "minutes": 20,
+   "domain": "binary-exploitation",
+   "env": "files",
+   "concepts": [
+    "stack_frame",
+    "calling_convention",
+    "saved_return_address",
+    "local_layout"
+   ],
+   "objective": {
+    "en": "Reconstruct a function's stack frame from its disassembly: arguments, locals, saved frame pointer and return address.",
+    "fr": "Reconstruis le cadre de pile d'une fonction depuis son désassemblage : arguments, variables locales, pointeur de cadre sauvegardé et adresse de retour."
+   },
+   "steps": {
+    "en": [
+     "Prologue: push rbp; mov rbp,rsp; sub rsp,N. Where is the saved rbp, and the return address, relative to rbp?",
+     "Arguments arrive in rdi, rsi, rdx (System V x86-64). Follow each one to the stack slot it is stored in",
+     "Which slot is name_buf? (it is the address passed to strncpy as the first argument)",
+     "Sort all slots by address; what is just above name_buf, and how far is rbp+8 from it?"
+    ],
+    "fr": [
+     "Prologue : push rbp ; mov rbp,rsp ; sub rsp,N. Où sont le rbp sauvegardé et l'adresse de retour, par rapport à rbp ?",
+     "Les arguments arrivent dans rdi, rsi, rdx (System V x86-64). Suis chacun jusqu'à son emplacement sur la pile",
+     "Quel emplacement est name_buf ? (c'est l'adresse passée à strncpy en premier argument)",
+     "Trie les emplacements par adresse ; qu'y a-t-il juste au-dessus de name_buf, et à quelle distance est rbp+8 ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Higher addresses are closer to rbp: rbp-0x8 is above rbp-0x10.",
+     "QWORD stores are 8-byte values (long), DWORD stores 4-byte values (int).",
+     "The return address is at rbp+8; the saved rbp at rbp."
+    ],
+    "fr": [
+     "Les adresses plus hautes sont plus près de rbp : rbp-0x8 est au-dessus de rbp-0x10.",
+     "Les QWORD font 8 octets (long), les DWORD 4 octets (int).",
+     "L'adresse de retour est à rbp+8 ; le rbp sauvegardé à rbp."
+    ]
+   },
+   "solution": {
+    "en": "The prologue saves rbp and reserves the frame. The arguments are first spilled to their own slots, then copied into the locals id (QWORD, from rdx) and count (DWORD, from esi). strncpy's first argument is lea rax,[rbp-0x30]: name_buf, 24 bytes, ending at rbp-0x18. Sorting slots by address, the nearest one above name_buf is count. From the start of name_buf to the saved rbp there are 0x30 = 48 bytes, plus 8 for the saved rbp: the return address is 56 bytes above name_buf. This is why an unchecked copy into name_buf would first corrupt count, then the saved rbp, then the return address; here strncpy is bounded, so the program is safe. Evidence note: a real x86-64 build and listing of a harmless program, inspected statically; it is not run on the phone.",
+    "fr": "Le prologue sauve rbp et réserve le cadre. Les arguments sont d'abord rangés, puis copiés dans id (QWORD, depuis rdx) et count (DWORD, depuis esi). Le premier argument de strncpy est lea rax,[rbp-0x30] : name_buf, 24 octets. L'emplacement le plus proche au-dessus est count. Du début de name_buf au rbp sauvegardé : 48 octets, plus 8 : l'adresse de retour est à 56 octets. Une copie non bornée corromprait d'abord count, puis rbp, puis l'adresse de retour ; ici strncpy est borné. Note sur les preuves : un vrai build x86-64 et son listing, inspectés statiquement ; rien n'est exécuté sur le téléphone."
+   },
+   "flag_sha256": "2342c636d0ccf1cf9a2c79e22ecec41e8a0736e019b9e04dd16626c2ddc8d6c4",
+   "archive": "labs/bx-02.tar.gz",
+   "archive_sha256": "c0a672d18978cd13daeab3f9eef7ad934835a786d651053bddacbc2962053261",
+   "size_kb": 3.3
+  },
+  {
    "id": "cl-02",
    "title": {
     "en": "What can this role really do?",
@@ -5523,6 +5650,67 @@
    "size_kb": 0.7
   },
   {
+   "id": "rt-02",
+   "title": {
+    "en": "What can they see from outside?",
+    "fr": "Que voit-on de l'extérieur ?"
+   },
+   "mode": "semi-guided",
+   "level": 5,
+   "skills": [
+    "soc",
+    "networking"
+   ],
+   "tools": [],
+   "minutes": 15,
+   "domain": "red-team",
+   "env": "synthetic",
+   "concepts": [
+    "scope",
+    "passive_enumeration",
+    "attack_surface",
+    "exposure"
+   ],
+   "objective": {
+    "en": "Map an organisation's external surface from passive sources, apply the engagement scope strictly, and find the exposure that matters.",
+    "fr": "Cartographie la surface externe d'une organisation depuis des sources passives, applique strictement le périmètre et trouve l'exposition qui compte."
+   },
+   "steps": {
+    "en": [
+     "Read scope.md: what must be true for a target to be in scope?",
+     "Which names appear in certificates.txt but not in dns.txt?",
+     "Join every name with its address, then with services.txt",
+     "Drop what is out of scope by name or by address; what administrative sign-in remains?"
+    ],
+    "fr": [
+     "Lis scope.md : que faut-il pour qu'une cible soit dans le périmètre ?",
+     "Quels noms apparaissent dans certificates.txt mais pas dans dns.txt ?",
+     "Relie chaque nom à son adresse, puis à services.txt",
+     "Retire ce qui est hors périmètre par le nom ou l'adresse ; quelle connexion d'administration reste ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Certificate logs often reveal hosts that DNS listings leave out.",
+     "198.51.100.0/26 covers .0 to .63 only.",
+     "Three administrative sign-ins exist; two are out of scope for different reasons."
+    ],
+    "fr": [
+     "Les journaux de certificats révèlent souvent des hôtes absents des listes DNS.",
+     "198.51.100.0/26 couvre seulement .0 à .63.",
+     "Trois connexions d'administration existent ; deux sont hors périmètre pour des raisons différentes."
+    ]
+   },
+   "solution": {
+    "en": "Certificates reveal build.northwind.example.invalid, absent from the DNS list; it resolves to 198.51.100.12 and offers a build-server administrator sign-in on 8443. pay.northwind (merchant console) is excluded by name, dev.northwind resolves to 198.51.100.70, outside the /26, so its console is out of scope despite the name, and portal.partner is another organisation. A reconnaissance report lists each exposure with its scope reasoning; the finding is an internet-facing build server administration page, which should sit behind the VPN. Evidence note: every record here is synthetic, written for training; nothing was scanned or attacked.",
+    "fr": "Les certificats révèlent build.northwind.example.invalid, absent de la liste DNS ; il pointe vers 198.51.100.12 avec une connexion administrateur de serveur de build sur 8443. pay.northwind est exclu par le nom, dev.northwind pointe vers 198.51.100.70, hors du /26, donc hors périmètre malgré le nom, et portal.partner est une autre organisation. Le constat : une page d'administration de build exposée sur internet, à placer derrière le VPN. Note sur les preuves : tous les enregistrements sont synthétiques, écrits pour l'entraînement ; rien n'a été scanné ni attaqué."
+   },
+   "flag_sha256": "e5106d9071b6b78e5ecfc7df939ff823c85fdb815192e0f7f0dbcaf4541dd01d",
+   "archive": "labs/rt-02.tar.gz",
+   "archive_sha256": "e09cab3cfe6221126f9790d26e5114c90172a5900ad14cf0c62420542fb40727",
+   "size_kb": 0.9
+  },
+  {
    "id": "sys-01",
    "title": {
     "en": "The writable cron job",
@@ -5864,6 +6052,69 @@
    "size_kb": 0.7
   },
   {
+   "id": "vr-02",
+   "title": {
+    "en": "Where does each field end?",
+    "fr": "Où s'arrête chaque champ ?"
+   },
+   "mode": "semi-guided",
+   "level": 5,
+   "skills": [
+    "programming",
+    "reversing"
+   ],
+   "tools": [
+    "python3"
+   ],
+   "minutes": 15,
+   "domain": "vuln-research",
+   "env": "files",
+   "concepts": [
+    "boundary_analysis",
+    "flawed_assumption",
+    "silent_corruption",
+    "safe_reproduction"
+   ],
+   "objective": {
+    "en": "Compare each length check with the space its field really has, and reproduce the mismatch with a bounded test input.",
+    "fr": "Compare chaque contrôle de longueur à la place réelle de son champ, et reproduis l'écart avec une entrée de test bornée."
+   },
+   "steps": {
+    "en": [
+     "python3 badge_record.py samples/ok.bin: what is normal output?",
+     "For each put() call: the field's offset, its real size (from the layout), and the limit passed",
+     "Which limit is larger than its field? What lies right after that field?",
+     "Build test files with python3 and find the smallest length that changes the owner line without an error"
+    ],
+    "fr": [
+     "python3 badge_record.py samples/ok.bin : quelle est la sortie normale ?",
+     "Pour chaque appel à put() : la position du champ, sa vraie taille (d'après la disposition) et la limite passée",
+     "Quelle limite dépasse son champ ? Qu'y a-t-il juste après ce champ ?",
+     "Fabrique des fichiers de test avec python3 et trouve la plus petite longueur qui change la ligne owner sans erreur"
+    ]
+   },
+   "hints": {
+    "en": [
+     "The name limit matches its 16 bytes; check the other one.",
+     "A test file: python3 -c \"open('t.bin','wb').write(bytes([1,1])+b'x'+bytes([N])+b'A'*N)\"",
+     "Past 64 bytes Python raises an error; before that, the overflow is silent."
+    ],
+    "fr": [
+     "La limite du nom correspond à ses 16 octets ; vérifie l'autre.",
+     "Un fichier de test : python3 -c \"open('t.bin','wb').write(bytes([1,1])+b'x'+bytes([N])+b'A'*N)\"",
+     "Au-delà de 64 octets Python lève une erreur ; avant, le débordement est silencieux."
+    ]
+   },
+   "solution": {
+    "en": "The note occupies bytes 16-47 (32 bytes) but put() accepts up to 64. A note of 32 bytes fits exactly; 33 bytes writes one byte into the owner id at offset 48, with no error: the owner line changes. Up to 48 bytes the corruption stays silent; beyond 48 the write leaves the area and raises IndexError (the visible crash). The flawed assumption is that the limit protects the field; the fix is limit=32, ideally derived from the layout instead of repeated by hand. Silent corruption is worse than a crash: tests that only look for errors miss it. Evidence note: a harmless Python training program; it really runs in the app.",
+    "fr": "La note occupe les octets 16-47 (32 octets) mais put() accepte jusqu'à 64. Une note de 32 octets tient exactement ; 33 octets écrivent un octet dans l'identifiant de propriétaire, sans erreur. Jusqu'à 48 octets la corruption reste silencieuse ; au-delà, l'écriture sort de la zone et lève IndexError. Correction : limite 32, idéalement dérivée de la disposition. Une corruption silencieuse est pire qu'un plantage. Note sur les preuves : un programme Python d'entraînement inoffensif ; il tourne vraiment dans l'application."
+   },
+   "flag_sha256": "bb1b4a7a0881592ee16ccbc651063aeade5abb4e4e1dea7a1392164e079ff25e",
+   "archive": "labs/vr-02.tar.gz",
+   "archive_sha256": "5f2737059bbb115cf089d29a9c1bb6b604fa0e3d3f0969d0d7461a83f3ad68c8",
+   "size_kb": 0.9
+  },
+  {
    "id": "ad-03",
    "title": {
     "en": "Read the domain controller's log",
@@ -5925,6 +6176,69 @@
    "archive": "labs/ad-03.tar.gz",
    "archive_sha256": "51ab9705c734d91d95e85667d1d8e536e80cf6ee9aca57e7ce2379e929138238",
    "size_kb": 2.9
+  },
+  {
+   "id": "bx-03",
+   "title": {
+    "en": "The check that looks right",
+    "fr": "Le contrôle qui semble juste"
+   },
+   "mode": "semi-guided",
+   "level": 6,
+   "skills": [
+    "programming",
+    "reversing"
+   ],
+   "tools": [
+    "python3"
+   ],
+   "minutes": 25,
+   "domain": "binary-exploitation",
+   "env": "files",
+   "concepts": [
+    "signedness",
+    "integer_conversion",
+    "off_by_one",
+    "adjacent_field_corruption"
+   ],
+   "objective": {
+    "en": "Find how a signed length and an off-by-one defeat a bounds check, and what each does to adjacent data and program behaviour.",
+    "fr": "Trouve comment une longueur signée et une erreur d'un octet contournent un contrôle de bornes, et ce que chacune fait aux données voisines et au comportement."
+   },
+   "steps": {
+    "en": [
+     "Read parse_record: what type is len, and what happens to a negative len in memcpy's size_t?",
+     "In the listing, find the comparison and its jump: is it signed (jle/jg) or unsigned (jbe/ja)?",
+     "python3 record_model.py with a few headers (bytes are little-endian: 0500 is 5)",
+     "Which accepted length writes the terminator into flags?"
+    ],
+    "fr": [
+     "Lis parse_record : quel est le type de len, et que devient un len négatif dans le size_t de memcpy ?",
+     "Dans le listing, trouve la comparaison et son saut : signé (jle/jg) ou non signé (jbe/ja) ?",
+     "python3 record_model.py avec quelques en-têtes (octets en petit-boutiste : 0500 vaut 5)",
+     "Quelle longueur acceptée écrit le terminateur dans flags ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "int16_t holds -32768..32767; the top bit makes it negative.",
+     "A negative length passes 'len > 64' and becomes a huge size_t.",
+     "label has 64 bytes: index 64 is the first byte after it."
+    ],
+    "fr": [
+     "int16_t va de -32768 à 32767 ; le bit de poids fort le rend négatif.",
+     "Une longueur négative passe 'len > 64' et devient un size_t énorme.",
+     "label a 64 octets : l'indice 64 est le premier octet après."
+    ]
+   },
+   "solution": {
+    "en": "len is int16_t and the comparison is signed (the listing uses a signed jump), so any header with the top bit set (0x8000 to 0xFFFF) is negative, passes 'len > 64', and becomes an enormous size_t in memcpy: the copy runs far past the struct (crash, or worse in a real program). The smallest such value is 0x8000 (bytes 00 80). Separately, len = 64 is accepted, the copy fills label exactly, and label[64] = 0 writes into the first byte of flags, clearing REQUIRE_PIN: no crash, but the PIN check is silently off. Fixes: an unsigned length type, the check 'len >= sizeof label' (room for the terminator), and tests at the boundaries 63, 64, 0x7FFF, 0x8000. Evidence note: the listing is a real build of harmless code; the Python model only reports what would happen and touches no real memory.",
+    "fr": "len est un int16_t et la comparaison est signée, donc tout en-tête avec le bit de poids fort (0x8000 à 0xFFFF) est négatif, passe 'len > 64' et devient un size_t énorme : la copie part très loin. La plus petite valeur est 0x8000. Par ailleurs, len = 64 est accepté et label[64] = 0 écrit dans le premier octet de flags, ce qui efface REQUIRE_PIN : pas de plantage, mais le code PIN est désactivé. Corrections : type non signé, contrôle 'len >= sizeof label', tests aux frontières. Note sur les preuves : le listing vient d'un vrai build ; le modèle Python dit seulement ce qui se passerait, sans toucher de vraie mémoire."
+   },
+   "flag_sha256": "1b73fe76ff9651e4ed210e46b6c76914ecf4b1749400f37beb4c5ea78b58e26c",
+   "archive": "labs/bx-03.tar.gz",
+   "archive_sha256": "e05c606082bfed7e317a106531b0332000b9a7832aebfc4a38fc585223ae92f3",
+   "size_kb": 1.7
   },
   {
    "id": "cd-02",
@@ -7972,6 +8286,69 @@
    ]
   },
   {
+   "id": "rt-03",
+   "title": {
+    "en": "The way to the finance database",
+    "fr": "Le chemin vers la base finance"
+   },
+   "mode": "semi-guided",
+   "level": 6,
+   "skills": [
+    "soc",
+    "privesc"
+   ],
+   "tools": [
+    "python3"
+   ],
+   "minutes": 20,
+   "domain": "red-team",
+   "env": "synthetic",
+   "concepts": [
+    "attack_path",
+    "trust_relationships",
+    "control_validation",
+    "prioritisation"
+   ],
+   "objective": {
+    "en": "Build attack paths from relationships, remove those that deployed controls break, and choose the shortest usable one.",
+    "fr": "Construis des chemins d'attaque à partir des relations, retire ceux que les contrôles cassent, et choisis le plus court utilisable."
+   },
+   "steps": {
+    "en": [
+     "Draw the relationships from WS-07 outward: who can act on what?",
+     "Mark each relation that controls.md makes unusable",
+     "List every remaining path to DB-FIN",
+     "Pick the shortest; write its hosts in order"
+    ],
+    "fr": [
+     "Dessine les relations depuis WS-07 : qui peut agir sur quoi ?",
+     "Marque chaque relation que controls.md rend inutilisable",
+     "Liste chaque chemin restant vers DB-FIN",
+     "Choisis le plus court ; écris ses machines dans l'ordre"
+    ]
+   },
+   "hints": {
+    "en": [
+     "A session on a host you administer lends you that account.",
+     "The fastest-looking route depends on a control that changed in November.",
+     "Of the two helpdesk-administered hosts, only one gives up its sessions."
+    ],
+    "fr": [
+     "Une session sur une machine que tu administres te prête ce compte.",
+     "La route qui semble la plus rapide dépend d'un contrôle changé en novembre.",
+     "Des deux machines administrées par le support, une seule livre ses sessions."
+    ]
+   },
+   "solution": {
+    "en": "From WS-07 (ana is local administrator) there are three routes. WS-07 → WS-09 by a shared local password → it-admin → DB-FIN is the shortest on paper but unusable since unique passwords were deployed. hd-ops' session on WS-07 can be harvested; hd-ops administers WS-11 and WS-12. WS-12's svc-backup session is protected by credential isolation. WS-11's svc-report session can be harvested and svc-report administers DB-FIN: WS-07 → WS-11 → DB-FIN. Report the path with the weaknesses it chains (local admin for users, helpdesk admin rights on workstations, a reporting account with database admin rights) and the controls that worked. Evidence note: every record here is synthetic, written for training; nothing was scanned or attacked.",
+    "fr": "Depuis WS-07, trois routes. WS-07 → WS-09 par mot de passe local partagé → it-admin → DB-FIN est la plus courte sur le papier mais inutilisable depuis les mots de passe uniques. La session de hd-ops sur WS-07 se récupère ; hd-ops administre WS-11 et WS-12. svc-backup sur WS-12 est protégé. svc-report sur WS-11 se récupère et administre DB-FIN : WS-07 → WS-11 → DB-FIN. Le rapport cite les faiblesses enchaînées et les contrôles qui ont tenu. Note sur les preuves : tous les enregistrements sont synthétiques, écrits pour l'entraînement ; rien n'a été scanné ni attaqué."
+   },
+   "flag_sha256": "86cf202778556ae4c4d7c0b4e6ac1abeb46f9ee09913fc28fa29e1f14d97aeb2",
+   "archive": "labs/rt-03.tar.gz",
+   "archive_sha256": "411142fa13cbf9c4056f44557e0f32cc55e944e5b37bc9722f18988cfca0f718",
+   "size_kb": 0.8
+  },
+  {
    "id": "soc-01",
    "title": {
     "en": "Build the timeline",
@@ -8461,6 +8838,67 @@
      "answer": 3
     }
    ]
+  },
+  {
+   "id": "vr-03",
+   "title": {
+    "en": "The input the fuzzer lost",
+    "fr": "L'entrée perdue par le fuzzer"
+   },
+   "mode": "semi-guided",
+   "level": 6,
+   "skills": [
+    "programming",
+    "reversing"
+   ],
+   "tools": [],
+   "minutes": 20,
+   "domain": "vuln-research",
+   "env": "files",
+   "concepts": [
+    "sanitizer_reports",
+    "code_path_mapping",
+    "root_cause",
+    "input_conditions"
+   ],
+   "objective": {
+    "en": "Map a sanitizer report to the code path, derive the input condition that triggers it, and identify the reproducing input.",
+    "fr": "Relie un rapport de sanitizer au chemin de code, déduis la condition d'entrée qui le déclenche et identifie l'entrée qui le reproduit."
+   },
+   "steps": {
+    "en": [
+     "Read crash_report.txt: what kind of access, of what size, in which function and line, called from where?",
+     "Open that line in src/: which expression reads past the buffer?",
+     "Under which condition on the input does that happen? (look at how the buffer was sized in the caller)",
+     "Which corpus file meets the condition?"
+    ],
+    "fr": [
+     "Lis crash_report.txt : quel accès, de quelle taille, dans quelle fonction et ligne, appelée d'où ?",
+     "Ouvre cette ligne dans src/ : quelle expression lit au-delà du tampon ?",
+     "Sous quelle condition sur l'entrée cela arrive-t-il ? (regarde comment l'appelant a dimensionné le tampon)",
+     "Quel fichier du corpus remplit la condition ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "READ of size 1 just after a heap block: one byte too far.",
+     "The loop steps two characters at a time but reads s[i + 1].",
+     "Count the hex digits of each corpus value."
+    ],
+    "fr": [
+     "READ de taille 1 juste après un bloc de tas : un octet trop loin.",
+     "La boucle avance de deux caractères mais lit s[i + 1].",
+     "Compte les chiffres hexadécimaux de chaque valeur du corpus."
+    ]
+   },
+   "solution": {
+    "en": "The report shows a heap-buffer-overflow READ of size 1 in decode_hex (codec.c, the line reading s[i + 1]) called from parse_line. parse_line allocates exactly n bytes for the digits, without a terminator; decode_hex steps by two while i < len, so for an odd length the last iteration reads s[len], one byte past the block. Only seed_06 has an odd number of digits (17). Root cause: decode_hex accepts odd lengths (and parse_line does not validate them). Fix: reject odd lengths, or loop while i + 1 < len; add seed_06 to the regression corpus. Evidence note: the C code is a harmless training program; the sanitizer report is real output from running it on the build machine, normalised (ids, addresses, paths).",
+    "fr": "Le rapport montre un heap-buffer-overflow READ de taille 1 dans decode_hex (la ligne qui lit s[i + 1]) appelé par parse_line. parse_line alloue exactement n octets sans terminateur ; decode_hex avance de deux tant que i < len, donc pour une longueur impaire le dernier tour lit s[len], un octet après le bloc. Seul seed_06 a un nombre impair de chiffres (17). Correction : refuser les longueurs impaires ; ajouter seed_06 aux tests. Note sur les preuves : le code C est un programme d'entraînement inoffensif ; le rapport du sanitizer est une vraie sortie obtenue sur la machine de build, normalisée (identifiants, adresses, chemins)."
+   },
+   "flag_sha256": "1590fd5f059f0d1683a494f1e3f1ea9b69da97bb946ff076fa374fd213f440b4",
+   "archive": "labs/vr-03.tar.gz",
+   "archive_sha256": "6a524d193c60c0df365589b01ae7b7245479e152fddd6cd2e51e93642519cff0",
+   "size_kb": 1.6
   },
   {
    "id": "ad-04",
@@ -9571,6 +10009,501 @@
       ]
      },
      "answer": 3
+    }
+   ]
+  },
+  {
+   "id": "bx-04",
+   "title": {
+    "en": "Four builds, one bug",
+    "fr": "Quatre builds, un bogue"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "programming",
+    "reversing"
+   ],
+   "tools": [
+    "strings"
+   ],
+   "minutes": 25,
+   "domain": "binary-exploitation",
+   "env": "files",
+   "concepts": [
+    "stack_canary",
+    "nx",
+    "pie_aslr",
+    "code_reuse",
+    "mitigation_evidence"
+   ],
+   "objective": {
+    "en": "Read the mitigations of several builds from the binaries themselves, match them with crash and address evidence, and judge which combination leaves the bug most usable.",
+    "fr": "Lis les protections de plusieurs builds dans les binaires eux-mêmes, relie-les aux plantages et aux adresses, et juge quelle combinaison laisse le bogue le plus exploitable."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Each protection leaves a trace in the file: a symbol, a header type, a program header flag.",
+     "A program whose own addresses never move across runs is not position-independent.",
+     "Only some builds notice the overwrite before returning."
+    ],
+    "fr": [
+     "Chaque protection laisse une trace dans le fichier : un symbole, un type d'en-tête, un drapeau d'en-tête de programme.",
+     "Un programme dont les adresses ne bougent jamais n'est pas indépendant de la position.",
+     "Seuls certains builds remarquent l'écrasement avant de revenir."
+    ]
+   },
+   "solution": {
+    "en": "readelf -h shows Type DYN for builds 1 and 2 (position-independent: ASLR moves them, as two_runs.txt shows) and EXEC for 3 and 4 (fixed addresses). readelf -sW shows __stack_chk_fail in 1 and 4 (canary: 'stack smashing detected' before greet returns, runs a and d). readelf -lW shows GNU_STACK RWE (executable stack) only in build 4. Build 3 has no canary and fixed addresses (NX is on): the overwrite reaches the return address unnoticed, and code already in the program stays at the same address (main at 0x40117e) on every run, which is exactly what code-reuse techniques need. NX alone stops injected code, not reused code. Fix the strcpy first; then build with canary, PIE and NX everywhere. Evidence note: the four binaries and what readelf shows are real builds; crashes.txt and two_runs.txt are illustrative, generated for training.",
+    "fr": "readelf -h montre DYN pour 1 et 2 (indépendants de la position : l'ASLR les déplace) et EXEC pour 3 et 4. __stack_chk_fail est présent dans 1 et 4 (canari : « stack smashing detected »). GNU_STACK RWE seulement dans 4. Le build 3 n'a pas de canari et des adresses fixes (NX actif) : l'écrasement atteint l'adresse de retour sans être vu, et le code du programme reste à la même adresse (main à 0x40117e), ce dont la réutilisation de code a besoin. Corriger strcpy d'abord, puis tout compiler avec canari, PIE et NX. Note sur les preuves : les quatre binaires et ce que montre readelf sont de vrais builds ; crashes.txt et two_runs.txt sont illustratifs, générés pour l'entraînement."
+   },
+   "flag_sha256": "25aaf17f3a29e9663adef09ab5818fd085a9cade228546379d588114f7486a3a",
+   "archive": "labs/bx-04.tar.gz",
+   "archive_sha256": "2d33cf6dafdd3467f888b3f9c81cbc36f2d07507b46117c67d1498971897a6b8",
+   "size_kb": 5.8,
+   "case": {
+    "code": "case-117c",
+    "title": {
+     "en": "Four builds, one bug",
+     "fr": "Quatre builds, un bogue"
+    },
+    "brief": {
+     "en": "One small program, built four different ways. An auditor asks which build leaves the known bug most usable to someone who learned one address in the program. Flag format in the README.",
+     "fr": "Un petit programme, compilé de quatre façons. Un auditeur demande quel build laisse le bogue connu le plus utilisable par quelqu'un qui a appris une adresse du programme. Format du drapeau dans le README."
+    },
+    "domains": [
+     "binary-exploitation",
+     "programming",
+     "reversing"
+    ],
+    "base_hints": {
+     "en": [
+      "Each protection leaves a trace in the file: a symbol, a header type, a program header flag.",
+      "A program whose own addresses never move across runs is not position-independent.",
+      "Only some builds notice the overwrite before returning."
+     ],
+     "fr": [
+      "Chaque protection laisse une trace dans le fichier : un symbole, un type d'en-tête, un drapeau d'en-tête de programme.",
+      "Un programme dont les adresses ne bougent jamais n'est pas indépendant de la position.",
+      "Seuls certains builds remarquent l'écrasement avant de revenir."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "stack canary",
+      "non-executable memory",
+      "position independence and ASLR",
+      "code reuse"
+     ],
+     "fr": [
+      "canari de pile",
+      "mémoire non exécutable",
+      "indépendance de position et ASLR",
+      "réutilisation de code"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Mitigation audit from the binary"
+     ],
+     "fr": [
+      "Audit des protections depuis le binaire"
+     ]
+    },
+    "alternatives": {
+     "en": "checksec or similar scripts automate these readelf checks in CI.",
+     "fr": "checksec ou des scripts semblables automatisent ces vérifications readelf en CI."
+    },
+    "steps": {
+     "en": [
+      "Read the file type, symbols and program headers of each build",
+      "Match crash and address records to builds",
+      "Pick the build with no overwrite check and fixed addresses"
+     ],
+     "fr": [
+      "Lire type, symboles et en-têtes de programme de chaque build",
+      "Relier plantages et adresses aux builds",
+      "Choisir le build sans contrôle d'écrasement et à adresses fixes"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "Another file glued after the end of the image",
+       "Builds differ in stack protection, fixed addresses and executable memory; one has neither protection nor moving addresses",
+       "A service runs privileged and adds a powerful capability, breaking isolation",
+       "Readable text stored inside the image file"
+      ],
+      "fr": [
+       "Un autre fichier collé après la fin de l'image",
+       "Les builds diffèrent par la protection de pile, les adresses fixes et la mémoire exécutable ; l'un n'a ni protection ni adresses mobiles",
+       "Un service tourne en privilégié et ajoute une capacité puissante : l'isolation tombe",
+       "Du texte lisible stocké dans le fichier image"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Read each protection from the files themselves, match crash and address records to builds, then judge the combination",
+       "List the readable text inside the file",
+       "Start from the exposed workload, follow its identity's permissions, and check what those permissions reach indirectly",
+       "Check volume per source and hour, align clocks on a shared event, tune and validate a rule, then follow the account across sources"
+      ],
+      "fr": [
+       "Lire chaque protection dans les fichiers eux-mêmes, relier plantages et adresses aux builds, puis juger la combinaison",
+       "Lister le texte lisible dans le fichier",
+       "Partir de la charge exposée, suivre les permissions de son identité, et vérifier ce qu'elles atteignent indirectement",
+       "Vérifier le volume par source et par heure, aligner les horloges sur un événement commun, régler et valider une règle, puis suivre le compte entre les sources"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "The log names the account, the file reveals the hash, the list holds the candidates",
+       "No single event is alarming; the sequence on one resource is",
+       "The policy says what should happen, the records what did, the rule order why",
+       "Each protection leaves a trace in the binary; behaviour records only confirm it"
+      ],
+      "fr": [
+       "Le journal nomme le compte, le fichier livre l'empreinte, la liste contient les candidats",
+       "Aucun événement n'alarme seul ; la séquence sur une ressource, oui",
+       "La politique dit ce qui devrait arriver, les enregistrements ce qui est arrivé, l'ordre des règles pourquoi",
+       "Chaque protection laisse une trace dans le binaire ; les comportements ne font que confirmer"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "python3",
+       "nc",
+       "remediation_check.py",
+       "readelf"
+      ],
+      "fr": [
+       "python3",
+       "nc",
+       "remediation_check.py",
+       "readelf"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Pick the build with no overwrite check and fixed addresses → Read the file type, symbols and program headers of each build → Match crash and address records to builds",
+       "Match crash and address records to builds → Read the file type, symbols and program headers of each build → Pick the build with no overwrite check and fixed addresses",
+       "Read the file type, symbols and program headers of each build → Pick the build with no overwrite check and fixed addresses → Match crash and address records to builds",
+       "Read the file type, symbols and program headers of each build → Match crash and address records to builds → Pick the build with no overwrite check and fixed addresses"
+      ],
+      "fr": [
+       "Choisir le build sans contrôle d'écrasement et à adresses fixes → Lire type, symboles et en-têtes de programme de chaque build → Relier plantages et adresses aux builds",
+       "Relier plantages et adresses aux builds → Lire type, symboles et en-têtes de programme de chaque build → Choisir le build sans contrôle d'écrasement et à adresses fixes",
+       "Lire type, symboles et en-têtes de programme de chaque build → Choisir le build sans contrôle d'écrasement et à adresses fixes → Relier plantages et adresses aux builds",
+       "Lire type, symboles et en-têtes de programme de chaque build → Relier plantages et adresses aux builds → Choisir le build sans contrôle d'écrasement et à adresses fixes"
+      ]
+     },
+     "answer": 3
+    }
+   ]
+  },
+  {
+   "id": "bx-05",
+   "title": {
+    "en": "Readers that crash",
+    "fr": "Des lecteurs qui plantent"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "programming",
+    "reversing"
+   ],
+   "tools": [
+    "strings"
+   ],
+   "minutes": 50,
+   "domain": "binary-exploitation",
+   "env": "files",
+   "simulation": true,
+   "concepts": [
+    "heap_object_overflow",
+    "function_pointer_corruption",
+    "mitigation_limits",
+    "exploitability_assessment",
+    "remediation"
+   ],
+   "objective": {
+    "en": "Investigate field crashes in a hardened build: root cause, what the overflow reaches, which protections apply, and a remediation plan supported by evidence.",
+    "fr": "Enquête sur des plantages dans un build durci : cause, ce que le débordement atteint, quelles protections s'appliquent, et un plan de remédiation appuyé par les preuves."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Start with where the data lives: on the stack, or somewhere else?",
+     "Look at what comes right after the buffer in the same structure, and when it is used.",
+     "A protection only helps if it guards the place that is overwritten."
+    ],
+    "fr": [
+     "Commence par l'endroit où vivent les données : sur la pile, ou ailleurs ?",
+     "Regarde ce qui suit le tampon dans la même structure, et quand c'est utilisé.",
+     "Une protection n'aide que si elle garde l'endroit écrasé."
+    ]
+   },
+   "solution": {
+    "en": "read_pin copies the keypad line with strcpy into pin_buf[16] inside a heap-allocated session. The next field is the function pointer on_done, called right after the copy. A line of 17-24 characters overwrites on_done inside the same object (no sanitizer or canary notices); the indirect call then jumps to an address built from the input: the field note's 0x39 bytes are '9' digits. 40 digits run past the object, which the sanitizer reports as a heap-buffer-overflow WRITE in strcpy called from read_pin. The stack protector does not apply (nothing on the stack is overwritten), NX and full RELRO do not prevent an overwritten pointer being called, and PIE/ASLR only make useful addresses harder to know: an attacker controlling the keypad line controls an indirect call target. Plan: M01, M02, M03, M04 (M08 helpful); not M05 (does not cover the heap), M06 (hides crashes), M07 (weakens every reader). Evidence note: real build, listing and sanitizer report from the build machine (normalised); the field notes are fictional.",
+    "fr": "read_pin copie la ligne du clavier avec strcpy dans pin_buf[16] d'une session allouée sur le tas. Le champ suivant est le pointeur de fonction on_done, appelé juste après. 17 à 24 caractères écrasent on_done dans le même objet ; l'appel indirect saute alors vers une adresse faite de l'entrée (les 0x39 sont des '9'). 40 chiffres sortent de l'objet : le sanitizer le signale. Le canari ne s'applique pas, NX et RELRO n'empêchent pas l'appel d'un pointeur écrasé, PIE/ASLR rendent seulement les adresses plus difficiles à connaître. Plan : M01-M04 (M08 utile) ; pas M05, M06, M07. Note sur les preuves : vrais build, listing et rapport du sanitizer de la machine de build (normalisés) ; les notes de terrain sont fictives."
+   },
+   "stages": [
+    {
+     "id": "where",
+     "q": {
+      "en": "In which function is the unbounded copy? (name)",
+      "fr": "Dans quelle fonction est la copie non bornée ? (nom)"
+     },
+     "answers_sha256": [
+      "ca79ba4915b4d2ac9d8ef92765d0fc70adc1c945d81966e151163068155a3a8e"
+     ]
+    },
+    {
+     "id": "next",
+     "q": {
+      "en": "Which field is overwritten first after the buffer? (name)",
+      "fr": "Quel champ est écrasé en premier après le tampon ? (nom)"
+     },
+     "answers_sha256": [
+      "e2ca7b74e59a49848051ba894b2afddd55a462adbfb1a533516f1c6a9cde3dee"
+     ]
+    },
+    {
+     "id": "canary",
+     "q": {
+      "en": "Does the stack protector stop this overwrite? (yes or no)",
+      "fr": "La protection de pile arrête-t-elle cet écrasement ? (yes ou no)"
+     },
+     "answers_sha256": [
+      "9390298f3fb0c5b160498935d79cb139aef28e1c47358b4bbba61862b9c26e59"
+     ]
+    }
+   ],
+   "flag_sha256": "2015327ed5f9ead21ce623ba9fd4c3604ae8046878ae277438d1b6a84ba13975",
+   "archive": "labs/bx-05.tar.gz",
+   "archive_sha256": "2ed38cc6bfdda41c4a5da6b957952c7733e3b6aa607956580734be3b8887f8ae",
+   "size_kb": 5.9,
+   "case": {
+    "code": "case-ed3e",
+    "title": {
+     "en": "Readers that crash",
+     "fr": "Des lecteurs qui plantent"
+    },
+    "brief": {
+     "en": "Door badge readers crash in the field. The vendor says the build is hardened, so it is only a stability problem. Find out whether that is true and what should be done. Follow the README.",
+     "fr": "Des lecteurs de badges plantent sur le terrain. L'éditeur dit que le build est durci, donc que c'est un simple problème de stabilité. Vérifie si c'est vrai et ce qu'il faut faire. Suis le README."
+    },
+    "domains": [
+     "binary-exploitation",
+     "programming",
+     "reversing"
+    ],
+    "base_hints": {
+     "en": [
+      "Start with where the data lives: on the stack, or somewhere else?",
+      "Look at what comes right after the buffer in the same structure, and when it is used.",
+      "A protection only helps if it guards the place that is overwritten."
+     ],
+     "fr": [
+      "Commence par l'endroit où vivent les données : sur la pile, ou ailleurs ?",
+      "Regarde ce qui suit le tampon dans la même structure, et quand c'est utilisé.",
+      "Une protection n'aide que si elle garde l'endroit écrasé."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "heap object overflow",
+      "function pointer corruption",
+      "mitigation limits",
+      "exploitability assessment"
+     ],
+     "fr": [
+      "débordement d'objet du tas",
+      "corruption de pointeur de fonction",
+      "limites des protections",
+      "évaluation de l'exploitabilité"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Memory-location-driven exploitability assessment"
+     ],
+     "fr": [
+      "Évaluation guidée par l'emplacement mémoire"
+     ]
+    },
+    "alternatives": {
+     "en": "Fuzzing the keypad parser; control-flow integrity in the build; a memory-safe rewrite of the parser.",
+     "fr": "Fuzzer l'analyseur du clavier ; intégrité du flot de contrôle ; réécriture de l'analyseur en langage sûr."
+    },
+    "steps": {
+     "en": [
+      "Find the copy and where the buffer lives",
+      "Find what follows the buffer and when it is used",
+      "Check each protection against that memory, then plan"
+     ],
+     "fr": [
+      "Trouver la copie et où vit le tampon",
+      "Trouver ce qui suit le tampon et quand il est utilisé",
+      "Confronter chaque protection à cette mémoire, puis planifier"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "An unbounded copy into a heap object overwrites the function pointer stored right after the buffer, which is then called",
+       "A known-bad file must be found by its fingerprint, despite misleading names",
+       "A program started after a login packed a folder and sent it out",
+       "Another app can read the notes, uploads travel unprotected, and a shared secret ships inside the app; the new version fixes two of the three"
+      ],
+      "fr": [
+       "Une copie non bornée dans un objet du tas écrase le pointeur de fonction juste après le tampon, appelé ensuite",
+       "Un fichier connu mauvais se trouve par son empreinte, malgré des noms trompeurs",
+       "Un programme lancé après une connexion a emballé un dossier et l'a envoyé dehors",
+       "Une autre app peut lire les notes, les envois circulent sans protection et un secret partagé est livré dans l'app ; la nouvelle version en corrige deux sur trois"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Explore forgotten paths, reuse what they leak, adjust what the client controls",
+       "List what runs as the administrator, then who can change each item, through ownership or group",
+       "Turn the policy into allowed zone pairs, classify observed connections, then find the first rule matching the forbidden one",
+       "Locate the copy and the memory it writes, list what lies after the buffer, check which protections cover that memory, then plan the fix"
+      ],
+      "fr": [
+       "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle",
+       "Lister ce qui tourne en administrateur, puis qui peut modifier chaque élément, par propriété ou par groupe",
+       "Transformer la politique en paires de zones permises, classer les connexions observées, puis trouver la première règle qui correspond à l'interdite",
+       "Localiser la copie et la mémoire écrite, lister ce qui suit le tampon, vérifier quelles protections couvrent cette mémoire, puis planifier la correction"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Each source covers a different link; only together do they prove the chain",
+       "Protections only matter for the memory they guard; the overwritten pointer is outside the stack protector's reach",
+       "Missing records, missing alerts and wrong attribution need different fixes",
+       "Each stage gives the input of the next: address → upload → script → key"
+      ],
+      "fr": [
+       "Chaque source couvre un maillon différent ; ensemble seulement elles prouvent la chaîne",
+       "Les protections ne valent que pour la mémoire qu'elles gardent ; le pointeur écrasé échappe à la protection de pile",
+       "Absence d'enregistrement, absence d'alerte et mauvaise attribution demandent des corrections différentes",
+       "Chaque étape donne l'entrée de la suivante : adresse → envoi → script → clé"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "remediation_check.py",
+       "readelf",
+       "jq",
+       "awk"
+      ],
+      "fr": [
+       "remediation_check.py",
+       "readelf",
+       "jq",
+       "awk"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Find the copy and where the buffer lives → Check each protection against that memory, then plan → Find what follows the buffer and when it is used",
+       "Find what follows the buffer and when it is used → Check each protection against that memory, then plan → Find the copy and where the buffer lives",
+       "Find the copy and where the buffer lives → Find what follows the buffer and when it is used → Check each protection against that memory, then plan",
+       "Find what follows the buffer and when it is used → Find the copy and where the buffer lives → Check each protection against that memory, then plan"
+      ],
+      "fr": [
+       "Trouver la copie et où vit le tampon → Confronter chaque protection à cette mémoire, puis planifier → Trouver ce qui suit le tampon et quand il est utilisé",
+       "Trouver ce qui suit le tampon et quand il est utilisé → Confronter chaque protection à cette mémoire, puis planifier → Trouver la copie et où vit le tampon",
+       "Trouver la copie et où vit le tampon → Trouver ce qui suit le tampon et quand il est utilisé → Confronter chaque protection à cette mémoire, puis planifier",
+       "Trouver ce qui suit le tampon et quand il est utilisé → Trouver la copie et où vit le tampon → Confronter chaque protection à cette mémoire, puis planifier"
+      ]
+     },
+     "answer": 2
     }
    ]
   },
@@ -13604,6 +14537,500 @@
    ]
   },
   {
+   "id": "rt-04",
+   "title": {
+    "en": "What did they miss?",
+    "fr": "Qu'ont-ils manqué ?"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "soc",
+    "detection"
+   ],
+   "tools": [],
+   "minutes": 25,
+   "domain": "red-team",
+   "env": "synthetic",
+   "concepts": [
+    "detection_gap",
+    "visibility_gap",
+    "attribution_of_activity",
+    "purple_review"
+   ],
+   "objective": {
+    "en": "Compare an operator log with alerts, raw records, coverage and change records to separate visibility gaps, detection gaps and misattributed activity.",
+    "fr": "Compare le journal de l'opérateur aux alertes, enregistrements bruts, couverture et changements pour séparer trous de visibilité, de détection et activités mal attribuées."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "For each step, ask two questions: was anything recorded, and did anything fire?",
+     "Not every alert near the exercise belongs to it.",
+     "A host without a sensor cannot be blamed on the rules."
+    ],
+    "fr": [
+     "Pour chaque étape, deux questions : quelque chose a-t-il été enregistré, quelque chose a-t-il sonné ?",
+     "Toute alerte proche de l'exercice ne lui appartient pas.",
+     "Une machine sans capteur ne peut pas être reprochée aux règles."
+    ]
+   },
+   "solution": {
+    "en": "S1, S3, S5 and S6 raised A1, A3, A5 and A6. S2 ran on PRN-03, which has no sensor: a visibility gap, fixed by coverage, not by rules. S4 left clear records on WS-11 (service upd7731 installed by hd-ops from WS-07, then started by services.exe) and no alert: the detection gap, fixed by a rule on remote service creation from workstations. A4, tagged as exercise, is FS-01's BackupAgent installed by it-admin from ADM-01 inside CHG-5120: legitimate administration. Ironically the rule that fired at 10:40 is the one that should have caught S4: it fired for the approved change and stayed silent for the exercise, so it probably only watches servers. Evidence note: every record here is synthetic, written for training; nothing was scanned or attacked.",
+    "fr": "S1, S3, S5 et S6 ont produit A1, A3, A5 et A6. S2 a tourné sur PRN-03, sans capteur : un trou de visibilité, réglé par la couverture. S4 a laissé des traces claires sur WS-11 (service upd7731 installé par hd-ops depuis WS-07) sans alerte : le trou de détection. A4, étiqueté exercice, est l'installation de BackupAgent par it-admin dans CHG-5120 : de l'administration légitime. La règle qui a sonné à 10:40 est celle qui aurait dû voir S4 : elle ne surveille sans doute que les serveurs. Note sur les preuves : tous les enregistrements sont synthétiques, écrits pour l'entraînement ; rien n'a été scanné ni attaqué."
+   },
+   "flag_sha256": "e01b52407c1babfc98a736da2529d9fc44899006e0869fc9ff15ad6447e9cd21",
+   "archive": "labs/rt-04.tar.gz",
+   "archive_sha256": "a1640c5cfbdc65497768420847e5fc94cfe60e39eaa9d1529be620ad42481e0e",
+   "size_kb": 1.2,
+   "case": {
+    "code": "case-3138",
+    "title": {
+     "en": "What did they miss?",
+     "fr": "Qu'ont-ils manqué ?"
+    },
+    "brief": {
+     "en": "An authorised exercise is over. The client wants to know what their team missed and what they got wrong. You have the operator's log and everything the client recorded. Flag format in the README.",
+     "fr": "Un exercice autorisé est terminé. Le client veut savoir ce que son équipe a manqué et ce qu'elle a mal compris. Tu as le journal de l'opérateur et tout ce que le client a enregistré. Format du drapeau dans le README."
+    },
+    "domains": [
+     "red-team",
+     "soc",
+     "detection"
+    ],
+    "base_hints": {
+     "en": [
+      "For each step, ask two questions: was anything recorded, and did anything fire?",
+      "Not every alert near the exercise belongs to it.",
+      "A host without a sensor cannot be blamed on the rules."
+     ],
+     "fr": [
+      "Pour chaque étape, deux questions : quelque chose a-t-il été enregistré, quelque chose a-t-il sonné ?",
+      "Toute alerte proche de l'exercice ne lui appartient pas.",
+      "Une machine sans capteur ne peut pas être reprochée aux règles."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "detection gap",
+      "visibility gap",
+      "attribution",
+      "purple review"
+     ],
+     "fr": [
+      "trou de détection",
+      "trou de visibilité",
+      "attribution",
+      "revue purple"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Step-by-step exercise review"
+     ],
+     "fr": [
+      "Revue de l'exercice étape par étape"
+     ]
+    },
+    "alternatives": {
+     "en": "A purple-team platform that replays each technique and records which sensor and rule saw it.",
+     "fr": "Une plateforme purple team qui rejoue chaque technique et note quel capteur et quelle règle l'ont vue."
+    },
+    "steps": {
+     "en": [
+      "Line up each step with records and alerts",
+      "Separate missing records from missing alerts",
+      "Check exercise-tagged alerts against approved changes"
+     ],
+     "fr": [
+      "Aligner chaque étape avec enregistrements et alertes",
+      "Séparer l'absence d'enregistrement de l'absence d'alerte",
+      "Confronter les alertes étiquetées exercice aux changements approuvés"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "One step left records but raised nothing, one step ran where nothing records, and one alert credited to the exercise was approved administration",
+       "An unbounded copy into a heap object overwrites the function pointer stored right after the buffer, which is then called",
+       "One timestamp was set on purpose to look old; independent records contradict it",
+       "The real content is hidden under several layers of reversible transformations"
+      ],
+      "fr": [
+       "Une étape a laissé des traces sans rien déclencher, une autre a tourné là où rien n'enregistre, et une alerte attribuée à l'exercice était de l'administration approuvée",
+       "Une copie non bornée dans un objet du tas écrase le pointeur de fonction juste après le tampon, appelé ensuite",
+       "Un horodatage a été réglé exprès pour paraître ancien ; des enregistrements indépendants le contredisent",
+       "Le vrai contenu est caché sous plusieurs couches de transformations réversibles"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Compare the two listings instruction by instruction, ignoring addresses",
+       "Find the unexpected success after many failures, identify the backup's real format, test the list against the salted hash",
+       "Identify the format from the content, then open it with the right tool",
+       "For each step check whether anything was recorded and whether anything fired; check every exercise-tagged alert against changes"
+      ],
+      "fr": [
+       "Comparer les deux listings instruction par instruction, en ignorant les adresses",
+       "Trouver la réussite inattendue après de nombreux échecs, identifier le vrai format de la sauvegarde, tester la liste contre l'empreinte salée",
+       "Identifier le format par le contenu, puis l'ouvrir avec le bon outil",
+       "Pour chaque étape, vérifier si quelque chose a été enregistré et si quelque chose a sonné ; confronter chaque alerte étiquetée exercice aux changements"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "A fingerprint depends on content only, never on the name",
+       "Missing records, missing alerts and wrong attribution need different fixes",
+       "Each mistake looks minor alone; chained they open the door",
+       "Each source covers a different link; only together do they prove the chain"
+      ],
+      "fr": [
+       "Une empreinte ne dépend que du contenu, jamais du nom",
+       "Absence d'enregistrement, absence d'alerte et mauvaise attribution demandent des corrections différentes",
+       "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte",
+       "Chaque source couvre un maillon différent ; ensemble seulement elles prouvent la chaîne"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "grep",
+       "sha256sum",
+       "strings",
+       "jq, python3"
+      ],
+      "fr": [
+       "grep",
+       "sha256sum",
+       "strings",
+       "jq, python3"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Check exercise-tagged alerts against approved changes → Line up each step with records and alerts → Separate missing records from missing alerts",
+       "Line up each step with records and alerts → Separate missing records from missing alerts → Check exercise-tagged alerts against approved changes",
+       "Separate missing records from missing alerts → Line up each step with records and alerts → Check exercise-tagged alerts against approved changes",
+       "Check exercise-tagged alerts against approved changes → Separate missing records from missing alerts → Line up each step with records and alerts"
+      ],
+      "fr": [
+       "Confronter les alertes étiquetées exercice aux changements approuvés → Aligner chaque étape avec enregistrements et alertes → Séparer l'absence d'enregistrement de l'absence d'alerte",
+       "Aligner chaque étape avec enregistrements et alertes → Séparer l'absence d'enregistrement de l'absence d'alerte → Confronter les alertes étiquetées exercice aux changements approuvés",
+       "Séparer l'absence d'enregistrement de l'absence d'alerte → Aligner chaque étape avec enregistrements et alertes → Confronter les alertes étiquetées exercice aux changements approuvés",
+       "Confronter les alertes étiquetées exercice aux changements approuvés → Séparer l'absence d'enregistrement de l'absence d'alerte → Aligner chaque étape avec enregistrements et alertes"
+      ]
+     },
+     "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "rt-05",
+   "title": {
+    "en": "Writing it up for Northwind",
+    "fr": "Le rapport pour Northwind"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "soc",
+    "networking",
+    "detection"
+   ],
+   "tools": [],
+   "minutes": 50,
+   "domain": "red-team",
+   "env": "synthetic",
+   "simulation": true,
+   "concepts": [
+    "rules_of_engagement",
+    "attack_path_documentation",
+    "evidence_support",
+    "risk_rating",
+    "remediation"
+   ],
+   "objective": {
+    "en": "Validate an engagement against its rules, document the path with evidence, keep only supported findings, rate them and choose remediation that breaks the path.",
+    "fr": "Valide un exercice face à ses règles, documente le chemin avec ses preuves, garde les constats appuyés, note-les et choisis des remèdes qui cassent le chemin."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Read the rules before the log: every action must fit them.",
+     "A finding is only as strong as the evidence it cites.",
+     "Fix the weaknesses the path used, not the people who found them."
+    ],
+    "fr": [
+     "Lis les règles avant le journal : chaque action doit y entrer.",
+     "Un constat ne vaut que par la preuve qu'il cite.",
+     "Corrige les faiblesses du chemin, pas ceux qui les ont trouvées."
+    ]
+   },
+   "solution": {
+    "en": "Path: A1 VPN password guessing (E1, breached password, single factor) → A2 WS-31 as j.otieno, local admin (E2) → A3 hd-ops cached (E3) → A4 remote service on WS-44, no alert (E4) → A5 svc-report cached (E5) → A6 db_owner on DB-FIN (E6); customer data reachable, A7 only counted rows and A8 called the contact as the rules require. Deviation: A9 ran on Saturday, outside the Monday-Friday window: report it. F5 is unsupported: E3 shows helpdesk credentials, not domain administrator. Findings F1-F4 and F6 stand; F1 and F4 are high. Remediation: R01-R05; R06 and R09 address nothing, R07 is disproportionate, R08 destroys the engagement's evidence. Evidence note: every record here is synthetic, written for training; nothing was scanned or attacked.",
+    "fr": "Chemin : A1 devinette de mots de passe VPN (E1) → A2 WS-31 en admin local (E2) → A3 hd-ops en cache (E3) → A4 service distant sur WS-44 sans alerte (E4) → A5 svc-report en cache (E5) → A6 db_owner sur DB-FIN (E6) ; A7 a seulement compté et A8 a appelé le contact. Écart : A9 un samedi, hors fenêtre. F5 n'est pas appuyé : E3 montre le support, pas un administrateur de domaine. Remèdes : R01-R05 ; R06 et R09 ne règlent rien, R07 est disproportionné, R08 détruit les preuves. Note sur les preuves : tous les enregistrements sont synthétiques, écrits pour l'entraînement ; rien n'a été scanné ni attaqué."
+   },
+   "stages": [
+    {
+     "id": "deviation",
+     "q": {
+      "en": "Which logged action broke the rules of engagement? (action id)",
+      "fr": "Quelle action du journal a enfreint les règles d'engagement ? (identifiant)"
+     },
+     "answers_sha256": [
+      "2b12242f306cde1c5f3670f1ea20dd4d6390316bd23102f2cb9d640f48b174d7"
+     ]
+    },
+    {
+     "id": "unsupported",
+     "q": {
+      "en": "Which draft finding is not supported by its evidence? (finding id)",
+      "fr": "Quel constat du brouillon n'est pas appuyé par sa preuve ? (identifiant)"
+     },
+     "answers_sha256": [
+      "b6e1288527a6032c0f29c9da2c599202cc250fb404e4783820d4ce0b09459989"
+     ]
+    },
+    {
+     "id": "entry",
+     "q": {
+      "en": "Through which service did the team get in first? (host name)",
+      "fr": "Par quel service l'équipe est-elle entrée d'abord ? (nom d'hôte)"
+     },
+     "answers_sha256": [
+      "7830beca47a9a501009ba2c12e024cc123cc5f36e65c13a7ace800022fd4617c"
+     ]
+    }
+   ],
+   "flag_sha256": "1e06ed225a39f3e0f0533d93b1fdd20227135921a1afd02143bf15b8ff4938e3",
+   "archive": "labs/rt-05.tar.gz",
+   "archive_sha256": "4fffe0f78f50445b65dd6ce82a34ad304819b4d26b0d36f3bcbff10c5e44a4c3",
+   "size_kb": 3.2,
+   "case": {
+    "code": "case-d142",
+    "title": {
+     "en": "Writing it up for Northwind",
+     "fr": "Le rapport pour Northwind"
+    },
+    "brief": {
+     "en": "An authorised engagement for a fictional client is over. Turn the operator's log and evidence into the report the client will act on. Follow the README.",
+     "fr": "Une mission autorisée pour un client fictif est terminée. Transforme le journal de l'opérateur et les preuves en rapport sur lequel le client agira. Suis le README."
+    },
+    "domains": [
+     "red-team",
+     "soc",
+     "networking",
+     "detection"
+    ],
+    "base_hints": {
+     "en": [
+      "Read the rules before the log: every action must fit them.",
+      "A finding is only as strong as the evidence it cites.",
+      "Fix the weaknesses the path used, not the people who found them."
+     ],
+     "fr": [
+      "Lis les règles avant le journal : chaque action doit y entrer.",
+      "Un constat ne vaut que par la preuve qu'il cite.",
+      "Corrige les faiblesses du chemin, pas ceux qui les ont trouvées."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "rules of engagement",
+      "attack path",
+      "evidence support",
+      "risk rating",
+      "remediation"
+     ],
+     "fr": [
+      "règles d'engagement",
+      "chemin d'attaque",
+      "appui des preuves",
+      "notation du risque",
+      "remédiation"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Evidence-referenced engagement reporting"
+     ],
+     "fr": [
+      "Rapport de mission référencé par les preuves"
+     ]
+    },
+    "alternatives": {
+     "en": "Report templates from the PTES or a firm's own methodology; a retest after remediation.",
+     "fr": "Des modèles de rapport PTES ou ceux du cabinet ; un retest après remédiation."
+    },
+    "steps": {
+     "en": [
+      "Read the rules, then the log",
+      "Rebuild the path with evidence and drop unsupported findings",
+      "Rate the findings and choose remediation"
+     ],
+     "fr": [
+      "Lire les règles, puis le journal",
+      "Reconstruire le chemin avec les preuves et retirer les constats non appuyés",
+      "Noter les constats et choisir les remèdes"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "The new build adds an undocumented bound before a copy",
+       "Another file glued after the end of the image",
+       "The report must respect the agreed rules, keep only findings the evidence supports, and fix the weaknesses the path used",
+       "An exposed workload's identity may create workloads where the payment keys live, and new workloads can mount them"
+      ],
+      "fr": [
+       "Le nouveau build ajoute une borne non documentée avant une copie",
+       "Un autre fichier collé après la fin de l'image",
+       "Le rapport doit respecter les règles convenues, ne garder que les constats appuyés et corriger les faiblesses du chemin",
+       "L'identité d'une charge exposée peut créer des charges là où vivent les clés de paiement, et une nouvelle charge peut les monter"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Decode the session value, change who you are, send it back",
+       "Check every action against the rules, follow the path through the evidence, keep supported findings, then choose remediation that breaks the path",
+       "Read each report against the version it concerns, find the unprotected path, fix the model and verify against crashes and regressions",
+       "Peel each layer statically into a file, check every result, then confirm with the timeline"
+      ],
+      "fr": [
+       "Décoder la valeur de session, changer d'identité, la renvoyer",
+       "Confronter chaque action aux règles, suivre le chemin dans les preuves, garder les constats appuyés, puis choisir des remèdes qui cassent le chemin",
+       "Lire chaque rapport face à sa version, trouver le chemin non protégé, corriger le modèle et vérifier sur plantages et régressions",
+       "Retirer chaque couche statiquement dans un fichier, vérifier chaque résultat, puis confirmer avec la chronologie"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Each step has an inverse, so the stored constants lead back to the password",
+       "Permission to create workloads includes everything those workloads may use",
+       "A client acts on what the report proves; unsupported claims and useless fixes waste their effort",
+       "A new comparison and conditional jump before a copy is a new check"
+      ],
+      "fr": [
+       "Chaque étape a un inverse : les constantes stockées ramènent au mot de passe",
+       "Le droit de créer des charges inclut tout ce que ces charges peuvent utiliser",
+       "Un client agit sur ce que le rapport prouve ; affirmations non appuyées et remèdes inutiles gaspillent ses efforts",
+       "Une nouvelle comparaison et un saut conditionnel avant une copie sont un nouveau contrôle"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "sha256sum",
+       "remediation_check.py",
+       "base64",
+       "unzip"
+      ],
+      "fr": [
+       "sha256sum",
+       "remediation_check.py",
+       "base64",
+       "unzip"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Rate the findings and choose remediation → Read the rules, then the log → Rebuild the path with evidence and drop unsupported findings",
+       "Read the rules, then the log → Rate the findings and choose remediation → Rebuild the path with evidence and drop unsupported findings",
+       "Read the rules, then the log → Rebuild the path with evidence and drop unsupported findings → Rate the findings and choose remediation",
+       "Rebuild the path with evidence and drop unsupported findings → Rate the findings and choose remediation → Read the rules, then the log"
+      ],
+      "fr": [
+       "Noter les constats et choisir les remèdes → Lire les règles, puis le journal → Reconstruire le chemin avec les preuves et retirer les constats non appuyés",
+       "Lire les règles, puis le journal → Noter les constats et choisir les remèdes → Reconstruire le chemin avec les preuves et retirer les constats non appuyés",
+       "Lire les règles, puis le journal → Reconstruire le chemin avec les preuves et retirer les constats non appuyés → Noter les constats et choisir les remèdes",
+       "Reconstruire le chemin avec les preuves et retirer les constats non appuyés → Noter les constats et choisir les remèdes → Lire les règles, puis le journal"
+      ]
+     },
+     "answer": 2
+    }
+   ]
+  },
+  {
    "id": "sim-01",
    "title": {
     "en": "Night shift: the contractor account",
@@ -14694,6 +16121,505 @@
       ]
      },
      "answer": 1
+    }
+   ]
+  },
+  {
+   "id": "vr-04",
+   "title": {
+    "en": "Closed, they said",
+    "fr": "Fermé, disaient-ils"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "programming",
+    "reversing"
+   ],
+   "tools": [
+    "python3"
+   ],
+   "minutes": 25,
+   "domain": "vuln-research",
+   "env": "files",
+   "concepts": [
+    "incomplete_fix",
+    "integer_truncation",
+    "reachability_conditions",
+    "fix_comparison"
+   ],
+   "objective": {
+    "en": "Compare a fix with the root cause across components, find the conditions under which the defect is still reachable, and reproduce it safely.",
+    "fr": "Compare une correction à la cause racine à travers les composants, trouve les conditions où le défaut reste atteignable et reproduis-le sans risque."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Ask what the fix checks, and what actually caused the crash.",
+     "The gateway's limits decide which inputs can reach the parser at all.",
+     "16 bits hold values up to 65535."
+    ],
+    "fr": [
+     "Demande-toi ce que vérifie la correction, et ce qui a vraiment causé le plantage.",
+     "Les limites de la passerelle décident quelles entrées atteignent le parseur.",
+     "16 bits contiennent des valeurs jusqu'à 65535."
+    ]
+   },
+   "solution": {
+    "en": "The crash comes from the total count × size being truncated to 16 bits: 4096 × 1024 = 4194304 becomes 0, so the reserved area is too small and the fill loop writes past it. v2 limits count to 1024, which blocks the reported input but not the cause. Any request the gateway accepts (size up to 1024) with count ≤ 1024 and count × size ≥ 65536 still truncates: for example count 64, size 1024 (total 0) or count 100, size 700 (70000 → 4464). run.py then shows v2 faulting. Correct fix: compute the total in a wide type and reject totals above the maximum before reserving, and test the boundary (65535, 65536) instead of the reported input only. Evidence note: Python models of a fictional C component, written for training; they really run in the app.",
+    "fr": "Le plantage vient du total count × size tronqué à 16 bits : 4096 × 1024 devient 0, la zone réservée est trop petite. v2 limite count à 1024, ce qui bloque l'entrée signalée mais pas la cause. Toute requête acceptée par la passerelle (size ≤ 1024) avec count ≤ 1024 et un produit ≥ 65536 tronque encore : par exemple 64 × 1024. Bonne correction : calculer le total dans un type large et le refuser au-delà du maximum, et tester la frontière 65535/65536. Note sur les preuves : des modèles Python d'un composant C fictif, écrits pour l'entraînement ; ils tournent vraiment dans l'application."
+   },
+   "flag_sha256": "cf706de8071b4775669faa0d811341aaf2dd76c936cd7f31ba0fe335b13a00ad",
+   "archive": "labs/vr-04.tar.gz",
+   "archive_sha256": "48e655bc6e006b0abded0848add6ebb867c731092fbeb9604d29673c6e34f7e8",
+   "size_kb": 1.5,
+   "case": {
+    "code": "case-4bd6",
+    "title": {
+     "en": "Closed, they said",
+     "fr": "Fermé, disaient-ils"
+    },
+    "brief": {
+     "en": "Two versions of a small service. The maintainers say the second one closes last month's crash report. Is that true? Follow the README.",
+     "fr": "Deux versions d'un petit service. Les mainteneurs disent que la seconde règle le rapport de plantage du mois dernier. Est-ce vrai ? Suis le README."
+    },
+    "domains": [
+     "vuln-research",
+     "programming",
+     "reversing"
+    ],
+    "base_hints": {
+     "en": [
+      "Ask what the fix checks, and what actually caused the crash.",
+      "The gateway's limits decide which inputs can reach the parser at all.",
+      "16 bits hold values up to 65535."
+     ],
+     "fr": [
+      "Demande-toi ce que vérifie la correction, et ce qui a vraiment causé le plantage.",
+      "Les limites de la passerelle décident quelles entrées atteignent le parseur.",
+      "16 bits contiennent des valeurs jusqu'à 65535."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "incomplete fix",
+      "integer truncation",
+      "reachability",
+      "fix comparison"
+     ],
+     "fr": [
+      "correction incomplète",
+      "troncature entière",
+      "atteignabilité",
+      "comparaison de correctifs"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Root-cause-driven fix review"
+     ],
+     "fr": [
+      "Revue de correctif guidée par la cause racine"
+     ]
+    },
+    "alternatives": {
+     "en": "Fuzzing the fixed version with boundary-aware inputs; static checks for arithmetic on narrow types.",
+     "fr": "Fuzzer la version corrigée avec des entrées aux frontières ; contrôles statiques de l'arithmétique sur types étroits."
+    },
+    "steps": {
+     "en": [
+      "Reproduce the original report",
+      "Compare what the fix checks with what caused the crash",
+      "Find an input within the limits that still reaches the cause"
+     ],
+     "fr": [
+      "Reproduire le rapport d'origine",
+      "Comparer ce que vérifie la correction et ce qui a causé le plantage",
+      "Trouver une entrée dans les limites qui atteint encore la cause"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "The fix blocks the reported input but not the cause: a total truncated to 16 bits",
+       "A departed contractor's account, never disabled, was used at night to get in, keep a way back, and take source code out",
+       "An intruder uploaded a disguised archive with an encoded script; the stolen data is protected by a one-byte key",
+       "Another app can read the notes, uploads travel unprotected, and a shared secret ships inside the app; the new version fixes two of the three"
+      ],
+      "fr": [
+       "La correction bloque l'entrée signalée mais pas la cause : un total tronqué à 16 bits",
+       "Le compte d'un prestataire parti, jamais désactivé, a servi la nuit à entrer, garder un accès et sortir du code source",
+       "Un intrus a envoyé une archive déguisée avec un script encodé ; les données volées sont protégées par une clé d'un octet",
+       "Une autre app peut lire les notes, les envois circulent sans protection et un secret partagé est livré dans l'app ; la nouvelle version en corrige deux sur trois"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Review components, transport settings and shipped files, confirm with device evidence, then diff the new version finding by finding",
+       "Find the real cause of the crash, list which inputs still reach it through every component's limits, then reproduce on the fixed version",
+       "For each step check whether anything was recorded and whether anything fired; check every exercise-tagged alert against changes",
+       "Enumerate every route through memberships, admin rights and sessions, then find the relationship they all share"
+      ],
+      "fr": [
+       "Revoir composants, réglages de transport et fichiers livrés, confirmer avec les traces de l'appareil, puis comparer la nouvelle version constat par constat",
+       "Trouver la vraie cause du plantage, lister les entrées qui l'atteignent encore à travers les limites de chaque composant, puis reproduire sur la version corrigée",
+       "Pour chaque étape, vérifier si quelque chose a été enregistré et si quelque chose a sonné ; confronter chaque alerte étiquetée exercice aux changements",
+       "Énumérer chaque route par appartenances, droits admin et sessions, puis trouver le lien commun"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "A fix is only complete if it removes the condition, not one example of it",
+       "Permission to create workloads includes everything those workloads may use",
+       "Documented behaviour generalises; a list copied from one day's events does not",
+       "Searches are only as good as the data under them; a rule is only good if it holds on data it never saw"
+      ],
+      "fr": [
+       "Une correction n'est complète que si elle supprime la condition, pas un exemple",
+       "Le droit de créer des charges inclut tout ce que ces charges peuvent utiliser",
+       "Le comportement documenté se généralise ; une liste copiée d'une journée d'événements non",
+       "Une recherche ne vaut que par les données dessous ; une règle ne vaut que si elle tient sur des données jamais vues"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "grep",
+       "jq, python3",
+       "mdetect.py",
+       "run.py"
+      ],
+      "fr": [
+       "grep",
+       "jq, python3",
+       "mdetect.py",
+       "run.py"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Reproduce the original report → Find an input within the limits that still reaches the cause → Compare what the fix checks with what caused the crash",
+       "Compare what the fix checks with what caused the crash → Find an input within the limits that still reaches the cause → Reproduce the original report",
+       "Reproduce the original report → Compare what the fix checks with what caused the crash → Find an input within the limits that still reaches the cause",
+       "Find an input within the limits that still reaches the cause → Compare what the fix checks with what caused the crash → Reproduce the original report"
+      ],
+      "fr": [
+       "Reproduire le rapport d'origine → Trouver une entrée dans les limites qui atteint encore la cause → Comparer ce que vérifie la correction et ce qui a causé le plantage",
+       "Comparer ce que vérifie la correction et ce qui a causé le plantage → Trouver une entrée dans les limites qui atteint encore la cause → Reproduire le rapport d'origine",
+       "Reproduire le rapport d'origine → Comparer ce que vérifie la correction et ce qui a causé le plantage → Trouver une entrée dans les limites qui atteint encore la cause",
+       "Trouver une entrée dans les limites qui atteint encore la cause → Comparer ce que vérifie la correction et ce qui a causé le plantage → Reproduire le rapport d'origine"
+      ]
+     },
+     "answer": 2
+    }
+   ]
+  },
+  {
+   "id": "vr-05",
+   "title": {
+    "en": "Report B",
+    "fr": "Le rapport B"
+   },
+   "mode": "unguided",
+   "level": 7,
+   "skills": [
+    "programming",
+    "reversing"
+   ],
+   "tools": [
+    "python3"
+   ],
+   "minutes": 50,
+   "domain": "vuln-research",
+   "env": "files",
+   "simulation": true,
+   "concepts": [
+    "root_cause_analysis",
+    "patch_review",
+    "reproduction",
+    "impact",
+    "fix_verification",
+    "advisory"
+   ],
+   "objective": {
+    "en": "Analyse two crash reports against a patched library, explain each root cause and the patch's limits, fix and verify, and write an advisory.",
+    "fr": "Analyse deux rapports de plantage face à une bibliothèque corrigée, explique chaque cause et les limites du correctif, corrige, vérifie et rédige un avis."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "One report predates the patch, one does not: read which version each concerns.",
+     "A patch fixes a line; the same kind of mistake can live in a neighbouring function.",
+     "Run python3 verify.py before changing anything: it shows what is still wrong."
+    ],
+    "fr": [
+     "Un rapport précède le correctif, l'autre non : lis quelle version chacun concerne.",
+     "Un correctif répare une ligne ; la même erreur peut vivre dans une fonction voisine.",
+     "Lance python3 verify.py avant de changer quoi que ce soit : il montre ce qui ne va pas."
+    ]
+   },
+   "solution": {
+    "en": "Report A (v1): stack-buffer-overflow WRITE of size 1 in tlv_string: with vlen equal to outsz (16) the copy fills name and out[vlen] = 0 writes one byte past it; v2's >= check fixes it. Report B (v2): heap-buffer-overflow READ in tlv_sum: n comes from the input (40) and the loop reads buf[4 + i] without checking 4 + n <= len, so it reads past the 12-byte buffer; v2 did not touch it. Impact: out-of-bounds read of up to 255 bytes after the record (information disclosure, crash), reachable by anyone who can send a record. Fix: in tlv_sum, return -1 when 4 + n > len; verify.py then rejects both crash inputs and keeps the four regression results. Advisory: affected v1 (A and B) and v2 (B), fixed in the next version. Evidence note: the library is a harmless training program; both sanitizer reports are real output from the build machine (normalised); the Python model reproduces its logic here.",
+    "fr": "Rapport A (v1) : écriture d'un octet au-delà de name dans tlv_string quand vlen vaut outsz ; corrigé en v2. Rapport B (v2) : lecture au-delà du tampon dans tlv_sum : n vient de l'entrée et la boucle lit buf[4 + i] sans vérifier 4 + n <= len ; v2 n'y a pas touché. Impact : lecture hors limites jusqu'à 255 octets (fuite, plantage). Correction : dans tlv_sum, renvoyer -1 si 4 + n > len ; verify.py passe alors. Note sur les preuves : la bibliothèque est un programme d'entraînement inoffensif ; les deux rapports sont de vraies sorties de la machine de build (normalisées) ; le modèle Python reproduit sa logique ici."
+   },
+   "stages": [
+    {
+     "id": "first",
+     "q": {
+      "en": "Which function does the report on version 1 point to? (name)",
+      "fr": "Vers quelle fonction pointe le rapport sur la version 1 ? (nom)"
+     },
+     "answers_sha256": [
+      "601d5eb8ea48db68b561a96a5de80d17e4d8497b9d6addf8b4ab2672e5fe04c2"
+     ]
+    },
+    {
+     "id": "left",
+     "q": {
+      "en": "Which function did version 2 leave unprotected? (name)",
+      "fr": "Quelle fonction la version 2 a-t-elle laissée sans protection ? (nom)"
+     },
+     "answers_sha256": [
+      "9280d63f191ba1bf455dab89e9b78d7a0da00efaf76117353b224963f62f0d0c"
+     ]
+    },
+    {
+     "id": "kind",
+     "q": {
+      "en": "Is the second problem a read or a write? (one word)",
+      "fr": "Le second problème est-il une lecture ou une écriture ? (read ou write)"
+     },
+     "answers_sha256": [
+      "3316348dbadfb7b11c7c2ea235949419e23f9fa898ad2c198f999617912a9925"
+     ]
+    }
+   ],
+   "flag_sha256": "883646f95565985c235ad323bc9a2782712809d913025730d2e5ef8aea1493eb",
+   "archive": "labs/vr-05.tar.gz",
+   "archive_sha256": "806d8c6f469619427e81ea7ae8c84a160625bb28a44eedb78692fa6f72aa09de",
+   "size_kb": 3.5,
+   "case": {
+    "code": "case-b9f6",
+    "title": {
+     "en": "Report B",
+     "fr": "Le rapport B"
+    },
+    "brief": {
+     "en": "Maintainers of a small library shipped a second version after report A. Report B arrived since. Find out what is wrong, fix it, prove the fix, and write the notice users will read. Follow the README.",
+     "fr": "Les mainteneurs d'une petite bibliothèque ont publié une seconde version après le rapport A. Le rapport B est arrivé depuis. Trouve ce qui ne va pas, corrige, prouve la correction et rédige l'avis que liront les utilisateurs. Suis le README."
+    },
+    "domains": [
+     "vuln-research",
+     "programming",
+     "reversing"
+    ],
+    "base_hints": {
+     "en": [
+      "One report predates the patch, one does not: read which version each concerns.",
+      "A patch fixes a line; the same kind of mistake can live in a neighbouring function.",
+      "Run python3 verify.py before changing anything: it shows what is still wrong."
+     ],
+     "fr": [
+      "Un rapport précède le correctif, l'autre non : lis quelle version chacun concerne.",
+      "Un correctif répare une ligne ; la même erreur peut vivre dans une fonction voisine.",
+      "Lance python3 verify.py avant de changer quoi que ce soit : il montre ce qui ne va pas."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "root cause analysis",
+      "patch review",
+      "reproduction",
+      "impact",
+      "fix verification"
+     ],
+     "fr": [
+      "analyse de cause racine",
+      "revue de correctif",
+      "reproduction",
+      "impact",
+      "vérification de correction"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Variant analysis after a patch",
+      "Regression-backed fix verification"
+     ],
+     "fr": [
+      "Analyse de variantes après un correctif",
+      "Vérification de correction par tests de régression"
+     ]
+    },
+    "alternatives": {
+     "en": "Fuzzing each parser function separately with sanitizers in CI; a coordinated disclosure process with a CVE.",
+     "fr": "Fuzzer chaque fonction séparément avec sanitizers en CI ; une divulgation coordonnée avec un CVE."
+    },
+    "steps": {
+     "en": [
+      "Match each report to its version and function",
+      "Find the condition the second function never checks",
+      "Fix, verify, then write the notice"
+     ],
+     "fr": [
+      "Relier chaque rapport à sa version et sa fonction",
+      "Trouver la condition que la seconde fonction ne vérifie jamais",
+      "Corriger, vérifier, puis rédiger l'avis"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "A source has a gap, another is in local time, and a burst of failed sign-ins opened an account that then reached a server",
+       "The patch fixed one function; a neighbouring function trusts a count from the input and reads past the buffer",
+       "Readable text stored inside the image file",
+       "A forgotten identity with an old unprotected key can reach sensitive data indirectly, by passing a powerful role"
+      ],
+      "fr": [
+       "Une source a un trou, une autre est en heure locale, et une rafale de connexions échouées a ouvert un compte qui a ensuite atteint un serveur",
+       "Le correctif a réparé une fonction ; une fonction voisine fait confiance à un compteur de l'entrée et lit au-delà du tampon",
+       "Du texte lisible stocké dans le fichier image",
+       "Une identité oubliée avec une vieille clé non protégée atteint des données sensibles indirectement, en passant un rôle puissant"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "List what runs as the administrator, then who can change each item, through ownership or group",
+       "Read each report against the version it concerns, find the unprotected path, fix the model and verify against crashes and regressions",
+       "Decode the session value, change who you are, send it back",
+       "Review each service's security settings in the configuration"
+      ],
+      "fr": [
+       "Lister ce qui tourne en administrateur, puis qui peut modifier chaque élément, par propriété ou par groupe",
+       "Lire chaque rapport face à sa version, trouver le chemin non protégé, corriger le modèle et vérifier sur plantages et régressions",
+       "Décoder la valeur de session, changer d'identité, la renvoyer",
+       "Relire les réglages de sécurité de chaque service dans la configuration"
+      ]
+     },
+     "answer": 1
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Documented behaviour generalises; a list copied from one day's events does not",
+       "Each source answers one question (who, from where, with which right); the plan and the rule close what they revealed",
+       "A fix is proven when the crash inputs are rejected and normal inputs still work",
+       "A fingerprint depends on content only, never on the name"
+      ],
+      "fr": [
+       "Le comportement documenté se généralise ; une liste copiée d'une journée d'événements non",
+       "Chaque source répond à une question (qui, d'où, avec quel droit) ; le plan et la règle ferment ce qu'elles ont révélé",
+       "Une correction est prouvée quand les entrées de plantage sont refusées et que les entrées normales marchent",
+       "Une empreinte ne dépend que du contenu, jamais du nom"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "grep, jq, python3",
+       "jq, python3",
+       "tcpdump",
+       "verify.py"
+      ],
+      "fr": [
+       "grep, jq, python3",
+       "jq, python3",
+       "tcpdump",
+       "verify.py"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Find the condition the second function never checks → Match each report to its version and function → Fix, verify, then write the notice",
+       "Fix, verify, then write the notice → Find the condition the second function never checks → Match each report to its version and function",
+       "Find the condition the second function never checks → Fix, verify, then write the notice → Match each report to its version and function",
+       "Match each report to its version and function → Find the condition the second function never checks → Fix, verify, then write the notice"
+      ],
+      "fr": [
+       "Trouver la condition que la seconde fonction ne vérifie jamais → Relier chaque rapport à sa version et sa fonction → Corriger, vérifier, puis rédiger l'avis",
+       "Corriger, vérifier, puis rédiger l'avis → Trouver la condition que la seconde fonction ne vérifie jamais → Relier chaque rapport à sa version et sa fonction",
+       "Trouver la condition que la seconde fonction ne vérifie jamais → Corriger, vérifier, puis rédiger l'avis → Relier chaque rapport à sa version et sa fonction",
+       "Relier chaque rapport à sa version et sa fonction → Trouver la condition que la seconde fonction ne vérifie jamais → Corriger, vérifier, puis rédiger l'avis"
+      ]
+     },
+     "answer": 3
     }
    ]
   }

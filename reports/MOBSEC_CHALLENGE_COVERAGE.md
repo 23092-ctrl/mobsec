@@ -1,4 +1,6 @@
-# MOBSEC challenge coverage (60 labs)
+# MOBSEC challenge coverage (67 labs)
+
+Since 1.1.0+20: 7 defensive labs (SOC analyst, detection engineer, one professional simulation) on synthetic telemetry; 20 unguided cases in all. See `MOBSEC_PRO_TRACKS.md`.
 
 Since build 1.1.0+19: 17 unguided labs are presented as cases (classification hidden until solved), including two mixed investigations, `mix-01` and `mix-02`; see `MOBSEC_CASES.md`. In-app run: 60/60 (`evolution-evidence/inapp_labs_60.txt`).
 

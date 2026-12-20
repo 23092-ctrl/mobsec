@@ -1,0 +1,1223 @@
+{
+ "version": 1,
+ "environments": [
+  "android",
+  "alpine",
+  "emulator",
+  "static",
+  "synthetic",
+  "isolated",
+  "external"
+ ],
+ "specializations": [
+  {
+   "id": "web-api-pentest",
+   "name": "Web application and API penetration testing",
+   "side": "offensive",
+   "status": "partial",
+   "competencies": [
+    "map an application and its API surface",
+    "test authentication, sessions and access control",
+    "find and confirm injection classes",
+    "write a vulnerability report with remediation and retest"
+   ],
+   "prerequisites": [
+    "HTTP and web basics",
+    "Linux command line",
+    "scripting (python3, curl)"
+   ],
+   "existing": [
+    "web-01..web-10",
+    "adv-03",
+    "lessons l3-web-*"
+   ],
+   "missing": [
+    "API-specific access control (object and function level)",
+    "rate limiting and business logic",
+    "structured vulnerability reports",
+    "remediation verified by retest"
+   ],
+   "lessons": [
+    "API security fundamentals",
+    "access control models",
+    "writing a vulnerability report"
+   ],
+   "guided": [
+    "an intentionally vulnerable local API with a known flaw per exercise"
+   ],
+   "unguided": [
+    "a local API whose flaw class is not named"
+   ],
+   "mixed": [
+    "local attack followed by log review and a detection rule (purple)"
+   ],
+   "assessment": [
+    "report graded on structured fields; fix verified by an automated retest against the local service"
+   ],
+   "artifacts": [
+    "local Python HTTP services on 127.0.0.1",
+    "request logs",
+    "report template"
+   ],
+   "environments": [
+    "alpine"
+   ],
+   "offline": "yes: local services in the app's Linux",
+   "notes": "Next priority. Only intentionally vulnerable local services on 127.0.0.1; never external targets."
+  },
+  {
+   "id": "mobile-app-testing",
+   "name": "Android and mobile application security testing",
+   "side": "offensive",
+   "status": "partial",
+   "competencies": [
+    "static review of an APK (manifest, components, storage, network config)",
+    "local data storage review",
+    "dynamic testing of a test app",
+    "report and fix verification"
+   ],
+   "prerequisites": [
+    "Linux basics",
+    "Android app structure",
+    "encoding vs encryption"
+   ],
+   "existing": [
+    "mob-01",
+    "mob-02",
+    "lesson l3-mobile"
+   ],
+   "missing": [
+    "dynamic instrumentation of a test app",
+    "network security config and TLS pinning concepts",
+    "insecure deep links and intents in a running app"
+   ],
+   "lessons": [
+    "Android permissions and components",
+    "secure storage",
+    "transport security"
+   ],
+   "guided": [
+    "decoded test APKs with planted issues"
+   ],
+   "unguided": [
+    "an app data folder or APK whose issue is not named"
+   ],
+   "mixed": [
+    "app assessment followed by a fix and a verification run"
+   ],
+   "assessment": [
+    "findings per OWASP MASVS area; a fix checked by re-running the test"
+   ],
+   "artifacts": [
+    "decoded APK trees",
+    "test APKs built for the exercise"
+   ],
+   "environments": [
+    "static",
+    "alpine",
+    "emulator"
+   ],
+   "offline": "static parts yes; dynamic parts need an emulator or a second test app",
+   "notes": "Dynamic testing on the phone itself is limited by Android sandboxing; plan an emulator-based lab."
+  },
+  {
+   "id": "network-infra-pentest",
+   "name": "Network and infrastructure penetration testing",
+   "side": "offensive",
+   "status": "partial",
+   "competencies": [
+    "service discovery and enumeration",
+    "protocol analysis",
+    "credential hygiene findings",
+    "segmentation review"
+   ],
+   "prerequisites": [
+    "TCP/IP, ports and services",
+    "Linux",
+    "packet captures"
+   ],
+   "existing": [
+    "net-01..net-06",
+    "prog-01"
+   ],
+   "missing": [
+    "multi-host networks",
+    "routing and segmentation",
+    "infrastructure services (DNS, SMB, LDAP) at scale"
+   ],
+   "lessons": [
+    "enumeration methodology",
+    "segmentation and trust zones"
+   ],
+   "guided": [
+    "local services on 127.0.0.1 and synthetic captures"
+   ],
+   "unguided": [
+    "a capture or service whose weakness is not named"
+   ],
+   "mixed": [
+    "intrusion in a synthetic capture followed by reconstruction (purple)"
+   ],
+   "assessment": [
+    "findings tied to evidence; a reconstruction timeline"
+   ],
+   "artifacts": [
+    "local services",
+    "synthetic PCAPs"
+   ],
+   "environments": [
+    "alpine",
+    "synthetic",
+    "isolated"
+   ],
+   "offline": "single-host parts yes; multi-host networks need an isolated VM lab",
+   "notes": "The phone cannot host a real multi-machine network; synthetic captures cover analysis, an isolated lab covers practice."
+  },
+  {
+   "id": "system-assessment",
+   "name": "Linux and Windows system security assessment",
+   "side": "offensive",
+   "status": "partial",
+   "competencies": [
+    "Linux privilege and configuration review",
+    "Windows configuration and event review",
+    "hardening recommendations"
+   ],
+   "prerequisites": [
+    "Linux permissions and processes"
+   ],
+   "existing": [
+    "sys-01..sys-04",
+    "linux-02",
+    "linux-06..09"
+   ],
+   "missing": [
+    "Windows (registry, services, event logs)",
+    "hardening baselines (CIS-style)"
+   ],
+   "lessons": [
+    "Linux privilege model",
+    "Windows security model",
+    "configuration baselines"
+   ],
+   "guided": [
+    "Linux misconfiguration labs (existing)"
+   ],
+   "unguided": [
+    "a system configuration export with an unnamed weakness"
+   ],
+   "mixed": [
+    "a configuration finding followed by a hardening change and a check"
+   ],
+   "assessment": [
+    "a hardening report checked against a baseline"
+   ],
+   "artifacts": [
+    "Alpine userland",
+    "exported Windows configuration and event files"
+   ],
+   "environments": [
+    "alpine",
+    "static"
+   ],
+   "offline": "Linux yes; Windows only as exported artifacts",
+   "notes": "Windows cannot run in the app; use exported, synthetic Windows artifacts and state it."
+  },
+  {
+   "id": "active-directory",
+   "name": "Active Directory security assessment",
+   "side": "offensive",
+   "status": "planned",
+   "competencies": [
+    "understand AD structure (domains, groups, ACLs, Kerberos)",
+    "identify risky permissions and paths",
+    "recommend tiering and remediation"
+   ],
+   "prerequisites": [
+    "Windows security model",
+    "authentication protocols"
+   ],
+   "existing": [],
+   "missing": [
+    "all of it"
+   ],
+   "lessons": [
+    "AD concepts",
+    "Kerberos and NTLM",
+    "attack-path analysis from exported data"
+   ],
+   "guided": [
+    "exported synthetic directory data to analyse"
+   ],
+   "unguided": [
+    "a synthetic directory export with an unnamed risky path"
+   ],
+   "mixed": [
+    "directory finding followed by detection of the related events (purple)"
+   ],
+   "assessment": [
+    "a remediation plan for the paths found"
+   ],
+   "artifacts": [
+    "synthetic directory exports",
+    "synthetic Windows event logs"
+   ],
+   "environments": [
+    "static",
+    "synthetic",
+    "isolated"
+   ],
+   "offline": "analysis of exports yes; live practice needs an isolated Windows lab",
+   "notes": "Live AD practice needs isolated Windows VMs; the app can only teach with exports."
+  },
+  {
+   "id": "cloud-pentest",
+   "name": "Cloud penetration testing (AWS, Azure, GCP concepts)",
+   "side": "offensive",
+   "status": "planned",
+   "competencies": [
+    "identity and permission review",
+    "storage and network exposure review",
+    "logging and detection gaps"
+   ],
+   "prerequisites": [
+    "web basics",
+    "identity concepts",
+    "JSON"
+   ],
+   "existing": [],
+   "missing": [
+    "all of it"
+   ],
+   "lessons": [
+    "shared responsibility",
+    "IAM policies",
+    "storage exposure",
+    "cloud audit logs"
+   ],
+   "guided": [
+    "simulated cloud configurations (JSON) with a known misconfiguration"
+   ],
+   "unguided": [
+    "a simulated account export with an unnamed exposure"
+   ],
+   "mixed": [
+    "misconfiguration discovery followed by remediation and monitoring (purple)"
+   ],
+   "assessment": [
+    "cloud audit findings with remediation, checked by a policy re-evaluation"
+   ],
+   "artifacts": [
+    "synthetic IAM, storage and network configs",
+    "synthetic audit logs"
+   ],
+   "environments": [
+    "synthetic",
+    "static",
+    "external"
+   ],
+   "offline": "simulations yes; real accounts only as an optional authorised external lab",
+   "notes": "Simulated configurations are not a real cloud assessment; label them as such."
+  },
+  {
+   "id": "container-k8s",
+   "name": "Container and Kubernetes security assessment",
+   "side": "offensive",
+   "status": "partial",
+   "competencies": [
+    "image and layer review",
+    "runtime privilege review",
+    "Kubernetes RBAC and pod security review"
+   ],
+   "prerequisites": [
+    "Linux processes and permissions"
+   ],
+   "existing": [
+    "cont-01",
+    "cont-02",
+    "lesson l4-containers"
+   ],
+   "missing": [
+    "Kubernetes manifests and RBAC",
+    "network policies",
+    "admission control"
+   ],
+   "lessons": [
+    "Kubernetes objects",
+    "RBAC",
+    "pod security standards"
+   ],
+   "guided": [
+    "manifests and image tarballs with planted issues"
+   ],
+   "unguided": [
+    "a cluster export with an unnamed weakness"
+   ],
+   "mixed": [
+    "finding followed by a policy that blocks it"
+   ],
+   "assessment": [
+    "findings plus a policy validated against test manifests"
+   ],
+   "artifacts": [
+    "image tarballs",
+    "manifests"
+   ],
+   "environments": [
+    "static",
+    "alpine",
+    "isolated"
+   ],
+   "offline": "static review yes; a live cluster needs an isolated environment",
+   "notes": ""
+  },
+  {
+   "id": "red-team",
+   "name": "Red team operations and adversary simulation",
+   "side": "offensive",
+   "status": "planned",
+   "competencies": [
+    "plan an engagement with rules of engagement",
+    "map activity to ATT&CK",
+    "report for defenders"
+   ],
+   "prerequisites": [
+    "several offensive and defensive tracks"
+   ],
+   "existing": [],
+   "missing": [
+    "all of it"
+   ],
+   "lessons": [
+    "rules of engagement and authorisation",
+    "ATT&CK mapping",
+    "reporting for detection improvement"
+   ],
+   "guided": [
+    "tabletop planning exercises"
+   ],
+   "unguided": [
+    "a scenario to plan against a fictional organisation"
+   ],
+   "mixed": [
+    "simulated campaign followed by detection review (purple)"
+   ],
+   "assessment": [
+    "an engagement plan and a defender-facing report"
+   ],
+   "artifacts": [
+    "fictional organisation dossiers",
+    "ATT&CK matrix"
+   ],
+   "environments": [
+    "static",
+    "isolated"
+   ],
+   "offline": "planning and tabletop yes; execution only in an isolated lab",
+   "notes": "Distinct from SOC work: a red team plays the adversary in authorised exercises."
+  },
+  {
+   "id": "vuln-research",
+   "name": "Vulnerability research and analysis",
+   "side": "offensive",
+   "status": "planned",
+   "competencies": [
+    "read advisories and patches",
+    "reason about root causes",
+    "assess severity and exploitability"
+   ],
+   "prerequisites": [
+    "programming",
+    "reversing basics"
+   ],
+   "existing": [
+    "adv-01"
+   ],
+   "missing": [
+    "patch diffing",
+    "CVSS reasoning",
+    "fuzzing concepts"
+   ],
+   "lessons": [
+    "root-cause analysis",
+    "severity scoring"
+   ],
+   "guided": [
+    "patch diffs of small programs"
+   ],
+   "unguided": [
+    "a diff whose bug class is not named"
+   ],
+   "mixed": [
+    "finding followed by a detection or a fix"
+   ],
+   "assessment": [
+    "a written root-cause analysis and severity score"
+   ],
+   "artifacts": [
+    "small source programs and diffs"
+   ],
+   "environments": [
+    "static",
+    "alpine"
+   ],
+   "offline": "yes for small programs",
+   "notes": ""
+  },
+  {
+   "id": "binary-exploitation",
+   "name": "Binary exploitation fundamentals",
+   "side": "offensive",
+   "status": "planned",
+   "competencies": [
+    "memory layout and calling conventions",
+    "classic memory-safety bug classes",
+    "mitigations (ASLR, NX, canaries)"
+   ],
+   "prerequisites": [
+    "C basics",
+    "reversing basics"
+   ],
+   "existing": [],
+   "missing": [
+    "all of it"
+   ],
+   "lessons": [
+    "memory safety",
+    "mitigations and why they work"
+   ],
+   "guided": [
+    "toy programs built for the exercise"
+   ],
+   "unguided": [
+    "a toy binary with an unnamed bug class"
+   ],
+   "mixed": [
+    "bug found, then mitigated and verified"
+   ],
+   "assessment": [
+    "explanation of the bug and of the mitigation"
+   ],
+   "artifacts": [
+    "purpose-built toy binaries"
+   ],
+   "environments": [
+    "isolated"
+   ],
+   "offline": "limited: needs a native toolchain and debugger in an isolated environment",
+   "notes": "Best taught in an isolated VM with a debugger; the phone is not a suitable target."
+  },
+  {
+   "id": "soc-analyst",
+   "name": "SOC analyst training",
+   "side": "defensive",
+   "status": "implemented",
+   "competencies": [
+    "alert triage with context",
+    "log interpretation",
+    "event correlation",
+    "incident classification",
+    "evidence gathering",
+    "timelines",
+    "incident reporting",
+    "containment reasoning"
+   ],
+   "prerequisites": [
+    "Linux basics",
+    "reading logs"
+   ],
+   "existing": [
+    "soc-01",
+    "soc-02",
+    "soc-03",
+    "soc-04",
+    "sim-01",
+    "logs-01..03",
+    "lessons l3-soc, l4-soc-investigation"
+   ],
+   "missing": [
+    "shift handover and escalation practice",
+    "case management"
+   ],
+   "lessons": [
+    "l3-soc",
+    "l4-soc-investigation"
+   ],
+   "guided": [
+    "soc-02 alert queue",
+    "soc-03 timeline"
+   ],
+   "unguided": [
+    "soc-04 (case)",
+    "sim-01 (case, simulation)"
+   ],
+   "mixed": [
+    "sim-01: VPN, SSH, endpoint and proxy evidence"
+   ],
+   "assessment": [
+    "checkpoints, post-solve questions, report form check, detection completion code"
+   ],
+   "artifacts": [
+    "synthetic alerts, mail, EDR, proxy, VPN, identity logs"
+   ],
+   "environments": [
+    "alpine",
+    "synthetic"
+   ],
+   "offline": "yes",
+   "notes": "A SOC is a defensive operational team; it is not a red team."
+  },
+  {
+   "id": "siem-log-analysis",
+   "name": "SIEM operations and log analysis",
+   "side": "defensive",
+   "status": "partial",
+   "competencies": [
+    "parse and normalise logs",
+    "query and aggregate",
+    "build timelines"
+   ],
+   "prerequisites": [
+    "reading logs"
+   ],
+   "existing": [
+    "logs-01..03",
+    "soc-01",
+    "soc-03",
+    "mix-01",
+    "mix-02"
+   ],
+   "missing": [
+    "a SIEM query language",
+    "normalisation schemas",
+    "dashboards"
+   ],
+   "lessons": [
+    "normalisation and schemas",
+    "query patterns"
+   ],
+   "guided": [
+    "queries over synthetic logs"
+   ],
+   "unguided": [
+    "an unnamed anomaly in a log set"
+   ],
+   "mixed": [
+    "log analysis feeding a detection"
+   ],
+   "assessment": [
+    "answers checked against the data"
+   ],
+   "artifacts": [
+    "synthetic logs (JSON lines, syslog)"
+   ],
+   "environments": [
+    "alpine",
+    "synthetic"
+   ],
+   "offline": "yes; not a production SIEM",
+   "notes": ""
+  },
+  {
+   "id": "threat-hunting",
+   "name": "Threat hunting",
+   "side": "defensive",
+   "status": "partial",
+   "competencies": [
+    "form hypotheses",
+    "baseline and stack rare values",
+    "timing and prevalence analysis",
+    "turn findings into detections"
+   ],
+   "prerequisites": [
+    "log analysis",
+    "detection basics"
+   ],
+   "existing": [
+    "det-03"
+   ],
+   "missing": [
+    "hypothesis-driven hunts on larger data",
+    "hunting reports"
+   ],
+   "lessons": [
+    "hunting methodology"
+   ],
+   "guided": [
+    "a guided hunt with a stated hypothesis"
+   ],
+   "unguided": [
+    "det-03 (case)"
+   ],
+   "mixed": [
+    "hunt followed by a detection rule"
+   ],
+   "assessment": [
+    "finding plus a rule scored on held-out data"
+   ],
+   "artifacts": [
+    "synthetic proxy, DNS and process data"
+   ],
+   "environments": [
+    "alpine",
+    "synthetic"
+   ],
+   "offline": "yes",
+   "notes": ""
+  },
+  {
+   "id": "detection-engineering",
+   "name": "Detection engineering",
+   "side": "defensive",
+   "status": "implemented",
+   "competencies": [
+    "write behaviour-based rules",
+    "thresholds and correlation",
+    "tune for precision",
+    "evaluate on held-out data",
+    "explain matches"
+   ],
+   "prerequisites": [
+    "reading logs",
+    "alert triage"
+   ],
+   "existing": [
+    "det-01",
+    "det-02",
+    "det-03",
+    "sim-01",
+    "labs/mdetect.py",
+    "lesson l4-detection"
+   ],
+   "missing": [
+    "Sigma-compatible export",
+    "multi-event correlation across sources",
+    "detection coverage mapping"
+   ],
+   "lessons": [
+    "l4-detection"
+   ],
+   "guided": [
+    "det-01 first rule"
+   ],
+   "unguided": [
+    "det-03 (case)"
+   ],
+   "mixed": [
+    "sim-01 rule deliverable"
+   ],
+   "assessment": [
+    "completion code accepted only for an exact match on the held-out set"
+   ],
+   "artifacts": [
+    "mdetect",
+    "dev and held-out JSON-lines sets"
+   ],
+   "environments": [
+    "alpine",
+    "synthetic"
+   ],
+   "offline": "yes",
+   "notes": "mdetect is a teaching engine (where / count by), not Sigma or a production SIEM."
+  },
+  {
+   "id": "malware-analysis",
+   "name": "Malware static and dynamic analysis",
+   "side": "defensive",
+   "status": "partial",
+   "competencies": [
+    "static triage (strings, hashes, decoding)",
+    "behaviour analysis",
+    "IOC extraction"
+   ],
+   "prerequisites": [
+    "encoding",
+    "hashes",
+    "Linux"
+   ],
+   "existing": [
+    "mal-01",
+    "mal-02",
+    "mix-01",
+    "lesson l4-malware-triage"
+   ],
+   "missing": [
+    "dynamic analysis in a sandbox",
+    "behaviour reports"
+   ],
+   "lessons": [
+    "static vs dynamic analysis",
+    "sandboxing"
+   ],
+   "guided": [
+    "inert training samples"
+   ],
+   "unguided": [
+    "a sample set with an unnamed technique"
+   ],
+   "mixed": [
+    "synthetic behaviour followed by IOC extraction and detection (purple)"
+   ],
+   "assessment": [
+    "IOC list checked; detection scored"
+   ],
+   "artifacts": [
+    "inert, purpose-built samples only"
+   ],
+   "environments": [
+    "static",
+    "synthetic",
+    "isolated"
+   ],
+   "offline": "static yes; dynamic only with inert samples or in an isolated sandbox",
+   "notes": "Never real malware: samples are inert and synthetic."
+  },
+  {
+   "id": "reverse-engineering",
+   "name": "Reverse engineering",
+   "side": "defensive",
+   "status": "partial",
+   "competencies": [
+    "read code and bytecode",
+    "recover algorithms",
+    "document behaviour"
+   ],
+   "prerequisites": [
+    "programming"
+   ],
+   "existing": [
+    "adv-01",
+    "adv-02"
+   ],
+   "missing": [
+    "native binaries and disassembly"
+   ],
+   "lessons": [
+    "reading disassembly"
+   ],
+   "guided": [
+    "small purpose-built programs"
+   ],
+   "unguided": [
+    "an unnamed checker or format"
+   ],
+   "mixed": [
+    "reversing feeding a detection"
+   ],
+   "assessment": [
+    "recovered algorithm explained"
+   ],
+   "artifacts": [
+    "small programs"
+   ],
+   "environments": [
+    "alpine",
+    "isolated"
+   ],
+   "offline": "scripts yes; native disassembly needs more tooling",
+   "notes": ""
+  },
+  {
+   "id": "advanced-forensics",
+   "name": "Advanced digital forensics",
+   "side": "defensive",
+   "status": "partial",
+   "competencies": [
+    "file signatures and carving",
+    "metadata",
+    "timelines",
+    "chain of custody"
+   ],
+   "prerequisites": [
+    "Linux",
+    "file formats"
+   ],
+   "existing": [
+    "forensics-01..04",
+    "osint-01",
+    "mix-02"
+   ],
+   "missing": [
+    "filesystem timelines",
+    "artifact parsing at scale"
+   ],
+   "lessons": [
+    "evidence handling",
+    "timeline building"
+   ],
+   "guided": [
+    "artifact sets"
+   ],
+   "unguided": [
+    "existing forensics cases"
+   ],
+   "mixed": [
+    "forensics feeding an incident report"
+   ],
+   "assessment": [
+    "forensic timeline checked against the artifacts"
+   ],
+   "artifacts": [
+    "synthetic artifacts"
+   ],
+   "environments": [
+    "static",
+    "alpine"
+   ],
+   "offline": "yes",
+   "notes": ""
+  },
+  {
+   "id": "memory-disk-forensics",
+   "name": "Memory and disk forensics",
+   "side": "defensive",
+   "status": "planned",
+   "competencies": [
+    "disk image analysis",
+    "memory image analysis",
+    "process and network artefacts from memory"
+   ],
+   "prerequisites": [
+    "advanced forensics"
+   ],
+   "existing": [],
+   "missing": [
+    "all of it"
+   ],
+   "lessons": [
+    "disk and memory acquisition concepts"
+   ],
+   "guided": [
+    "small synthetic images"
+   ],
+   "unguided": [
+    "an image with an unnamed artefact"
+   ],
+   "mixed": [
+    "disk and memory evidence joined to logs"
+   ],
+   "assessment": [
+    "findings tied to offsets and artefacts"
+   ],
+   "artifacts": [
+    "small synthetic disk and memory images"
+   ],
+   "environments": [
+    "static",
+    "isolated"
+   ],
+   "offline": "small images yes; realistic images exceed phone resources",
+   "notes": "Realistic images are gigabytes: use small synthetic images on the phone, larger ones in an isolated lab."
+  },
+  {
+   "id": "incident-response",
+   "name": "Incident response and recovery",
+   "side": "defensive",
+   "status": "partial",
+   "competencies": [
+    "classify and scope",
+    "contain, eradicate, recover",
+    "report and lessons learned"
+   ],
+   "prerequisites": [
+    "SOC triage",
+    "investigation"
+   ],
+   "existing": [
+    "soc-01",
+    "soc-03",
+    "sim-01"
+   ],
+   "missing": [
+    "recovery planning exercises",
+    "communication and legal aspects"
+   ],
+   "lessons": [
+    "IR lifecycle"
+   ],
+   "guided": [
+    "soc-03 timeline"
+   ],
+   "unguided": [
+    "sim-01 (case)"
+   ],
+   "mixed": [
+    "sim-01"
+   ],
+   "assessment": [
+    "incident report form check; containment reasoning in the debrief"
+   ],
+   "artifacts": [
+    "synthetic multi-source incidents"
+   ],
+   "environments": [
+    "alpine",
+    "synthetic"
+   ],
+   "offline": "yes",
+   "notes": ""
+  },
+  {
+   "id": "cloud-defense",
+   "name": "Cloud security and defense",
+   "side": "defensive",
+   "status": "planned",
+   "competencies": [
+    "cloud audit log analysis",
+    "posture review",
+    "detections for cloud identity misuse"
+   ],
+   "prerequisites": [
+    "log analysis",
+    "identity concepts"
+   ],
+   "existing": [],
+   "missing": [
+    "all of it"
+   ],
+   "lessons": [
+    "cloud logging",
+    "posture management"
+   ],
+   "guided": [
+    "synthetic cloud audit logs"
+   ],
+   "unguided": [
+    "an unnamed misuse in audit logs"
+   ],
+   "mixed": [
+    "misconfiguration discovery then monitoring (purple)"
+   ],
+   "assessment": [
+    "detection scored on held-out cloud logs"
+   ],
+   "artifacts": [
+    "synthetic cloud audit logs and configs"
+   ],
+   "environments": [
+    "synthetic",
+    "alpine"
+   ],
+   "offline": "yes as simulation",
+   "notes": ""
+  },
+  {
+   "id": "container-runtime",
+   "name": "Container runtime security",
+   "side": "defensive",
+   "status": "planned",
+   "competencies": [
+    "runtime event monitoring",
+    "detecting escapes and abuse",
+    "policy enforcement"
+   ],
+   "prerequisites": [
+    "containers basics",
+    "detection engineering"
+   ],
+   "existing": [
+    "cont-01",
+    "cont-02"
+   ],
+   "missing": [
+    "runtime telemetry and rules"
+   ],
+   "lessons": [
+    "runtime security concepts"
+   ],
+   "guided": [
+    "synthetic runtime events"
+   ],
+   "unguided": [
+    "an unnamed runtime anomaly"
+   ],
+   "mixed": [
+    "finding then a runtime rule"
+   ],
+   "assessment": [
+    "rule scored on held-out events"
+   ],
+   "artifacts": [
+    "synthetic runtime telemetry"
+   ],
+   "environments": [
+    "synthetic",
+    "alpine"
+   ],
+   "offline": "yes as simulation",
+   "notes": ""
+  },
+  {
+   "id": "threat-intel",
+   "name": "Threat intelligence and IOC analysis",
+   "side": "defensive",
+   "status": "partial",
+   "competencies": [
+    "IOC extraction and matching",
+    "enrichment",
+    "intelligence reporting"
+   ],
+   "prerequisites": [
+    "hashes",
+    "log analysis"
+   ],
+   "existing": [
+    "mal-02",
+    "mix-01",
+    "soc-02 (listed address)"
+   ],
+   "missing": [
+    "intelligence lifecycle",
+    "feeds and confidence"
+   ],
+   "lessons": [
+    "IOC types and their decay"
+   ],
+   "guided": [
+    "IOC matching labs"
+   ],
+   "unguided": [
+    "an unnamed match in mixed data"
+   ],
+   "mixed": [
+    "IOC extraction then detection (purple)"
+   ],
+   "assessment": [
+    "IOC lists checked"
+   ],
+   "artifacts": [
+    "synthetic feeds"
+   ],
+   "environments": [
+    "alpine",
+    "synthetic"
+   ],
+   "offline": "yes",
+   "notes": ""
+  },
+  {
+   "id": "monitoring-triage",
+   "name": "Security monitoring and alert triage",
+   "side": "defensive",
+   "status": "implemented",
+   "competencies": [
+    "alert triage",
+    "false-positive reasoning",
+    "escalation"
+   ],
+   "prerequisites": [
+    "reading logs"
+   ],
+   "existing": [
+    "soc-02",
+    "lesson l3-soc"
+   ],
+   "missing": [
+    "queue prioritisation at volume"
+   ],
+   "lessons": [
+    "l3-soc"
+   ],
+   "guided": [
+    "soc-02"
+   ],
+   "unguided": [
+    "soc-04 (case)"
+   ],
+   "mixed": [
+    "sim-01"
+   ],
+   "assessment": [
+    "triage verdicts checked"
+   ],
+   "artifacts": [
+    "synthetic alerts and context"
+   ],
+   "environments": [
+    "alpine",
+    "synthetic"
+   ],
+   "offline": "yes",
+   "notes": "Covered by the SOC analyst track."
+  }
+ ],
+ "purple": [
+  {
+   "id": "purple-web",
+   "name": "Web attack, then log investigation and a detection rule",
+   "status": "planned",
+   "parts": [
+    "web-api-pentest",
+    "siem-log-analysis",
+    "detection-engineering"
+   ],
+   "environments": [
+    "alpine"
+   ],
+   "notes": "The learner's own requests to a local vulnerable service become the logs they investigate and detect."
+  },
+  {
+   "id": "purple-cloud",
+   "name": "Cloud misconfiguration, then remediation and monitoring",
+   "status": "planned",
+   "parts": [
+    "cloud-pentest",
+    "cloud-defense"
+   ],
+   "environments": [
+    "synthetic"
+   ],
+   "notes": "Simulated configuration and audit logs."
+  },
+  {
+   "id": "purple-malware",
+   "name": "Synthetic malware behaviour, then IOC extraction and detection",
+   "status": "partial",
+   "parts": [
+    "malware-analysis",
+    "threat-intel",
+    "detection-engineering"
+   ],
+   "environments": [
+    "static",
+    "synthetic"
+   ],
+   "notes": "mix-01 covers the analysis half."
+  },
+  {
+   "id": "purple-network",
+   "name": "Network intrusion, then packet analysis and incident reconstruction",
+   "status": "planned",
+   "parts": [
+    "network-infra-pentest",
+    "incident-response"
+   ],
+   "environments": [
+    "synthetic"
+   ],
+   "notes": "Synthetic captures."
+  },
+  {
+   "id": "purple-mobile",
+   "name": "Mobile app assessment, then remediation and verification",
+   "status": "planned",
+   "parts": [
+    "mobile-app-testing"
+   ],
+   "environments": [
+    "static",
+    "emulator"
+   ],
+   "notes": ""
+  }
+ ],
+ "next": [
+  "web-api-pentest",
+  "mobile-app-testing",
+  "network-infra-pentest",
+  "cloud-pentest",
+  "malware-analysis",
+  "advanced-forensics",
+  "red-team"
+ ]
+}

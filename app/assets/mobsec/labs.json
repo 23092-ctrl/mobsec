@@ -512,6 +512,66 @@
    "size_kb": 87.0
   },
   {
+   "id": "logs-g1",
+   "title": {
+    "en": "First look at a log",
+    "fr": "Premier regard sur un journal"
+   },
+   "mode": "guided",
+   "level": 1,
+   "skills": [
+    "logs",
+    "linux"
+   ],
+   "tools": [],
+   "minutes": 10,
+   "domain": "logs",
+   "env": "files",
+   "concepts": [
+    "log_line_anatomy",
+    "grep",
+    "counting"
+   ],
+   "objective": {
+    "en": "Read the parts of a log line, filter by keyword, count by address, and check for a success.",
+    "fr": "Lis les parties d'une ligne de journal, filtre par mot-clé, compte par adresse et cherche une réussite."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/logs-g1/files && head -3 auth.log: date, host, program, message",
+     "grep Failed auth.log",
+     "grep Failed auth.log | grep -o 'from [0-9.]*' | sort | uniq -c",
+     "grep Accepted auth.log: is the top address there? Answer yes or no"
+    ],
+    "fr": [
+     "cd /root/labs/logs-g1/files && head -3 auth.log : date, machine, programme, message",
+     "grep Failed auth.log",
+     "grep Failed auth.log | grep -o 'from [0-9.]*' | sort | uniq -c",
+     "grep Accepted auth.log : l'adresse en tête y est-elle ? Réponds yes ou no"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Each line: when, which machine, which program, what happened.",
+     "uniq -c counts identical lines that are next to each other: sort first.",
+     "Look for the same address in an Accepted line."
+    ],
+    "fr": [
+     "Chaque ligne : quand, quelle machine, quel programme, quoi.",
+     "uniq -c compte les lignes identiques voisines : trie d'abord.",
+     "Cherche la même adresse dans une ligne Accepted."
+    ]
+   },
+   "solution": {
+    "en": "Lines have a timestamp, the host (web), the program (sshd, CRON) and a message. 198.51.100.9 failed 12 times for root in about twelve minutes and the connection was closed before authentication; it never appears in an Accepted line, so it did not get in. bilal's single failure followed by success is a person mistyping. Next step in a real SOC: block or rate-limit the address and check other servers.",
+    "fr": "Les lignes ont une date, la machine (web), le programme (sshd, CRON) et un message. 198.51.100.9 a échoué 12 fois pour root en une douzaine de minutes et la connexion a été fermée avant authentification ; elle n'apparaît dans aucune ligne Accepted : pas entrée. L'échec unique puis la réussite de bilal, c'est une faute de frappe."
+   },
+   "flag_sha256": "8e9a8bc48d0b9052d8ad329548ec8dd8480a59dac02215d1d35aabf258588947",
+   "archive": "labs/logs-g1.tar.gz",
+   "archive_sha256": "8c65831038c1728a38704bc6123b26fc9588603dbf11af12ef04c1487047e0c2",
+   "size_kb": 0.7
+  },
+  {
    "id": "net-03",
    "title": {
     "en": "Banner grab",
@@ -864,6 +924,68 @@
      "answer": 0
     }
    ]
+  },
+  {
+   "id": "fx-g1",
+   "title": {
+    "en": "What kind of file is this?",
+    "fr": "Quel genre de fichier est-ce ?"
+   },
+   "mode": "guided",
+   "level": 2,
+   "skills": [
+    "forensics",
+    "linux"
+   ],
+   "tools": [
+    "xxd"
+   ],
+   "minutes": 10,
+   "domain": "forensics",
+   "env": "files",
+   "concepts": [
+    "magic_bytes",
+    "file_command",
+    "extension_vs_content"
+   ],
+   "objective": {
+    "en": "Identify files by their first bytes and the file command, not by their names.",
+    "fr": "Identifie des fichiers par leurs premiers octets et la commande file, pas par leur nom."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/fx-g1/files && cat signatures.txt",
+     "file evidence/*",
+     "xxd evidence/contract.pdf | head -1: compare with signatures.txt",
+     "Which file's content is a zip?"
+    ],
+    "fr": [
+     "cd /root/labs/fx-g1/files && cat signatures.txt",
+     "file evidence/*",
+     "xxd evidence/contract.pdf | head -1 : compare avec signatures.txt",
+     "Quel fichier est en réalité un zip ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "The name is a label anyone can change; the first bytes are the content.",
+     "file reads the first bytes for you.",
+     "PK at the start means zip."
+    ],
+    "fr": [
+     "Le nom est une étiquette que tout le monde peut changer ; les premiers octets sont le contenu.",
+     "file lit les premiers octets pour toi.",
+     "PK au début veut dire zip."
+    ]
+   },
+   "solution": {
+    "en": "holiday.jpg starts with 89 50 4E 47: a PNG, not a JPEG. notes.txt starts with %PDF: a PDF. contract.pdf starts with PK: a zip, and inside is word/document.xml, so it is a Word document. readme.md is plain text, as named. Investigators identify by content (file, xxd), keep the original name in their notes, and open each file with the tool for its real format.",
+    "fr": "holiday.jpg commence par 89 50 4E 47 : un PNG, pas un JPEG. notes.txt commence par %PDF : un PDF. contract.pdf commence par PK : un zip, contenant word/document.xml, donc un document Word. readme.md est bien du texte. Les enquêteurs identifient par le contenu (file, xxd), notent le nom d'origine et ouvrent chaque fichier avec l'outil de son vrai format."
+   },
+   "flag_sha256": "6c7b8c85bf052e5622a7561542b99a1fb0179f540b640766baa23c0c1fd82c61",
+   "archive": "labs/fx-g1.tar.gz",
+   "archive_sha256": "6b64464495a721a3df9be574bf95b6ae61d89c5b77e482fba0130a181e711663",
+   "size_kb": 0.7
   },
   {
    "id": "logs-01",
@@ -4353,239 +4475,6 @@
    "size_kb": 0.7
   },
   {
-   "id": "soc-04",
-   "title": {
-    "en": "The bank details that changed",
-    "fr": "Les coordonnées bancaires qui ont changé"
-   },
-   "mode": "unguided",
-   "level": 5,
-   "skills": [
-    "logs",
-    "soc"
-   ],
-   "tools": [],
-   "minutes": 25,
-   "domain": "soc",
-   "env": "synthetic",
-   "concepts": [
-    "password_spraying",
-    "mailbox_rules",
-    "business_email_compromise",
-    "incident_classification"
-   ],
-   "objective": {
-    "en": "Find how the account was taken over and what the intruder set up.",
-    "fr": "Trouve comment le compte a été pris et ce que l'intrus a mis en place."
-   },
-   "steps": {},
-   "hints": {
-    "en": [
-     "Start from what the ticket claims, then look for the earliest thing that does not fit farid's normal pattern.",
-     "One address tried every user once, a few seconds apart, with an old mail client.",
-     "That session also created a mailbox rule: read its conditions and action."
-    ],
-    "fr": [
-     "Pars de ce que dit le ticket, puis cherche la première chose qui ne colle pas aux habitudes de farid.",
-     "Une adresse a essayé chaque utilisateur une fois, à quelques secondes d'écart, avec un vieux client mail.",
-     "Cette session a aussi créé une règle de boîte : lis ses conditions et son action."
-    ]
-   },
-   "solution": {
-    "en": "At 02:00, 198.51.100.77 tries one password against every account, a few seconds apart, over legacy IMAP (no MFA): password spraying. farid's attempt succeeds. Minutes later the same session creates the rule archive-sync: mail about invoices or payments is forwarded to an outside address, marked read and hidden, so farid never sees replies. From 08:00 his account sends suppliers 'updated bank details': business email compromise (invoice fraud). Classification: account compromise → BEC. Response: revoke farid's sessions, reset the password, enforce MFA and block legacy authentication, delete the rule, warn the suppliers, check other accounts for successful sign-ins from 198.51.100.77.",
-    "fr": "À 02:00, 198.51.100.77 essaie un mot de passe contre chaque compte, à quelques secondes d'écart, via IMAP ancien (sans MFA) : pulvérisation de mots de passe. La tentative sur farid réussit. Quelques minutes après, la même session crée la règle archive-sync : les mails sur les factures ou paiements sont transférés à une adresse externe, marqués lus et cachés. Dès 08:00, son compte envoie aux fournisseurs de « nouvelles coordonnées bancaires » : compromission de messagerie (fraude au virement). Réponse : révoquer les sessions de farid, changer le mot de passe, imposer la MFA et bloquer l'authentification ancienne, supprimer la règle, prévenir les fournisseurs, vérifier les autres comptes."
-   },
-   "flag_sha256": "12f199fbcf9e4ddedb0d6136c369167aba31e951b4bebc40d07079155fe13abb",
-   "archive": "labs/soc-04.tar.gz",
-   "archive_sha256": "545dda15658eaec7ca2bf96fb7c145b764f6dd2e284b82548d8360a4f3111011",
-   "size_kb": 1.2,
-   "case": {
-    "code": "case-de05",
-    "title": {
-     "en": "Ticket #4471",
-     "fr": "Ticket n° 4471"
-    },
-    "brief": {
-     "en": "A supplier says a colleague's emails asked them to change something important, and the colleague denies sending them. You have the helpdesk ticket and three exports. Find out what happened. Flag: MOBSEC{<address that got in>_<account it got into>}.",
-     "fr": "Un fournisseur dit que des mails d'un collègue lui ont demandé de changer quelque chose d'important, et le collègue nie les avoir envoyés. Tu as le ticket et trois exports. Trouve ce qui s'est passé. Drapeau : MOBSEC{<adresse entrée>_<compte atteint>}."
-    },
-    "domains": [
-     "soc",
-     "logs"
-    ],
-    "base_hints": {
-     "en": [
-      "Start from what the ticket claims, then look for the earliest thing that does not fit farid's normal pattern.",
-      "One address tried every user once, a few seconds apart, with an old mail client.",
-      "That session also created a mailbox rule: read its conditions and action."
-     ],
-     "fr": [
-      "Pars de ce que dit le ticket, puis cherche la première chose qui ne colle pas aux habitudes de farid.",
-      "Une adresse a essayé chaque utilisateur une fois, à quelques secondes d'écart, avec un vieux client mail.",
-      "Cette session a aussi créé une règle de boîte : lis ses conditions et son action."
-     ]
-    }
-   },
-   "debrief": {
-    "concepts": {
-     "en": [
-      "password spraying",
-      "legacy authentication without MFA",
-      "mailbox forwarding rules",
-      "business email compromise",
-      "incident classification"
-     ],
-     "fr": [
-      "pulvérisation de mots de passe",
-      "authentification ancienne sans MFA",
-      "règles de transfert de boîte",
-      "compromission de messagerie",
-      "classification d'incident"
-     ]
-    },
-    "techniques": {
-     "en": [
-      "Pattern analysis: one source, every user, once, seconds apart = spraying",
-      "Pivot on the session: same address, same client, minutes later",
-      "Classification from impact: forwarding + payment-change mails = BEC"
-     ],
-     "fr": [
-      "Analyse de schéma : une source, chaque utilisateur, une fois, à quelques secondes = pulvérisation",
-      "Pivot sur la session : même adresse, même client, minutes après",
-      "Classification par l'impact : transfert + mails de changement de RIB = BEC"
-     ]
-    },
-    "alternatives": {
-     "en": "A SIEM query counting distinct users per source; the mail platform's audit log for rule creation.",
-     "fr": "Une requête SIEM comptant les utilisateurs distincts par source ; le journal d'audit de la messagerie pour la création de règles."
-    },
-    "steps": {
-     "en": [
-      "Find the odd sign-in pattern across accounts",
-      "Link the successful session to the rule it created",
-      "Confirm with the outgoing messages"
-     ],
-     "fr": [
-      "Trouver le schéma de connexion anormal sur les comptes",
-      "Relier la session réussie à la règle qu'elle a créée",
-      "Confirmer avec les messages sortants"
-     ]
-    }
-   },
-   "assess": [
-    {
-     "key": "problem",
-     "q": {
-      "en": "What was the actual problem in this case?",
-      "fr": "Quel était le vrai problème de ce cas ?"
-     },
-     "options": {
-      "en": [
-       "Look-alike identities; only a shared identifier links the accounts",
-       "Another file glued after the end of the image",
-       "A reversible transformation of the password, stored in the code",
-       "One password tried against every account; one worked, and the intruder hid a forwarding rule to run invoice fraud"
-      ],
-      "fr": [
-       "Des identités ressemblantes ; seul un identifiant commun relie les comptes",
-       "Un autre fichier collé après la fin de l'image",
-       "Une transformation réversible du mot de passe, stockée dans le code",
-       "Un mot de passe essayé sur chaque compte ; l'un a marché, et l'intrus a caché une règle de transfert pour une fraude au virement"
-      ]
-     },
-     "answer": 3
-    },
-    {
-     "key": "approach",
-     "q": {
-      "en": "Which approach solves it?",
-      "fr": "Quelle approche le résout ?"
-     },
-     "options": {
-      "en": [
-       "Decode the session value, change who you are, send it back",
-       "Read the recorded payloads in order and join the pieces",
-       "Start from the claim, find the first sign-in that breaks the user's pattern, then what that session changed",
-       "Pivot from the user name to an identifier it uses, then to what that identifier signed"
-      ],
-      "fr": [
-       "Décoder la valeur de session, changer d'identité, la renvoyer",
-       "Lire les contenus enregistrés dans l'ordre et recoller les morceaux",
-       "Partir de l'affirmation, trouver la première connexion hors des habitudes, puis ce que cette session a changé",
-       "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé"
-      ]
-     },
-     "answer": 2
-    },
-    {
-     "key": "why",
-     "q": {
-      "en": "Why does that approach work?",
-      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
-     },
-     "options": {
-      "en": [
-       "Sign-ins, mailbox changes and outgoing mail share the account and the time: together they tell one story",
-       "Cutting the shared step blocks every route at once; removing a session does not last",
-       "A fingerprint depends on content only, never on the name",
-       "A reused identifier is evidence; a similar name is not"
-      ],
-      "fr": [
-       "Connexions, changements de boîte et mails sortants partagent le compte et l'heure : ensemble ils racontent une histoire",
-       "Couper l'étape commune bloque toutes les routes ; retirer une session ne dure pas",
-       "Une empreinte ne dépend que du contenu, jamais du nom",
-       "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas"
-      ]
-     },
-     "answer": 0
-    },
-    {
-     "key": "tool",
-     "q": {
-      "en": "Which tool did the key step?",
-      "fr": "Quel outil a fait l'étape clé ?"
-     },
-     "options": {
-      "en": [
-       "nc",
-       "python3",
-       "grep",
-       "tcpdump"
-      ],
-      "fr": [
-       "nc",
-       "python3",
-       "grep",
-       "tcpdump"
-      ]
-     },
-     "answer": 2
-    },
-    {
-     "key": "explain",
-     "q": {
-      "en": "Which order of steps explains the solve?",
-      "fr": "Quel ordre d'étapes explique la résolution ?"
-     },
-     "options": {
-      "en": [
-       "Find the odd sign-in pattern across accounts → Confirm with the outgoing messages → Link the successful session to the rule it created",
-       "Confirm with the outgoing messages → Link the successful session to the rule it created → Find the odd sign-in pattern across accounts",
-       "Find the odd sign-in pattern across accounts → Link the successful session to the rule it created → Confirm with the outgoing messages",
-       "Link the successful session to the rule it created → Find the odd sign-in pattern across accounts → Confirm with the outgoing messages"
-      ],
-      "fr": [
-       "Trouver le schéma de connexion anormal sur les comptes → Confirmer avec les messages sortants → Relier la session réussie à la règle qu'elle a créée",
-       "Confirmer avec les messages sortants → Relier la session réussie à la règle qu'elle a créée → Trouver le schéma de connexion anormal sur les comptes",
-       "Trouver le schéma de connexion anormal sur les comptes → Relier la session réussie à la règle qu'elle a créée → Confirmer avec les messages sortants",
-       "Relier la session réussie à la règle qu'elle a créée → Trouver le schéma de connexion anormal sur les comptes → Confirmer avec les messages sortants"
-      ]
-     },
-     "answer": 2
-    }
-   ]
-  },
-  {
    "id": "sys-01",
    "title": {
     "en": "The writable cron job",
@@ -6713,6 +6602,239 @@
    "archive": "labs/soc-01.tar.gz",
    "archive_sha256": "34e737828b81f0628b1f092085c40da3b16f37ce0cbec1f936f8a4906668aa3c",
    "size_kb": 1.3
+  },
+  {
+   "id": "soc-04",
+   "title": {
+    "en": "The bank details that changed",
+    "fr": "Les coordonnées bancaires qui ont changé"
+   },
+   "mode": "unguided",
+   "level": 6,
+   "skills": [
+    "logs",
+    "soc"
+   ],
+   "tools": [],
+   "minutes": 25,
+   "domain": "soc",
+   "env": "synthetic",
+   "concepts": [
+    "password_spraying",
+    "mailbox_rules",
+    "business_email_compromise",
+    "incident_classification"
+   ],
+   "objective": {
+    "en": "Find how the account was taken over and what the intruder set up.",
+    "fr": "Trouve comment le compte a été pris et ce que l'intrus a mis en place."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Start from what the ticket claims, then look for the earliest thing that does not fit farid's normal pattern.",
+     "One address tried every user once, a few seconds apart, with an old mail client.",
+     "That session also created a mailbox rule: read its conditions and action."
+    ],
+    "fr": [
+     "Pars de ce que dit le ticket, puis cherche la première chose qui ne colle pas aux habitudes de farid.",
+     "Une adresse a essayé chaque utilisateur une fois, à quelques secondes d'écart, avec un vieux client mail.",
+     "Cette session a aussi créé une règle de boîte : lis ses conditions et son action."
+    ]
+   },
+   "solution": {
+    "en": "At 02:00, 198.51.100.77 tries one password against every account, a few seconds apart, over legacy IMAP (no MFA): password spraying. farid's attempt succeeds. Minutes later the same session creates the rule archive-sync: mail about invoices or payments is forwarded to an outside address, marked read and hidden, so farid never sees replies. From 08:00 his account sends suppliers 'updated bank details': business email compromise (invoice fraud). Classification: account compromise → BEC. Response: revoke farid's sessions, reset the password, enforce MFA and block legacy authentication, delete the rule, warn the suppliers, check other accounts for successful sign-ins from 198.51.100.77.",
+    "fr": "À 02:00, 198.51.100.77 essaie un mot de passe contre chaque compte, à quelques secondes d'écart, via IMAP ancien (sans MFA) : pulvérisation de mots de passe. La tentative sur farid réussit. Quelques minutes après, la même session crée la règle archive-sync : les mails sur les factures ou paiements sont transférés à une adresse externe, marqués lus et cachés. Dès 08:00, son compte envoie aux fournisseurs de « nouvelles coordonnées bancaires » : compromission de messagerie (fraude au virement). Réponse : révoquer les sessions de farid, changer le mot de passe, imposer la MFA et bloquer l'authentification ancienne, supprimer la règle, prévenir les fournisseurs, vérifier les autres comptes."
+   },
+   "flag_sha256": "12f199fbcf9e4ddedb0d6136c369167aba31e951b4bebc40d07079155fe13abb",
+   "archive": "labs/soc-04.tar.gz",
+   "archive_sha256": "545dda15658eaec7ca2bf96fb7c145b764f6dd2e284b82548d8360a4f3111011",
+   "size_kb": 1.2,
+   "case": {
+    "code": "case-de05",
+    "title": {
+     "en": "Ticket #4471",
+     "fr": "Ticket n° 4471"
+    },
+    "brief": {
+     "en": "A supplier says a colleague's emails asked them to change something important, and the colleague denies sending them. You have the helpdesk ticket and three exports. Find out what happened. Flag: MOBSEC{<address that got in>_<account it got into>}.",
+     "fr": "Un fournisseur dit que des mails d'un collègue lui ont demandé de changer quelque chose d'important, et le collègue nie les avoir envoyés. Tu as le ticket et trois exports. Trouve ce qui s'est passé. Drapeau : MOBSEC{<adresse entrée>_<compte atteint>}."
+    },
+    "domains": [
+     "soc",
+     "logs"
+    ],
+    "base_hints": {
+     "en": [
+      "Start from what the ticket claims, then look for the earliest thing that does not fit farid's normal pattern.",
+      "One address tried every user once, a few seconds apart, with an old mail client.",
+      "That session also created a mailbox rule: read its conditions and action."
+     ],
+     "fr": [
+      "Pars de ce que dit le ticket, puis cherche la première chose qui ne colle pas aux habitudes de farid.",
+      "Une adresse a essayé chaque utilisateur une fois, à quelques secondes d'écart, avec un vieux client mail.",
+      "Cette session a aussi créé une règle de boîte : lis ses conditions et son action."
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "password spraying",
+      "legacy authentication without MFA",
+      "mailbox forwarding rules",
+      "business email compromise",
+      "incident classification"
+     ],
+     "fr": [
+      "pulvérisation de mots de passe",
+      "authentification ancienne sans MFA",
+      "règles de transfert de boîte",
+      "compromission de messagerie",
+      "classification d'incident"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Pattern analysis: one source, every user, once, seconds apart = spraying",
+      "Pivot on the session: same address, same client, minutes later",
+      "Classification from impact: forwarding + payment-change mails = BEC"
+     ],
+     "fr": [
+      "Analyse de schéma : une source, chaque utilisateur, une fois, à quelques secondes = pulvérisation",
+      "Pivot sur la session : même adresse, même client, minutes après",
+      "Classification par l'impact : transfert + mails de changement de RIB = BEC"
+     ]
+    },
+    "alternatives": {
+     "en": "A SIEM query counting distinct users per source; the mail platform's audit log for rule creation.",
+     "fr": "Une requête SIEM comptant les utilisateurs distincts par source ; le journal d'audit de la messagerie pour la création de règles."
+    },
+    "steps": {
+     "en": [
+      "Find the odd sign-in pattern across accounts",
+      "Link the successful session to the rule it created",
+      "Confirm with the outgoing messages"
+     ],
+     "fr": [
+      "Trouver le schéma de connexion anormal sur les comptes",
+      "Relier la session réussie à la règle qu'elle a créée",
+      "Confirmer avec les messages sortants"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "Look-alike identities; only a shared identifier links the accounts",
+       "Another file glued after the end of the image",
+       "A reversible transformation of the password, stored in the code",
+       "One password tried against every account; one worked, and the intruder hid a forwarding rule to run invoice fraud"
+      ],
+      "fr": [
+       "Des identités ressemblantes ; seul un identifiant commun relie les comptes",
+       "Un autre fichier collé après la fin de l'image",
+       "Une transformation réversible du mot de passe, stockée dans le code",
+       "Un mot de passe essayé sur chaque compte ; l'un a marché, et l'intrus a caché une règle de transfert pour une fraude au virement"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Decode the session value, change who you are, send it back",
+       "Read the recorded payloads in order and join the pieces",
+       "Start from the claim, find the first sign-in that breaks the user's pattern, then what that session changed",
+       "Pivot from the user name to an identifier it uses, then to what that identifier signed"
+      ],
+      "fr": [
+       "Décoder la valeur de session, changer d'identité, la renvoyer",
+       "Lire les contenus enregistrés dans l'ordre et recoller les morceaux",
+       "Partir de l'affirmation, trouver la première connexion hors des habitudes, puis ce que cette session a changé",
+       "Pivoter du nom vers un identifiant qu'il utilise, puis vers ce que cet identifiant a signé"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Sign-ins, mailbox changes and outgoing mail share the account and the time: together they tell one story",
+       "Cutting the shared step blocks every route at once; removing a session does not last",
+       "A fingerprint depends on content only, never on the name",
+       "A reused identifier is evidence; a similar name is not"
+      ],
+      "fr": [
+       "Connexions, changements de boîte et mails sortants partagent le compte et l'heure : ensemble ils racontent une histoire",
+       "Couper l'étape commune bloque toutes les routes ; retirer une session ne dure pas",
+       "Une empreinte ne dépend que du contenu, jamais du nom",
+       "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "nc",
+       "python3",
+       "grep",
+       "tcpdump"
+      ],
+      "fr": [
+       "nc",
+       "python3",
+       "grep",
+       "tcpdump"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Find the odd sign-in pattern across accounts → Confirm with the outgoing messages → Link the successful session to the rule it created",
+       "Confirm with the outgoing messages → Link the successful session to the rule it created → Find the odd sign-in pattern across accounts",
+       "Find the odd sign-in pattern across accounts → Link the successful session to the rule it created → Confirm with the outgoing messages",
+       "Link the successful session to the rule it created → Find the odd sign-in pattern across accounts → Confirm with the outgoing messages"
+      ],
+      "fr": [
+       "Trouver le schéma de connexion anormal sur les comptes → Confirmer avec les messages sortants → Relier la session réussie à la règle qu'elle a créée",
+       "Confirmer avec les messages sortants → Relier la session réussie à la règle qu'elle a créée → Trouver le schéma de connexion anormal sur les comptes",
+       "Trouver le schéma de connexion anormal sur les comptes → Relier la session réussie à la règle qu'elle a créée → Confirmer avec les messages sortants",
+       "Relier la session réussie à la règle qu'elle a créée → Trouver le schéma de connexion anormal sur les comptes → Confirmer avec les messages sortants"
+      ]
+     },
+     "answer": 2
+    }
+   ]
   },
   {
    "id": "ad-04",

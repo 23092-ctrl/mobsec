@@ -198,7 +198,7 @@ def ticket():
     ev.write("soc-04", "mail_outbound.log", "\n".join(mail) + "\n")
     ev.write("soc-04", "README.txt", "Exports for ticket #4471: sign-ins, mailbox rules, outbound mail. All data is fictional.\n"
                                      "The flag is MOBSEC{<address that got in>_<account it got into>}.\n")
-    ev.lab(id="soc-04", title={"en": "The bank details that changed", "fr": "Les coordonnées bancaires qui ont changé"}, mode="unguided", level=5,
+    ev.lab(id="soc-04", title={"en": "The bank details that changed", "fr": "Les coordonnées bancaires qui ont changé"}, mode="unguided", level=6,
            skills=["logs", "soc"], tools=[], minutes=25, domain="soc", env="synthetic",
            concepts=["password_spraying", "mailbox_rules", "business_email_compromise", "incident_classification"],
            objective={"en": "Find how the account was taken over and what the intruder set up.", "fr": "Trouve comment le compte a été pris et ce que l'intrus a mis en place."},

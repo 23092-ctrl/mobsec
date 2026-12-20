@@ -20,6 +20,8 @@ CAT = json.load(open(os.path.join(HERE, "..", "app", "assets", "mobsec", "labs.j
 
 # Each solver runs in the lab's files/ folder and prints something containing the flag.
 SOLVE = {
+    "logs-g1": "a=$(grep Failed auth.log | grep -o 'from [0-9.]*' | sort | uniq -c | sort -n | tail -1 | awk '{print $3}'); grep -q \"Accepted.*from $a \" auth.log && r=yes || r=no; echo \"MOBSEC{${a}_$r}\"",
+    "fx-g1": "for f in evidence/*; do head -c2 $f | grep -q PK && echo \"MOBSEC{$(basename $f)}\"; done",
     # Specialization batch 2 (labs/spec_labs2.py).
     "cl-02": "python3 -c \"\nimport json,glob,fnmatch,os\nfor f in sorted(glob.glob('roles/*.json')):\n  st=json.load(open(f))['Statements']\n  hit=lambda e:[s for s in st if s['Effect']==e and any(fnmatch.fnmatch('secrets:GetSecretValue',a) for a in s['Action'])]\n  if hit('Allow') and not hit('Deny'): print('MOBSEC{'+os.path.basename(f)[:-5]+'}')\"",
     "cl-03": "python3 -c \"\nimport json\nI=json.load(open('instances.json'));G=json.load(open('security_groups.json'));R=json.load(open('roles.json'))\nfor i in I:\n  if i['public_ip'] and i['metadata']!='v2-only' and any(r['from']=='0.0.0.0/0' for r in G[i['security_group']]) and i['role'] and any('*' in p for p in R[i['role']]): print('MOBSEC{'+i['id']+'}')\"",
@@ -132,6 +134,7 @@ SOLVE = {
 }
 
 ok = 0
+FOUND = {}
 for lab in CAT:
     d = tempfile.mkdtemp()
     with tarfile.open(os.path.join(HERE, "..", "app", "assets", "mobsec", lab["archive"])) as t:
@@ -151,7 +154,23 @@ for lab in CAT:
             subprocess.run(["kill", pid])
     flags = re.findall(r"MOBSEC\{[^}]*\}", out)
     good = any(hashlib.sha256(f.encode()).hexdigest() == lab["flag_sha256"] for f in flags)
+    if good:
+        FOUND[lab["id"]] = next(f for f in flags if hashlib.sha256(f.encode()).hexdigest() == lab["flag_sha256"])
     ok += good
     print(f"{'PASS' if good else 'FAIL'}  {lab['id']:13} {flags[:1]}")
     shutil.rmtree(d)
 print(f"{ok}/{len(CAT)} labs solved")
+
+# Lessons must teach, not hand out answers: no flag value, and no host- or address-like part of a
+# flag (anything with a digit or a dot), may appear in a lesson.
+_lessons = open(os.path.join(HERE, "..", "app", "lib", "mobsec", "lessons.dart"), encoding="utf-8").read()
+_leaks = []
+for _lab, _flag in FOUND.items():
+    _inner = _flag[len("MOBSEC{"):-1]
+    if _inner.startswith("det_"):
+        continue
+    for _tok in {_inner, *re.split(r"[_]", _inner)}:
+        if (_tok == _inner or re.search(r"[0-9.]", _tok)) and len(_tok) >= 4 and _tok not in {"find"} and _tok in _lessons:
+            _leaks.append((_lab, _tok))
+print("lesson leaks:", _leaks or "none")
+

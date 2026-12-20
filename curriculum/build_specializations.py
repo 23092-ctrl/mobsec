@@ -273,8 +273,8 @@ def st(lessons=(), labs=(), planned=""):
 PROGRESSION = {
  "web-api-pentest": (["web-http"], "Tests d'intrusion web et API", {
    "beginner": st(["l3-http", "l1-authz"], ["web-03", "web-05"]), "developing": st(["l3-enum", "l3-cookies"], ["web-01", "web-02", "web-04"]),
-   "intermediate": st(["l2-sqli"], ["web-06", "web-07", "web-08", "web-10", "logs-02"]), "advanced": st([], ["web-09"]),
-   "professional": st([], ["adv-03"], "API engagement simulation: report graded on fields, fix verified by retest")}),
+   "intermediate": st(["l2-sqli"], ["web-06", "web-07", "web-08", "web-10", "logs-02"]), "advanced": st(["l5-web-auth-flaws"], ["web-09"]),
+   "professional": st(["l5-web-chaining"], ["adv-03"], "an API engagement simulation with a report graded on fields and a fix verified by retest")}),
  "mobile-app-testing": (["linux-basics", "crypto-encoding"], "Tests de sécurité des applications mobiles", {
    "beginner": st(["l3-mobile"]), "developing": st([], ["mob-01"]), "intermediate": st(planned="dynamic testing of a purpose-built app on an emulator"),
    "advanced": st([], ["mob-02"]), "professional": st(planned="full app assessment with remediation and verification")}),
@@ -304,17 +304,17 @@ PROGRESSION = {
    "beginner": st(["l3-memory-safety"], ["bx-01"]), "developing": st(planned="stack layout exercises on diagrams"), "intermediate": st(planned="purpose-built programs in an isolated VM with a debugger"),
    "advanced": st(planned="mitigation bypass concepts, isolated VM"), "professional": st(planned="bug report with mitigation analysis")}),
  "soc-analyst": (["logs-analysis"], "Analyste SOC", {
-   "beginner": st(["l2-logs", "l3-soc"], ["logs-01"]), "developing": st([], ["soc-02", "logs-03"]), "intermediate": st(["l4-soc-investigation"], ["soc-03", "soc-01"]),
-   "advanced": st([], ["soc-04"]), "professional": st([], ["sim-01"])}),
+   "beginner": st(["l2-logs"], ["logs-g1", "logs-01"]), "developing": st(["l3-soc"], ["soc-02"]), "intermediate": st(["l4-soc-investigation"], ["soc-03", "soc-01", "logs-03"]),
+   "advanced": st(["l5-soc-casework"], ["soc-04"]), "professional": st(["l5-soc-shift"], ["sim-01"])}),
  "siem-log-analysis": (["logs-analysis"], "Exploitation SIEM et analyse de journaux", {
-   "beginner": st(["l2-logs"], ["logs-01"]), "developing": st(["l2-sqli"], ["logs-03", "logs-02"]), "intermediate": st([], ["soc-03"]),
-   "advanced": st([], ["mix-02"]), "professional": st(planned="queries in a real SIEM query language on a larger dataset")}),
+   "beginner": st(["l2-logs"], ["logs-g1", "logs-01"]), "developing": st(["l2-sqli"], ["logs-02"]), "intermediate": st(["l4-soc-investigation"], ["soc-03", "logs-03"]),
+   "advanced": st(["l5-forensic-timeline"], ["mix-02"]), "professional": st(planned="queries in a real SIEM query language on a larger dataset")}),
  "threat-hunting": (["soc-monitoring"], "Chasse aux menaces", {
    "beginner": st(["l3-hunting"], ["th-01"]), "developing": st(["l4-hunting-stacking"], ["th-02"]), "intermediate": st(["l4-hunting-timing"], ["th-03"]),
    "advanced": st(["l5-hunting-repeatable"], ["det-03"]), "professional": st(["l5-hunt-report"], ["th-04"])}),
  "detection-engineering": (["logs-analysis"], "Ingénierie de détection", {
-   "beginner": st(["l4-detection"], ["det-01"]), "developing": st([], ["det-02"]), "intermediate": st(["l4-cloud-defense", "l4-container-runtime"], ["cdef-01", "crt-01"]),
-   "advanced": st([], ["det-03"]), "professional": st([], ["sim-01"])}),
+   "beginner": st(["l4-detection"], ["det-01"]), "developing": st(["l4-detection-tuning"], ["det-02"]), "intermediate": st(["l4-cloud-defense", "l4-container-runtime"], ["cdef-01", "crt-01"]),
+   "advanced": st(["l5-hunting-repeatable"], ["det-03"]), "professional": st(["l5-detection-lifecycle"], ["sim-01"])}),
  "malware-analysis": (["crypto-encoding", "crypto-hashes"], "Analyse de logiciels malveillants", {
    "beginner": st(["l4-malware-triage"]), "developing": st([], ["mal-01"]), "intermediate": st(planned="behaviour report from a synthetic sandbox run"),
    "advanced": st([], ["mal-02"]), "professional": st([], ["mix-01"])}),
@@ -322,14 +322,14 @@ PROGRESSION = {
    "beginner": st(["l5-reversing", "l2-ciphers"]), "developing": st([], ["crypto-03", "crypto-04"]), "intermediate": st(planned="bytecode reading exercises"),
    "advanced": st([], ["adv-01", "adv-02"]), "professional": st(planned="native binary analysis in an isolated lab")}),
  "advanced-forensics": (["linux-basics"], "Investigation numérique avancée", {
-   "beginner": st(["l0-archives", "l6-files"], ["linux-05"]), "developing": st([], ["forensics-03"]), "intermediate": st(["l2-osint-metadata"], ["osint-01"]),
-   "advanced": st([], ["forensics-01", "forensics-02", "forensics-04"]), "professional": st([], ["mix-02"])}),
+   "beginner": st(["l0-archives"], ["fx-g1", "linux-05"]), "developing": st(["l2-osint-metadata"], ["osint-01"]), "intermediate": st(["l6-files"], ["forensics-03"]),
+   "advanced": st(["l5-forensics-carving"], ["forensics-01", "forensics-02", "forensics-04"]), "professional": st(["l5-forensic-timeline"], ["mix-02"])}),
  "memory-disk-forensics": (["linux-processes", "forensics-files"], "Investigation mémoire et disque", {
    "beginner": st(["l4-memdisk"], ["md-01"]), "developing": st(planned="filesystem timeline from synthetic MAC times"), "intermediate": st(planned="small synthetic disk image"),
    "advanced": st(planned="memory and disk evidence joined to logs"), "professional": st(planned="full images in an isolated analysis lab")}),
  "incident-response": (["soc-monitoring"], "Réponse à incident et reprise", {
-   "beginner": st(["l4-ir"]), "developing": st([], ["soc-01"]), "intermediate": st([], ["soc-03"]),
-   "advanced": st([], ["soc-04", "mixf-03"]), "professional": st([], ["sim-01"])}),
+   "beginner": st(["l4-ir"], ["soc-02"]), "developing": st(["l4-soc-investigation"], ["soc-03"]), "intermediate": st(planned="containment and recovery decisions on a scoped incident, with a recovery plan"),
+   "advanced": st(["l5-soc-casework"], ["soc-01", "soc-04", "mixf-03"]), "professional": st(["l5-soc-shift"], ["sim-01"])}),
  "cloud-defense": (["cloud-foundations", "soc-monitoring"], "Sécurité et défense du cloud", {
    "beginner": st(["l3-cloud"], ["cloud-01"]), "developing": st(["l4-cloud-defense"], ["cdef-01"]), "intermediate": st(["l4-cloud-identity-threats"], ["cd-02"]),
    "advanced": st(["l5-cloud-detection"], ["cd-03"]), "professional": st(["l5-cloud-purple"], ["cl-05"])}),
@@ -340,8 +340,8 @@ PROGRESSION = {
    "beginner": st(["l1-hashes", "l4-malware-triage"], ["crypto-02"]), "developing": st(planned="IOC types, confidence and decay"), "intermediate": st([], ["soc-02"]),
    "advanced": st([], ["mal-02"]), "professional": st([], ["mix-01"])}),
  "monitoring-triage": (["logs-analysis"], "Surveillance et tri des alertes", {
-   "beginner": st(["l3-soc"]), "developing": st([], ["soc-02"]), "intermediate": st([], ["soc-03"]),
-   "advanced": st([], ["soc-04"]), "professional": st([], ["sim-01"])}),
+   "beginner": st(["l3-soc"], ["soc-02"]), "developing": st(planned="triage at volume: a larger queue with enrichment and prioritisation"), "intermediate": st(["l4-soc-investigation"], ["soc-03"]),
+   "advanced": st(["l5-soc-casework"], ["soc-04"]), "professional": st(["l5-soc-shift"], ["sim-01"])}),
 }
 STAGES = ["beginner", "developing", "intermediate", "advanced", "professional"]
 for sp in SPECS:

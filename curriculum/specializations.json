@@ -14,7 +14,7 @@
    "id": "web-api-pentest",
    "name": "Web application and API penetration testing",
    "side": "offensive",
-   "status": "partial",
+   "status": "implemented",
    "competencies": [
     "map an application and its API surface",
     "test authentication, sessions and access control",
@@ -109,24 +109,24 @@
      "missing": []
     },
     "advanced": {
-     "lessons": [],
+     "lessons": [
+      "l5-web-auth-flaws"
+     ],
      "labs": [
       "web-09"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "professional": {
-     "lessons": [],
+     "lessons": [
+      "l5-web-chaining"
+     ],
      "labs": [
       "adv-03"
      ],
-     "planned": "API engagement simulation: report graded on fields, fix verified by retest",
-     "missing": [
-      "lesson"
-     ]
+     "planned": "an API engagement simulation with a report graded on fields and a fix verified by retest",
+     "missing": []
     }
    }
   },
@@ -1078,7 +1078,7 @@
    "id": "soc-analyst",
    "name": "SOC analyst training",
    "side": "defensive",
-   "status": "partial",
+   "status": "implemented",
    "competencies": [
     "alert triage with context",
     "log interpretation",
@@ -1140,25 +1140,24 @@
    "stages": {
     "beginner": {
      "lessons": [
-      "l2-logs",
-      "l3-soc"
+      "l2-logs"
      ],
      "labs": [
+      "logs-g1",
       "logs-01"
      ],
      "planned": "",
      "missing": []
     },
     "developing": {
-     "lessons": [],
+     "lessons": [
+      "l3-soc"
+     ],
      "labs": [
-      "soc-02",
-      "logs-03"
+      "soc-02"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "intermediate": {
      "lessons": [
@@ -1166,30 +1165,31 @@
      ],
      "labs": [
       "soc-03",
-      "soc-01"
+      "soc-01",
+      "logs-03"
      ],
      "planned": "",
      "missing": []
     },
     "advanced": {
-     "lessons": [],
+     "lessons": [
+      "l5-soc-casework"
+     ],
      "labs": [
       "soc-04"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "professional": {
-     "lessons": [],
+     "lessons": [
+      "l5-soc-shift"
+     ],
      "labs": [
       "sim-01"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     }
    }
   },
@@ -1253,6 +1253,7 @@
       "l2-logs"
      ],
      "labs": [
+      "logs-g1",
       "logs-01"
      ],
      "planned": "",
@@ -1263,31 +1264,31 @@
       "l2-sqli"
      ],
      "labs": [
-      "logs-03",
       "logs-02"
      ],
      "planned": "",
      "missing": []
     },
     "intermediate": {
-     "lessons": [],
+     "lessons": [
+      "l4-soc-investigation"
+     ],
      "labs": [
-      "soc-03"
+      "soc-03",
+      "logs-03"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
+     "lessons": [
+      "l5-forensic-timeline"
+     ],
      "labs": [
       "mix-02"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "professional": {
      "lessons": [],
@@ -1407,7 +1408,7 @@
    "id": "detection-engineering",
    "name": "Detection engineering",
    "side": "defensive",
-   "status": "partial",
+   "status": "implemented",
    "competencies": [
     "write behaviour-based rules",
     "thresholds and correlation",
@@ -1473,14 +1474,14 @@
      "missing": []
     },
     "developing": {
-     "lessons": [],
+     "lessons": [
+      "l4-detection-tuning"
+     ],
      "labs": [
       "det-02"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "intermediate": {
      "lessons": [
@@ -1495,24 +1496,24 @@
      "missing": []
     },
     "advanced": {
-     "lessons": [],
+     "lessons": [
+      "l5-hunting-repeatable"
+     ],
      "labs": [
       "det-03"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "professional": {
-     "lessons": [],
+     "lessons": [
+      "l5-detection-lifecycle"
+     ],
      "labs": [
       "sim-01"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     }
    }
   },
@@ -1731,7 +1732,7 @@
    "id": "advanced-forensics",
    "name": "Advanced digital forensics",
    "side": "defensive",
-   "status": "partial",
+   "status": "implemented",
    "competencies": [
     "file signatures and carving",
     "metadata",
@@ -1783,26 +1784,16 @@
    "stages": {
     "beginner": {
      "lessons": [
-      "l0-archives",
-      "l6-files"
+      "l0-archives"
      ],
      "labs": [
+      "fx-g1",
       "linux-05"
      ],
      "planned": "",
      "missing": []
     },
     "developing": {
-     "lessons": [],
-     "labs": [
-      "forensics-03"
-     ],
-     "planned": "",
-     "missing": [
-      "lesson"
-     ]
-    },
-    "intermediate": {
      "lessons": [
       "l2-osint-metadata"
      ],
@@ -1812,27 +1803,37 @@
      "planned": "",
      "missing": []
     },
+    "intermediate": {
+     "lessons": [
+      "l6-files"
+     ],
+     "labs": [
+      "forensics-03"
+     ],
+     "planned": "",
+     "missing": []
+    },
     "advanced": {
-     "lessons": [],
+     "lessons": [
+      "l5-forensics-carving"
+     ],
      "labs": [
       "forensics-01",
       "forensics-02",
       "forensics-04"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "professional": {
-     "lessons": [],
+     "lessons": [
+      "l5-forensic-timeline"
+     ],
      "labs": [
       "mix-02"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     }
    }
   },
@@ -1987,52 +1988,52 @@
      "lessons": [
       "l4-ir"
      ],
-     "labs": [],
-     "planned": "",
-     "missing": [
-      "practice"
-     ]
-    },
-    "developing": {
-     "lessons": [],
      "labs": [
-      "soc-01"
+      "soc-02"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
-    "intermediate": {
-     "lessons": [],
+    "developing": {
+     "lessons": [
+      "l4-soc-investigation"
+     ],
      "labs": [
       "soc-03"
      ],
      "planned": "",
+     "missing": []
+    },
+    "intermediate": {
+     "lessons": [],
+     "labs": [],
+     "planned": "containment and recovery decisions on a scoped incident, with a recovery plan",
      "missing": [
-      "lesson"
+      "lesson",
+      "practice"
      ]
     },
     "advanced": {
-     "lessons": [],
+     "lessons": [
+      "l5-soc-casework"
+     ],
      "labs": [
+      "soc-01",
       "soc-04",
       "mixf-03"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "professional": {
-     "lessons": [],
+     "lessons": [
+      "l5-soc-shift"
+     ],
      "labs": [
       "sim-01"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     }
    }
   },
@@ -2396,51 +2397,50 @@
      "lessons": [
       "l3-soc"
      ],
-     "labs": [],
-     "planned": "",
-     "missing": [
-      "practice"
-     ]
-    },
-    "developing": {
-     "lessons": [],
      "labs": [
       "soc-02"
      ],
      "planned": "",
+     "missing": []
+    },
+    "developing": {
+     "lessons": [],
+     "labs": [],
+     "planned": "triage at volume: a larger queue with enrichment and prioritisation",
      "missing": [
-      "lesson"
+      "lesson",
+      "practice"
      ]
     },
     "intermediate": {
-     "lessons": [],
+     "lessons": [
+      "l4-soc-investigation"
+     ],
      "labs": [
       "soc-03"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "advanced": {
-     "lessons": [],
+     "lessons": [
+      "l5-soc-casework"
+     ],
      "labs": [
       "soc-04"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     },
     "professional": {
-     "lessons": [],
+     "lessons": [
+      "l5-soc-shift"
+     ],
      "labs": [
       "sim-01"
      ],
      "planned": "",
-     "missing": [
-      "lesson"
-     ]
+     "missing": []
     }
    }
   }

@@ -138,15 +138,32 @@ void main() {
     expect(path.specializations.where((s) => s.status == 'implemented').map((s) => s.id), containsAll(['active-directory', 'threat-hunting']));
   });
 
+  test('difficulty does not go backwards: the median lab level never drops from one stage to the next', () {
+    final bad = <String>[];
+    for (final s in path.specializations) {
+      int? prev;
+      for (final k in Specialization.stageIds) {
+        final lv = [for (final l in s.stages[k]!.labs) labs[l]!.level]..sort();
+        if (lv.isEmpty) continue;
+        final med = lv[lv.length ~/ 2];
+        if (prev != null && med < prev) bad.add('${s.id} $k ($med < $prev)');
+        prev = med;
+      }
+    }
+    expect(bad, isEmpty);
+  });
+
   test('specialization status: readiness, current stage, assisted vs independent', () {
     final soc = path.specializations.firstWhere((s) => s.id == 'soc-analyst');
     final gateEv = {...solveOne(core), 'mixf-01': ago(1)};
     var st = path.specStatus(soc, Evidence(solvedAt: gateEv), now);
     expect(st.ready, isTrue);
-    expect(st.current, 'developing', reason: 'logs-01 (beginner) is among the solved foundations');
-    st = path.specStatus(soc, Evidence(solvedAt: {...gateEv, 'soc-02': ago(1), 'logs-03': ago(1)}, hints: const {'soc-02': 2}), now);
+    expect(st.current, 'beginner', reason: 'only one of the two beginner labs is solved');
+    st = path.specStatus(soc, Evidence(solvedAt: {...gateEv, 'logs-g1': ago(1), 'logs-01': ago(1)}), now);
+    expect(st.current, 'developing');
+    st = path.specStatus(soc, Evidence(solvedAt: {...gateEv, 'logs-g1': ago(1), 'logs-01': ago(1), 'soc-02': ago(1), 'logs-03': ago(1)}, hints: const {'soc-02': 2}), now);
     expect(st.current, 'intermediate');
-    expect(st.perStage['developing'], (2, 1, 2), reason: 'soc-02 with hints is solved but not independent');
+    expect(st.perStage['developing'], (1, 0, 1), reason: 'soc-02 with hints is solved but not independent');
     // A lesson-only beginner stage stays current until its lesson is read.
     final k8s = path.specializations.firstWhere((s) => s.id == 'container-k8s');
     expect(path.specStatus(k8s, Evidence(solvedAt: gateEv), now).current, 'beginner');

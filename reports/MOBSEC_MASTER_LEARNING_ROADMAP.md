@@ -127,6 +127,15 @@ flowchart LR
   ir_scoping --> ir_capstone
   malware --> ir_capstone
   memory_forensics --> ir_capstone
+  linux_basics --> cr_images
+  crypto_hashes --> cr_images
+  cr_images --> cr_isolation
+  linux_processes --> cr_isolation
+  container_runtime --> cr_anomalies
+  cr_anomalies --> cr_capstone
+  soc_monitoring --> soc_triage
+  soc_investigation --> siem_capstone
+  detection_engineering --> siem_capstone
 ```
 
 ## Layers
@@ -134,7 +143,7 @@ flowchart LR
 - **Foundations**: The concepts and practical skills every specialization builds on. Units: security-principles, linux-basics, linux-permissions, linux-processes, net-basics, crypto-encoding, crypto-hashes, logs-analysis, web-http, net-programming.
 - **Mixed foundation practice**: Problems that combine foundations, without saying which ones apply. Units: foundation-mixed, investigations.
 - **Specializations**: 23 professional fields, each from a beginner entry to a professional stage. Units: the 23 specializations below.
-- **Professional simulations**: Long scenarios assessed through deliverables. Units: soc-capstone, ir-capstone.
+- **Professional simulations**: Long scenarios assessed through deliverables. Units: soc-capstone, ir-capstone, cr-capstone, siem-capstone.
 
 ## Specializations at a glance
 
@@ -151,7 +160,7 @@ flowchart LR
 | Vulnerability research and analysis | offensive | net-programming | 1L 1P | planned | planned | planned | planned | partial |
 | Binary exploitation fundamentals | offensive | vulnresearch-foundations | 1L 1P | planned | planned | planned | planned | partial |
 | SOC analyst training | defensive | logs-analysis | 1L 2P | 1L 1P | 1L 3P | 1L 1P | 1L 1P | implemented |
-| SIEM operations and log analysis | defensive | logs-analysis | 1L 2P | 1L 1P | 1L 2P | 1L 1P | planned | partial |
+| SIEM operations and log analysis | defensive | logs-analysis | 1L 2P | 1L 1P | 1L 2P | 1L 1P | 1L 1P | implemented |
 | Threat hunting | defensive | soc-monitoring | 1L 1P | 1L 1P | 1L 1P | 1L 1P | 1L 1P | implemented |
 | Detection engineering | defensive | logs-analysis | 1L 1P | 1L 1P | 2L 2P | 1L 1P | 1L 1P | implemented |
 | Malware static and dynamic analysis | defensive | crypto-encoding, crypto-hashes | 1L 1P | 1L 1P | 1L 1P | 1L 2P | 1L 2P | implemented |
@@ -160,9 +169,9 @@ flowchart LR
 | Memory and disk forensics | defensive | linux-processes, forensics-files | 1L 1P | 2L 2P | 1L 1P | 1L 1P | 1L 1P | implemented |
 | Incident response and recovery | defensive | soc-monitoring | 1L 1P | 1L 1P | 1L 1P | 1L 3P | 2L 2P | implemented |
 | Cloud security and defense | defensive | cloud-foundations, soc-monitoring | 1L 1P | 1L 1P | 1L 1P | 1L 1P | 1L 1P | implemented |
-| Container runtime security | defensive | containers, soc-monitoring | 2L 0P | 0L 1P | planned | planned | planned | partial |
+| Container runtime security | defensive | containers, soc-monitoring | 2L 1P | 1L 1P | 1L 2P | 1L 1P | 1L 1P | implemented |
 | Threat intelligence and IOC analysis | defensive | crypto-hashes, logs-analysis | 2L 1P | planned | 0L 1P | 0L 1P | 0L 1P | partial |
-| Security monitoring and alert triage | defensive | logs-analysis | 1L 1P | planned | 1L 1P | 1L 1P | 1L 1P | partial |
+| Security monitoring and alert triage | defensive | logs-analysis | 1L 1P | 1L 1P | 1L 1P | 1L 1P | 1L 1P | implemented |
 
 L = lessons, P = practical labs (any format). Details: `MOBSEC_SPECIALIZATION_LEARNING_PATHS.md`; environments and offline feasibility: `MOBSEC_PRO_CURRICULUM_MAP.md`.
 

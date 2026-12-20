@@ -1,0 +1,8 @@
+PASS  cr-01           0.3s  
+PASS  cr-02           0.5s  
+PASS  mt-01           0.4s  
+PASS  cr-03           0.4s  
+PASS  cr-04           0.3s  
+PASS  cr-05           0.7s  
+PASS  sl-01           0.4s  
+7/7 labs solved inside the app's Linux

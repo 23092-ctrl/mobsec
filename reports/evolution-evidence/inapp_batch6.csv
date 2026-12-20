@@ -1,0 +1,53 @@
+id,dir,title,level,mode,skills,tools,service,objective,solution,flag_matches_hash,result,seconds,stderr_tail
+cr-01,/root/labs/cr-01,What is inside an image?,3,guided,containers,jq,no,"Follow an image from its index to its manifest, configuration and layers, and check each blob against its digest.","for f in image/blobs/sha256/*; do n=$(basename $f); [ ""$(sha256sum $f | cut -c1-64)"" != ""$n"" ] && echo ""MOBSEC{$(echo $n | cut -c1-12)}""; done",yes,PASS,0.3,
+cr-02,/root/labs/cr-02,Where does isolation stop?,4,semi-guided,containers linux,jq python3,no,"Read namespaces, capabilities, mounts and resource limits from runtime state and decide what each workload can reach.","python3 -c ""
+import json,os
+for w in sorted(os.listdir('state')):
+  ns=[n['type'] for n in json.load(open(f'state/{w}/config.json'))['linux']['namespaces']]
+  cap=int([l.split()[1] for l in open(f'state/{w}/status') if l.startswith('CapEff')][0],16)
+  if 'pid' not in ns and cap>>19&1: print('MOBSEC{'+w+'}')""",yes,PASS,0.5,
+mt-01,/root/labs/mt-01,The overnight queue,4,semi-guided,soc logs,jq,no,"Enrich, deduplicate and prioritise a queue of alerts with asset, identity, intelligence and change context.","python3 -c ""
+import json,csv
+Q=[json.loads(l) for l in open('queue.jsonl')]
+A={r['host']:r for r in csv.DictReader(open('context/assets.csv'))}
+U={r['user']:r for r in csv.DictReader(open('context/users.csv'))}
+I={r['indicator']:r['status'] for r in csv.DictReader(open('context/intel.csv'))}
+m=lambda t:int(t[:2])*60+int(t[3:])
+items=[]
+for q in Q:
+  for it in items:
+    if (it[0]['rule'],it[0]['host'],it[0]['user'])==(q['rule'],q['host'],q['user']) and m(q['time'])-m(it[-1]['time'])<=5: it.append(q);break
+  else: items.append([q])
+esc=[]
+for it in items:
+  q=it[0];u=U.get(q['user'],{'role':'-','status':'-'});a=A[q['host']]
+  if a['role']=='vulnerability scanner': continue
+  if q['rule']=='Mass file read' and q['user']=='svc-backup': continue
+  if q['rule']=='Failed logins': continue
+  if q['rule']=='Admin login outside hours' and 'on call' in u['status']: continue
+  if q['rule']=='New service installed' and q['host']=='APP-03' and 'metrics-exporter' in q['detail'] and '03:00'<=q['time']<='03:15': continue
+  if q['rule']=='Connection to listed address' and I.get(q['detail'].split()[-1])!='active': continue
+  if a['criticality'] in ('high','critical') or u['role'] in ('dba','it-admin','service'): esc.append(q['id'])
+print('MOBSEC{'+'-'.join(sorted(esc))+'}')""",yes,PASS,0.4,
+cr-03,/root/labs/cr-03,Which instance is not itself?,6,semi-guided,containers detection logs,jq,no,"Correlate runtime events with inventory, baselines and change records to find the one instance whose behaviour is unexplained.","python3 -c ""
+import json
+inv=json.load(open('inventory.json'));base=json.load(open('baseline.json'))
+E=[json.loads(l) for l in open('events.jsonl')]
+written={(e['cid'],e['path']) for e in E if e['type']=='write'}
+for e in E:
+  if e['type']=='exec' and (e['cid'],e['process']) in written:
+    for c in E:
+      if c['cid']==e['cid'] and c['type']=='connect' and c['dest'] not in base[inv[c['cid']]['workload']]['egress']: print('MOBSEC{'+c['cid']+'_'+c['dest'].split(':')[0]+'}')""",yes,PASS,0.4,
+cr-04,/root/cases/case-10ed,Busy day,7,unguided,containers detection,,no,Separate explained from unexplained resource use and confirm an anomaly with process and network evidence.,"python3 -c ""
+allow={tuple(l.split()[:2]) for l in open('egress_allowlist.txt')}
+for l in list(open('flows.csv'))[1:]:
+  w,ip,p=l.split(',')[:3]
+  if (w,ip+':'+p) not in allow: print('MOBSEC{'+w+'_'+p+'}')""",yes,PASS,0.3,
+cr-05,/root/cases/case-9d6d,After three o'clock,7,unguided,containers detection logs,python3,no,"Investigate a runtime incident across services, report it, and write a runtime policy that holds on events it has never seen.","python3 -c ""
+w=None;out=[]
+for l in open('baseline.md'):
+  if l.startswith('## '): w=l[3:].strip()
+  for key,kind in (('- runs: ','exec'),('- talks to: ','connect'),('- reads under: ','read')):
+    if l.startswith(key): out+=['allow %s %s %s'%(w,kind,v.strip()) for v in l[len(key):].split(',')]
+open('policy.txt','a').write(chr(10).join(out)+chr(10))""; python3 policy_check.py dev | tail -1 >&2; python3 policy_check.py test | grep -o 'MOBSEC{[^}]*}' ",yes,PASS,0.7,
+sl-01,/root/cases/case-0d17,Night and day on the platform,7,unguided,logs soc detection,jq python3,no,"Run a shift on a log platform: check source health, normalise time, deploy a rule validated on held-out data, investigate across sources and hand over.",printf 'where result == failure\nwhere src != 10.0.9.5\ncount by src >= 10 within 300\n' > rule.txt; python3 mdetect.py check rule.txt | grep -o 'MOBSEC{[^}]*}' | tail -1,yes,PASS,0.4,

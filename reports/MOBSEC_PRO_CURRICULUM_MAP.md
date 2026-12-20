@@ -21,7 +21,7 @@ Simulations and synthetic data teach the reasoning and the tools; they are **not
 | Vulnerability research and analysis | offensive | partial | `static`, `alpine` | yes for small programs |
 | Binary exploitation fundamentals | offensive | partial | `isolated` | limited: needs a native toolchain and debugger in an isolated environment |
 | SOC analyst training | defensive | implemented | `alpine`, `synthetic` | yes |
-| SIEM operations and log analysis | defensive | partial | `alpine`, `synthetic` | yes; not a production SIEM |
+| SIEM operations and log analysis | defensive | implemented | `alpine`, `synthetic` | yes; not a production SIEM |
 | Threat hunting | defensive | implemented | `alpine`, `synthetic` | yes |
 | Detection engineering | defensive | implemented | `alpine`, `synthetic` | yes |
 | Malware static and dynamic analysis | defensive | implemented | `static`, `synthetic`, `isolated` | static yes; dynamic only with inert samples or in an isolated sandbox |
@@ -30,11 +30,11 @@ Simulations and synthetic data teach the reasoning and the tools; they are **not
 | Memory and disk forensics | defensive | implemented | `static`, `isolated` | small images yes; realistic images exceed phone resources |
 | Incident response and recovery | defensive | implemented | `alpine`, `synthetic` | yes |
 | Cloud security and defense | defensive | implemented | `synthetic`, `alpine` | yes as simulation |
-| Container runtime security | defensive | partial | `synthetic`, `alpine` | yes as simulation |
+| Container runtime security | defensive | implemented | `synthetic`, `alpine` | yes as simulation |
 | Threat intelligence and IOC analysis | defensive | partial | `alpine`, `synthetic` | yes |
-| Security monitoring and alert triage | defensive | partial | `alpine`, `synthetic` | yes |
+| Security monitoring and alert triage | defensive | implemented | `alpine`, `synthetic` | yes |
 
-Implemented 16, partial 7, planned 0 (of 23).
+Implemented 19, partial 4, planned 0 (of 23).
 
 ## Purple team and integrated scenarios
 
@@ -227,7 +227,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Environment:** app's Alpine Linux, synthetic simulation. Offline: yes.
 - **Note:** A SOC is a defensive operational team; it is not a red team.
 
-### SIEM operations and log analysis (partial)
+### SIEM operations and log analysis (implemented)
 
 - **Competencies:** parse and normalise logs; query and aggregate; build timelines
 - **Prerequisites:** reading logs
@@ -356,7 +356,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Artifacts and tools:** synthetic cloud audit logs and configs
 - **Environment:** synthetic simulation, app's Alpine Linux. Offline: yes as simulation.
 
-### Container runtime security (partial)
+### Container runtime security (implemented)
 
 - **Competencies:** runtime event monitoring; detecting escapes and abuse; policy enforcement
 - **Prerequisites:** containers basics; detection engineering
@@ -384,7 +384,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Artifacts and tools:** synthetic feeds
 - **Environment:** app's Alpine Linux, synthetic simulation. Offline: yes.
 
-### Security monitoring and alert triage (partial)
+### Security monitoring and alert triage (implemented)
 
 - **Competencies:** alert triage; false-positive reasoning; escalation
 - **Prerequisites:** reading logs

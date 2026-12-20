@@ -96,6 +96,14 @@ flowchart LR
   hunt_stacking --> hunt_timing
   hunt_timing --> hunt_capstone
   detection_engineering --> hunt_capstone
+  cloud_foundations --> cloud_iam
+  cloud_iam --> cloud_exposure
+  net_basics --> cloud_exposure
+  cloud_exposure --> cloud_review
+  cloud_review --> cloud_capstone
+  cloud_defense --> cloud_capstone
+  cloud_defense --> cloud_identity_threats
+  cloud_identity_threats --> cloud_detection
 ```
 
 ## Layers
@@ -114,7 +122,7 @@ flowchart LR
 | Network and infrastructure penetration testing | offensive | net-basics | 2L 1P | 1L 1P | 0L 3P | 0L 2P | planned | partial |
 | Linux and Windows system security assessment | offensive | linux-permissions, linux-processes | 2L 2P | 1L 2P | 0L 4P | planned | planned | partial |
 | Active Directory security assessment | offensive | security-principles, linux-permissions | 1L 1P | 1L 1P | 1L 1P | 1L 1P | 1L 1P | implemented |
-| Cloud penetration testing (AWS, Azure, GCP concepts) | offensive | security-principles, web-http | 1L 1P | planned | planned | planned | planned | partial |
+| Cloud penetration testing (AWS, Azure, GCP concepts) | offensive | security-principles, web-http | 1L 1P | 1L 1P | 1L 1P | 1L 1P | 1L 1P | implemented |
 | Container and Kubernetes security assessment | offensive | linux-permissions, linux-processes | 1L 0P | 0L 1P | planned | 0L 1P | planned | partial |
 | Red team operations and adversary simulation | offensive | security-principles, soc-monitoring | 2L 1P | planned | planned | planned | planned | partial |
 | Vulnerability research and analysis | offensive | net-programming | 1L 1P | planned | planned | planned | planned | partial |
@@ -128,7 +136,7 @@ flowchart LR
 | Advanced digital forensics | defensive | linux-basics | 2L 1P | 0L 1P | 1L 1P | 0L 3P | 0L 1P | partial |
 | Memory and disk forensics | defensive | linux-processes, forensics-files | 1L 1P | planned | planned | planned | planned | partial |
 | Incident response and recovery | defensive | soc-monitoring | 1L 0P | 0L 1P | 0L 1P | 0L 2P | 0L 1P | partial |
-| Cloud security and defense | defensive | cloud-foundations, soc-monitoring | 2L 0P | 0L 1P | planned | planned | planned | partial |
+| Cloud security and defense | defensive | cloud-foundations, soc-monitoring | 1L 1P | 1L 1P | 1L 1P | 1L 1P | 1L 1P | implemented |
 | Container runtime security | defensive | containers, soc-monitoring | 2L 0P | 0L 1P | planned | planned | planned | partial |
 | Threat intelligence and IOC analysis | defensive | crypto-hashes, logs-analysis | 2L 1P | planned | 0L 1P | 0L 1P | 0L 1P | partial |
 | Security monitoring and alert triage | defensive | logs-analysis | 1L 0P | 0L 1P | 0L 1P | 0L 1P | 0L 1P | partial |

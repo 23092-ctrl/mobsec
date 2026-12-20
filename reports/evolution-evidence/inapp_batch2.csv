@@ -1,0 +1,20 @@
+id,dir,title,level,mode,skills,tools,service,objective,solution,flag_matches_hash,result,seconds,stderr_tail
+cl-02,/root/labs/cl-02,What can this role really do?,5,semi-guided,web,jq,no,Evaluate role policies like the platform does and find an unintended permission hidden in a wildcard.,"python3 -c ""
+import json,glob,fnmatch,os
+for f in sorted(glob.glob('roles/*.json')):
+  st=json.load(open(f))['Statements']
+  hit=lambda e:[s for s in st if s['Effect']==e and any(fnmatch.fnmatch('secrets:GetSecretValue',a) for a in s['Action'])]
+  if hit('Allow') and not hit('Deny'): print('MOBSEC{'+os.path.basename(f)[:-5]+'}')""",yes,PASS,0.7,
+cd-02,/root/labs/cd-02,A key used at night,6,semi-guided,logs detection,jq,no,"Recognise stolen-credential use in audit events: unusual origin, reconnaissance, new keys for others, logging turned off.","u=$(grep -h unusual-country audit.jsonl | grep -o '""user"": ""[^""]*' | head -1 | cut -d'""' -f4); t=$(grep CreateAccessKey audit.jsonl | grep -o '""target_user"": ""[^""]*' | cut -d'""' -f4); echo ""MOBSEC{${u}_$t}""",yes,PASS,0.5,
+cl-03,/root/labs/cl-03,"Exposed, and too powerful",6,semi-guided,web networking,jq,no,"Combine network exposure, metadata settings and attached roles to rank which instance is riskiest.","python3 -c ""
+import json
+I=json.load(open('instances.json'));G=json.load(open('security_groups.json'));R=json.load(open('roles.json'))
+for i in I:
+  if i['public_ip'] and i['metadata']!='v2-only' and any(r['from']=='0.0.0.0/0' for r in G[i['security_group']]) and i['role'] and any('*' in p for p in R[i['role']]): print('MOBSEC{'+i['id']+'}')""",yes,PASS,0.6,
+cd-03,/root/cases/case-2ccf,Did anything leave?,7,unguided,logs detection,jq,no,Correlate control-plane and data events into a sequence that explains a data loss.,"ip=$(grep '""principal"": ""anonymous""' audit.jsonl | grep -o '""src_ip"": ""[^""]*' | sort -u | cut -d'""' -f4); echo ""MOBSEC{$ip}""",yes,PASS,0.5,
+cl-04,/root/cases/case-8286,One name before the audit,7,unguided,web privesc,jq,no,"Review identities, credentials and indirect permissions to find the shortest route to sensitive data.","python3 -c ""
+import json
+U=json.load(open('export/users.json'));G=json.load(open('export/groups.json'))
+for u in U:
+  if not u['mfa'] and any(k['age_days']>365 for k in u['keys']) and any('PassRole' in p for g in u['groups'] for p in G[g]): print('MOBSEC{'+u['user']+'}')""",yes,PASS,0.6,
+cl-05,/root/cases/case-7989,The invoice link that worked for everyone,7,unguided,web logs detection,jq python3,no,"Find who exposed the data and who read it, fix the policy with a verified correction, and monitor for the same change.","printf 'where event in PutBucketPolicy, PutBucketAcl\nwhere params contains ""Principal"": ""*""\n' > /tmp/r8.txt; python3 mdetect.py check /tmp/r8.txt | grep -o 'MOBSEC{[^}]*}'",yes,PASS,0.7,

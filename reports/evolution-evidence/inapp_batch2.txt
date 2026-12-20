@@ -1,0 +1,7 @@
+PASS  cl-02           0.7s  
+PASS  cd-02           0.5s  
+PASS  cl-03           0.6s  
+PASS  cd-03           0.5s  
+PASS  cl-04           0.6s  
+PASS  cl-05           0.7s  
+6/6 labs solved inside the app's Linux

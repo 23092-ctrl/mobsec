@@ -199,5 +199,12 @@ L += ["## Tested in batch 1 (1.1.0+22, Dec 20, 2026)", "",
       "| AD page: 5 stages with lessons and labs, later stages marked closed; solving ad-01 moved \"you are here\" to Developing | pass | emulator |",
       "| New lesson screen (objectives, prerequisites); mixf-01 checkpoints shown | rendered | emulator |",
       "| Crash buffer | 0 | emulator |",
-      "| Batch 1 offline | not repeated (no network code changed since the offline run of 1.1.0+21) | — |", ""]
+      "| Batch 1 offline | not repeated (no network code changed since the offline run of 1.1.0+21) | — |", "",
+      "## Tested in batch 2 (1.1.0+23, Dec 20, 2026)", "",
+      "| Check | Result | Where |", "|---|---|---|",
+      "| Full Flutter suite (cloud cases in the leak, mixed and flag-uniqueness tests) | 206 passed, 5 skipped | laptop |",
+      "| Host solver | 93/93 | laptop |",
+      "| 6 cloud labs inside the app's Linux (\"Install all labs (6)\" → 93 installed) | 6/6 | emulator, `inapp_batch2.txt` |",
+      "| cl-05 fix verification in the app: unfixed policy rejected; fixed policy prints the code the checkpoint expects (3bb31a74df) | pass | emulator |",
+      "| UI walk-through of the cloud pages | not repeated (same screens as batch 1) | — |", ""]
 write("MOBSEC_CURRICULUM_IMPLEMENTATION_STATUS.md", L)

@@ -15,7 +15,7 @@ Simulations and synthetic data teach the reasoning and the tools; they are **not
 | Network and infrastructure penetration testing | offensive | partial | `alpine`, `synthetic`, `isolated` | single-host parts yes; multi-host networks need an isolated VM lab |
 | Linux and Windows system security assessment | offensive | partial | `alpine`, `static` | Linux yes; Windows only as exported artifacts |
 | Active Directory security assessment | offensive | implemented | `static`, `synthetic`, `isolated` | analysis of exports yes; live practice needs an isolated Windows lab |
-| Cloud penetration testing (AWS, Azure, GCP concepts) | offensive | partial | `synthetic`, `static`, `external` | simulations yes; real accounts only as an optional authorised external lab |
+| Cloud penetration testing (AWS, Azure, GCP concepts) | offensive | implemented | `synthetic`, `static`, `external` | simulations yes; real accounts only as an optional authorised external lab |
 | Container and Kubernetes security assessment | offensive | partial | `static`, `alpine`, `isolated` | static review yes; a live cluster needs an isolated environment |
 | Red team operations and adversary simulation | offensive | partial | `static`, `isolated` | planning and tabletop yes; execution only in an isolated lab |
 | Vulnerability research and analysis | offensive | partial | `static`, `alpine` | yes for small programs |
@@ -29,12 +29,12 @@ Simulations and synthetic data teach the reasoning and the tools; they are **not
 | Advanced digital forensics | defensive | partial | `static`, `alpine` | yes |
 | Memory and disk forensics | defensive | partial | `static`, `isolated` | small images yes; realistic images exceed phone resources |
 | Incident response and recovery | defensive | partial | `alpine`, `synthetic` | yes |
-| Cloud security and defense | defensive | partial | `synthetic`, `alpine` | yes as simulation |
+| Cloud security and defense | defensive | implemented | `synthetic`, `alpine` | yes as simulation |
 | Container runtime security | defensive | partial | `synthetic`, `alpine` | yes as simulation |
 | Threat intelligence and IOC analysis | defensive | partial | `alpine`, `synthetic` | yes |
 | Security monitoring and alert triage | defensive | partial | `alpine`, `synthetic` | yes |
 
-Implemented 2, partial 21, planned 0 (of 23).
+Implemented 4, partial 19, planned 0 (of 23).
 
 ## Purple team and integrated scenarios
 
@@ -137,7 +137,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Environment:** static artifacts, synthetic simulation, isolated lab needed. Offline: analysis of exports yes; live practice needs an isolated Windows lab.
 - **Note:** Live AD practice needs isolated Windows VMs; the app can only teach with exports.
 
-### Cloud penetration testing (AWS, Azure, GCP concepts) (partial)
+### Cloud penetration testing (AWS, Azure, GCP concepts) (implemented)
 
 - **Competencies:** identity and permission review; storage and network exposure review; logging and detection gaps
 - **Prerequisites:** web basics; identity concepts; JSON
@@ -342,7 +342,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Artifacts and tools:** synthetic multi-source incidents
 - **Environment:** app's Alpine Linux, synthetic simulation. Offline: yes.
 
-### Cloud security and defense (partial)
+### Cloud security and defense (implemented)
 
 - **Competencies:** cloud audit log analysis; posture review; detections for cloud identity misuse
 - **Prerequisites:** log analysis; identity concepts

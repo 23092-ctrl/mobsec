@@ -10,31 +10,31 @@ Simulations and synthetic data teach the reasoning and the tools; they are **not
 
 | Specialization | Side | Status | Environments | Offline on the phone |
 |---|---|---|---|---|
-| Web application and API penetration testing | offensive | partial | `alpine` | yes: local services in the app's Linux |
+| Web application and API penetration testing | offensive | implemented | `alpine` | yes: local services in the app's Linux |
 | Android and mobile application security testing | offensive | partial | `static`, `alpine`, `emulator` | static parts yes; dynamic parts need an emulator or a second test app |
 | Network and infrastructure penetration testing | offensive | partial | `alpine`, `synthetic`, `isolated` | single-host parts yes; multi-host networks need an isolated VM lab |
 | Linux and Windows system security assessment | offensive | partial | `alpine`, `static` | Linux yes; Windows only as exported artifacts |
-| Active Directory security assessment | offensive | planned | `static`, `synthetic`, `isolated` | analysis of exports yes; live practice needs an isolated Windows lab |
-| Cloud penetration testing (AWS, Azure, GCP concepts) | offensive | planned | `synthetic`, `static`, `external` | simulations yes; real accounts only as an optional authorised external lab |
+| Active Directory security assessment | offensive | partial | `static`, `synthetic`, `isolated` | analysis of exports yes; live practice needs an isolated Windows lab |
+| Cloud penetration testing (AWS, Azure, GCP concepts) | offensive | partial | `synthetic`, `static`, `external` | simulations yes; real accounts only as an optional authorised external lab |
 | Container and Kubernetes security assessment | offensive | partial | `static`, `alpine`, `isolated` | static review yes; a live cluster needs an isolated environment |
-| Red team operations and adversary simulation | offensive | planned | `static`, `isolated` | planning and tabletop yes; execution only in an isolated lab |
-| Vulnerability research and analysis | offensive | planned | `static`, `alpine` | yes for small programs |
-| Binary exploitation fundamentals | offensive | planned | `isolated` | limited: needs a native toolchain and debugger in an isolated environment |
+| Red team operations and adversary simulation | offensive | partial | `static`, `isolated` | planning and tabletop yes; execution only in an isolated lab |
+| Vulnerability research and analysis | offensive | partial | `static`, `alpine` | yes for small programs |
+| Binary exploitation fundamentals | offensive | partial | `isolated` | limited: needs a native toolchain and debugger in an isolated environment |
 | SOC analyst training | defensive | implemented | `alpine`, `synthetic` | yes |
 | SIEM operations and log analysis | defensive | partial | `alpine`, `synthetic` | yes; not a production SIEM |
 | Threat hunting | defensive | partial | `alpine`, `synthetic` | yes |
 | Detection engineering | defensive | implemented | `alpine`, `synthetic` | yes |
 | Malware static and dynamic analysis | defensive | partial | `static`, `synthetic`, `isolated` | static yes; dynamic only with inert samples or in an isolated sandbox |
 | Reverse engineering | defensive | partial | `alpine`, `isolated` | scripts yes; native disassembly needs more tooling |
-| Advanced digital forensics | defensive | partial | `static`, `alpine` | yes |
-| Memory and disk forensics | defensive | planned | `static`, `isolated` | small images yes; realistic images exceed phone resources |
-| Incident response and recovery | defensive | partial | `alpine`, `synthetic` | yes |
-| Cloud security and defense | defensive | planned | `synthetic`, `alpine` | yes as simulation |
-| Container runtime security | defensive | planned | `synthetic`, `alpine` | yes as simulation |
+| Advanced digital forensics | defensive | implemented | `static`, `alpine` | yes |
+| Memory and disk forensics | defensive | partial | `static`, `isolated` | small images yes; realistic images exceed phone resources |
+| Incident response and recovery | defensive | implemented | `alpine`, `synthetic` | yes |
+| Cloud security and defense | defensive | partial | `synthetic`, `alpine` | yes as simulation |
+| Container runtime security | defensive | partial | `synthetic`, `alpine` | yes as simulation |
 | Threat intelligence and IOC analysis | defensive | partial | `alpine`, `synthetic` | yes |
 | Security monitoring and alert triage | defensive | implemented | `alpine`, `synthetic` | yes |
 
-Implemented 3, partial 12, planned 8 (of 23).
+Implemented 6, partial 17, planned 0 (of 23).
 
 ## Purple team and integrated scenarios
 
@@ -62,7 +62,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 
 ## Offensive specializations
 
-### Web application and API penetration testing (partial)
+### Web application and API penetration testing (implemented)
 
 - **Competencies:** map an application and its API surface; test authentication, sessions and access control; find and confirm injection classes; write a vulnerability report with remediation and retest
 - **Prerequisites:** HTTP and web basics; Linux command line; scripting (python3, curl)
@@ -122,7 +122,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Environment:** app's Alpine Linux, static artifacts. Offline: Linux yes; Windows only as exported artifacts.
 - **Note:** Windows cannot run in the app; use exported, synthetic Windows artifacts and state it.
 
-### Active Directory security assessment (planned)
+### Active Directory security assessment (partial)
 
 - **Competencies:** understand AD structure (domains, groups, ACLs, Kerberos); identify risky permissions and paths; recommend tiering and remediation
 - **Prerequisites:** Windows security model; authentication protocols
@@ -137,7 +137,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Environment:** static artifacts, synthetic simulation, isolated lab needed. Offline: analysis of exports yes; live practice needs an isolated Windows lab.
 - **Note:** Live AD practice needs isolated Windows VMs; the app can only teach with exports.
 
-### Cloud penetration testing (AWS, Azure, GCP concepts) (planned)
+### Cloud penetration testing (AWS, Azure, GCP concepts) (partial)
 
 - **Competencies:** identity and permission review; storage and network exposure review; logging and detection gaps
 - **Prerequisites:** web basics; identity concepts; JSON
@@ -166,7 +166,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Artifacts and tools:** image tarballs; manifests
 - **Environment:** static artifacts, app's Alpine Linux, isolated lab needed. Offline: static review yes; a live cluster needs an isolated environment.
 
-### Red team operations and adversary simulation (planned)
+### Red team operations and adversary simulation (partial)
 
 - **Competencies:** plan an engagement with rules of engagement; map activity to ATT&CK; report for defenders
 - **Prerequisites:** several offensive and defensive tracks
@@ -181,7 +181,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Environment:** static artifacts, isolated lab needed. Offline: planning and tabletop yes; execution only in an isolated lab.
 - **Note:** Distinct from SOC work: a red team plays the adversary in authorised exercises.
 
-### Vulnerability research and analysis (planned)
+### Vulnerability research and analysis (partial)
 
 - **Competencies:** read advisories and patches; reason about root causes; assess severity and exploitability
 - **Prerequisites:** programming; reversing basics
@@ -195,7 +195,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Artifacts and tools:** small source programs and diffs
 - **Environment:** static artifacts, app's Alpine Linux. Offline: yes for small programs.
 
-### Binary exploitation fundamentals (planned)
+### Binary exploitation fundamentals (partial)
 
 - **Competencies:** memory layout and calling conventions; classic memory-safety bug classes; mitigations (ASLR, NX, canaries)
 - **Prerequisites:** C basics; reversing basics
@@ -299,7 +299,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Artifacts and tools:** small programs
 - **Environment:** app's Alpine Linux, isolated lab needed. Offline: scripts yes; native disassembly needs more tooling.
 
-### Advanced digital forensics (partial)
+### Advanced digital forensics (implemented)
 
 - **Competencies:** file signatures and carving; metadata; timelines; chain of custody
 - **Prerequisites:** Linux; file formats
@@ -313,7 +313,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Artifacts and tools:** synthetic artifacts
 - **Environment:** static artifacts, app's Alpine Linux. Offline: yes.
 
-### Memory and disk forensics (planned)
+### Memory and disk forensics (partial)
 
 - **Competencies:** disk image analysis; memory image analysis; process and network artefacts from memory
 - **Prerequisites:** advanced forensics
@@ -328,7 +328,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Environment:** static artifacts, isolated lab needed. Offline: small images yes; realistic images exceed phone resources.
 - **Note:** Realistic images are gigabytes: use small synthetic images on the phone, larger ones in an isolated lab.
 
-### Incident response and recovery (partial)
+### Incident response and recovery (implemented)
 
 - **Competencies:** classify and scope; contain, eradicate, recover; report and lessons learned
 - **Prerequisites:** SOC triage; investigation
@@ -342,7 +342,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Artifacts and tools:** synthetic multi-source incidents
 - **Environment:** app's Alpine Linux, synthetic simulation. Offline: yes.
 
-### Cloud security and defense (planned)
+### Cloud security and defense (partial)
 
 - **Competencies:** cloud audit log analysis; posture review; detections for cloud identity misuse
 - **Prerequisites:** log analysis; identity concepts
@@ -356,7 +356,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Artifacts and tools:** synthetic cloud audit logs and configs
 - **Environment:** synthetic simulation, app's Alpine Linux. Offline: yes as simulation.
 
-### Container runtime security (planned)
+### Container runtime security (partial)
 
 - **Competencies:** runtime event monitoring; detecting escapes and abuse; policy enforcement
 - **Prerequisites:** containers basics; detection engineering

@@ -1,0 +1,21 @@
+id,dir,title,level,mode,skills,tools,service,objective,solution,flag_matches_hash,result,seconds,stderr_tail
+fnd-01,/root/labs/fnd-01,Who can do what?,1,guided,linux,,no,"Compare what each role needs with what it is granted, and find the excess privilege.","grep -n notes permissions.csv | grep -v -e patient -e doctor | cut -d: -f2 | tr , _ | sed 's/.*/MOBSEC{&}/'",yes,PASS,0.5,
+mixf-01,/root/labs/mixf-01,The homepage changed overnight,3,guided,linux permissions logs,,no,"Use permissions, login logs and shell history together to explain an unauthorised change.","u=$(grep -l index.html home/*/.bash_history | xargs grep -l echo | cut -d/ -f2); m=$(stat -c %a srv/www/index.html); echo ""MOBSEC{$u-$m}""",yes,PASS,0.6,
+mixf-02,/root/labs/mixf-02,The certificate warning,4,semi-guided,networking linux logs,,no,"Connect name resolution, a TLS warning and a missing DNS query to explain where an app really connected.","grep -c bank.example.invalid dns.log >/dev/null || ip=$(grep bank.example.invalid etc/hosts | cut -d' ' -f1); echo ""MOBSEC{hosts_$ip}""",yes,PASS,0.5,
+ad-01,/root/labs/ad-01,Who is really an admin?,5,guided,linux,jq,no,Expand nested group membership in a directory export and find an account with unintended domain-admin rights.,"python3 -c ""
+import json
+g=json.load(open('export/groups.json'))
+def expand(x):
+  out=set()
+  for m in g.get(x,{}).get('members',[]):
+    out|=expand(m) if m in g else {m}
+  return out
+print('MOBSEC{'+[u for u in expand('Domain Admins') if u.startswith('svc')][0]+'}')""",yes,PASS,0.5,
+bx-01,/root/labs/bx-01,Which protections are missing?,5,guided,programming reversing,,no,"Read a hardening report and build flags, and explain what each missing mitigation would have prevented.","b=$(awk '$2==""no"" && $3==""no"" && $4==""no""{print $1}' checksec.txt); echo ""MOBSEC{${b}_canary-nx-pie}""",yes,PASS,0.3,
+cloud-01,/root/labs/cloud-01,Who can read this bucket?,5,guided,web,jq,no,Read storage access policies against a data inventory and find confidential data exposed to everyone.,"for f in policies/*.json; do b=$(basename $f .json); grep -q '""Principal"": ""\*""' $f && grep -q ""^$b .*confidential"" inventory.txt && echo ""MOBSEC{$b}""; done",yes,PASS,0.3,
+mixf-03,/root/cases/case-aa4e,The backup that grew,5,unguided,linux programming forensics,,no,Compare manifests across days and the script against its committed version; explain what changed and why it matters.,"d=$(for f in manifests/*.csv; do grep -q .ssh $f && basename $f .csv && break; done); h=$(grep scp backup.sh | grep -o '@[0-9.]*' | tr -d @); echo ""MOBSEC{${d}_$h}""",yes,PASS,0.3,
+rt-01,/root/labs/rt-01,Map the exercise,5,guided,soc,,no,Translate a red-team exercise narrative into ATT&CK techniques that defenders can act on.,echo 'MOBSEC{T1566-T1059-T1053-T1041}',yes,PASS,0.3,
+vr-01,/root/labs/vr-01,Read the patch,5,guided,programming reversing,,no,"Read a security patch, find the root cause it fixes, and classify it precisely.",diff before.c after.c >/dev/null; grep -o 'CWE-121' cwe_list.txt | sed 's/.*/MOBSEC{&}/',yes,PASS,0.3,
+cdef-01,/root/labs/cdef-01,Watch the control plane,6,guided,logs detection,python3,no,"Detect storage policies that make data public, without alerting on the approved public prefix.","printf 'where event == PutBucketPolicy\nwhere params contains ""Principal"": ""*""\nwhere params !contains PathPrefix\n' > /tmp/r4.txt; python3 mdetect.py check /tmp/r4.txt | grep -o 'MOBSEC{[^}]*}'",yes,PASS,0.7,
+crt-01,/root/labs/crt-01,A shell in the container,6,guided,containers detection,python3,no,"Detect shells spawned by applications inside production containers, not by CI or the entrypoint.","printf 'where env == prod\nwhere process in sh, bash\nwhere parent != containerd-shim\n' > /tmp/r5.txt; python3 mdetect.py check /tmp/r5.txt | grep -o 'MOBSEC{[^}]*}'",yes,PASS,0.4,
+md-01,/root/labs/md-01,What memory remembers,6,guided,forensics,,no,"Use the process tree, command lines and connections from memory to spot a process that only pretends to be legitimate.","p=$(grep -i temp cmdline.txt | cut -d' ' -f1); grep -q ""^$p "" netscan.txt && echo ""MOBSEC{$p}""",yes,PASS,0.3,

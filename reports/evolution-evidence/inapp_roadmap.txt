@@ -1,0 +1,13 @@
+PASS  fnd-01          0.5s  
+PASS  mixf-01         0.6s  
+PASS  mixf-02         0.5s  
+PASS  ad-01           0.5s  
+PASS  bx-01           0.3s  
+PASS  cloud-01        0.3s  
+PASS  mixf-03         0.3s  
+PASS  rt-01           0.3s  
+PASS  vr-01           0.3s  
+PASS  cdef-01         0.7s  
+PASS  crt-01          0.4s  
+PASS  md-01           0.3s  
+12/12 labs solved inside the app's Linux

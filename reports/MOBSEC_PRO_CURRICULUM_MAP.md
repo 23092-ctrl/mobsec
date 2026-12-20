@@ -24,17 +24,17 @@ Simulations and synthetic data teach the reasoning and the tools; they are **not
 | SIEM operations and log analysis | defensive | partial | `alpine`, `synthetic` | yes; not a production SIEM |
 | Threat hunting | defensive | implemented | `alpine`, `synthetic` | yes |
 | Detection engineering | defensive | implemented | `alpine`, `synthetic` | yes |
-| Malware static and dynamic analysis | defensive | partial | `static`, `synthetic`, `isolated` | static yes; dynamic only with inert samples or in an isolated sandbox |
-| Reverse engineering | defensive | partial | `alpine`, `isolated` | scripts yes; native disassembly needs more tooling |
+| Malware static and dynamic analysis | defensive | implemented | `static`, `synthetic`, `isolated` | static yes; dynamic only with inert samples or in an isolated sandbox |
+| Reverse engineering | defensive | implemented | `alpine`, `isolated` | scripts yes; native disassembly needs more tooling |
 | Advanced digital forensics | defensive | implemented | `static`, `alpine` | yes |
-| Memory and disk forensics | defensive | partial | `static`, `isolated` | small images yes; realistic images exceed phone resources |
-| Incident response and recovery | defensive | partial | `alpine`, `synthetic` | yes |
+| Memory and disk forensics | defensive | implemented | `static`, `isolated` | small images yes; realistic images exceed phone resources |
+| Incident response and recovery | defensive | implemented | `alpine`, `synthetic` | yes |
 | Cloud security and defense | defensive | implemented | `synthetic`, `alpine` | yes as simulation |
 | Container runtime security | defensive | partial | `synthetic`, `alpine` | yes as simulation |
 | Threat intelligence and IOC analysis | defensive | partial | `alpine`, `synthetic` | yes |
 | Security monitoring and alert triage | defensive | partial | `alpine`, `synthetic` | yes |
 
-Implemented 12, partial 11, planned 0 (of 23).
+Implemented 16, partial 7, planned 0 (of 23).
 
 ## Purple team and integrated scenarios
 
@@ -270,7 +270,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Environment:** app's Alpine Linux, synthetic simulation. Offline: yes.
 - **Note:** mdetect is a teaching engine (where / count by), not Sigma or a production SIEM.
 
-### Malware static and dynamic analysis (partial)
+### Malware static and dynamic analysis (implemented)
 
 - **Competencies:** static triage (strings, hashes, decoding); behaviour analysis; IOC extraction
 - **Prerequisites:** encoding; hashes; Linux
@@ -285,7 +285,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Environment:** static artifacts, synthetic simulation, isolated lab needed. Offline: static yes; dynamic only with inert samples or in an isolated sandbox.
 - **Note:** Never real malware: samples are inert and synthetic.
 
-### Reverse engineering (partial)
+### Reverse engineering (implemented)
 
 - **Competencies:** read code and bytecode; recover algorithms; document behaviour
 - **Prerequisites:** programming
@@ -313,7 +313,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Artifacts and tools:** synthetic artifacts
 - **Environment:** static artifacts, app's Alpine Linux. Offline: yes.
 
-### Memory and disk forensics (partial)
+### Memory and disk forensics (implemented)
 
 - **Competencies:** disk image analysis; memory image analysis; process and network artefacts from memory
 - **Prerequisites:** advanced forensics
@@ -328,7 +328,7 @@ Purple scenarios follow once both their offensive and defensive halves exist.
 - **Environment:** static artifacts, isolated lab needed. Offline: small images yes; realistic images exceed phone resources.
 - **Note:** Realistic images are gigabytes: use small synthetic images on the phone, larger ones in an isolated lab.
 
-### Incident response and recovery (partial)
+### Incident response and recovery (implemented)
 
 - **Competencies:** classify and scope; contain, eradicate, recover; report and lessons learned
 - **Prerequisites:** SOC triage; investigation

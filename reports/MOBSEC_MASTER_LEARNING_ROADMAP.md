@@ -115,6 +115,18 @@ flowchart LR
   containers --> k8s_rbac
   k8s_rbac --> k8s_attack_surface
   k8s_attack_surface --> k8s_capstone
+  malware --> malware_behaviour
+  net_programming --> re_basics
+  re_basics --> re_dataflow
+  re_dataflow --> re_capstone
+  linux_basics --> fs_timeline
+  memory_forensics --> mem_disk_correlation
+  fs_timeline --> mem_disk_correlation
+  mem_disk_correlation --> forensics_capstone
+  incident_response --> ir_scoping
+  ir_scoping --> ir_capstone
+  malware --> ir_capstone
+  memory_forensics --> ir_capstone
 ```
 
 ## Layers
@@ -122,7 +134,7 @@ flowchart LR
 - **Foundations**: The concepts and practical skills every specialization builds on. Units: security-principles, linux-basics, linux-permissions, linux-processes, net-basics, crypto-encoding, crypto-hashes, logs-analysis, web-http, net-programming.
 - **Mixed foundation practice**: Problems that combine foundations, without saying which ones apply. Units: foundation-mixed, investigations.
 - **Specializations**: 23 professional fields, each from a beginner entry to a professional stage. Units: the 23 specializations below.
-- **Professional simulations**: Long scenarios assessed through deliverables. Units: soc-capstone.
+- **Professional simulations**: Long scenarios assessed through deliverables. Units: soc-capstone, ir-capstone.
 
 ## Specializations at a glance
 
@@ -142,11 +154,11 @@ flowchart LR
 | SIEM operations and log analysis | defensive | logs-analysis | 1L 2P | 1L 1P | 1L 2P | 1L 1P | planned | partial |
 | Threat hunting | defensive | soc-monitoring | 1L 1P | 1L 1P | 1L 1P | 1L 1P | 1L 1P | implemented |
 | Detection engineering | defensive | logs-analysis | 1L 1P | 1L 1P | 2L 2P | 1L 1P | 1L 1P | implemented |
-| Malware static and dynamic analysis | defensive | crypto-encoding, crypto-hashes | 1L 0P | 0L 1P | planned | 0L 1P | 0L 1P | partial |
-| Reverse engineering | defensive | net-programming, crypto-ciphers | 2L 0P | 0L 2P | planned | 0L 2P | planned | partial |
+| Malware static and dynamic analysis | defensive | crypto-encoding, crypto-hashes | 1L 1P | 1L 1P | 1L 1P | 1L 2P | 1L 2P | implemented |
+| Reverse engineering | defensive | net-programming, crypto-ciphers | 2L 1P | 1L 1P | 1L 1P | 1L 3P | 1L 1P | implemented |
 | Advanced digital forensics | defensive | linux-basics | 1L 2P | 1L 1P | 1L 1P | 1L 3P | 1L 1P | implemented |
-| Memory and disk forensics | defensive | linux-processes, forensics-files | 1L 1P | planned | planned | planned | planned | partial |
-| Incident response and recovery | defensive | soc-monitoring | 1L 1P | 1L 1P | planned | 1L 3P | 1L 1P | partial |
+| Memory and disk forensics | defensive | linux-processes, forensics-files | 1L 1P | 2L 2P | 1L 1P | 1L 1P | 1L 1P | implemented |
+| Incident response and recovery | defensive | soc-monitoring | 1L 1P | 1L 1P | 1L 1P | 1L 3P | 2L 2P | implemented |
 | Cloud security and defense | defensive | cloud-foundations, soc-monitoring | 1L 1P | 1L 1P | 1L 1P | 1L 1P | 1L 1P | implemented |
 | Container runtime security | defensive | containers, soc-monitoring | 2L 0P | 0L 1P | planned | planned | planned | partial |
 | Threat intelligence and IOC analysis | defensive | crypto-hashes, logs-analysis | 2L 1P | planned | 0L 1P | 0L 1P | 0L 1P | partial |

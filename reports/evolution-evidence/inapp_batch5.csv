@@ -1,0 +1,38 @@
+id,dir,title,level,mode,skills,tools,service,objective,solution,flag_matches_hash,result,seconds,stderr_tail
+fd-01,/root/labs/fd-01,Times on a filesystem,3,guided,forensics,,no,"Read file timestamps, tell modification, access, change and creation times apart, and place files on a timeline around a login.","awk -F, 'NR>1 && $6 ~ /^[0-9][0-9]:/ && $6 > ""14:02:41"" {print $6, $1}' bodyfile.csv | sort | head -1 | awk '{n=split($2,a,""/""); print ""MOBSEC{"" a[n] ""}""}'",yes,PASS,0.2,
+ma-01,/root/labs/ma-01,First triage of a sample,3,guided,malware forensics,strings,no,"Hash a sample, list its readable strings, and match what you find against an indicator feed.","for d in $(strings -n 8 quarantine/invoice_helper.bin | grep -o '[a-z0-9.-]*[.]example[.]invalid'); do grep -q ""domain $d"" iocs.txt && echo ""MOBSEC{$d}""; done",yes,PASS,0.2,
+re-01,/root/labs/re-01,A first look inside a program,3,guided,reversing programming,strings,no,"Identify a compiled program's format, strings and functions, and read which function main calls.",grep -o 'call .*<[a-z_]*>' listing_main.txt | grep -v plt | grep -o '<[a-z_]*>' | tr -d '<>' | sed 's/.*/MOBSEC{&}/',yes,PASS,0.2,
+re-02,/root/labs/re-02,Read a loop,4,semi-guided,reversing programming,strings,no,"Read a function's disassembly: its initial value, loop, arithmetic and return value.","python3 -c ""
+import re
+t=open('listing_score.txt').read()
+h=int(re.search(r'DWORD PTR \[rbp-0x4\],0x([0-9a-f]+)',t)[1],16)
+k=int(re.search(r'shl\s+eax,0x([0-9a-f]+)',t)[1],16)
+for c in b'AB': h=(h*(2**k)-h+c)&0xffffffff
+print('MOBSEC{%d}'%(h&0xffff))""",yes,PASS,0.3,
+fd-02,/root/labs/fd-02,Deleted is not erased,5,semi-guided,forensics,strings,no,Find deleted entries in filesystem metadata and map carved data back to the file it came from.,b=$(grep inode carve_map.txt | grep -v unallocated | grep -o 'block [0-9]*' | awk '{print $2}'); strings carved/block_$b.bin | grep -o 'MOBSEC{[^}]*}',yes,PASS,0.2,
+ir-01,/root/labs/ir-01,How far did it go?,5,semi-guided,soc logs,jq,no,"Determine an incident's scope from endpoint, authentication and proxy evidence, to decide what to contain.","python3 -c ""
+import json
+E=[json.loads(l) for l in open('edr.jsonl')]
+bad={e['host']:e['time'] for e in E if e['sha256']!='benign'}
+hosts=set(bad)
+for l in open('auth.log'):
+  t,src,_,dst,_,user=l.split()[:6]
+  if src in bad and 'user=lena' in l and t>bad[src] or (src in hosts and 'user=lena' in l): hosts.add(dst)
+print('MOBSEC{'+'-'.join(sorted(hosts))+'}')""",yes,PASS,0.3,
+ma-02,/root/labs/ma-02,Behaviour and configuration,5,semi-guided,malware crypto,strings jq,no,Correlate a behavioural report with static strings and extract a sample's embedded configuration without running it.,"strings sample/sync-agent.bin | grep -o 'CFG:[A-Za-z0-9+/=]*' | cut -c5- | base64 -d | python3 -c ""import json,sys;print('MOBSEC{'+json.load(sys.stdin)['campaign']+'}')""",yes,PASS,0.3,
+re-03,/root/labs/re-03,Rebuild the logic,5,semi-guided,reversing programming,,no,"Reconstruct a function's branches and transformations from its bytecode, checked against observed behaviour.","python3 -c ""
+c='mx-4471-q'.strip().upper()
+d=sum(int(x) for x in c if x.isdigit())
+print('MOBSEC{'+('priority-' if d%2==0 else 'standard-')+str(d)+'}' if c.startswith('MX') else 'other')""",yes,PASS,0.3,
+fd-03,/root/labs/fd-03,Memory meets disk,6,semi-guided,forensics logs,,no,"Follow a process up its parent chain to a session, and confirm it with disk and authentication evidence.","p=$(awk '/203.0.113.200/{print $1}' memory/netscan.txt); while :; do l=$(awk -v p=$p '$1==p' memory/pslist.txt); n=$(echo ""$l"" | awk '{print $5}'); [ ""$n"" = sshd ] && break; p=$(echo ""$l"" | awk '{print $2}'); done; ip=$(awk -v p=$p '$1==p{print $3}' memory/netscan.txt | cut -d: -f1); echo ""MOBSEC{$ip}""",yes,PASS,0.3,
+fd-04,/root/cases/case-93cd,Older than it looks?,7,unguided,forensics,,no,Validate a timestamp against independent evidence and decide which to trust.,grep allocated disk/journal.txt | awk '{print $2}' | sed 's/.*/MOBSEC{&}/',yes,PASS,0.2,
+fd-05,/root/cases/case-ad7f,The finance folder,7,unguided,forensics logs networking,,no,"Reconstruct an intrusion from disk, memory and logs, reference the evidence precisely, and state confidence and limits.","f=$(grep -o 'czf [^ ]*' evidence/memory/pslist.txt | awk '{print $2}'); grep "" $f$"" evidence/hashes.txt | cut -c1-12 | sed 's/.*/MOBSEC{&}/'",yes,PASS,0.2,
+ma-03,/root/cases/case-83c0,Layers,7,unguided,malware programming,python3,no,Peel several layers of encoding statically and connect the decoded stage with the behavioural timeline.,"python3 -c ""
+import re,base64,gzip
+d=re.search(r\""D='([^']*)'\"",open('sample/print_helper.sh').read())[1]
+x=gzip.decompress(base64.b64decode(d))[::-1]
+t=bytes(b^42 for b in x).decode()
+print('MOBSEC{'+re.search(r'to ([a-z0-9.-]+)',t)[1]+'}')""",yes,PASS,0.3,
+mx-ir1,/root/cases/case-39bb,Thursday's alert,7,unguided,soc malware reversing forensics logs,strings python3,no,"Connect an alert, an inert sample's analysis, memory and disk evidence, logs and notes into one account of what happened, and choose a sound response.","printf 'A01\nA02\nA04\nA05\nA07\nA09\nA08\n' >> response_plan.txt; c=$(python3 actions_check.py | grep -o 'code: [0-9a-f]*' | cut -d' ' -f2); echo ""MOBSEC{ir_$c}""",yes,PASS,0.4,
+re-04,/root/cases/case-c34e,What changed between builds?,7,unguided,reversing programming,strings,no,Compare two builds of a function and explain the behavioural difference the vendor did not document.,"v=$(grep -o 'cmp .*,0x[0-9a-f]*' v2/parse_field.txt | grep -o '0x[0-9a-f]*$'); echo ""MOBSEC{$((v))}""",yes,PASS,0.2,
+re-05,/root/cases/case-cd0a,Does it do what it says?,7,unguided,reversing programming,strings,no,"Analyse an unfamiliar program, identify its significant functions, reconstruct what it collects and sends, and report against its documentation.","for f in $(grep -o '<collect_[a-z_]*>' listings.txt | tr -d '<>' | sort -u | sed 's/collect_//'); do grep -qi ""$f"" vendor_datasheet.txt || echo ""MOBSEC{$f}""; done",yes,PASS,0.2,

@@ -225,5 +225,16 @@ L += ["## Tested in batch 1 (1.1.0+22, Dec 20, 2026)", "",
       "| Offline (no active network): Kubernetes page with 5 stages; new lesson's objectives, mistakes, quiz; practice link opens k8-01; solve opens Developing | pass | emulator |",
       "| Single-domain simulations (nw-02, k8-05) keep their checkpoints after being unmarked as mixed | pass (\"3 checkpoints\" shown) | laptop test + emulator |",
       "| Crash buffer | 0 | emulator |",
-      "| Tools in the app's Linux: no kubectl, docker, yq, xmllint or PyYAML; jq and Python's XML parser present | recorded | emulator |", ""]
+      "| Tools in the app's Linux: no kubectl, docker, yq, xmllint or PyYAML; jq and Python's XML parser present | recorded | emulator |", "",
+      "## Tested in batch 5: malware, reverse engineering, memory/disk forensics, incident response, cross investigation (1.1.0+26, Dec 20, 2026)", "",
+      "| Check | Result | Where |", "|---|---|---|",
+      "| 16 lessons, 15 labs; the four specializations complete (strict rule); stage order, difficulty and prerequisite-stage checks | 208 Flutter tests pass | laptop |",
+      "| Archives rebuilt twice, byte-identical (RE programs compiled with gcc; listings from objdump; bytecode listing without memory addresses) | pass | laptop |",
+      "| mx-ir1 response checker: a plan with power-off (A03) rejected; the sound plan prints the expected code | pass | laptop + emulator |",
+      "| Host solver, flag uniqueness, lesson-leak check, case leak test (40 cases, EN and FR) | 123/123, no duplicates, no leaks | laptop |",
+      "| 15 new labs inside the app's Linux (\"Install all labs (15)\": 9 labs, 6 cases) | 15/15 | emulator, `inapp_batch5.txt` |",
+      "| Offline (airplane mode, ping fails): ma-03, re-05, fd-05, mx-ir1 | 4/4 | emulator, `inapp_batch5_offline.csv` |",
+      "| UI: new lesson renders and links to re-01; re-01 flag accepted; mx-ir1 case shows no category, 3 checkpoints (one wrong try recorded), flag accepted, reflection before debrief, connected evidence stored | pass | emulator, `b5_*.png` |",
+      "| Lesson commands checked in the app's Alpine: BusyBox stat has no --format or birth time and column is absent; both replaced | fixed | emulator |",
+      "| Crash buffer | 0 | emulator |", ""]
 write("MOBSEC_CURRICULUM_IMPLEMENTATION_STATUS.md", L)

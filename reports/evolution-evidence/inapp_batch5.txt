@@ -1,0 +1,16 @@
+PASS  fd-01           0.2s  
+PASS  ma-01           0.2s  
+PASS  re-01           0.2s  
+PASS  re-02           0.3s  
+PASS  fd-02           0.2s  
+PASS  ir-01           0.3s  
+PASS  ma-02           0.3s  
+PASS  re-03           0.3s  
+PASS  fd-03           0.3s  
+PASS  fd-04           0.2s  
+PASS  fd-05           0.2s  
+PASS  ma-03           0.3s  
+PASS  mx-ir1          0.4s  
+PASS  re-04           0.2s  
+PASS  re-05           0.2s  
+15/15 labs solved inside the app's Linux

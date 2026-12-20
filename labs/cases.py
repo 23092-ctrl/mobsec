@@ -329,6 +329,20 @@ CASES = {
         techniques=t(["Backward timeline from the alert across four sources", "Scoping: what was accessed, kept and taken", "Containment before eradication: disable, remove the key, block, then rotate secrets", "A behaviour rule for persistence, evaluated on held-out data"],
                      ["Chronologie à rebours depuis l'alerte sur quatre sources", "Périmètre : ce qui a été accédé, gardé et pris", "Confiner avant d'éradiquer : désactiver, retirer la clé, bloquer, puis changer les secrets", "Une règle de comportement pour la persistance, évaluée sur des données tenues à part"]),
         alternatives=t("A SIEM timeline view; auditd or file-integrity monitoring on authorized_keys; identity governance to catch stale accounts before an incident.", "Une vue chronologique du SIEM ; auditd ou un contrôle d'intégrité sur authorized_keys ; une gouvernance des identités pour repérer les comptes périmés avant l'incident.")),
+    "mixf-03": dict(
+        title=t("The backup that grew", "La sauvegarde qui grossit"),
+        brief=t("The storage team asks why the nightly backup keeps growing. You have the job's script, the version kept in git, and nine nightly lists of what was saved. Find out what changed and whether it matters. Flag: MOBSEC{<first day it changed, YYYY-MM-DD>_<where copies go>}.",
+                "L'équipe stockage demande pourquoi la sauvegarde nocturne grossit. Tu as le script de la tâche, la version gardée dans git et neuf listes nocturnes de ce qui a été sauvé. Trouve ce qui a changé et si c'est grave. Drapeau : MOBSEC{<premier jour du changement, AAAA-MM-JJ>_<destination des copies>}."),
+        domains=["linux", "programming", "forensics"], hint0=None,
+        problem=t("An unreviewed change makes the job collect private keys and copy them off-site", "Un changement non relu fait collecter des clés privées par la tâche et les copie à l'extérieur"),
+        approach=t("Compare day by day to find the first difference, then compare the running script with its committed version", "Comparer jour par jour pour trouver la première différence, puis comparer le script en service à sa version enregistrée"),
+        tool="diff",
+        why=t("A baseline turns 'it grew' into 'these files appeared on this day', and the committed version shows what nobody reviewed", "Une ligne de base transforme « ça grossit » en « ces fichiers sont apparus ce jour-là », et la version enregistrée montre ce que personne n'a relu"),
+        steps=t(["Loop over the daily lists to find the first day with new entries", "Compare the script with the git version", "Read what the added lines collect and where they send it"],
+                ["Boucler sur les listes quotidiennes pour trouver le premier jour avec de nouvelles entrées", "Comparer le script à la version de git", "Lire ce que collectent les lignes ajoutées et où elles l'envoient"]),
+        concepts=t(["baselining", "configuration drift", "shell loops", "data exfiltration"], ["ligne de base", "dérive de configuration", "boucles shell", "exfiltration de données"]),
+        techniques=t(["Iterating over evidence with a loop", "Diffing the running configuration against version control"], ["Parcourir les preuves avec une boucle", "Comparer la configuration en service au contrôle de version"]),
+        alternatives=t("comm or a short Python script on the manifests; file-integrity monitoring would have flagged the script change.", "comm ou un court script Python sur les manifestes ; un contrôle d'intégrité aurait signalé la modification du script.")),
 }
 
 QUESTIONS = {

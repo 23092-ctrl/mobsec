@@ -83,6 +83,7 @@ class Progress extends ChangeNotifier {
   /// What the path reads from this progress (no extra storage: existing data works as is).
   Evidence get evidence => Evidence(solvedAt: solvedAt, hints: hints, wrong: wrong, lessons: lessons,
       assessed: path == null ? const {} : assessedUnits(path!, placement),
+      placementLevels: placement?.levels ?? const {},
       cases: cases, reflections: reflections, stageOk: stageOk, stageWrong: stageWrong, stageCount: stageCount);
 
   /// Unguided cases of the catalogue (lab → mixed?) and their checkpoint counts (set by the lab manager).

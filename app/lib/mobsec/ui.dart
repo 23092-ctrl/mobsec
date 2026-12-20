@@ -26,6 +26,7 @@ import 'lessons.dart';
 import 'path_ui.dart';
 import 'progress.dart';
 import 'receipt.dart';
+import 'roadmap_ui.dart';
 import 'toolbox.dart';
 
 String get _lang => appLanguage.value == 'fr' ? 'fr' : 'en';
@@ -239,6 +240,16 @@ class LearnTab extends StatelessWidget {
         children: [
           _card(
             border: Ms.green,
+            onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const RoadmapScreen())),
+            child: Row(children: [
+              const Icon(Icons.map_outlined, color: Ms.green),
+              const SizedBox(width: 12),
+              Expanded(child: Text(tr('Your roadmap: foundations → mixed practice → specializations', 'Ta feuille de route : fondamentaux → pratique mixte → spécialisations'))),
+              const Icon(Icons.chevron_right),
+            ]),
+          ),
+          _card(
+            border: Ms.green,
             onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PathScreen())),
             child: Row(children: [
               const Icon(Icons.route_outlined, color: Ms.green),
@@ -305,6 +316,16 @@ class _LessonScreenState extends State<LessonScreen> {
       backgroundColor: Ide.editor,
       appBar: AppBar(title: Text(l.title[_lang]!), backgroundColor: Ide.panel),
       body: ListView(padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + MediaQuery.of(context).padding.bottom + 24), children: [
+        if (l.builds.isNotEmpty) ...[
+          Text(tr('Builds on: ', 'S\'appuie sur : ') + [for (final b in l.builds) lessons.where((x) => x.id == b).firstOrNull?.title[_lang] ?? b].join(', '),
+              style: const TextStyle(color: Ide.textMuted, fontSize: 12)),
+          const SizedBox(height: 8),
+        ],
+        if ((l.objectives[_lang] ?? const []).isNotEmpty) ...[
+          Text(tr('YOU WILL BE ABLE TO', 'TU SAURAS'), style: Ide.label),
+          for (final o in l.objectives[_lang]!) Text('• $o', style: const TextStyle(height: 1.4)),
+          const SizedBox(height: 12),
+        ],
         Text(l.intro[_lang]!, style: const TextStyle(fontSize: 15, height: 1.5)),
         const SizedBox(height: 16),
         Text(tr('COMMANDS', 'COMMANDES'), style: Ide.label),
@@ -318,6 +339,11 @@ class _LessonScreenState extends State<LessonScreen> {
               onPressed: () => Clipboard.setData(ClipboardData(text: c)),
             ),
           ),
+        if ((l.mistakes[_lang] ?? const []).isNotEmpty) ...[
+          const SizedBox(height: 12),
+          Text(tr('COMMON MISTAKES', 'ERREURS FRÉQUENTES'), style: Ide.label),
+          for (final m in l.mistakes[_lang]!) Text('• $m', style: const TextStyle(height: 1.4, color: Ide.warning)),
+        ],
         const SizedBox(height: 12),
         Text(tr('CHECK YOURSELF', 'VÉRIFIE-TOI'), style: Ide.label),
         const SizedBox(height: 6),

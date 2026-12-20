@@ -10,7 +10,8 @@ Environment codes:
   synthetic   synthetic simulation (generated logs, telemetry, cloud or network descriptions)
   isolated    needs a specialised isolated environment (VMs, a lab network, a cluster)
   external    an optional external lab the learner is authorised to use
-Status: implemented (complete track units, tested) · partial (some labs/lessons exist) · planned.
+Status (computed from the stages): implemented = every stage has real lessons or labs; partial = some
+stages do; planned = none do.
 """
 import json, os
 
@@ -263,11 +264,105 @@ PURPLE = [
       parts=["mobile-app-testing"], environments=["static", "emulator"], notes=""),
 ]
 
+# Learning progression per specialization: entry units (shown by a solve or the placement test),
+# French name, and for each stage the real lessons/labs that cover it, or planned work (text).
+# A stage with no lesson or lab is planned, whatever its text says.
+G, U_ = "lessons", "labs"
+def st(lessons=(), labs=(), planned=""):
+    return {"lessons": list(lessons), "labs": list(labs), "planned": planned}
+PROGRESSION = {
+ "web-api-pentest": (["web-http"], "Tests d'intrusion web et API", {
+   "beginner": st(["l3-http", "l1-authz"], ["web-03", "web-05"]), "developing": st(["l3-enum", "l3-cookies"], ["web-01", "web-02", "web-04"]),
+   "intermediate": st(["l2-sqli"], ["web-06", "web-07", "web-08", "web-10", "logs-02"]), "advanced": st([], ["web-09"]),
+   "professional": st([], ["adv-03"], "API engagement simulation: report graded on fields, fix verified by retest")}),
+ "mobile-app-testing": (["linux-basics", "crypto-encoding"], "Tests de sécurité des applications mobiles", {
+   "beginner": st(["l3-mobile"]), "developing": st([], ["mob-01"]), "intermediate": st(planned="dynamic testing of a purpose-built app on an emulator"),
+   "advanced": st([], ["mob-02"]), "professional": st(planned="full app assessment with remediation and verification")}),
+ "network-infra-pentest": (["net-basics"], "Tests d'intrusion réseau et infrastructure", {
+   "beginner": st(["l1-ports", "l1-dns"], ["net-03"]), "developing": st(["l4-traffic"], ["net-04"]), "intermediate": st([], ["net-02", "net-05", "prog-01"]),
+   "advanced": st([], ["net-01", "net-06"]), "professional": st(planned="multi-host assessment in an isolated lab network")}),
+ "system-assessment": (["linux-permissions", "linux-processes"], "Évaluation de la sécurité Linux et Windows", {
+   "beginner": st(["l0-permissions", "l0-processes"], ["linux-02", "linux-07"]), "developing": st(["l3-linux-privilege"], ["sys-01", "sys-04"]),
+   "intermediate": st([], ["sys-02", "sys-03", "linux-08", "linux-09"]), "advanced": st(planned="Windows configuration and event exports with an unnamed weakness"),
+   "professional": st(planned="hardening assessment of a full system against a baseline")}),
+ "active-directory": (["security-principles", "linux-permissions"], "Évaluation d'Active Directory", {
+   "beginner": st(["l3-ad"], ["ad-01"]), "developing": st(planned="ACL and delegation review on a larger export"), "intermediate": st(planned="Kerberos and authentication events in synthetic logs"),
+   "advanced": st(planned="unguided attack-path case on a directory export"), "professional": st(planned="tiering remediation plan, then practice in an isolated Windows lab")}),
+ "cloud-pentest": (["security-principles", "web-http"], "Tests d'intrusion cloud", {
+   "beginner": st(["l3-cloud"], ["cloud-01"]), "developing": st(planned="identity policies: effective permissions of a role"), "intermediate": st(planned="network exposure and metadata services in simulated configs"),
+   "advanced": st(planned="unguided simulated account review"), "professional": st(planned="cloud audit findings with remediation, checked by re-evaluating the policies")}),
+ "container-k8s": (["linux-permissions", "linux-processes"], "Évaluation des conteneurs et de Kubernetes", {
+   "beginner": st(["l4-containers"]), "developing": st([], ["cont-01"]), "intermediate": st(planned="Kubernetes manifests and RBAC review"),
+   "advanced": st([], ["cont-02"]), "professional": st(planned="cluster review with policies validated against test manifests")}),
+ "red-team": (["security-principles", "soc-monitoring"], "Opérations red team et simulation d'adversaire", {
+   "beginner": st(["l3-redteam", "l0-safety"], ["rt-01"]), "developing": st(planned="writing rules of engagement for a fictional company"), "intermediate": st(planned="planning a campaign mapped to ATT&CK, reviewed against detections"),
+   "advanced": st(planned="tabletop exercise with defender questions"), "professional": st(planned="execution only in an isolated lab, with a defender-facing report")}),
+ "vuln-research": (["net-programming"], "Recherche et analyse de vulnérabilités", {
+   "beginner": st(["l3-vulnresearch"], ["vr-01"]), "developing": st(planned="severity scoring of several patches"), "intermediate": st(planned="finding the same bug pattern in sibling functions"),
+   "advanced": st(planned="unguided patch whose bug class is not named"), "professional": st(planned="written root-cause analysis and advisory")}),
+ "binary-exploitation": (["vulnresearch-foundations"], "Fondamentaux de l'exploitation binaire", {
+   "beginner": st(["l3-memory-safety"], ["bx-01"]), "developing": st(planned="stack layout exercises on diagrams"), "intermediate": st(planned="purpose-built programs in an isolated VM with a debugger"),
+   "advanced": st(planned="mitigation bypass concepts, isolated VM"), "professional": st(planned="bug report with mitigation analysis")}),
+ "soc-analyst": (["logs-analysis"], "Analyste SOC", {
+   "beginner": st(["l2-logs", "l3-soc"], ["logs-01"]), "developing": st([], ["soc-02", "logs-03"]), "intermediate": st(["l4-soc-investigation"], ["soc-03", "soc-01"]),
+   "advanced": st([], ["soc-04"]), "professional": st([], ["sim-01"])}),
+ "siem-log-analysis": (["logs-analysis"], "Exploitation SIEM et analyse de journaux", {
+   "beginner": st(["l2-logs"], ["logs-01"]), "developing": st(["l2-sqli"], ["logs-03", "logs-02"]), "intermediate": st([], ["soc-03"]),
+   "advanced": st([], ["mix-02"]), "professional": st(planned="queries in a real SIEM query language on a larger dataset")}),
+ "threat-hunting": (["soc-monitoring"], "Chasse aux menaces", {
+   "beginner": st(["l2-approach"], planned="a lesson on hypothesis-driven hunting"), "developing": st(planned="guided hunt with a stated hypothesis"), "intermediate": st(planned="prevalence and interval analysis on DNS data"),
+   "advanced": st([], ["det-03"]), "professional": st(planned="hunt report turned into a detection")}),
+ "detection-engineering": (["logs-analysis"], "Ingénierie de détection", {
+   "beginner": st(["l4-detection"], ["det-01"]), "developing": st([], ["det-02"]), "intermediate": st(["l4-cloud-defense", "l4-container-runtime"], ["cdef-01", "crt-01"]),
+   "advanced": st([], ["det-03"]), "professional": st([], ["sim-01"])}),
+ "malware-analysis": (["crypto-encoding", "crypto-hashes"], "Analyse de logiciels malveillants", {
+   "beginner": st(["l4-malware-triage"]), "developing": st([], ["mal-01"]), "intermediate": st(planned="behaviour report from a synthetic sandbox run"),
+   "advanced": st([], ["mal-02"]), "professional": st([], ["mix-01"])}),
+ "reverse-engineering": (["net-programming", "crypto-ciphers"], "Rétro-ingénierie", {
+   "beginner": st(["l5-reversing", "l2-ciphers"]), "developing": st([], ["crypto-03", "crypto-04"]), "intermediate": st(planned="bytecode reading exercises"),
+   "advanced": st([], ["adv-01", "adv-02"]), "professional": st(planned="native binary analysis in an isolated lab")}),
+ "advanced-forensics": (["linux-basics"], "Investigation numérique avancée", {
+   "beginner": st(["l0-archives", "l6-files"], ["linux-05"]), "developing": st([], ["forensics-03"]), "intermediate": st(["l2-osint-metadata"], ["osint-01"]),
+   "advanced": st([], ["forensics-01", "forensics-02", "forensics-04"]), "professional": st([], ["mix-02"])}),
+ "memory-disk-forensics": (["linux-processes", "forensics-files"], "Investigation mémoire et disque", {
+   "beginner": st(["l4-memdisk"], ["md-01"]), "developing": st(planned="filesystem timeline from synthetic MAC times"), "intermediate": st(planned="small synthetic disk image"),
+   "advanced": st(planned="memory and disk evidence joined to logs"), "professional": st(planned="full images in an isolated analysis lab")}),
+ "incident-response": (["soc-monitoring"], "Réponse à incident et reprise", {
+   "beginner": st(["l4-ir"]), "developing": st([], ["soc-01"]), "intermediate": st([], ["soc-03"]),
+   "advanced": st([], ["soc-04", "mixf-03"]), "professional": st([], ["sim-01"])}),
+ "cloud-defense": (["cloud-foundations", "soc-monitoring"], "Sécurité et défense du cloud", {
+   "beginner": st(["l3-cloud", "l4-cloud-defense"]), "developing": st([], ["cdef-01"]), "intermediate": st(planned="identity misuse in simulated audit logs"),
+   "advanced": st(planned="unguided cloud audit case"), "professional": st(planned="misconfiguration remediation and monitoring (purple)")}),
+ "container-runtime": (["containers", "soc-monitoring"], "Sécurité des conteneurs à l'exécution", {
+   "beginner": st(["l4-containers", "l4-container-runtime"]), "developing": st([], ["crt-01"]), "intermediate": st(planned="network and file events from containers"),
+   "advanced": st(planned="unguided runtime anomaly case"), "professional": st(planned="runtime policy evaluated on held-out events")}),
+ "threat-intel": (["crypto-hashes", "logs-analysis"], "Renseignement sur les menaces et IOC", {
+   "beginner": st(["l1-hashes", "l4-malware-triage"], ["crypto-02"]), "developing": st(planned="IOC types, confidence and decay"), "intermediate": st([], ["soc-02"]),
+   "advanced": st([], ["mal-02"]), "professional": st([], ["mix-01"])}),
+ "monitoring-triage": (["logs-analysis"], "Surveillance et tri des alertes", {
+   "beginner": st(["l3-soc"]), "developing": st([], ["soc-02"]), "intermediate": st([], ["soc-03"]),
+   "advanced": st([], ["soc-04"]), "professional": st([], ["sim-01"])}),
+}
+STAGES = ["beginner", "developing", "intermediate", "advanced", "professional"]
+for sp in SPECS:
+    entry, fr, stages = PROGRESSION[sp["id"]]
+    sp["entry"], sp["name_fr"], sp["stages"] = entry, fr, {k: stages[k] for k in STAGES}
+    filled = [k for k in STAGES if stages[k]["lessons"] or stages[k]["labs"]]
+    sp["status"] = "implemented" if len(filled) == 5 else ("partial" if filled else "planned")
+
 ORDER = ["web-api-pentest", "mobile-app-testing", "network-infra-pentest", "cloud-pentest", "malware-analysis", "advanced-forensics", "red-team"]
 
 out = {"version": 1, "environments": ["android", "alpine", "emulator", "static", "synthetic", "isolated", "external"],
        "specializations": SPECS, "purple": PURPLE, "next": ORDER}
 assert len(SPECS) == 23, len(SPECS)
-with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "specializations.json"), "w", encoding="utf-8") as f:
+HERE = os.path.dirname(os.path.abspath(__file__))
+with open(os.path.join(HERE, "specializations.json"), "w", encoding="utf-8") as f:
     json.dump(out, f, ensure_ascii=False, indent=1)
+# The app's copy: what the roadmap screen needs (no taxonomy text is shown inside unguided cases).
+cur_path = os.path.join(HERE, "..", "app", "assets", "mobsec", "curriculum.json")
+cur = json.load(open(cur_path, encoding="utf-8"))
+cur["specializations"] = [{"id": s["id"], "side": s["side"], "status": s["status"], "name": {"en": s["name"], "fr": s["name_fr"]},
+                           "entry": s["entry"], "environments": s["environments"], "stages": s["stages"]} for s in SPECS]
+with open(cur_path, "w", encoding="utf-8") as f:
+    f.write(json.dumps(cur, ensure_ascii=False, indent=1) + "\n")
 print(f"{len(SPECS)} specializations, {len(PURPLE)} purple scenarios")

@@ -49,7 +49,7 @@ void main() {
     expect(sum.stage, 'beginner');
     expect(sum.gaps.length, 6);
     expect(assessedUnits(path, r), isEmpty);
-    expect(path.next(const Evidence(), now).unitId, 'linux-basics');
+    expect(path.next(const Evidence(), now).unitId, 'security-principles', reason: 'safe practice and principles come first');
   });
 
   test('intermediate learner: Linux and crypto to tier 2, web to 1 → foundations/intermediate entry, units skipped', () {

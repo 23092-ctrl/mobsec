@@ -70,17 +70,22 @@ void main() {
   });
 
   group('learner scenarios', () {
-    test('beginner with nothing done: starts with the first Linux lesson', () {
+    test('beginner with nothing done: starts with safe practice and security principles, a lesson first', () {
       final s = path.next(const Evidence(), now);
       expect(s.kind, 'lesson');
-      expect(s.unitId, 'linux-basics');
+      expect(s.unitId, 'security-principles');
+      expect(s.lessonId, 'l0-safety');
+      // With principles shown, the first Linux lesson follows.
+      final s2 = path.next(Evidence(solvedAt: {'fnd-01': ago(1)}), now);
+      expect((s2.kind, s2.unitId), ('lesson', 'linux-basics'));
     });
 
     test('strong in Linux, nothing in networking: networking or another foundational unit, not Linux', () {
       final e = Evidence(solvedAt: {for (final l in ['linux-01', 'linux-03', 'linux-04', 'linux-05', 'linux-02', 'linux-07', 'linux-06', 'linux-08', 'linux-09']) l: ago(2)});
       final s = path.next(e, now);
       expect(s.unitId, isNot(startsWith('linux')));
-      expect(path.byId[s.unitId]!.stage, 'foundational');
+      // Still within the foundations layer: principles (beginner, not Linux) or a foundational unit.
+      expect(path.layer('foundations')!.units, contains(s.unitId));
       expect(path.ready(path.byId['net-basics']!, e, now), isTrue);
     });
 

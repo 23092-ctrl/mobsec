@@ -347,6 +347,65 @@
    "size_kb": 1.1
   },
   {
+   "id": "fnd-01",
+   "title": {
+    "en": "Who can do what?",
+    "fr": "Qui peut faire quoi ?"
+   },
+   "mode": "guided",
+   "level": 1,
+   "skills": [
+    "linux"
+   ],
+   "tools": [],
+   "minutes": 10,
+   "domain": "foundations",
+   "env": "files",
+   "concepts": [
+    "least_privilege",
+    "authorization",
+    "assets"
+   ],
+   "objective": {
+    "en": "Compare what each role needs with what it is granted, and find the excess privilege.",
+    "fr": "Compare ce dont chaque rôle a besoin avec ce qu'il reçoit, et trouve le privilège en trop."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/fnd-01/files && cat app.md",
+     "cat permissions.csv",
+     "For each grant ask: does app.md say this role needs it?",
+     "MOBSEC{<role>_<action>} for the one that is not needed"
+    ],
+    "fr": [
+     "cd /root/labs/fnd-01/files && cat app.md",
+     "cat permissions.csv",
+     "Pour chaque droit : app.md dit-il que ce rôle en a besoin ?",
+     "MOBSEC{<rôle>_<action>} pour celui qui n'est pas nécessaire"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Start from the most sensitive asset: who can touch it?",
+     "grep notes permissions.csv lists everyone who can read medical notes.",
+     "app.md says receptionists never need medical notes."
+    ],
+    "fr": [
+     "Pars de l'actif le plus sensible : qui peut y toucher ?",
+     "grep notes permissions.csv liste ceux qui lisent les notes médicales.",
+     "app.md dit que l'accueil n'a jamais besoin des notes médicales."
+    ]
+   },
+   "solution": {
+    "en": "Medical notes are the most sensitive asset. Patients read their own, doctors their patients'; the receptionist role is also granted read_medical_notes although app.md says it never needs them. That excess privilege means any receptionist account (or anyone who steals one) can read every patient's notes. Fix: remove the grant and review roles against needs regularly. This is authorization (what you may do), distinct from authentication (who you are).",
+    "fr": "Les notes médicales sont l'actif le plus sensible. Les patients lisent les leurs, les médecins celles de leurs patients ; le rôle accueil a aussi read_medical_notes alors que app.md dit qu'il n'en a jamais besoin. Ce privilège en trop permet à tout compte d'accueil (ou à qui le vole) de lire toutes les notes. Correction : retirer ce droit et revoir régulièrement les rôles face aux besoins. C'est l'autorisation (ce que tu peux faire), distincte de l'authentification (qui tu es)."
+   },
+   "flag_sha256": "56fbfd89c5b76bba191672aaab505772a246e6a792ad53f6684394ee3171dda5",
+   "archive": "labs/fnd-01.tar.gz",
+   "archive_sha256": "859d4bd5a11c789af273d2884ffec1c09cc2311651c3bd7b4335c23c46179573",
+   "size_kb": 0.7
+  },
+  {
    "id": "linux-07",
    "title": {
     "en": "A second root",
@@ -727,13 +786,13 @@
        "Review each service's security settings in the configuration",
        "Walk back from the alert through every source, build one timeline, then decide containment and a detection for the persistence",
        "Hash every candidate with the same salt and compare",
-       "Explore forgotten paths, reuse what they leak, adjust what the client controls"
+       "Compare day by day to find the first difference, then compare the running script with its committed version"
       ],
       "fr": [
        "Relire les réglages de sécurité de chaque service dans la configuration",
        "Remonter depuis l'alerte à travers chaque source, bâtir une chronologie, puis décider du confinement et d'une détection de la persistance",
        "Hacher chaque candidat avec le même sel et comparer",
-       "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle"
+       "Comparer jour par jour pour trouver la première différence, puis comparer le script en service à sa version enregistrée"
       ]
      },
      "answer": 2
@@ -746,13 +805,13 @@
      },
      "options": {
       "en": [
-       "Those settings give the service nearly the host's full power",
+       "A baseline turns 'it grew' into 'these files appeared on this day', and the committed version shows what nobody reviewed",
        "The salt is public and the hash is fast, so each guess costs one hash",
        "A name is a label; the first bytes say what a file is",
        "A file can carry text that the picture never shows"
       ],
       "fr": [
-       "Ces réglages donnent au service presque tout le pouvoir de l'hôte",
+       "Une ligne de base transforme « ça grossit » en « ces fichiers sont apparus ce jour-là », et la version enregistrée montre ce que personne n'a relu",
        "Le sel est public et l'empreinte rapide : chaque essai coûte un calcul",
        "Un nom est une étiquette ; les premiers octets disent ce qu'est un fichier",
        "Un fichier peut porter du texte que l'image ne montre jamais"
@@ -1286,6 +1345,74 @@
    "flag_sha256": "0024b2d79436d59809aa77e831a29936c766b515577bdf4b02605cd83fcb4461",
    "archive": "labs/prog-01.tar.gz",
    "archive_sha256": "4921bf0e09aeff4ca9bb07faf0c02594313e958bd764c2d918d4606bc4503043",
+   "size_kb": 0.8
+  },
+  {
+   "id": "mixf-01",
+   "title": {
+    "en": "The homepage changed overnight",
+    "fr": "La page d'accueil a changé cette nuit"
+   },
+   "mode": "guided",
+   "level": 3,
+   "skills": [
+    "linux",
+    "permissions",
+    "logs"
+   ],
+   "tools": [],
+   "minutes": 15,
+   "domain": "foundation-mixed",
+   "env": "files",
+   "concepts": [
+    "file_permissions",
+    "auth_log",
+    "shell_history",
+    "least_privilege"
+   ],
+   "perms": [
+    [
+     "srv/www/index.html",
+     "666"
+    ]
+   ],
+   "objective": {
+    "en": "Use permissions, login logs and shell history together to explain an unauthorised change.",
+    "fr": "Utilise ensemble permissions, journaux de connexion et historique du shell pour expliquer une modification non autorisée."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/mixf-01/files && ls -l srv/www",
+     "Which file can everyone write? (the last three permission letters)",
+     "grep Accepted var/log/auth.log: who logged in at night?",
+     "cat home/*/.bash_history: who wrote the file, and who made it writable?"
+    ],
+    "fr": [
+     "cd /root/labs/mixf-01/files && ls -l srv/www",
+     "Quel fichier tout le monde peut-il modifier ? (les trois dernières lettres)",
+     "grep Accepted var/log/auth.log : qui s'est connecté la nuit ?",
+     "cat home/*/.bash_history : qui a écrit le fichier, et qui l'a rendu modifiable ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Three sources: the file's permissions, who logged in, what they typed.",
+     "rw-rw-rw- is 666: anyone on the machine may write it.",
+     "The night login and the history of the same user tell who; webadmin's history tells why it was possible."
+    ],
+    "fr": [
+     "Trois sources : les permissions du fichier, qui s'est connecté, ce qu'il a tapé.",
+     "rw-rw-rw- vaut 666 : n'importe qui sur la machine peut l'écrire.",
+     "La connexion de nuit et l'historique du même utilisateur disent qui ; celui de webadmin dit pourquoi c'était possible."
+    ]
+   },
+   "solution": {
+    "en": "index.html is rw-rw-rw- (666): every account on the server can write it, unlike about.html (644). auth.log shows intern logging in with a password at 02:10, and intern's history shows the echo into index.html. webadmin made the file world-writable as a 'quick fix'. Root cause: excess permission (not a sophisticated attack); fix: 644 owned by the deploy account, and review why intern can log in to the web server at all.",
+    "fr": "index.html est rw-rw-rw- (666) : tous les comptes du serveur peuvent l'écrire, contrairement à about.html (644). auth.log montre intern connecté par mot de passe à 02:10, et son historique montre l'echo vers index.html. webadmin a rendu le fichier modifiable par tous en « correctif rapide ». Cause : une permission en trop (pas une attaque sophistiquée) ; correction : 644 pour le compte de déploiement, et se demander pourquoi intern peut se connecter au serveur web."
+   },
+   "flag_sha256": "80190ca425613ae9c66e17d9ed836622d47f5099ec23b6e6f7dd039a4bcf21ee",
+   "archive": "labs/mixf-01.tar.gz",
+   "archive_sha256": "dc8d3751d2ae677aeae1d3f5bde43cc4be0e24459fa7b73ca68c76daa704e7e8",
    "size_kb": 0.8
   },
   {
@@ -2140,6 +2267,66 @@
    "size_kb": 0.5
   },
   {
+   "id": "mixf-02",
+   "title": {
+    "en": "The certificate warning",
+    "fr": "L'avertissement de certificat"
+   },
+   "mode": "semi-guided",
+   "level": 4,
+   "skills": [
+    "networking",
+    "linux",
+    "logs"
+   ],
+   "tools": [],
+   "minutes": 15,
+   "domain": "foundation-mixed",
+   "env": "files",
+   "concepts": [
+    "name_resolution",
+    "hosts_file",
+    "tls_certificates",
+    "evidence_absence"
+   ],
+   "objective": {
+    "en": "Connect name resolution, a TLS warning and a missing DNS query to explain where an app really connected.",
+    "fr": "Relie la résolution de noms, un avertissement TLS et une requête DNS absente pour expliquer où l'app s'est vraiment connectée."
+   },
+   "steps": {
+    "en": [
+     "Read app.log: which name, which warning, what did the user do?",
+     "Look for that name in dns.log. What does its absence tell you?",
+     "How else can a machine turn a name into an address?"
+    ],
+    "fr": [
+     "Lis app.log : quel nom, quel avertissement, qu'a fait l'utilisateur ?",
+     "Cherche ce nom dans dns.log. Que dit son absence ?",
+     "Comment une machine peut-elle sinon transformer un nom en adresse ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "The resolver never saw a query for the bank's name: the answer came from somewhere local.",
+     "Before asking DNS, Linux reads /etc/hosts.",
+     "A certificate not issued for the name means the server is not the real bank."
+    ],
+    "fr": [
+     "Le résolveur n'a jamais vu de requête pour le nom de la banque : la réponse venait d'ailleurs, en local.",
+     "Avant de demander au DNS, Linux lit /etc/hosts.",
+     "Un certificat non émis pour ce nom signifie que le serveur n'est pas la vraie banque."
+    ]
+   },
+   "solution": {
+    "en": "app.log shows a connection to bank.example.invalid with a certificate not issued for that name, then the user continued and logged in. dns.log has no query for that name at all: the laptop never asked the resolver. /etc/hosts contains '203.0.113.66 bank.example.invalid', added on Saturday, which overrides DNS. The credentials went to 203.0.113.66. Lessons: an absent log entry is evidence too; a TLS warning on a known site means stop; remove the hosts entry, reset amina's password, and find out who edited /etc/hosts.",
+    "fr": "app.log montre une connexion à bank.example.invalid avec un certificat non émis pour ce nom, puis l'utilisateur a continué et s'est connecté. dns.log n'a aucune requête pour ce nom : la machine n'a jamais interrogé le résolveur. /etc/hosts contient « 203.0.113.66 bank.example.invalid », ajouté samedi, qui passe avant le DNS. Les identifiants sont partis vers 203.0.113.66. Leçons : une entrée absente est aussi une preuve ; un avertissement TLS sur un site connu veut dire stop ; retirer l'entrée, changer le mot de passe d'amina, chercher qui a modifié /etc/hosts."
+   },
+   "flag_sha256": "c20e5b1c7f3dc407a2ad204200e1f830656d6b7903be3e01841b5a28bc72f3f6",
+   "archive": "labs/mixf-02.tar.gz",
+   "archive_sha256": "8957a41c961dfb11a31e7dcf2ea2cb37b4fd219faf33038c6fd0d19f64ef1925",
+   "size_kb": 0.7
+  },
+  {
    "id": "net-01",
    "title": {
     "en": "Talk to the service",
@@ -2669,6 +2856,188 @@
    "size_kb": 1.2
   },
   {
+   "id": "ad-01",
+   "title": {
+    "en": "Who is really an admin?",
+    "fr": "Qui est vraiment admin ?"
+   },
+   "mode": "guided",
+   "level": 5,
+   "skills": [
+    "linux"
+   ],
+   "tools": [
+    "jq"
+   ],
+   "minutes": 15,
+   "domain": "active-directory",
+   "env": "synthetic",
+   "concepts": [
+    "group_nesting",
+    "effective_membership",
+    "tiering",
+    "service_accounts"
+   ],
+   "objective": {
+    "en": "Expand nested group membership in a directory export and find an account with unintended domain-admin rights.",
+    "fr": "Déplie l'appartenance aux groupes imbriqués d'un export d'annuaire et trouve un compte aux droits d'admin du domaine non voulus."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/ad-01/files && jq . export/groups.json",
+     "List the direct members of Domain Admins",
+     "For each member that is a group, list its members too, and repeat",
+     "Compare each effective admin with users.json: who should not be there?"
+    ],
+    "fr": [
+     "cd /root/labs/ad-01/files && jq . export/groups.json",
+     "Liste les membres directs de Domain Admins",
+     "Pour chaque membre qui est un groupe, liste ses membres, et recommence",
+     "Compare chaque admin effectif avec users.json : qui ne devrait pas y être ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Membership is transitive: a member of a member is a member.",
+     "Domain Admins → IT Support → Printer Operators → …",
+     "A service account with an old password and admin rights is a classic attack path."
+    ],
+    "fr": [
+     "L'appartenance est transitive : le membre d'un membre est membre.",
+     "Domain Admins → IT Support → Printer Operators → …",
+     "Un compte de service au vieux mot de passe avec des droits admin est un chemin d'attaque classique."
+    ]
+   },
+   "solution": {
+    "en": "Domain Admins contains adm.amina and the group IT Support; IT Support contains bilal and the group Printer Operators; Printer Operators contains svc_print. So svc_print, a print service account whose password dates from 2019, is effectively a Domain Admin through two levels of nesting, and so is bilal, a technician who should use a separate admin account. Remediation: remove Printer Operators from IT Support and IT Support from Domain Admins, keep Tier-0 groups to dedicated admin accounts, rotate svc_print. This is what attack-path tools compute at scale.",
+    "fr": "Domain Admins contient adm.amina et le groupe IT Support ; IT Support contient bilal et le groupe Printer Operators ; Printer Operators contient svc_print. Donc svc_print, un compte de service d'impression au mot de passe de 2019, est admin du domaine par deux niveaux d'imbrication, tout comme bilal, technicien qui devrait avoir un compte admin séparé. Correction : retirer ces imbrications, réserver les groupes Tier-0 aux comptes admin dédiés, changer le mot de passe de svc_print. C'est ce que les outils de chemins d'attaque calculent à grande échelle."
+   },
+   "flag_sha256": "1a8731f7b48cfcc87d447072c946fca1d86b19f83ef826af3393edad28e956fb",
+   "archive": "labs/ad-01.tar.gz",
+   "archive_sha256": "cf54c0f3bc86d85d37e095c0b8bc84101c85d64d9a156e42905c2f8a8e9661c4",
+   "size_kb": 0.6
+  },
+  {
+   "id": "bx-01",
+   "title": {
+    "en": "Which protections are missing?",
+    "fr": "Quelles protections manquent ?"
+   },
+   "mode": "guided",
+   "level": 5,
+   "skills": [
+    "programming",
+    "reversing"
+   ],
+   "tools": [],
+   "minutes": 10,
+   "domain": "binary-exploitation",
+   "env": "files",
+   "concepts": [
+    "memory_safety",
+    "stack_canary",
+    "nx",
+    "aslr_pie",
+    "hardening"
+   ],
+   "objective": {
+    "en": "Read a hardening report and build flags, and explain what each missing mitigation would have prevented.",
+    "fr": "Lis un rapport de durcissement et les options de compilation, et explique ce que chaque protection manquante aurait empêché."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/bx-01/files && cat checksec.txt Makefile",
+     "Which binary says no for canary, NX and PIE?",
+     "Match each 'no' with the compiler flag that caused it"
+    ],
+    "fr": [
+     "cd /root/labs/bx-01/files && cat checksec.txt Makefile",
+     "Quel binaire dit non pour canary, NX et PIE ?",
+     "Relie chaque « no » à l'option qui l'a causé"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Each column is one mitigation; read the row with the most 'no'.",
+     "-fno-stack-protector, -z execstack and -no-pie switch them off.",
+     "Write the missing ones in the order canary, nx, pie."
+    ],
+    "fr": [
+     "Chaque colonne est une protection ; lis la ligne avec le plus de « no ».",
+     "-fno-stack-protector, -z execstack et -no-pie les désactivent.",
+     "Écris celles qui manquent dans l'ordre canary, nx, pie."
+    ]
+   },
+   "solution": {
+    "en": "legacy-agent is built with -fno-stack-protector (no canary: a stack overflow is not detected before the function returns), -z execstack (no NX: data on the stack can be executed), and -no-pie (fixed addresses: ASLR cannot randomise the program, so addresses are predictable). Mitigations do not remove bugs, they make memory-corruption bugs much harder to turn into code execution. Fix: build like the others, then fix the code itself. Binary exploitation is taught by understanding these layers first; practice belongs in an isolated lab with purpose-built programs.",
+    "fr": "legacy-agent est compilé avec -fno-stack-protector (pas de canari : un débordement de pile n'est pas détecté avant le retour), -z execstack (pas de NX : des données sur la pile peuvent être exécutées) et -no-pie (adresses fixes : l'ASLR ne peut pas déplacer le programme). Les protections ne suppriment pas les bogues, elles rendent leur exploitation bien plus difficile. Correction : compiler comme les autres, puis corriger le code. La pratique se fait dans un labo isolé avec des programmes conçus pour."
+   },
+   "flag_sha256": "1a4c65c4e6a50e00fce23b816d8179bc7a8ce79e9aa0bc75d8cafe261c318118",
+   "archive": "labs/bx-01.tar.gz",
+   "archive_sha256": "2faba9cbab4c79ceff0e744a50b81620078494bc72fea601da39f59c0a58553b",
+   "size_kb": 0.5
+  },
+  {
+   "id": "cloud-01",
+   "title": {
+    "en": "Who can read this bucket?",
+    "fr": "Qui peut lire ce bucket ?"
+   },
+   "mode": "guided",
+   "level": 5,
+   "skills": [
+    "web"
+   ],
+   "tools": [
+    "jq"
+   ],
+   "minutes": 15,
+   "domain": "cloud",
+   "env": "synthetic",
+   "concepts": [
+    "shared_responsibility",
+    "resource_policy",
+    "public_access",
+    "data_classification"
+   ],
+   "objective": {
+    "en": "Read storage access policies against a data inventory and find confidential data exposed to everyone.",
+    "fr": "Lis des politiques d'accès au stockage face à un inventaire et trouve des données confidentielles exposées à tous."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/cloud-01/files && cat inventory.txt",
+     "jq . policies/*.json: which statements have Principal \"*\"?",
+     "Is that public access expected for that bucket's classification?"
+    ],
+    "fr": [
+     "cd /root/labs/cloud-01/files && cat inventory.txt",
+     "jq . policies/*.json : quelles déclarations ont Principal \"*\" ?",
+     "Cet accès public est-il attendu pour la classification du bucket ?"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Principal \"*\" means anyone, signed in or not.",
+     "Two buckets have a \"*\" statement; one is meant to be public.",
+     "Look for the extra statement next to a legitimate one."
+    ],
+    "fr": [
+     "Principal \"*\" veut dire n'importe qui, connecté ou non.",
+     "Deux buckets ont une déclaration \"*\" ; l'un doit être public.",
+     "Cherche la déclaration en trop à côté d'une légitime."
+    ]
+   },
+   "solution": {
+    "en": "website-assets allows anyone to read objects under public/, which matches its 'public' classification. customer-exports, classified confidential (invoices with personal data), has a correct statement for the billing role and a second one granting storage:GetObject to Principal \"*\": anyone on the internet can read every invoice. Fix: delete that statement, block public access at account level, and alert on policy changes (see the cloud defence lab). In a real cloud the provider secures the platform; access policies are the customer's side of shared responsibility.",
+    "fr": "website-assets autorise la lecture sous public/ à tous, conforme à sa classification « public ». customer-exports, confidentiel (factures avec données personnelles), a une déclaration correcte pour billing et une seconde donnant storage:GetObject à Principal \"*\" : tout internet peut lire chaque facture. Correction : supprimer cette déclaration, bloquer l'accès public au niveau du compte, alerter sur les changements de politique. Dans un vrai cloud, le fournisseur sécurise la plateforme ; les politiques d'accès sont la part du client."
+   },
+   "flag_sha256": "f01c678c134341dc712ce900f2b42c0e96a5e91649f84d16a01484e5977f82d1",
+   "archive": "labs/cloud-01.tar.gz",
+   "archive_sha256": "77e6fc91e99d628d8c097bf544c7db98f7dfafad62c5cc12709f1cb7c9fd501b",
+   "size_kb": 0.6
+  },
+  {
    "id": "cont-02",
    "title": {
     "en": "Who can escape?",
@@ -2954,6 +3323,237 @@
    "archive": "labs/det-02.tar.gz",
    "archive_sha256": "b6117b63fd41b5841eb1457a1a003b3d61098b7b84d988d828a7a5efffcae224",
    "size_kb": 8.3
+  },
+  {
+   "id": "mixf-03",
+   "title": {
+    "en": "The backup that grew",
+    "fr": "La sauvegarde qui grossit"
+   },
+   "mode": "unguided",
+   "level": 5,
+   "skills": [
+    "linux",
+    "programming",
+    "forensics"
+   ],
+   "tools": [],
+   "minutes": 20,
+   "domain": "foundation-mixed",
+   "env": "files",
+   "concepts": [
+    "scripting_loops",
+    "diffing",
+    "configuration_drift",
+    "data_exfiltration"
+   ],
+   "objective": {
+    "en": "Compare manifests across days and the script against its committed version; explain what changed and why it matters.",
+    "fr": "Compare les manifestes jour par jour et le script à sa version enregistrée ; explique ce qui a changé et pourquoi c'est grave."
+   },
+   "steps": {},
+   "hints": {
+    "en": [
+     "Describe what 'normal' looks like first, then find the first day that differs.",
+     "A loop over the manifests (or diff between two days) shows what appeared and when.",
+     "Compare the script with the copy from git: what was added, and where does it send things?"
+    ],
+    "fr": [
+     "Décris d'abord la normale, puis trouve le premier jour qui diffère.",
+     "Une boucle sur les manifestes (ou un diff entre deux jours) montre ce qui est apparu et quand.",
+     "Compare le script à la copie du dépôt : qu'est-ce qui a été ajouté, et où envoie-t-il les données ?"
+    ]
+   },
+   "solution": {
+    "en": "From 2026-12-07 every manifest contains three private SSH keys (/home/finance/.ssh, /home/hr/.ssh, /root/.ssh) that earlier days do not. diff backup.sh.git-HEAD backup.sh shows two unreviewed additions: the .ssh folders in the tar command, and an scp of each backup to sync@203.0.113.40. The 'growth' is the visible symptom of private keys being collected and copied off-site: configuration drift turned into data exfiltration. Response: stop the job, revoke and replace the keys, block the destination, find who changed the script (it is not in git).",
+    "fr": "Dès le 2026-12-07, chaque manifeste contient trois clés SSH privées (/home/finance/.ssh, /home/hr/.ssh, /root/.ssh) absentes avant. diff backup.sh.git-HEAD backup.sh montre deux ajouts non relus : les dossiers .ssh dans tar, et un scp de chaque sauvegarde vers sync@203.0.113.40. La « croissance » est le symptôme visible d'une collecte de clés privées copiées à l'extérieur : une dérive de configuration devenue exfiltration. Réponse : arrêter la tâche, révoquer et remplacer les clés, bloquer la destination, trouver qui a modifié le script (absent du dépôt)."
+   },
+   "flag_sha256": "4572fa90afe7829558c97ec8c50b9ed93218ad35d6bf3349b38c86f98597048c",
+   "archive": "labs/mixf-03.tar.gz",
+   "archive_sha256": "8f5b345e5e35a08644d9facf08d4b79b7010d030d9fcd83bbde1aa9825787c44",
+   "size_kb": 0.9,
+   "case": {
+    "code": "case-aa4e",
+    "title": {
+     "en": "The backup that grew",
+     "fr": "La sauvegarde qui grossit"
+    },
+    "brief": {
+     "en": "The storage team asks why the nightly backup keeps growing. You have the job's script, the version kept in git, and nine nightly lists of what was saved. Find out what changed and whether it matters. Flag: MOBSEC{<first day it changed, YYYY-MM-DD>_<where copies go>}.",
+     "fr": "L'équipe stockage demande pourquoi la sauvegarde nocturne grossit. Tu as le script de la tâche, la version gardée dans git et neuf listes nocturnes de ce qui a été sauvé. Trouve ce qui a changé et si c'est grave. Drapeau : MOBSEC{<premier jour du changement, AAAA-MM-JJ>_<destination des copies>}."
+    },
+    "domains": [
+     "linux",
+     "programming",
+     "forensics"
+    ],
+    "base_hints": {
+     "en": [
+      "Describe what 'normal' looks like first, then find the first day that differs.",
+      "A loop over the manifests (or diff between two days) shows what appeared and when.",
+      "Compare the script with the copy from git: what was added, and where does it send things?"
+     ],
+     "fr": [
+      "Décris d'abord la normale, puis trouve le premier jour qui diffère.",
+      "Une boucle sur les manifestes (ou un diff entre deux jours) montre ce qui est apparu et quand.",
+      "Compare le script à la copie du dépôt : qu'est-ce qui a été ajouté, et où envoie-t-il les données ?"
+     ]
+    }
+   },
+   "debrief": {
+    "concepts": {
+     "en": [
+      "baselining",
+      "configuration drift",
+      "shell loops",
+      "data exfiltration"
+     ],
+     "fr": [
+      "ligne de base",
+      "dérive de configuration",
+      "boucles shell",
+      "exfiltration de données"
+     ]
+    },
+    "techniques": {
+     "en": [
+      "Iterating over evidence with a loop",
+      "Diffing the running configuration against version control"
+     ],
+     "fr": [
+      "Parcourir les preuves avec une boucle",
+      "Comparer la configuration en service au contrôle de version"
+     ]
+    },
+    "alternatives": {
+     "en": "comm or a short Python script on the manifests; file-integrity monitoring would have flagged the script change.",
+     "fr": "comm ou un court script Python sur les manifestes ; un contrôle d'intégrité aurait signalé la modification du script."
+    },
+    "steps": {
+     "en": [
+      "Loop over the daily lists to find the first day with new entries",
+      "Compare the script with the git version",
+      "Read what the added lines collect and where they send it"
+     ],
+     "fr": [
+      "Boucler sur les listes quotidiennes pour trouver le premier jour avec de nouvelles entrées",
+      "Comparer le script à la version de git",
+      "Lire ce que collectent les lignes ajoutées et où elles l'envoient"
+     ]
+    }
+   },
+   "assess": [
+    {
+     "key": "problem",
+     "q": {
+      "en": "What was the actual problem in this case?",
+      "fr": "Quel était le vrai problème de ce cas ?"
+     },
+     "options": {
+      "en": [
+       "The server trusts a session value the client controls (encoded, not signed)",
+       "One machine contacts a rare destination at a fixed interval, day and night, with near-identical requests",
+       "Look-alike identities; only a shared identifier links the accounts",
+       "An unreviewed change makes the job collect private keys and copy them off-site"
+      ],
+      "fr": [
+       "Le serveur croit une valeur de session contrôlée par le client (encodée, pas signée)",
+       "Une machine contacte une destination rare à intervalle fixe, jour et nuit, avec des requêtes presque identiques",
+       "Des identités ressemblantes ; seul un identifiant commun relie les comptes",
+       "Un changement non relu fait collecter des clés privées par la tâche et les copie à l'extérieur"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "approach",
+     "q": {
+      "en": "Which approach solves it?",
+      "fr": "Quelle approche le résout ?"
+     },
+     "options": {
+      "en": [
+       "Compare day by day to find the first difference, then compare the running script with its committed version",
+       "Walk back from the alert through every source, build one timeline, then decide containment and a detection for the persistence",
+       "Explore forgotten paths, reuse what they leak, adjust what the client controls",
+       "Baseline what is common, stack the rare, then test timing and size of the rare pairs"
+      ],
+      "fr": [
+       "Comparer jour par jour pour trouver la première différence, puis comparer le script en service à sa version enregistrée",
+       "Remonter depuis l'alerte à travers chaque source, bâtir une chronologie, puis décider du confinement et d'une détection de la persistance",
+       "Explorer les chemins oubliés, réutiliser ce qu'ils divulguent, ajuster ce que le client contrôle",
+       "Établir la normale, empiler le rare, puis tester rythme et taille des paires rares"
+      ]
+     },
+     "answer": 0
+    },
+    {
+     "key": "why",
+     "q": {
+      "en": "Why does that approach work?",
+      "fr": "Pourquoi cette approche fonctionne-t-elle ?"
+     },
+     "options": {
+      "en": [
+       "Sign-ins, mailbox changes and outgoing mail share the account and the time: together they tell one story",
+       "Encoding has no key: anyone with the files can reverse it",
+       "A baseline turns 'it grew' into 'these files appeared on this day', and the committed version shows what nobody reviewed",
+       "Each mistake looks minor alone; chained they open the door"
+      ],
+      "fr": [
+       "Connexions, changements de boîte et mails sortants partagent le compte et l'heure : ensemble ils racontent une histoire",
+       "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse",
+       "Une ligne de base transforme « ça grossit » en « ces fichiers sont apparus ce jour-là », et la version enregistrée montre ce que personne n'a relu",
+       "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte"
+      ]
+     },
+     "answer": 2
+    },
+    {
+     "key": "tool",
+     "q": {
+      "en": "Which tool did the key step?",
+      "fr": "Quel outil a fait l'étape clé ?"
+     },
+     "options": {
+      "en": [
+       "nc",
+       "base64",
+       "grep, jq, python3",
+       "diff"
+      ],
+      "fr": [
+       "nc",
+       "base64",
+       "grep, jq, python3",
+       "diff"
+      ]
+     },
+     "answer": 3
+    },
+    {
+     "key": "explain",
+     "q": {
+      "en": "Which order of steps explains the solve?",
+      "fr": "Quel ordre d'étapes explique la résolution ?"
+     },
+     "options": {
+      "en": [
+       "Read what the added lines collect and where they send it → Loop over the daily lists to find the first day with new entries → Compare the script with the git version",
+       "Read what the added lines collect and where they send it → Compare the script with the git version → Loop over the daily lists to find the first day with new entries",
+       "Loop over the daily lists to find the first day with new entries → Read what the added lines collect and where they send it → Compare the script with the git version",
+       "Loop over the daily lists to find the first day with new entries → Compare the script with the git version → Read what the added lines collect and where they send it"
+      ],
+      "fr": [
+       "Lire ce que collectent les lignes ajoutées et où elles l'envoient → Boucler sur les listes quotidiennes pour trouver le premier jour avec de nouvelles entrées → Comparer le script à la version de git",
+       "Lire ce que collectent les lignes ajoutées et où elles l'envoient → Comparer le script à la version de git → Boucler sur les listes quotidiennes pour trouver le premier jour avec de nouvelles entrées",
+       "Boucler sur les listes quotidiennes pour trouver le premier jour avec de nouvelles entrées → Lire ce que collectent les lignes ajoutées et où elles l'envoient → Comparer le script à la version de git",
+       "Boucler sur les listes quotidiennes pour trouver le premier jour avec de nouvelles entrées → Comparer le script à la version de git → Lire ce que collectent les lignes ajoutées et où elles l'envoient"
+      ]
+     },
+     "answer": 3
+    }
+   ]
   },
   {
    "id": "mob-02",
@@ -3365,19 +3965,19 @@
      },
      "options": {
       "en": [
-       "nc",
        "grep",
+       "diff",
        "awk",
        "curl"
       ],
       "fr": [
-       "nc",
        "grep",
+       "diff",
        "awk",
        "curl"
       ]
      },
-     "answer": 1
+     "answer": 0
     },
     {
      "key": "explain",
@@ -3402,6 +4002,63 @@
      "answer": 0
     }
    ]
+  },
+  {
+   "id": "rt-01",
+   "title": {
+    "en": "Map the exercise",
+    "fr": "Cartographier l'exercice"
+   },
+   "mode": "guided",
+   "level": 5,
+   "skills": [
+    "soc"
+   ],
+   "tools": [],
+   "minutes": 10,
+   "domain": "red-team",
+   "env": "files",
+   "concepts": [
+    "attack_framework",
+    "rules_of_engagement",
+    "purple_teaming"
+   ],
+   "objective": {
+    "en": "Translate a red-team exercise narrative into ATT&CK techniques that defenders can act on.",
+    "fr": "Traduis le récit d'un exercice red team en techniques ATT&CK exploitables par les défenseurs."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/rt-01/files && cat exercise_report.txt attack_subset.csv",
+     "For each step, pick the technique that describes the behaviour, not the tool",
+     "Steps 3 and 4 have look-alike choices: read the wording closely"
+    ],
+    "fr": [
+     "cd /root/labs/rt-01/files && cat exercise_report.txt attack_subset.csv",
+     "Pour chaque étape, choisis la technique qui décrit le comportement, pas l'outil",
+     "Les étapes 3 et 4 ont des choix ressemblants : lis bien la formulation"
+    ]
+   },
+   "hints": {
+    "en": [
+     "ATT&CK names adversary behaviours so defenders can check their detection coverage.",
+     "Step 3 is a scheduled job, not a logon autostart.",
+     "Step 4 uses the command channel, not a separate web service."
+    ],
+    "fr": [
+     "ATT&CK nomme les comportements adverses pour que les défenseurs vérifient leur couverture.",
+     "L'étape 3 est une tâche planifiée, pas un démarrage à la connexion.",
+     "L'étape 4 utilise le canal de commande, pas un service web séparé."
+    ]
+   },
+   "solution": {
+    "en": "1 email with an attachment → T1566 Phishing; 2 document starting an interpreter → T1059; 3 scheduled job for persistence → T1053 (not T1547, autostart at boot or logon); 4 data back over the command channel → T1041 (not T1567, a separate web service). Why it matters: a red team plays the adversary in an authorised exercise with rules of engagement; mapping its actions to ATT&CK lets the SOC check, technique by technique, which steps it detected. That shared language is the core of purple teaming.",
+    "fr": "1 courriel avec pièce jointe → T1566 Phishing ; 2 document lançant un interpréteur → T1059 ; 3 tâche planifiée pour persister → T1053 (pas T1547, démarrage au boot ou à la connexion) ; 4 données renvoyées par le canal de commande → T1041 (pas T1567, un service web séparé). Pourquoi : une red team joue l'adversaire dans un exercice autorisé avec des règles d'engagement ; relier ses actions à ATT&CK permet au SOC de vérifier, technique par technique, ce qu'il a détecté. Ce langage commun est le cœur du purple teaming."
+   },
+   "flag_sha256": "324a73f0b212ef651ef7dc7a42e0f1da96608bf3af64ff3b1bfcf54e94b4fa6b",
+   "archive": "labs/rt-01.tar.gz",
+   "archive_sha256": "8a6fec1e0ff07b9c622450a1fe2575ee028eecb3eebbf0e583abb7981f70d05a",
+   "size_kb": 0.7
   },
   {
    "id": "soc-04",
@@ -3577,15 +4234,15 @@
      "options": {
       "en": [
        "Sign-ins, mailbox changes and outgoing mail share the account and the time: together they tell one story",
+       "A baseline turns 'it grew' into 'these files appeared on this day', and the committed version shows what nobody reviewed",
        "A fingerprint depends on content only, never on the name",
-       "A reused identifier is evidence; a similar name is not",
-       "Encoding has no key: anyone with the files can reverse it"
+       "A reused identifier is evidence; a similar name is not"
       ],
       "fr": [
        "Connexions, changements de boîte et mails sortants partagent le compte et l'heure : ensemble ils racontent une histoire",
+       "Une ligne de base transforme « ça grossit » en « ces fichiers sont apparus ce jour-là », et la version enregistrée montre ce que personne n'a relu",
        "Une empreinte ne dépend que du contenu, jamais du nom",
-       "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas",
-       "Un encodage n'a pas de clé : quiconque a les fichiers l'inverse"
+       "Un identifiant réutilisé est une preuve ; un nom ressemblant ne l'est pas"
       ]
      },
      "answer": 0
@@ -3797,6 +4454,191 @@
    "size_kb": 0.4
   },
   {
+   "id": "vr-01",
+   "title": {
+    "en": "Read the patch",
+    "fr": "Lire le correctif"
+   },
+   "mode": "guided",
+   "level": 5,
+   "skills": [
+    "programming",
+    "reversing"
+   ],
+   "tools": [],
+   "minutes": 10,
+   "domain": "vuln-research",
+   "env": "files",
+   "concepts": [
+    "patch_diffing",
+    "bug_classes",
+    "cwe",
+    "root_cause"
+   ],
+   "objective": {
+    "en": "Read a security patch, find the root cause it fixes, and classify it precisely.",
+    "fr": "Lis un correctif de sécurité, trouve la cause qu'il corrige, et classe-la précisément."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/vr-01/files && diff -u before.c after.c",
+     "What does the new check prevent? Where does the data come from, where does it go?",
+     "Where does buf live: on the stack or the heap?",
+     "Pick the most specific CWE that fits"
+    ],
+    "fr": [
+     "cd /root/labs/vr-01/files && diff -u before.c after.c",
+     "Qu'empêche la nouvelle vérification ? D'où viennent les données, où vont-elles ?",
+     "Où vit buf : sur la pile ou le tas ?",
+     "Choisis le CWE le plus précis qui convient"
+    ]
+   },
+   "hints": {
+    "en": [
+     "A fix is a map to the bug: look at what it now refuses.",
+     "strcpy copies until the end of the string, whatever the size of the destination.",
+     "buf is a local array: it is on the stack."
+    ],
+    "fr": [
+     "Un correctif est une carte du bogue : regarde ce qu'il refuse désormais.",
+     "strcpy copie jusqu'à la fin de la chaîne, quelle que soit la taille de la destination.",
+     "buf est un tableau local : il est sur la pile."
+    ]
+   },
+   "solution": {
+    "en": "Before the patch, a name from the network was copied with strcpy into a 32-byte local array without checking its length; a longer name writes past the end of buf on the stack. The patch rejects names of 32 bytes or more. CWE-20 and CWE-787 are true but general; CWE-121, stack-based buffer overflow, is the most specific. Vulnerability research starts exactly here: reading what a fix changes, finding the root cause, judging severity (network input, memory corruption: high), and checking whether other functions share the pattern.",
+    "fr": "Avant le correctif, un nom venu du réseau était copié par strcpy dans un tableau local de 32 octets sans vérifier sa longueur ; un nom plus long écrit au-delà de buf sur la pile. Le correctif refuse les noms de 32 octets ou plus. CWE-20 et CWE-787 sont vrais mais généraux ; CWE-121, débordement de tampon sur la pile, est le plus précis. La recherche de vulnérabilités commence ici : lire ce qu'un correctif change, trouver la cause, juger la gravité, et vérifier si d'autres fonctions ont le même motif."
+   },
+   "flag_sha256": "ac381ac7b57d8aafe573120984e44d2a45410744fcc42c9e2794a5ea8502d275",
+   "archive": "labs/vr-01.tar.gz",
+   "archive_sha256": "9a3868859520a13162d91d959d020e2dd79f40fdc5a3a6d6389ffc289732d322",
+   "size_kb": 0.7
+  },
+  {
+   "id": "cdef-01",
+   "title": {
+    "en": "Watch the control plane",
+    "fr": "Surveiller le plan de contrôle"
+   },
+   "mode": "guided",
+   "level": 6,
+   "skills": [
+    "logs",
+    "detection"
+   ],
+   "tools": [
+    "python3"
+   ],
+   "minutes": 20,
+   "domain": "cloud-defense",
+   "env": "synthetic",
+   "concepts": [
+    "cloud_audit_log",
+    "control_plane",
+    "policy_change_detection"
+   ],
+   "objective": {
+    "en": "Detect storage policies that make data public, without alerting on the approved public prefix.",
+    "fr": "Détecte les politiques de stockage qui rendent des données publiques, sans alerter sur le préfixe public approuvé."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/cdef-01/files && python3 mdetect.py check rule.txt",
+     "Read a false positive with explain: what makes it acceptable?",
+     "Add a where clause on params for \"Principal\": \"*\"",
+     "Exclude the approved case (the public/ prefix condition); check again"
+    ],
+    "fr": [
+     "cd /root/labs/cdef-01/files && python3 mdetect.py check rule.txt",
+     "Lis un faux positif avec explain : qu'est-ce qui le rend acceptable ?",
+     "Ajoute une clause where sur params pour \"Principal\": \"*\"",
+     "Exclus le cas approuvé (la condition sur public/) ; revérifie"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Every policy change is not an incident: what makes one dangerous?",
+     "params is text: contains works on it, quotes included.",
+     "Approved public changes carry a PathPrefix condition."
+    ],
+    "fr": [
+     "Tout changement de politique n'est pas un incident : qu'est-ce qui en rend un dangereux ?",
+     "params est du texte : contains fonctionne dessus, guillemets compris.",
+     "Les changements publics approuvés ont une condition PathPrefix."
+    ]
+   },
+   "solution": {
+    "en": "Cloud audit logs record control-plane actions (who changed what configuration). The starting rule alerts on every PutBucketPolicy, including the automation's routine role grants. The risky change grants Principal \"*\" without a path restriction: where event == PutBucketPolicy, where params contains \"Principal\": \"*\", where params !contains PathPrefix. In production also alert on the account-level public-access block being turned off, and route alerts to the owner of the bucket.",
+    "fr": "Les journaux d'audit cloud enregistrent les actions du plan de contrôle (qui a changé quelle configuration). La règle de départ alerte sur chaque PutBucketPolicy, y compris les droits de routine. Le changement risqué donne Principal \"*\" sans restriction de chemin : where event == PutBucketPolicy, where params contains \"Principal\": \"*\", where params !contains PathPrefix. En production, alerte aussi sur la désactivation du blocage d'accès public au niveau du compte."
+   },
+   "flag_sha256": "56b188c873c8e9ef955fafa662d341660194c9074bd3aa8399721c57efbedf49",
+   "archive": "labs/cdef-01.tar.gz",
+   "archive_sha256": "9ea3370178b5013e99e3d057f465c38420e55eaa44158cad7baec02d486b2640",
+   "size_kb": 8.1
+  },
+  {
+   "id": "crt-01",
+   "title": {
+    "en": "A shell in the container",
+    "fr": "Un shell dans le conteneur"
+   },
+   "mode": "guided",
+   "level": 6,
+   "skills": [
+    "containers",
+    "detection"
+   ],
+   "tools": [
+    "python3"
+   ],
+   "minutes": 20,
+   "domain": "container-runtime",
+   "env": "synthetic",
+   "concepts": [
+    "runtime_telemetry",
+    "container_baseline",
+    "process_lineage"
+   ],
+   "objective": {
+    "en": "Detect shells spawned by applications inside production containers, not by CI or the entrypoint.",
+    "fr": "Détecte les shells lancés par les applications dans les conteneurs de production, pas par la CI ni le point d'entrée."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/crt-01/files && python3 mdetect.py check rule.txt",
+     "Which false positives come from CI? Which from the entrypoint?",
+     "Restrict to production, then exclude the container runtime as parent",
+     "Check again; submit the completion code"
+    ],
+    "fr": [
+     "cd /root/labs/crt-01/files && python3 mdetect.py check rule.txt",
+     "Quels faux positifs viennent de la CI ? Lesquels du point d'entrée ?",
+     "Restreins à la production, puis exclus le runtime comme parent",
+     "Revérifie ; soumets le code"
+    ]
+   },
+   "hints": {
+    "en": [
+     "A container normally runs one application; know its usual processes.",
+     "The env field separates production from CI.",
+     "A shell whose parent is the runtime (containerd-shim) is the entrypoint starting; one whose parent is the app is not."
+    ],
+    "fr": [
+     "Un conteneur fait normalement tourner une application ; connais ses processus habituels.",
+     "Le champ env sépare la production de la CI.",
+     "Un shell dont le parent est le runtime (containerd-shim) est le démarrage ; un shell dont le parent est l'appli ne l'est pas."
+    ]
+   },
+   "solution": {
+    "en": "Runtime security watches what actually runs inside containers. A production container's baseline is its application process; a shell spawned by node, java or python3 inside it usually means someone is executing commands through the application. Rule: where env == prod, where process in sh, bash, where parent != containerd-shim. CI containers and the shell-script entrypoint are expected. Next steps in a real platform: block exec into production pods, and alert on new outbound connections from the same container.",
+    "fr": "La sécurité à l'exécution observe ce qui tourne vraiment dans les conteneurs. La ligne de base d'un conteneur de production est son application ; un shell lancé par node, java ou python3 signifie souvent que quelqu'un exécute des commandes via l'application. Règle : where env == prod, where process in sh, bash, where parent != containerd-shim. La CI et le point d'entrée en script shell sont attendus."
+   },
+   "flag_sha256": "37dcc48c2df44ad214daa4924ac87bc71080ec3e31a35f62f53744dd50d332f6",
+   "archive": "labs/crt-01.tar.gz",
+   "archive_sha256": "9c6b62ee6ca6ab3645a77cd584911280af409efb089d3c08aec23467bc48cef5",
+   "size_kb": 6.4
+  },
+  {
    "id": "det-03",
    "title": {
     "en": "Steady as a clock",
@@ -3973,14 +4815,14 @@
       "en": [
        "Viewers stop at the image's end; the extra bytes stay invisible",
        "Machines on a schedule are regular in a way people are not, and a destination nobody else uses stands out",
-       "Each mistake looks minor alone; chained they open the door",
-       "Those settings give the service nearly the host's full power"
+       "A baseline turns 'it grew' into 'these files appeared on this day', and the committed version shows what nobody reviewed",
+       "Each mistake looks minor alone; chained they open the door"
       ],
       "fr": [
        "Les visionneuses s'arrêtent à la fin de l'image ; les octets en plus restent invisibles",
        "Une machine programmée est régulière comme aucun humain, et une destination que personne d'autre n'utilise ressort",
-       "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte",
-       "Ces réglages donnent au service presque tout le pouvoir de l'hôte"
+       "Une ligne de base transforme « ça grossit » en « ces fichiers sont apparus ce jour-là », et la version enregistrée montre ce que personne n'a relu",
+       "Chaque erreur semble mineure seule ; enchaînées, elles ouvrent la porte"
       ]
      },
      "answer": 1
@@ -4827,14 +5669,14 @@
      "options": {
       "en": [
        "Compute every file's fingerprint and match it against the indicators",
-       "Look past the image's end for another file and extract it",
        "Read the code and apply each step backwards",
+       "Compare day by day to find the first difference, then compare the running script with its committed version",
        "Baseline what is common, stack the rare, then test timing and size of the rare pairs"
       ],
       "fr": [
        "Calculer l'empreinte de chaque fichier et la comparer aux indicateurs",
-       "Chercher un autre fichier après la fin de l'image et l'extraire",
        "Lire le code et appliquer chaque étape à l'envers",
+       "Comparer jour par jour pour trouver la première différence, puis comparer le script en service à sa version enregistrée",
        "Établir la normale, empiler le rare, puis tester rythme et taille des paires rares"
       ]
      },
@@ -4870,19 +5712,19 @@
      },
      "options": {
       "en": [
+       "diff",
        "python3",
        "sha256sum",
-       "grep",
-       "awk"
+       "grep"
       ],
       "fr": [
+       "diff",
        "python3",
        "sha256sum",
-       "grep",
-       "awk"
+       "grep"
       ]
      },
-     "answer": 1
+     "answer": 2
     },
     {
      "key": "explain",
@@ -4907,6 +5749,64 @@
      "answer": 2
     }
    ]
+  },
+  {
+   "id": "md-01",
+   "title": {
+    "en": "What memory remembers",
+    "fr": "Ce dont la mémoire se souvient"
+   },
+   "mode": "guided",
+   "level": 6,
+   "skills": [
+    "forensics"
+   ],
+   "tools": [],
+   "minutes": 15,
+   "domain": "memory-forensics",
+   "env": "synthetic",
+   "concepts": [
+    "process_tree",
+    "parent_child_anomaly",
+    "process_path",
+    "memory_artifacts"
+   ],
+   "objective": {
+    "en": "Use the process tree, command lines and connections from memory to spot a process that only pretends to be legitimate.",
+    "fr": "Utilise l'arbre des processus, les lignes de commande et les connexions issus de la mémoire pour repérer un processus qui imite un légitime."
+   },
+   "steps": {
+    "en": [
+     "cd /root/labs/md-01/files && cat pslist.txt",
+     "Who is the normal parent of svchost.exe on Windows? Check every svchost.exe",
+     "cat cmdline.txt netscan.txt for the odd one"
+    ],
+    "fr": [
+     "cd /root/labs/md-01/files && cat pslist.txt",
+     "Quel est le parent normal de svchost.exe sous Windows ? Vérifie chaque svchost.exe",
+     "cat cmdline.txt netscan.txt pour l'intrus"
+    ]
+   },
+   "hints": {
+    "en": [
+     "Legitimate system processes have a known parent and path.",
+     "svchost.exe is started by services.exe and lives in System32.",
+     "One svchost.exe has a word processor as parent, runs from Temp and talks to an outside address."
+    ],
+    "fr": [
+     "Les processus système légitimes ont un parent et un chemin connus.",
+     "svchost.exe est lancé par services.exe et vit dans System32.",
+     "Un svchost.exe a un traitement de texte pour parent, tourne depuis Temp et parle à une adresse externe."
+    ]
+   },
+   "solution": {
+    "en": "Genuine svchost.exe processes (1240, 1388) have services.exe (1012) as parent and run from System32. PID 3540 is named svchost.exe but its parent is winword.exe (3116), which had just opened a macro document, it runs from the user's Temp folder, and it holds a connection to 203.0.113.77:443. Name masquerading is common; parent, path and network context expose it. Memory analysis shows what was running even if files were deleted; here the outputs are synthetic text, a real investigation would start from a memory image in an isolated analysis environment.",
+    "fr": "Les vrais svchost.exe (1240, 1388) ont services.exe (1012) pour parent et tournent depuis System32. Le PID 3540 s'appelle svchost.exe mais son parent est winword.exe (3116), qui venait d'ouvrir un document à macros ; il tourne depuis le dossier Temp de l'utilisatrice et tient une connexion vers 203.0.113.77:443. L'usurpation de nom est courante ; parent, chemin et réseau la trahissent. Ici les sorties sont du texte synthétique ; une vraie enquête partirait d'une image mémoire dans un environnement isolé."
+   },
+   "flag_sha256": "7eba8ce2a90b8a916670df1bcf1168ab1a65657037fc157a25891dd1a1d453c9",
+   "archive": "labs/md-01.tar.gz",
+   "archive_sha256": "7c4f5e1ba4a239a47dd5e5507d75487124df5f7d0f1e99a71b283fe8895354ba",
+   "size_kb": 0.7
   },
   {
    "id": "mix-02",
@@ -5785,19 +6685,19 @@
      },
      "options": {
       "en": [
+       "diff",
        "curl",
        "grep",
-       "unzip",
        "file"
       ],
       "fr": [
+       "diff",
        "curl",
        "grep",
-       "unzip",
        "file"
       ]
      },
-     "answer": 0
+     "answer": 1
     },
     {
      "key": "explain",

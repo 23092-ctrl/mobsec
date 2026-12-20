@@ -61,6 +61,55 @@ class Track {
       );
 }
 
+/// A layer of the curriculum: foundations, mixed practice, specializations, professional.
+class Layer {
+  final String id;
+  final Map<String, String> title, summary;
+  final List<String> units;
+  const Layer(this.id, this.title, this.summary, this.units);
+  factory Layer.fromJson(Map<String, dynamic> j) =>
+      Layer(j['id'] as String, (j['title'] as Map).cast<String, String>(), (j['summary'] as Map).cast<String, String>(), (j['units'] as List).cast<String>());
+}
+
+/// One stage of a specialization: the real lessons and labs that cover it, or planned work.
+class SpecStage {
+  final List<String> lessons, labs;
+  final String planned;
+  const SpecStage(this.lessons, this.labs, this.planned);
+  bool get implemented => lessons.isNotEmpty || labs.isNotEmpty;
+}
+
+/// A specialization (internal taxonomy): entry units and a five-stage progression.
+class Specialization {
+  static const stageIds = ['beginner', 'developing', 'intermediate', 'advanced', 'professional'];
+  final String id, side, status;
+  final Map<String, String> name;
+  final List<String> entry, environments;
+  final Map<String, SpecStage> stages;
+  const Specialization(this.id, this.side, this.status, this.name, this.entry, this.environments, this.stages);
+  factory Specialization.fromJson(Map<String, dynamic> j) => Specialization(
+        j['id'] as String,
+        j['side'] as String,
+        j['status'] as String,
+        (j['name'] as Map).cast<String, String>(),
+        (j['entry'] as List).cast<String>(),
+        (j['environments'] as List).cast<String>(),
+        {
+          for (final e in (j['stages'] as Map).entries)
+            e.key as String: SpecStage(((e.value as Map)['lessons'] as List).cast<String>(), ((e.value as Map)['labs'] as List).cast<String>(), (e.value as Map)['planned'] as String? ?? '')
+        },
+      );
+}
+
+/// Where a learner stands in a specialization.
+class SpecStatus {
+  final bool ready; // the foundation gate is passed and every entry unit is shown
+  final List<String> missingEntry;
+  final String? current; // the first stage with unsolved labs, null when all are solved
+  final Map<String, (int solved, int independent, int total)> perStage;
+  const SpecStatus(this.ready, this.missingEntry, this.current, this.perStage);
+}
+
 /// Where a learner stands in a track.
 class TrackStatus {
   final bool open; // entry requirements met (by evidence or placement)
@@ -77,13 +126,15 @@ class Evidence {
   /// Units the placement test assessed (prerequisites satisfied, skipped by recommendations).
   /// Never mastery: [LearningPath.mastery] ignores it.
   final Set<String> assessed;
+  /// The last placement test's levels per domain (empty if never taken).
+  final Map<String, int> placementLevels;
   /// Unguided cases (lab → mixed?), the answers given after solving them (lab → question →
   /// right?), and checkpoints of mixed cases (solved ids, wrong answers) with their counts.
   final Map<String, bool> cases;
   final Map<String, Map<String, bool>> reflections;
   final Map<String, Set<String>> stageOk;
   final Map<String, int> stageWrong, stageCount;
-  const Evidence({this.solvedAt = const {}, this.hints = const {}, this.wrong = const {}, this.lessons = const {}, this.assessed = const {},
+  const Evidence({this.solvedAt = const {}, this.hints = const {}, this.wrong = const {}, this.lessons = const {}, this.assessed = const {}, this.placementLevels = const {},
       this.cases = const {}, this.reflections = const {}, this.stageOk = const {}, this.stageWrong = const {}, this.stageCount = const {}});
 
   /// A case not solved yet: nothing about it may name its unit or domain.
@@ -104,6 +155,12 @@ class LearningPath {
   final List<Unit> units;
   final Map<String, Unit> byId;
   final List<Track> tracks;
+  final List<Layer> layers;
+  final List<Specialization> specializations;
+  /// Entry to the specialization layer: every core foundation unit shown, and one mixed
+  /// foundation lab solved (transfer of skills), or every placement domain at [gateLevel] or more.
+  final List<String> gateCore, gateMixed;
+  final int gateLevel;
 
   /// Labs needing more wrong flags than this before a solve count as assisted, not independent.
   static const guessLimit = 3;
@@ -111,12 +168,60 @@ class LearningPath {
   /// Spaced revision: an independent or mastered unit not practised for this long is due.
   static const reviewAfter = Duration(days: 21);
 
-  LearningPath(this.stages, this.units, [this.tracks = const []]) : byId = {for (final u in units) u.id: u};
+  LearningPath(this.stages, this.units,
+      [this.tracks = const [], this.layers = const [], this.specializations = const [], this.gateCore = const [], this.gateMixed = const [], this.gateLevel = 99])
+      : byId = {for (final u in units) u.id: u};
 
   factory LearningPath.fromJson(String text) {
     final j = jsonDecode(text) as Map<String, dynamic>;
-    return LearningPath((j['stages'] as List).cast<String>(), [for (final u in j['units'] as List) Unit.fromJson(u as Map<String, dynamic>)],
-        [for (final t in (j['tracks'] as List? ?? const [])) Track.fromJson(t as Map<String, dynamic>)]);
+    final gate = j['gate'] as Map<String, dynamic>?;
+    return LearningPath(
+      (j['stages'] as List).cast<String>(),
+      [for (final u in j['units'] as List) Unit.fromJson(u as Map<String, dynamic>)],
+      [for (final t in (j['tracks'] as List? ?? const [])) Track.fromJson(t as Map<String, dynamic>)],
+      [for (final l in (j['layers'] as List? ?? const [])) Layer.fromJson(l as Map<String, dynamic>)],
+      [for (final s in (j['specializations'] as List? ?? const [])) Specialization.fromJson(s as Map<String, dynamic>)],
+      ((gate?['core'] as List?) ?? const []).cast<String>(),
+      ((gate?['mixed'] as List?) ?? const []).cast<String>(),
+      (gate?['placement_all_at_least'] as int?) ?? 99,
+    );
+  }
+
+  Layer? layer(String id) => layers.where((l) => l.id == id).firstOrNull;
+
+  /// A unit belongs to the specialization layer when it is in neither the foundations nor the
+  /// mixed-practice layer. Those units are not recommended before the gate (still open to anyone).
+  bool _beyondFoundations(Unit u) => layers.isNotEmpty && !layers.where((l) => l.id == 'foundations' || l.id == 'mixed').any((l) => l.units.contains(u.id));
+
+  /// Core foundation units not shown yet (no solve, not assessed).
+  List<String> foundationGaps(Evidence e, DateTime now) =>
+      [for (final id in gateCore) if (byId[id] case final u? when !_done(u, e, now) && !e.assessed.contains(id)) id];
+
+  bool placementShowsReadiness(Evidence e) =>
+      e.placementLevels.isNotEmpty && e.placementLevels.values.every((v) => v >= gateLevel);
+
+  /// Demonstrated readiness for the specializations. Lessons alone never pass it.
+  bool gatePassed(Evidence e, DateTime now) {
+    if (gateCore.isEmpty) return true; // older curriculum files: no gate
+    if (placementShowsReadiness(e)) return true;
+    final mixedSolved = gateMixed.any((id) => byId[id]?.labs.any(e.solvedAt.containsKey) ?? false);
+    return foundationGaps(e, now).isEmpty && mixedSolved;
+  }
+
+  SpecStatus specStatus(Specialization s, Evidence e, DateTime now) {
+    final missing = [for (final id in s.entry) if (byId[id] case final u? when !_done(u, e, now) && !e.assessed.contains(id)) id];
+    final per = <String, (int, int, int)>{};
+    String? current;
+    for (final k in Specialization.stageIds) {
+      final labs = s.stages[k]?.labs ?? const <String>[];
+      final solved = labs.where(e.solvedAt.containsKey).length;
+      per[k] = (solved, labs.where((l) => _independent(l, e)).length, labs.length);
+      // A stage is behind the learner when its labs are solved; a lesson-only stage when its lessons are read.
+      final lessonsOnly = labs.isEmpty && (s.stages[k]?.lessons.isNotEmpty ?? false);
+      final pending = lessonsOnly ? !s.stages[k]!.lessons.every(e.lessons.contains) : solved < labs.length;
+      if (current == null && pending) current = k;
+    }
+    return SpecStatus(gatePassed(e, now) && missing.isEmpty, missing, current, per);
   }
 
   /// A track opens when each entry unit has evidence (a solve) or was assessed by the placement
@@ -232,10 +337,13 @@ class LearningPath {
       });
     }
     // 3. The easiest ready unit not mastered: units in progress first, then by stage, then path order.
+    final gate = gatePassed(e, now);
     // Units the placement assessed are skipped unless the learner already started them.
     final candidates = units
         .where((u) => ready(u, e, now) && mastery(u, e, now) != Mastery.mastered && openLabs(u, e).isNotEmpty)
         .where((u) => !e.assessed.contains(u.id) || mastery(u, e, now).index >= Mastery.practising.index)
+        // Specialization units wait for demonstrated foundations (unless already started).
+        .where((u) => gate || !_beyondFoundations(u) || mastery(u, e, now).index >= Mastery.practising.index)
         .toList()
       ..sort((a, b) {
         final pa = mastery(a, e, now).index >= Mastery.assisted.index ? 0 : 1, pb = mastery(b, e, now).index >= Mastery.assisted.index ? 0 : 1;

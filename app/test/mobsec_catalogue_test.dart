@@ -13,7 +13,7 @@ void main() {
 
   test('four new families, two labs each, at more than one level', () {
     final byDomain = <String, List<String>>{};
-    for (final l in evo.where((l) => !const ['mixed', 'soc', 'detection'].contains(l['domain']))) {
+    for (final l in evo.where((l) => const ['mobile', 'containers', 'malware', 'osint'].contains(l['domain']))) {
       byDomain.putIfAbsent(l['domain'] as String, () => []).add(l['id'] as String);
     }
     expect(byDomain.keys.toSet(), {'mobile', 'containers', 'malware', 'osint'});

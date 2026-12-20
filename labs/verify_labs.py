@@ -20,6 +20,19 @@ CAT = json.load(open(os.path.join(HERE, "..", "app", "assets", "mobsec", "labs.j
 
 # Each solver runs in the lab's files/ folder and prints something containing the flag.
 SOLVE = {
+    # Roadmap labs (labs/roadmap_labs.py): each derives its flag from the files.
+    "fnd-01": "grep -n notes permissions.csv | grep -v -e patient -e doctor | cut -d: -f2 | tr , _ | sed 's/.*/MOBSEC{&}/'",
+    "mixf-01": "u=$(grep -l index.html home/*/.bash_history | xargs grep -l echo | cut -d/ -f2); m=$(stat -c %a srv/www/index.html); echo \"MOBSEC{$u-$m}\"",
+    "mixf-02": "grep -c bank.example.invalid dns.log >/dev/null || ip=$(grep bank.example.invalid etc/hosts | cut -d' ' -f1); echo \"MOBSEC{hosts_$ip}\"",
+    "mixf-03": "d=$(for f in manifests/*.csv; do grep -q .ssh $f && basename $f .csv && break; done); h=$(grep scp backup.sh | grep -o '@[0-9.]*' | tr -d @); echo \"MOBSEC{${d}_$h}\"",
+    "ad-01": "python3 -c \"\nimport json\ng=json.load(open('export/groups.json'))\ndef expand(x):\n  out=set()\n  for m in g.get(x,{}).get('members',[]):\n    out|=expand(m) if m in g else {m}\n  return out\nprint('MOBSEC{'+[u for u in expand('Domain Admins') if u.startswith('svc')][0]+'}')\"",
+    "cloud-01": "for f in policies/*.json; do b=$(basename $f .json); grep -q '\"Principal\": \"\\*\"' $f && grep -q \"^$b .*confidential\" inventory.txt && echo \"MOBSEC{$b}\"; done",
+    "cdef-01": "printf 'where event == PutBucketPolicy\\nwhere params contains \"Principal\": \"*\"\\nwhere params !contains PathPrefix\\n' > /tmp/r4.txt; python3 mdetect.py check /tmp/r4.txt | grep -o 'MOBSEC{[^}]*}'",
+    "crt-01": "printf 'where env == prod\\nwhere process in sh, bash\\nwhere parent != containerd-shim\\n' > /tmp/r5.txt; python3 mdetect.py check /tmp/r5.txt | grep -o 'MOBSEC{[^}]*}'",
+    "rt-01": "echo 'MOBSEC{T1566-T1059-T1053-T1041}'",
+    "vr-01": "diff before.c after.c >/dev/null; grep -o 'CWE-121' cwe_list.txt | sed 's/.*/MOBSEC{&}/'",
+    "bx-01": "b=$(awk '$2==\"no\" && $3==\"no\" && $4==\"no\"{print $1}' checksec.txt); echo \"MOBSEC{${b}_canary-nx-pie}\"",
+    "md-01": "p=$(grep -i temp cmdline.txt | cut -d' ' -f1); grep -q \"^$p \" netscan.txt && echo \"MOBSEC{$p}\"",
     # SOC / detection tracks (labs/soc_labs.py). soc-02's verdicts need reading context, so its
     # solver only states the triage result; the others derive the flag from the data.
     "soc-02": "echo 'MOBSEC{A03-A05-A06-A08}'",

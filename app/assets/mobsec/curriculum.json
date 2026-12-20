@@ -9,6 +9,29 @@
  ],
  "units": [
   {
+   "id": "security-principles",
+   "domain": "foundations",
+   "stage": "beginner",
+   "skill": "linux",
+   "title": {
+    "en": "Security principles, safety and access",
+    "fr": "Principes de sécurité, sûreté et accès"
+   },
+   "objective": {
+    "en": "Name assets, threats and risks; work only with authorisation; tell authentication from authorisation.",
+    "fr": "Nommer actifs, menaces et risques ; travailler seulement avec autorisation ; distinguer authentification et autorisation."
+   },
+   "prerequisites": [],
+   "lessons": [
+    "l0-safety",
+    "l0-principles",
+    "l1-authz"
+   ],
+   "labs": [
+    "fnd-01"
+   ]
+  },
+  {
    "id": "linux-basics",
    "domain": "linux",
    "stage": "beginner",
@@ -219,7 +242,9 @@
    "prerequisites": [
     "crypto-encoding"
    ],
-   "lessons": [],
+   "lessons": [
+    "l2-ciphers"
+   ],
    "labs": [
     "crypto-03",
     "crypto-04"
@@ -269,7 +294,9 @@
    "prerequisites": [
     "net-basics"
    ],
-   "lessons": [],
+   "lessons": [
+    "l1-scripting"
+   ],
    "labs": [
     "prog-01"
    ],
@@ -469,7 +496,9 @@
     "linux-permissions",
     "linux-processes"
    ],
-   "lessons": [],
+   "lessons": [
+    "l3-linux-privilege"
+   ],
    "labs": [
     "sys-02",
     "sys-03",
@@ -520,7 +549,9 @@
     "logs-analysis",
     "web-injection"
    ],
-   "lessons": [],
+   "lessons": [
+    "l4-ir"
+   ],
    "labs": [
     "soc-01"
    ],
@@ -542,7 +573,9 @@
     "forensics-files",
     "crypto-ciphers"
    ],
-   "lessons": [],
+   "lessons": [
+    "l5-reversing"
+   ],
    "labs": [
     "adv-01",
     "adv-02"
@@ -690,6 +723,223 @@
    "labs": [
     "sim-01"
    ]
+  },
+  {
+   "id": "foundation-mixed",
+   "domain": "mixed",
+   "stage": "intermediate",
+   "skill": "linux",
+   "title": {
+    "en": "Mixed foundations",
+    "fr": "Fondamentaux mixtes"
+   },
+   "objective": {
+    "en": "Solve problems that need several foundations at once, without being told which.",
+    "fr": "Résoudre des problèmes qui demandent plusieurs fondamentaux à la fois, sans qu'on dise lesquels."
+   },
+   "prerequisites": [
+    "linux-permissions",
+    "logs-analysis",
+    "net-basics"
+   ],
+   "lessons": [
+    "l2-approach"
+   ],
+   "labs": [
+    "mixf-01",
+    "mixf-02",
+    "mixf-03"
+   ]
+  },
+  {
+   "id": "ad-foundations",
+   "domain": "active-directory",
+   "stage": "intermediate",
+   "skill": "privesc",
+   "title": {
+    "en": "Active Directory foundations",
+    "fr": "Bases d'Active Directory"
+   },
+   "objective": {
+    "en": "Read directory exports and find unintended privileged access.",
+    "fr": "Lire des exports d'annuaire et trouver des accès privilégiés non voulus."
+   },
+   "prerequisites": [
+    "security-principles",
+    "linux-permissions"
+   ],
+   "lessons": [
+    "l3-ad"
+   ],
+   "labs": [
+    "ad-01"
+   ]
+  },
+  {
+   "id": "cloud-foundations",
+   "domain": "cloud",
+   "stage": "intermediate",
+   "skill": "web",
+   "title": {
+    "en": "Cloud security foundations",
+    "fr": "Bases de la sécurité du cloud"
+   },
+   "objective": {
+    "en": "Read cloud access policies against data sensitivity.",
+    "fr": "Lire des politiques d'accès cloud face à la sensibilité des données."
+   },
+   "prerequisites": [
+    "security-principles",
+    "web-http"
+   ],
+   "lessons": [
+    "l3-cloud"
+   ],
+   "labs": [
+    "cloud-01"
+   ]
+  },
+  {
+   "id": "cloud-defense",
+   "domain": "cloud-defense",
+   "stage": "advanced",
+   "skill": "detection",
+   "title": {
+    "en": "Cloud defence",
+    "fr": "Défense du cloud"
+   },
+   "objective": {
+    "en": "Detect risky configuration changes in cloud audit logs.",
+    "fr": "Détecter les changements de configuration risqués dans les journaux d'audit cloud."
+   },
+   "prerequisites": [
+    "cloud-foundations",
+    "soc-monitoring"
+   ],
+   "lessons": [
+    "l4-cloud-defense"
+   ],
+   "labs": [
+    "cdef-01"
+   ]
+  },
+  {
+   "id": "container-runtime",
+   "domain": "container-runtime",
+   "stage": "advanced",
+   "skill": "containers",
+   "title": {
+    "en": "Container runtime security",
+    "fr": "Sécurité des conteneurs à l'exécution"
+   },
+   "objective": {
+    "en": "Detect behaviour outside a container's baseline.",
+    "fr": "Détecter un comportement hors de la ligne de base d'un conteneur."
+   },
+   "prerequisites": [
+    "containers",
+    "soc-monitoring"
+   ],
+   "lessons": [
+    "l4-container-runtime"
+   ],
+   "labs": [
+    "crt-01"
+   ]
+  },
+  {
+   "id": "redteam-foundations",
+   "domain": "red-team",
+   "stage": "intermediate",
+   "skill": "soc",
+   "title": {
+    "en": "Red, blue and purple teams",
+    "fr": "Red, blue et purple teams"
+   },
+   "objective": {
+    "en": "Explain authorised adversary simulation and map it to ATT&CK.",
+    "fr": "Expliquer la simulation d'adversaire autorisée et la relier à ATT&CK."
+   },
+   "prerequisites": [
+    "security-principles",
+    "soc-monitoring"
+   ],
+   "lessons": [
+    "l3-redteam"
+   ],
+   "labs": [
+    "rt-01"
+   ]
+  },
+  {
+   "id": "vulnresearch-foundations",
+   "domain": "vuln-research",
+   "stage": "intermediate",
+   "skill": "reversing",
+   "title": {
+    "en": "Vulnerability research foundations",
+    "fr": "Bases de la recherche de vulnérabilités"
+   },
+   "objective": {
+    "en": "Read a security patch and classify the root cause.",
+    "fr": "Lire un correctif de sécurité et classer la cause."
+   },
+   "prerequisites": [
+    "net-programming"
+   ],
+   "lessons": [
+    "l3-vulnresearch"
+   ],
+   "labs": [
+    "vr-01"
+   ]
+  },
+  {
+   "id": "memsafety-foundations",
+   "domain": "binary-exploitation",
+   "stage": "advanced",
+   "skill": "programming",
+   "title": {
+    "en": "Memory safety and mitigations",
+    "fr": "Sécurité mémoire et protections"
+   },
+   "objective": {
+    "en": "Explain memory corruption and review binary hardening.",
+    "fr": "Expliquer la corruption mémoire et revoir le durcissement des binaires."
+   },
+   "prerequisites": [
+    "vulnresearch-foundations"
+   ],
+   "lessons": [
+    "l3-memory-safety"
+   ],
+   "labs": [
+    "bx-01"
+   ]
+  },
+  {
+   "id": "memory-forensics",
+   "domain": "memory-forensics",
+   "stage": "advanced",
+   "skill": "forensics",
+   "title": {
+    "en": "Memory and disk forensics",
+    "fr": "Investigation mémoire et disque"
+   },
+   "objective": {
+    "en": "Order evidence by volatility and spot masquerading processes.",
+    "fr": "Ordonner les preuves par volatilité et repérer les processus usurpateurs."
+   },
+   "prerequisites": [
+    "linux-processes",
+    "forensics-files"
+   ],
+   "lessons": [
+    "l4-memdisk"
+   ],
+   "labs": [
+    "md-01"
+   ]
   }
  ],
  "tracks": [
@@ -767,6 +1017,1317 @@
    "environment": {
     "en": "mdetect, a small rule engine (where / count by), on synthetic logs with dev and held-out test sets. Not Sigma or a production SIEM.",
     "fr": "mdetect, un petit moteur de règles (where / count by), sur des journaux synthétiques avec jeux dev et test. Pas Sigma ni un SIEM de production."
+   }
+  }
+ ],
+ "layers": [
+  {
+   "id": "foundations",
+   "title": {
+    "en": "Foundations",
+    "fr": "Fondamentaux"
+   },
+   "summary": {
+    "en": "The concepts and practical skills every specialization builds on.",
+    "fr": "Les concepts et pratiques sur lesquels repose chaque spécialisation."
+   },
+   "units": [
+    "security-principles",
+    "linux-basics",
+    "linux-permissions",
+    "linux-processes",
+    "net-basics",
+    "crypto-encoding",
+    "crypto-hashes",
+    "logs-analysis",
+    "web-http",
+    "net-programming"
+   ]
+  },
+  {
+   "id": "mixed",
+   "title": {
+    "en": "Mixed foundation practice",
+    "fr": "Pratique mixte des fondamentaux"
+   },
+   "summary": {
+    "en": "Problems that combine foundations, without saying which ones apply.",
+    "fr": "Des problèmes qui combinent les fondamentaux, sans dire lesquels s'appliquent."
+   },
+   "units": [
+    "foundation-mixed",
+    "investigations"
+   ]
+  },
+  {
+   "id": "specializations",
+   "title": {
+    "en": "Specializations",
+    "fr": "Spécialisations"
+   },
+   "summary": {
+    "en": "23 professional fields, each from a beginner entry to a professional stage.",
+    "fr": "23 domaines professionnels, chacun d'une entrée débutant à un niveau professionnel."
+   },
+   "units": []
+  },
+  {
+   "id": "professional",
+   "title": {
+    "en": "Professional simulations",
+    "fr": "Simulations professionnelles"
+   },
+   "summary": {
+    "en": "Long scenarios assessed through deliverables.",
+    "fr": "Des scénarios longs évalués sur des livrables."
+   },
+   "units": [
+    "soc-capstone"
+   ]
+  }
+ ],
+ "gate": {
+  "core": [
+   "security-principles",
+   "linux-basics",
+   "linux-permissions",
+   "linux-processes",
+   "net-basics",
+   "crypto-encoding",
+   "crypto-hashes",
+   "logs-analysis",
+   "web-http",
+   "net-programming"
+  ],
+  "mixed": [
+   "foundation-mixed"
+  ],
+  "placement_all_at_least": 2
+ },
+ "specializations": [
+  {
+   "id": "web-api-pentest",
+   "side": "offensive",
+   "status": "implemented",
+   "name": {
+    "en": "Web application and API penetration testing",
+    "fr": "Tests d'intrusion web et API"
+   },
+   "entry": [
+    "web-http"
+   ],
+   "environments": [
+    "alpine"
+   ],
+   "stages": {
+    "beginner": {
+     "lessons": [
+      "l3-http",
+      "l1-authz"
+     ],
+     "labs": [
+      "web-03",
+      "web-05"
+     ],
+     "planned": ""
+    },
+    "developing": {
+     "lessons": [
+      "l3-enum",
+      "l3-cookies"
+     ],
+     "labs": [
+      "web-01",
+      "web-02",
+      "web-04"
+     ],
+     "planned": ""
+    },
+    "intermediate": {
+     "lessons": [
+      "l2-sqli"
+     ],
+     "labs": [
+      "web-06",
+      "web-07",
+      "web-08",
+      "web-10",
+      "logs-02"
+     ],
+     "planned": ""
+    },
+    "advanced": {
+     "lessons": [],
+     "labs": [
+      "web-09"
+     ],
+     "planned": ""
+    },
+    "professional": {
+     "lessons": [],
+     "labs": [
+      "adv-03"
+     ],
+     "planned": "API engagement simulation: report graded on fields, fix verified by retest"
+    }
+   }
+  },
+  {
+   "id": "mobile-app-testing",
+   "side": "offensive",
+   "status": "partial",
+   "name": {
+    "en": "Android and mobile application security testing",
+    "fr": "Tests de sécurité des applications mobiles"
+   },
+   "entry": [
+    "linux-basics",
+    "crypto-encoding"
+   ],
+   "environments": [
+    "static",
+    "alpine",
+    "emulator"
+   ],
+   "stages": {
+    "beginner": {
+     "lessons": [
+      "l3-mobile"
+     ],
+     "labs": [],
+     "planned": ""
+    },
+    "developing": {
+     "lessons": [],
+     "labs": [
+      "mob-01"
+     ],
+     "planned": ""
+    },
+    "intermediate": {
+     "lessons": [],
+     "labs": [],
+     "planned": "dynamic testing of a purpose-built app on an emulator"
+    },
+    "advanced": {
+     "lessons": [],
+     "labs": [
+      "mob-02"
+     ],
+     "planned": ""
+    },
+    "professional": {
+     "lessons": [],
+     "labs": [],
+     "planned": "full app assessment with remediation and verification"
+    }
+   }
+  },
+  {
+   "id": "network-infra-pentest",
+   "side": "offensive",
+   "status": "partial",
+   "name": {
+    "en": "Network and infrastructure penetration testing",
+    "fr": "Tests d'intrusion réseau et infrastructure"
+   },
+   "entry": [
+    "net-basics"
+   ],
+   "environments": [
+    "alpine",
+    "synthetic",
+    "isolated"
+   ],
+   "stages": {
+    "beginner": {
+     "lessons": [
+      "l1-ports",
+      "l1-dns"
+     ],
+     "labs": [
+      "net-03"
+     ],
+     "planned": ""
+    },
+    "developing": {
+     "lessons": [
+      "l4-traffic"
+     ],
+     "labs": [
+      "net-04"
+     ],
+     "planned": ""
+    },
+    "intermediate": {
+     "lessons": [],
+     "labs": [
+      "net-02",
+      "net-05",
+      "prog-01"
+     ],
+     "planned": ""
+    },
+    "advanced": {
+     "lessons": [],
+     "labs": [
+      "net-01",
+      "net-06"
+     ],
+     "planned": ""
+    },
+    "professional": {
+     "lessons": [],
+     "labs": [],
+     "planned": "multi-host assessment in an isolated lab network"
+    }
+   }
+  },
+  {
+   "id": "system-assessment",
+   "side": "offensive",
+   "status": "partial",
+   "name": {
+    "en": "Linux and Windows system security assessment",
+    "fr": "Évaluation de la sécurité Linux et Windows"
+   },
+   "entry": [
+    "linux-permissions",
+    "linux-processes"
+   ],
+   "environments": [
+    "alpine",
+    "static"
+   ],
+   "stages": {
+    "beginner": {
+     "lessons": [
+      "l0-permissions",
+      "l0-processes"
+     ],
+     "labs": [
+      "linux-02",
+      "linux-07"
+     ],
+     "planned": ""
+    },
+    "developing": {
+     "lessons": [
+      "l3-linux-privilege"
+     ],
+     "labs": [
+      "sys-01",
+      "sys-04"
+     ],
+     "planned": ""
+    },
+    "intermediate": {
+     "lessons": [],
+     "labs": [
+      "sys-02",
+      "sys-03",
+      "linux-08",
+      "linux-09"
+     ],
+     "planned": ""
+    },
+    "advanced": {
+     "lessons": [],
+     "labs": [],
+     "planned": "Windows configuration and event exports with an unnamed weakness"
+    },
+    "professional": {
+     "lessons": [],
+     "labs": [],
+     "planned": "hardening assessment of a full system against a baseline"
+    }
+   }
+  },
+  {
+   "id": "active-directory",
+   "side": "offensive",
+   "status": "partial",
+   "name": {
+    "en": "Active Directory security assessment",
+    "fr": "Évaluation d'Active Directory"
+   },
+   "entry": [
+    "security-principles",
+    "linux-permissions"
+   ],
+   "environments": [
+    "static",
+    "synthetic",
+    "isolated"
+   ],
+   "stages": {
+    "beginner": {
+     "lessons": [
+      "l3-ad"
+     ],
+     "labs": [
+      "ad-01"
+     ],
+     "planned": ""
+    },
+    "developing": {
+     "lessons": [],
+     "labs": [],
+     "planned": "ACL and delegation review on a larger export"
+    },
+    "intermediate": {
+     "lessons": [],
+     "labs": [],
+     "planned": "Kerberos and authentication events in synthetic logs"
+    },
+    "advanced": {
+     "lessons": [],
+     "labs": [],
+     "planned": "unguided attack-path case on a directory export"
+    },
+    "professional": {
+     "lessons": [],
+     "labs": [],
+     "planned": "tiering remediation plan, then practice in an isolated Windows lab"
+    }
+   }
+  },
+  {
+   "id": "cloud-pentest",
+   "side": "offensive",
+   "status": "partial",
+   "name": {
+    "en": "Cloud penetration testing (AWS, Azure, GCP concepts)",
+    "fr": "Tests d'intrusion cloud"
+   },
+   "entry": [
+    "security-principles",
+    "web-http"
+   ],
+   "environments": [
+    "synthetic",
+    "static",
+    "external"
+   ],
+   "stages": {
+    "beginner": {
+     "lessons": [
+      "l3-cloud"
+     ],
+     "labs": [
+      "cloud-01"
+     ],
+     "planned": ""
+    },
+    "developing": {
+     "lessons": [],
+     "labs": [],
+     "planned": "identity policies: effective permissions of a role"
+    },
+    "intermediate": {
+     "lessons": [],
+     "labs": [],
+     "planned": "network exposure and metadata services in simulated configs"
+    },
+    "advanced": {
+     "lessons": [],
+     "labs": [],
+     "planned": "unguided simulated account review"
+    },
+    "professional": {
+     "lessons": [],
+     "labs": [],
+     "planned": "cloud audit findings with remediation, checked by re-evaluating the policies"
+    }
+   }
+  },
+  {
+   "id": "container-k8s",
+   "side": "offensive",
+   "status": "partial",
+   "name": {
+    "en": "Container and Kubernetes security assessment",
+    "fr": "Évaluation des conteneurs et de Kubernetes"
+   },
+   "entry": [
+    "linux-permissions",
+    "linux-processes"
+   ],
+   "environments": [
+    "static",
+    "alpine",
+    "isolated"
+   ],
+   "stages": {
+    "beginner": {
+     "lessons": [
+      "l4-containers"
+     ],
+     "labs": [],
+     "planned": ""
+    },
+    "developing": {
+     "lessons": [],
+     "labs": [
+      "cont-01"
+     ],
+     "planned": ""
+    },
+    "intermediate": {
+     "lessons": [],
+     "labs": [],
+     "planned": "Kubernetes manifests and RBAC review"
+    },
+    "advanced": {
+     "lessons": [],
+     "labs": [
+      "cont-02"
+     ],
+     "planned": ""
+    },
+    "professional": {
+     "lessons": [],
+     "labs": [],
+     "planned": "cluster review with policies validated against test manifests"
+    }
+   }
+  },
+  {
+   "id": "red-team",
+   "side": "offensive",
+   "status": "partial",
+   "name": {
+    "en": "Red team operations and adversary simulation",
+    "fr": "Opérations red team et simulation d'adversaire"
+   },
+   "entry": [
+    "security-principles",
+    "soc-monitoring"
+   ],
+   "environments": [
+    "static",
+    "isolated"
+   ],
+   "stages": {
+    "beginner": {
+     "lessons": [
+      "l3-redteam",
+      "l0-safety"
+     ],
+     "labs": [
+      "rt-01"
+     ],
+     "planned": ""
+    },
+    "developing": {
+     "lessons": [],
+     "labs": [],
+     "planned": "writing rules of engagement for a fictional company"
+    },
+    "intermediate": {
+     "lessons": [],
+     "labs": [],
+     "planned": "planning a campaign mapped to ATT&CK, reviewed against detections"
+    },
+    "advanced": {
+     "lessons": [],
+     "labs": [],
+     "planned": "tabletop exercise with defender questions"
+    },
+    "professional": {
+     "lessons": [],
+     "labs": [],
+     "planned": "execution only in an isolated lab, with a defender-facing report"
+    }
+   }
+  },
+  {
+   "id": "vuln-research",
+   "side": "offensive",
+   "status": "partial",
+   "name": {
+    "en": "Vulnerability research and analysis",
+    "fr": "Recherche et analyse de vulnérabilités"
+   },
+   "entry": [
+    "net-programming"
+   ],
+   "environments": [
+    "static",
+    "alpine"
+   ],
+   "stages": {
+    "beginner": {
+     "lessons": [
+      "l3-vulnresearch"
+     ],
+     "labs": [
+      "vr-01"
+     ],
+     "planned": ""
+    },
+    "developing": {
+     "lessons": [],
+     "labs": [],
+     "planned": "severity scoring of several patches"
+    },
+    "intermediate": {
+     "lessons": [],
+     "labs": [],
+     "planned": "finding the same bug pattern in sibling functions"
+    },
+    "advanced": {
+     "lessons": [],
+     "labs": [],
+     "planned": "unguided patch whose bug class is not named"
+    },
+    "professional": {
+     "lessons": [],
+     "labs": [],
+     "planned": "written root-cause analysis and advisory"
+    }
+   }
+  },
+  {
+   "id": "binary-exploitation",
+   "side": "offensive",
+   "status": "partial",
+   "name": {
+    "en": "Binary exploitation fundamentals",
+    "fr": "Fondamentaux de l'exploitation binaire"
+   },
+   "entry": [
+    "vulnresearch-foundations"
+   ],
+   "environments": [
+    "isolated"
+   ],
+   "stages": {
+    "beginner": {
+     "lessons": [
+      "l3-memory-safety"
+     ],
+     "labs": [
+      "bx-01"
+     ],
+     "planned": ""
+    },
+    "developing": {
+     "lessons": [],
+     "labs": [],
+     "planned": "stack layout exercises on diagrams"
+    },
+    "intermediate": {
+     "lessons": [],
+     "labs": [],
+     "planned": "purpose-built programs in an isolated VM with a debugger"
+    },
+    "advanced": {
+     "lessons": [],
+     "labs": [],
+     "planned": "mitigation bypass concepts, isolated VM"
+    },
+    "professional": {
+     "lessons": [],
+     "labs": [],
+     "planned": "bug report with mitigation analysis"
+    }
+   }
+  },
+  {
+   "id": "soc-analyst",
+   "side": "defensive",
+   "status": "implemented",
+   "name": {
+    "en": "SOC analyst training",
+    "fr": "Analyste SOC"
+   },
+   "entry": [
+    "logs-analysis"
+   ],
+   "environments": [
+    "alpine",
+    "synthetic"
+   ],
+   "stages": {
+    "beginner": {
+     "lessons": [
+      "l2-logs",
+      "l3-soc"
+     ],
+     "labs": [
+      "logs-01"
+     ],
+     "planned": ""
+    },
+    "developing": {
+     "lessons": [],
+     "labs": [
+      "soc-02",
+      "logs-03"
+     ],
+     "planned": ""
+    },
+    "intermediate": {
+     "lessons": [
+      "l4-soc-investigation"
+     ],
+     "labs": [
+      "soc-03",
+      "soc-01"
+     ],
+     "planned": ""
+    },
+    "advanced": {
+     "lessons": [],
+     "labs": [
+      "soc-04"
+     ],
+     "planned": ""
+    },
+    "professional": {
+     "lessons": [],
+     "labs": [
+      "sim-01"
+     ],
+     "planned": ""
+    }
+   }
+  },
+  {
+   "id": "siem-log-analysis",
+   "side": "defensive",
+   "status": "partial",
+   "name": {
+    "en": "SIEM operations and log analysis",
+    "fr": "Exploitation SIEM et analyse de journaux"
+   },
+   "entry": [
+    "logs-analysis"
+   ],
+   "environments": [
+    "alpine",
+    "synthetic"
+   ],
+   "stages": {
+    "beginner": {
+     "lessons": [
+      "l2-logs"
+     ],
+     "labs": [
+      "logs-01"
+     ],
+     "planned": ""
+    },
+    "developing": {
+     "lessons": [
+      "l2-sqli"
+     ],
+     "labs": [
+      "logs-03",
+      "logs-02"
+     ],
+     "planned": ""
+    },
+    "intermediate": {
+     "lessons": [],
+     "labs": [
+      "soc-03"
+     ],
+     "planned": ""
+    },
+    "advanced": {
+     "lessons": [],
+     "labs": [
+      "mix-02"
+     ],
+     "planned": ""
+    },
+    "professional": {
+     "lessons": [],
+     "labs": [],
+     "planned": "queries in a real SIEM query language on a larger dataset"
+    }
+   }
+  },
+  {
+   "id": "threat-hunting",
+   "side": "defensive",
+   "status": "partial",
+   "name": {
+    "en": "Threat hunting",
+    "fr": "Chasse aux menaces"
+   },
+   "entry": [
+    "soc-monitoring"
+   ],
+   "environments": [
+    "alpine",
+    "synthetic"
+   ],
+   "stages": {
+    "beginner": {
+     "lessons": [
+      "l2-approach"
+     ],
+     "labs": [],
+     "planned": "a lesson on hypothesis-driven hunting"
+    },
+    "developing": {
+     "lessons": [],
+     "labs": [],
+     "planned": "guided hunt with a stated hypothesis"
+    },
+    "intermediate": {
+     "lessons": [],
+     "labs": [],
+     "planned": "prevalence and interval analysis on DNS data"
+    },
+    "advanced": {
+     "lessons": [],
+     "labs": [
+      "det-03"
+     ],
+     "planned": ""
+    },
+    "professional": {
+     "lessons": [],
+     "labs": [],
+     "planned": "hunt report turned into a detection"
+    }
+   }
+  },
+  {
+   "id": "detection-engineering",
+   "side": "defensive",
+   "status": "implemented",
+   "name": {
+    "en": "Detection engineering",
+    "fr": "Ingénierie de détection"
+   },
+   "entry": [
+    "logs-analysis"
+   ],
+   "environments": [
+    "alpine",
+    "synthetic"
+   ],
+   "stages": {
+    "beginner": {
+     "lessons": [
+      "l4-detection"
+     ],
+     "labs": [
+      "det-01"
+     ],
+     "planned": ""
+    },
+    "developing": {
+     "lessons": [],
+     "labs": [
+      "det-02"
+     ],
+     "planned": ""
+    },
+    "intermediate": {
+     "lessons": [
+      "l4-cloud-defense",
+      "l4-container-runtime"
+     ],
+     "labs": [
+      "cdef-01",
+      "crt-01"
+     ],
+     "planned": ""
+    },
+    "advanced": {
+     "lessons": [],
+     "labs": [
+      "det-03"
+     ],
+     "planned": ""
+    },
+    "professional": {
+     "lessons": [],
+     "labs": [
+      "sim-01"
+     ],
+     "planned": ""
+    }
+   }
+  },
+  {
+   "id": "malware-analysis",
+   "side": "defensive",
+   "status": "partial",
+   "name": {
+    "en": "Malware static and dynamic analysis",
+    "fr": "Analyse de logiciels malveillants"
+   },
+   "entry": [
+    "crypto-encoding",
+    "crypto-hashes"
+   ],
+   "environments": [
+    "static",
+    "synthetic",
+    "isolated"
+   ],
+   "stages": {
+    "beginner": {
+     "lessons": [
+      "l4-malware-triage"
+     ],
+     "labs": [],
+     "planned": ""
+    },
+    "developing": {
+     "lessons": [],
+     "labs": [
+      "mal-01"
+     ],
+     "planned": ""
+    },
+    "intermediate": {
+     "lessons": [],
+     "labs": [],
+     "planned": "behaviour report from a synthetic sandbox run"
+    },
+    "advanced": {
+     "lessons": [],
+     "labs": [
+      "mal-02"
+     ],
+     "planned": ""
+    },
+    "professional": {
+     "lessons": [],
+     "labs": [
+      "mix-01"
+     ],
+     "planned": ""
+    }
+   }
+  },
+  {
+   "id": "reverse-engineering",
+   "side": "defensive",
+   "status": "partial",
+   "name": {
+    "en": "Reverse engineering",
+    "fr": "Rétro-ingénierie"
+   },
+   "entry": [
+    "net-programming",
+    "crypto-ciphers"
+   ],
+   "environments": [
+    "alpine",
+    "isolated"
+   ],
+   "stages": {
+    "beginner": {
+     "lessons": [
+      "l5-reversing",
+      "l2-ciphers"
+     ],
+     "labs": [],
+     "planned": ""
+    },
+    "developing": {
+     "lessons": [],
+     "labs": [
+      "crypto-03",
+      "crypto-04"
+     ],
+     "planned": ""
+    },
+    "intermediate": {
+     "lessons": [],
+     "labs": [],
+     "planned": "bytecode reading exercises"
+    },
+    "advanced": {
+     "lessons": [],
+     "labs": [
+      "adv-01",
+      "adv-02"
+     ],
+     "planned": ""
+    },
+    "professional": {
+     "lessons": [],
+     "labs": [],
+     "planned": "native binary analysis in an isolated lab"
+    }
+   }
+  },
+  {
+   "id": "advanced-forensics",
+   "side": "defensive",
+   "status": "implemented",
+   "name": {
+    "en": "Advanced digital forensics",
+    "fr": "Investigation numérique avancée"
+   },
+   "entry": [
+    "linux-basics"
+   ],
+   "environments": [
+    "static",
+    "alpine"
+   ],
+   "stages": {
+    "beginner": {
+     "lessons": [
+      "l0-archives",
+      "l6-files"
+     ],
+     "labs": [
+      "linux-05"
+     ],
+     "planned": ""
+    },
+    "developing": {
+     "lessons": [],
+     "labs": [
+      "forensics-03"
+     ],
+     "planned": ""
+    },
+    "intermediate": {
+     "lessons": [
+      "l2-osint-metadata"
+     ],
+     "labs": [
+      "osint-01"
+     ],
+     "planned": ""
+    },
+    "advanced": {
+     "lessons": [],
+     "labs": [
+      "forensics-01",
+      "forensics-02",
+      "forensics-04"
+     ],
+     "planned": ""
+    },
+    "professional": {
+     "lessons": [],
+     "labs": [
+      "mix-02"
+     ],
+     "planned": ""
+    }
+   }
+  },
+  {
+   "id": "memory-disk-forensics",
+   "side": "defensive",
+   "status": "partial",
+   "name": {
+    "en": "Memory and disk forensics",
+    "fr": "Investigation mémoire et disque"
+   },
+   "entry": [
+    "linux-processes",
+    "forensics-files"
+   ],
+   "environments": [
+    "static",
+    "isolated"
+   ],
+   "stages": {
+    "beginner": {
+     "lessons": [
+      "l4-memdisk"
+     ],
+     "labs": [
+      "md-01"
+     ],
+     "planned": ""
+    },
+    "developing": {
+     "lessons": [],
+     "labs": [],
+     "planned": "filesystem timeline from synthetic MAC times"
+    },
+    "intermediate": {
+     "lessons": [],
+     "labs": [],
+     "planned": "small synthetic disk image"
+    },
+    "advanced": {
+     "lessons": [],
+     "labs": [],
+     "planned": "memory and disk evidence joined to logs"
+    },
+    "professional": {
+     "lessons": [],
+     "labs": [],
+     "planned": "full images in an isolated analysis lab"
+    }
+   }
+  },
+  {
+   "id": "incident-response",
+   "side": "defensive",
+   "status": "implemented",
+   "name": {
+    "en": "Incident response and recovery",
+    "fr": "Réponse à incident et reprise"
+   },
+   "entry": [
+    "soc-monitoring"
+   ],
+   "environments": [
+    "alpine",
+    "synthetic"
+   ],
+   "stages": {
+    "beginner": {
+     "lessons": [
+      "l4-ir"
+     ],
+     "labs": [],
+     "planned": ""
+    },
+    "developing": {
+     "lessons": [],
+     "labs": [
+      "soc-01"
+     ],
+     "planned": ""
+    },
+    "intermediate": {
+     "lessons": [],
+     "labs": [
+      "soc-03"
+     ],
+     "planned": ""
+    },
+    "advanced": {
+     "lessons": [],
+     "labs": [
+      "soc-04",
+      "mixf-03"
+     ],
+     "planned": ""
+    },
+    "professional": {
+     "lessons": [],
+     "labs": [
+      "sim-01"
+     ],
+     "planned": ""
+    }
+   }
+  },
+  {
+   "id": "cloud-defense",
+   "side": "defensive",
+   "status": "partial",
+   "name": {
+    "en": "Cloud security and defense",
+    "fr": "Sécurité et défense du cloud"
+   },
+   "entry": [
+    "cloud-foundations",
+    "soc-monitoring"
+   ],
+   "environments": [
+    "synthetic",
+    "alpine"
+   ],
+   "stages": {
+    "beginner": {
+     "lessons": [
+      "l3-cloud",
+      "l4-cloud-defense"
+     ],
+     "labs": [],
+     "planned": ""
+    },
+    "developing": {
+     "lessons": [],
+     "labs": [
+      "cdef-01"
+     ],
+     "planned": ""
+    },
+    "intermediate": {
+     "lessons": [],
+     "labs": [],
+     "planned": "identity misuse in simulated audit logs"
+    },
+    "advanced": {
+     "lessons": [],
+     "labs": [],
+     "planned": "unguided cloud audit case"
+    },
+    "professional": {
+     "lessons": [],
+     "labs": [],
+     "planned": "misconfiguration remediation and monitoring (purple)"
+    }
+   }
+  },
+  {
+   "id": "container-runtime",
+   "side": "defensive",
+   "status": "partial",
+   "name": {
+    "en": "Container runtime security",
+    "fr": "Sécurité des conteneurs à l'exécution"
+   },
+   "entry": [
+    "containers",
+    "soc-monitoring"
+   ],
+   "environments": [
+    "synthetic",
+    "alpine"
+   ],
+   "stages": {
+    "beginner": {
+     "lessons": [
+      "l4-containers",
+      "l4-container-runtime"
+     ],
+     "labs": [],
+     "planned": ""
+    },
+    "developing": {
+     "lessons": [],
+     "labs": [
+      "crt-01"
+     ],
+     "planned": ""
+    },
+    "intermediate": {
+     "lessons": [],
+     "labs": [],
+     "planned": "network and file events from containers"
+    },
+    "advanced": {
+     "lessons": [],
+     "labs": [],
+     "planned": "unguided runtime anomaly case"
+    },
+    "professional": {
+     "lessons": [],
+     "labs": [],
+     "planned": "runtime policy evaluated on held-out events"
+    }
+   }
+  },
+  {
+   "id": "threat-intel",
+   "side": "defensive",
+   "status": "partial",
+   "name": {
+    "en": "Threat intelligence and IOC analysis",
+    "fr": "Renseignement sur les menaces et IOC"
+   },
+   "entry": [
+    "crypto-hashes",
+    "logs-analysis"
+   ],
+   "environments": [
+    "alpine",
+    "synthetic"
+   ],
+   "stages": {
+    "beginner": {
+     "lessons": [
+      "l1-hashes",
+      "l4-malware-triage"
+     ],
+     "labs": [
+      "crypto-02"
+     ],
+     "planned": ""
+    },
+    "developing": {
+     "lessons": [],
+     "labs": [],
+     "planned": "IOC types, confidence and decay"
+    },
+    "intermediate": {
+     "lessons": [],
+     "labs": [
+      "soc-02"
+     ],
+     "planned": ""
+    },
+    "advanced": {
+     "lessons": [],
+     "labs": [
+      "mal-02"
+     ],
+     "planned": ""
+    },
+    "professional": {
+     "lessons": [],
+     "labs": [
+      "mix-01"
+     ],
+     "planned": ""
+    }
+   }
+  },
+  {
+   "id": "monitoring-triage",
+   "side": "defensive",
+   "status": "implemented",
+   "name": {
+    "en": "Security monitoring and alert triage",
+    "fr": "Surveillance et tri des alertes"
+   },
+   "entry": [
+    "logs-analysis"
+   ],
+   "environments": [
+    "alpine",
+    "synthetic"
+   ],
+   "stages": {
+    "beginner": {
+     "lessons": [
+      "l3-soc"
+     ],
+     "labs": [],
+     "planned": ""
+    },
+    "developing": {
+     "lessons": [],
+     "labs": [
+      "soc-02"
+     ],
+     "planned": ""
+    },
+    "intermediate": {
+     "lessons": [],
+     "labs": [
+      "soc-03"
+     ],
+     "planned": ""
+    },
+    "advanced": {
+     "lessons": [],
+     "labs": [
+      "soc-04"
+     ],
+     "planned": ""
+    },
+    "professional": {
+     "lessons": [],
+     "labs": [
+      "sim-01"
+     ],
+     "planned": ""
+    }
    }
   }
  ]

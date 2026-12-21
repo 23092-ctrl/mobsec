@@ -133,21 +133,12 @@ class TaskLauncher {
     return found;
   }
 
-  /// Toolchains that cannot run inside the app's Linux on a phone (Flutter SDK, Android SDK and
-  /// Gradle builds, Xcode/Swift): their tasks run only on a linked SSH host.
-  static const mobileToolchains = {'flutter', 'android-gradle', 'kmp', 'ios-swift', 'swift', 'capacitor', 'melos'};
-
-  /// Where a task will run, or an error message if it cannot run here.
-  ({bool remote, String? error}) placement(TaskSpec t, {String? pluginId}) {
+  /// Where a task will run, or an error message if it cannot run here. Builds of phone projects
+  /// do not come here: they go through the adaptive build (lib/build/), which checks where the
+  /// toolchain actually runs instead of assuming it from the plugin.
+  ({bool remote, String? error}) placement(TaskSpec t) {
     final canLocal = !project.isRemote;
     final canRemote = project.hasRemote;
-    if (pluginId != null && mobileToolchains.contains(pluginId)) {
-      return canRemote
-          ? (remote: true, error: null)
-          : (remote: true, error: tr(
-              'Mobile apps (Flutter, Android, iOS) cannot be built on the phone: their SDKs do not run inside MOBSEC\'s Linux. You can edit the project here; to build it, link a computer over SSH (⋮ menu → Remote host) or build it on a computer.',
-              'Les applications mobiles (Flutter, Android, iOS) ne se compilent pas sur le téléphone : leurs SDK ne tournent pas dans le Linux de MOBSEC. Tu peux modifier le projet ici ; pour le compiler, associe un ordinateur en SSH (menu ⋮ → Hôte distant) ou compile-le sur un ordinateur.'));
-    }
     switch (t.target) {
       case RunTarget.local:
         return canLocal

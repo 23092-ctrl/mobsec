@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:re_editor/re_editor.dart';
 
+import '../build/build_service.dart';
+import '../build/build_target.dart';
+import '../build/build_ui.dart';
 import '../app_services.dart';
 import '../linuxenv/linux_env.dart';
 import '../lsp/lsp_client.dart';
@@ -852,7 +855,12 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     await saveAll(quiet: true);
     if (!mounted) return;
     if (task.command == 'mobcode:serve') return _instantPreview(filePath ?? doc?.path);
-    final place = _launcher.placement(task, pluginId: plugin.id);
+    // A build of a phone project: where it can run is decided by probing the toolchains.
+    if (!project.isRemote && fs != null) {
+      final target = matchBuildTarget(task.command, BuildService.targetsOf(fs!.root));
+      if (target != null) return _adaptiveBuild(target);
+    }
+    final place = _launcher.placement(task);
     if (place.error != null) return _snack(place.error!);
     ResolvedTask resolved;
     try {
@@ -995,6 +1003,14 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
     _addSession(
       await _launcher.start(resolveTask('adhoc', t, remote ? project.remotePath! : fs!.root, null), remote: remote),
     );
+  }
+
+  Future<void> _adaptiveBuild([BuildTarget? target]) async {
+    final root = fs!.root;
+    if (target == null) {
+      return pickAndBuild(context, project, root, addSession: _addSession, openRemoteHost: _projectSettings);
+    }
+    return adaptiveBuild(context, project, root, target, addSession: _addSession, openRemoteHost: _projectSettings);
   }
 
   void _addSession(TerminalSession s) {
@@ -1927,6 +1943,8 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
         () => _showSide(SideView.extensions),
         category: tr('View', 'Affichage'),
       ),
+      IdeCommand('build', tr('Build…', 'Compiler…'), Icons.construction_rounded, () => _adaptiveBuild(),
+          category: tr('Run', 'Exécution'), enabled: () => !project.isRemote && fs != null),
       IdeCommand('project', tr('Project & remote host', 'Projet & hôte distant'), Icons.dns_outlined, _projectSettings, category: tr('Preferences', 'Préférences')),
       IdeCommand(
         'settings',
@@ -2333,6 +2351,7 @@ class _EditorScreenState extends State<EditorScreen> with WidgetsBindingObserver
         'format',
         'gotoLine',
         'wrap',
+        'build',
         'project',
         'settings',
       ])

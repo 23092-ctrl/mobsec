@@ -1,0 +1,3 @@
+{"project": "gotest", "target": "Go binary", "plan_seconds": 27.2, "plan_log": "build-plan go: local {\"local_probe_ms\":24924,\"plan_total_ms\":24924}", "plan": "Builds on", "dialog": ["Builds on this phone."]}
+{"project": "gotest", "target": "Go binary", "plan_seconds": 5.3, "plan_log": "build-plan go: local {\"local_probe_ms\":3227,\"plan_total_ms\":3227}", "plan": "Builds on", "dialog": ["Builds on this phone."]}
+{"project": "gotest", "target": "Go binary", "plan_seconds": 7.2, "plan_log": "build-plan go: local {\"local_probe_ms\":2270,\"plan_total_ms\":2270}", "plan": "Builds on", "dialog": ["Builds on this phone."]}

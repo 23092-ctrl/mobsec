@@ -4,6 +4,7 @@ import '../app_services.dart';
 import '../app_version.dart';
 import '../core/native_core.dart';
 import '../settings/global_env.dart';
+import 'ai_tutor_settings_screen.dart';
 import 'linux_env_screen.dart';
 import 'theme/editor_themes.dart';
 import 'theme/ide_theme.dart';
@@ -154,6 +155,14 @@ class SettingsScreen extends StatelessWidget {
               subtitle: Text(tr('API keys (AI agents, cloud) available in every project', 'Clés API (agents IA, cloud) disponibles dans tous les projets')),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const GlobalEnvScreen())),
+            ),
+            _Section(tr('AI Tutor', 'Tuteur IA')),
+            ListTile(
+              leading: const Icon(Icons.psychology_outlined),
+              title: Text(tr('Online AI (BYOK)', 'IA en ligne (clé personnelle)')),
+              subtitle: Text(tr('Optional second opinion after the offline coach', 'Second avis optionnel après le coach hors ligne')),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AiTutorSettingsScreen())),
             ),
             _Section(tr('About', 'À propos')),
             ListTile(

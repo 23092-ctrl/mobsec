@@ -124,6 +124,15 @@ CoachView present({required String source, required String text, String? docId, 
         _ => t('Hint $level of $total · written for this lab', 'Indice $level sur $total · écrit pour ce lab'),
       };
       return CoachView('tutor', label, null, text, null);
+    case 'online':
+      // docId starts with the provider ("hosted…" or "byok…"): name the real source.
+      final hosted = detail.startsWith('hosted');
+      return CoachView(
+          'online',
+          hosted ? t('Hosted AI (MOBSEC gateway) · not verified', 'IA hébergée (passerelle MOBSEC) · non vérifiée')
+              : t('Online AI (your key) · not verified', 'IA en ligne (ta clé) · non vérifiée'),
+          notice, text,
+          refs.isEmpty ? null : lessonOfRef(refs.first['id'] as String?));
     case 'guard':
       return CoachView('guard', t('Safety rule', 'Règle de sécurité'), null, text, null);
     case 'path':

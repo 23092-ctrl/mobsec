@@ -1,0 +1,34 @@
+# MOBSEC AI Gateway (reference)
+
+Minimal reference gateway for MOBSEC Hosted AI mode. It is independently deployable but **not provisioned** by this repo.
+
+## What it does
+- `GET /healthz` -> `{ok, configured, reason}` (no secrets).
+- `POST /v1/tutor` (auth required) -> validates/redacts bounded tutor payload, forwards to a configured OpenAI-compatible upstream, returns normalized `{text, refs, uncertain, provider, model}`.
+
+## Safety
+- Requires `Authorization: Bearer <MOBSEC_AI_GATEWAY_TOKEN>`.
+- Accepts only bounded lesson-tutor payload fields (`question`, `lang`, `task`, `excerpts`); rejects flags/unexpected fields/oversized bodies.
+- No challenge/lab/file/credential fields are accepted.
+- Rate limited per client IP.
+- If upstream/provider is not configured, returns `503` with a stable error (no fake AI response).
+- Does not log secrets; do not put real keys in source.
+
+## Environment
+- `MOBSEC_AI_GATEWAY_HOST` (default `127.0.0.1`)
+- `MOBSEC_AI_GATEWAY_PORT` (default `8787`)
+- `MOBSEC_AI_GATEWAY_TOKEN` (required)
+- `MOBSEC_AI_PROVIDER` (`openai-compatible`, default)
+- `MOBSEC_AI_UPSTREAM_BASE_URL` (https base URL, required for real inference)
+- `MOBSEC_AI_UPSTREAM_API_KEY` (upstream key, required for real inference)
+- `MOBSEC_AI_MODEL` (required for real inference)
+- Limits/timeouts: `MOBSEC_AI_MAX_BODY_BYTES`, `MOBSEC_AI_MAX_QUESTION_CHARS`, `MOBSEC_AI_MAX_EXCERPT_CHARS`, `MOBSEC_AI_MAX_EXCERPTS`, `MOBSEC_AI_MAX_TEXT_CHARS`, `MOBSEC_AI_RATE_LIMIT_*`, `MOBSEC_AI_REQUEST_TIMEOUT_MS`
+
+## Run / test
+```bash
+cd gateway
+npm test
+MOBSEC_AI_GATEWAY_TOKEN=... MOBSEC_AI_UPSTREAM_BASE_URL=... MOBSEC_AI_UPSTREAM_API_KEY=... MOBSEC_AI_MODEL=... npm start
+```
+
+With missing upstream config the gateway stays up but `/v1/tutor` returns `503` (safe not-configured state).

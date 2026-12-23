@@ -18,6 +18,31 @@ MOBSEC turns an Android phone into a cybersecurity training station:
 
 How it fits together, what is reused and what was measured: [docs/submission.md](docs/submission.md).
 
+## Install and try it (version 1.1.0)
+
+1. Download **`MOBSEC-1.1.0-arm64.apk`** from the [latest release](https://github.com/23092-ctrl/mobsec/releases/latest)
+   (Android 7+, arm64 phones). Allow "install unknown apps" for your browser or file manager.
+2. Open MOBSEC. **Home → Learn** for the roadmap, **Labs** for hands-on labs, **Coach** for the AI tutor,
+   **Linux** for the IDE.
+3. Labs and the IDE need the built-in Linux: **Linux → Install Linux** (about 4 MB, once).
+4. Optional online AI: **Coach → settings icon → BYOK**, endpoint `https://api.groq.com/openai/v1`, model
+   `openai/gpt-oss-120b` (or any OpenAI-compatible provider), paste your own API key, save. Offline needs nothing.
+
+Demo video: see the Devpost page (`submission/slayhacks/` holds the script, storyboard and verification notes).
+
+## What 1.1.0 contains
+
+| Part | What it does |
+|---|---|
+| **Curriculum** | 23 specializations × 5 stages (115 stages), 119 lessons (EN/FR), 143 practical labs, a roadmap from foundations to professional simulations |
+| **Labs** | real local services on 127.0.0.1 inside Alpine Linux on the phone; flags checked offline (only their hashes are stored) |
+| **IDE** | project templates (Python, Node, React, Flutter, Go, Rust, HTML/CSS/JS…), explorer, editor, run tasks, terminal, built-in web server with live preview, 228 language extensions |
+| **AI tutor** | four modes: **Offline** (default, local MOBSEC-SLM, no external requests), **BYOK** (your own key; becomes the main coach after one consent), **Hosted** (MOBSEC gateway in `gateway/`, tested live, not deployed), **Automatic** (Hosted when a gateway is configured, else local) |
+| **Safety** | one central policy for every online request: consent, bounded payload (question + public lesson excerpts), never flags, lab data, files or keys; unsolved labs stay local; flag-shaped questions and answers are refused; keys in Android secure storage |
+
+Tests (Dec 23, 2026): gateway 9/9, AI-tutor suites 72/72, full Flutter suite 307 passed / 12 skipped.
+The sections below describe the coach model and the first 50 labs in detail.
+
 ## What is new, and what is reused
 
 | Part | Origin |
@@ -77,7 +102,7 @@ end-to-end test):
   F1 rises from 0.568 to 0.749; on unseen phrasings, from 22.3% to 17.7% and 0.662 to 0.747,
   with exact match slightly down (0.570 → 0.557) ([details](docs/model-card.md)).
 
-## Labs
+## Labs (first release; the catalogue has since grown to 143)
 
 50 labs, levels 0 to 7, each a `.tar.gz` with its SHA-256 in `app/assets/mobsec/labs.json`.
 Only the **hash** of each flag is stored, never the flag. `labs/verify_labs.py` solves every lab
@@ -101,7 +126,7 @@ Modes go from guided (every step) to unguided (an objective only). Each lab list
 with a one-tap install, and the Toolbox has a starter kit with every tool the labs use. Each lab
 has a **Reset**, which reinstalls its original state from the archive.
 
-**Learn:** 19 lessons in English and French, from "What is cybersecurity?" to reading network
+**Learn (first release; now 119 lessons):** 19 lessons in English and French, from "What is cybersecurity?" to reading network
 traffic, each with commands, a quiz and the lab that practises it.
 
 ## Skill model
@@ -136,7 +161,8 @@ Training: `slm/colab_train.ipynb`, with the bundle from `python3 slm/bundle.py`.
 - **The model** is small and domain-specific. Outside its documents it can be wrong, which is
   why the grounding check exists.
 - **The receipt** proves integrity (no change after export), not identity: it has no signature.
-- **Not built yet:** accounts, leaderboards and online lab packs.
+- **Not built yet:** accounts, leaderboards, online lab packs, and a production deployment of the Hosted AI gateway.
+- **Online AI** (BYOK/Hosted) answers are labelled "not verified by MOBSEC"; the model is the provider's, not ours.
 - **Testing on hardware:** the app and its Linux environment run on arm64 and x86_64 Android.
   The full QA round (Dec 19, 2026) ran the release APK on an Android 14 emulator (x86_64): all
   50 labs solved inside the app's own Linux, the coach used with the network off, receipts

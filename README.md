@@ -20,8 +20,10 @@ How it fits together, what is reused and what was measured: [docs/submission.md]
 
 ## Install and try it (version 1.1.0)
 
-1. Download **`MOBSEC-1.1.0-arm64.apk`** from the [latest release](https://github.com/23092-ctrl/mobsec/releases/latest)
-   (Android 7+, arm64 phones). Allow "install unknown apps" for your browser or file manager.
+1. Download from the [latest release](https://github.com/23092-ctrl/mobsec/releases/latest) (Android 7+):
+   **`MOBSEC-1.1.0-arm64.apk`** for phones, **`MOBSEC-1.1.0-x86_64.apk`** for Android emulators on a PC and x86
+   Chromebooks (its Linux packages download on first install). Checksums: `SHA256SUMS.txt`.
+   Allow "install unknown apps" for your browser or file manager. 32-bit ARM phones are not supported.
 2. Open MOBSEC. **Home → Learn** for the roadmap, **Labs** for hands-on labs, **Coach** for the AI tutor,
    **Linux** for the IDE.
 3. Labs and the IDE need the built-in Linux: **Linux → Install Linux** (about 4 MB, once).

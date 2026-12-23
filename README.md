@@ -30,7 +30,7 @@ How it fits together, what is reused and what was measured: [docs/submission.md]
 4. Optional online AI: **Coach → settings icon → BYOK**, endpoint `https://api.groq.com/openai/v1`, model
    `openai/gpt-oss-120b` (or any OpenAI-compatible provider), paste your own API key, save. Offline needs nothing.
 
-Demo video: see the Devpost page (`submission/slayhacks/` holds the script, storyboard and verification notes).
+Demo video (3 min): https://youtu.be/M-8VCW70_j4
 
 ## What 1.1.x contains
 

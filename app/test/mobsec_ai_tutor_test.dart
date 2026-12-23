@@ -652,6 +652,20 @@ void main() {
       expect(client.body, isNot(contains('unit-key')));
     });
 
+    test('main coach sends a lesson question that fills every excerpt slot (size cap matches the builder)', () async {
+      final store = await _store();
+      final client = FakeAiHttpClient(
+        response: AiHttpResponse(200, _completion(_answerJson('MFA asks for a second proof of identity.', const ['lesson:l1-authz#intro']))),
+      );
+      final engine = OnlineTutorEngine(settings: store, credentials: FakeCredentialStore('unit-key'), client: client);
+      const q = 'What is the purpose of multi-factor authentication?';
+      final payload = const TutorPayloadBuilder().build(question: q, lang: 'en', localRefs: const [], primary: true);
+      expect(payload.excerpts.length, TutorPayloadBuilder.maxExcerpts);
+      final outcome = await engine.coach(payload: payload, local: _local(kind: 'lesson', question: q), ctx: _ctx());
+      expect(outcome.error?.message, isNull, reason: 'chars=${payload.charCount}');
+      expect(client.calls, 1);
+    });
+
     test('main coach keeps every safety gate: challenge, flag question, guard, consent, flag-shaped answer', () async {
       final client = FakeAiHttpClient(response: AiHttpResponse(200, _completion(_answerJson('Some answer about security.', const []))));
       final store = await _store();

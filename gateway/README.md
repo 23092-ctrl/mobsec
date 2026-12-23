@@ -32,3 +32,15 @@ MOBSEC_AI_GATEWAY_TOKEN=... MOBSEC_AI_UPSTREAM_BASE_URL=... MOBSEC_AI_UPSTREAM_A
 ```
 
 With missing upstream config the gateway stays up but `/v1/tutor` returns `503` (safe not-configured state).
+
+## Local HTTPS for emulator testing
+The app only talks to Hosted gateways over verified HTTPS. To test Hosted mode on an emulator without deploying:
+```bash
+test/integration/generate_certs.sh /tmp/mobsec-tls          # 2-day local test CA + 127.0.0.1 cert
+MOBSEC_AI_TLS_DIR=/tmp/mobsec-tls MOBSEC_AI_GATEWAY_TOKEN=... MOBSEC_AI_UPSTREAM_BASE_URL=... \
+  MOBSEC_AI_UPSTREAM_API_KEY=... MOBSEC_AI_MODEL=... node tools/https_local.mjs
+adb reverse tcp:8443 tcp:8443                               # emulator's 127.0.0.1:8443 -> this PC
+```
+Install `ca.pem` as a trusted CA on the emulator only (a rooted test image), build the app with
+`--dart-define=MOBSEC_AI_GATEWAY_TOKEN=...` and set the Hosted endpoint to `https://127.0.0.1:8443`.
+TLS verification stays on; the test CA is never shipped.

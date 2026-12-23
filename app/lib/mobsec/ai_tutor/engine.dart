@@ -190,8 +190,10 @@ class OnlineTutorEngine {
 
   /// Main-coach payload: bounded size, lesson excerpts only (possibly none), no raw context, no flag.
   bool _primaryPayloadAllowed(TutorPayload payload) {
-    // Question (<= 800) + up to 4 excerpts (<= 520 each) + the longer coach instructions; the gateway re-checks each field.
-    if (payload.task != 'coach' || payload.charCount > 4400) return false;
+    // charCount counts each excerpt twice (in `user` and in `excerpts`): coach instructions (~900) + headers (~200)
+    // + question (<= 800) + 4 excerpts x (520 text + <= 150 id/title) + 4 x 520 again ≈ 6,600. The gateway re-checks
+    // each field (question, excerpt count and length) and caps the body at 16 KB.
+    if (payload.task != 'coach' || payload.charCount > 7000) return false;
     if (!payload.excerpts.every((e) => e.id.startsWith('lesson:'))) return false;
     final concreteFlag = RegExp(r'MOBSEC\s*\{\s*[A-Za-z0-9_.-]{4,}\s*\}', caseSensitive: false);
     return !payload.user.contains('lab=') && !payload.user.contains('ctx=') && !concreteFlag.hasMatch(payload.user);

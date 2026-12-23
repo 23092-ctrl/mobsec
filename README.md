@@ -18,10 +18,10 @@ MOBSEC turns an Android phone into a cybersecurity training station:
 
 How it fits together, what is reused and what was measured: [docs/submission.md](docs/submission.md).
 
-## Install and try it (version 1.1.0)
+## Install and try it (version 1.1.1)
 
 1. Download from the [latest release](https://github.com/23092-ctrl/mobsec/releases/latest) (Android 7+):
-   **`MOBSEC-1.1.0-arm64.apk`** for phones, **`MOBSEC-1.1.0-x86_64.apk`** for Android emulators on a PC and x86
+   **`MOBSEC-1.1.1-arm64.apk`** for phones, **`MOBSEC-1.1.1-x86_64.apk`** for Android emulators on a PC and x86
    Chromebooks (its Linux packages download on first install). Checksums: `SHA256SUMS.txt`.
    Allow "install unknown apps" for your browser or file manager. 32-bit ARM phones are not supported.
 2. Open MOBSEC. **Home → Learn** for the roadmap, **Labs** for hands-on labs, **Coach** for the AI tutor,
@@ -32,7 +32,7 @@ How it fits together, what is reused and what was measured: [docs/submission.md]
 
 Demo video: see the Devpost page (`submission/slayhacks/` holds the script, storyboard and verification notes).
 
-## What 1.1.0 contains
+## What 1.1.x contains
 
 | Part | What it does |
 |---|---|
